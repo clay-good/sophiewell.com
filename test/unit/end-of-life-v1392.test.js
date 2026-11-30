@@ -87,6 +87,19 @@ test('ny-maid: 30-day expiry note from the FAQ once prescribed', () => {
   assert.match(r.expiryNote, /without restarting/);
 });
 
+// spec-v1837: 10 NYCRR 1008.1 was adopted unchanged and took effect October 28, 2026. The note names its
+// own start date, because the tool takes prescriptions written before it (its worked example is one).
+test('ny-maid: the prescription notation and the report, wherever a prescription is next or written', () => {
+  const steps = { oral: '2026-11-01', written: '2026-11-02', attending: '2026-11-02', consulting: '2026-11-05', mentalHealth: '2026-11-06', witness1: 'ok', witness2: 'ok' };
+  assert.equal(ny({ oral: '2026-11-01' }).ruleNote, undefined);
+  for (const r of [ny(steps), ny({ ...steps, prescribed: '2026-11-08T14:00' }), ny({ ...steps, prescribed: '2026-11-08T14:00', dieSooner: 'yes' })]) {
+    assert.match(r.ruleNote, /written on or after October 28, 2026/);
+    assert.match(r.ruleNote, /"MAID"/);
+    assert.match(r.ruleNote, /within five days of issuing/);
+    assert.match(r.ruleNote, /1008\.1\(b\), \(d\)/);
+  }
+});
+
 // spec-v1392: the four residency proofs of 26:16-11.
 test('nj-maid: residency note lists the 26:16-11 proofs', () => {
   const r = nj({ firstOral: '2026-09-01T10:00', written: '2026-09-03T10:00', secondOral: '2026-09-16T10:00' });

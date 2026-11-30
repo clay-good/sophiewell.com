@@ -359,6 +359,17 @@ const addMonths = (iso, n) => {
   return d.toISOString().slice(0, 10);
 };
 
+// findStateLawDueSoon({ stateLedger, today, days }) -> Map<date, [id]>, soonest first. spec-v1837: a
+// review date says nothing until the day it fails the build, and many rows share one. Pure.
+export function findStateLawDueSoon({ stateLedger, today, days = 45 }) {
+  const limit = new Date(Date.parse(today) + days * 86400000).toISOString().slice(0, 10);
+  const due = [...stateLedger].filter(([, row]) => row.nextReview >= today && row.nextReview <= limit)
+    .sort((a, b) => a[1].nextReview.localeCompare(b[1].nextReview));
+  const out = new Map();
+  for (const [id, row] of due) out.set(row.nextReview, [...(out.get(row.nextReview) || []), id]);
+  return out;
+}
+
 // findVolatilityViolations({ tiles, ledger, today }) -> [string]. Pure; `today` is passed in.
 export function findVolatilityViolations({ tiles, ledger, today }) {
   const out = [];
@@ -410,6 +421,10 @@ async function main() {
     `${backlogIds.size} dated citations still unlinked, ${stateLedger.size} state-law rows in review, ` +
     `${volatilityLedger.size} field-health rows by volatility).`,
   );
+  // Informational: never fails the gate.
+  for (const [date, ids] of findStateLawDueSoon({ stateLedger, today: new Date().toISOString().slice(0, 10) })) {
+    console.log(`  due ${date}, fails the day after: ${ids.length} state-law row(s): ${ids.join(', ')}`);
+  }
 }
 
 if (process.argv[1] && process.argv[1].endsWith('check-citations.mjs')) {

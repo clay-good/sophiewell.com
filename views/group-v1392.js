@@ -75,6 +75,7 @@ export const renderers = {
       if (!r.valid) { note(o, r.message); return; }
       answer(o, r, r.abnormal);
       list(o, r.caveats);
+      note(o, r.ruleNote);
       note(o, r.expiryNote);
       note(o, r.voluntaryNote);
       note(o, r.postureNote);

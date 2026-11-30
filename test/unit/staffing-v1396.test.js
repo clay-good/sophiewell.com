@@ -79,3 +79,12 @@ test('overtime: NJ disaster waives reasonable efforts; dependent-care hour; four
   assert.match(ot({ state: 'NJ', situation: 'unforeseen', voluntaryTried: 'no' }).band, /Reasonable efforts are four/);
   assert.match(ot({ state: 'NJ', situation: 'chronic' }).band, /90 days or more/);
 });
+
+// spec-v1837: the emergency rule was readopted, and a readoption runs out too.
+test('nsr: CA acute psychiatric hospital note says the rule was readopted and is still time-limited', () => {
+  const notes = nsr({ state: 'CA', unit: 'aph-adult', patients: '12', nurses: '2', notCounted: '0' }).notes.join(' ');
+  assert.match(notes, /readopt/);
+  assert.match(notes, /November 17, 2026/);
+  assert.match(notes, /no more than 180 days/);
+  assert.match(notes, /check that it is still in force/);
+});

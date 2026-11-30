@@ -13,6 +13,7 @@ import {
   STATE_LAW_PATTERN,
   parseStateLawLedger,
   findStateLawViolations,
+  findStateLawDueSoon,
 } from '../../scripts/check-citations.mjs';
 
 // A minimal well-formed baseline: one clinical guideline tile (dated + ledgered
@@ -424,4 +425,15 @@ test('a field-health row past its volatility window fails; one inside it passes'
   // spec-v1540 §8 issuers, bounded so longer words do not match.
   for (const c of ['GTFCC 2024', 'PAHO 2023', 'ICMR guidance', 'MoHFW 2021', 'Ministério da Saúde, 2024']) assert.ok(P.test(c), c);
   for (const c of ['ICMRA', 'PAHOS']) assert.ok(!P.test(c), c);
+});
+
+// spec-v1837: a row is listed before its date fails the build, grouped by date and soonest first.
+test('findStateLawDueSoon lists rows due inside the window, not the expired or the distant', () => {
+  const row = (nextReview) => ({ nextReview });
+  const stateLedger = new Map([
+    ['later', row('2027-01-14')], ['past', row('2026-11-29')], ['today', row('2026-11-30')],
+    ['also-later', row('2027-01-14')], ['beyond', row('2027-01-15')],
+  ]);
+  assert.deepEqual([...findStateLawDueSoon({ stateLedger, today: '2026-11-30' })],
+    [['2026-11-30', ['today']], ['2027-01-14', ['later', 'also-later']]]);
 });

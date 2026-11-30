@@ -51,6 +51,7 @@ const JUDGED = {
   "lib/gs1-drug-barcode-parser-v1637.js|2025-01-01|zeroes": 'GS1\'s rule took effect on that day and still stands; "starting" names when it began',
   "lib/ipledge-v1511.js|2026-11-15|19 days": 'the pre-modification branch of a tool that switches on the entered date at MODIFIED_FROM; both regimes are described on purpose',
   "lib/ny-maid-timeline-v1392.js|2026-08-31|re-issue": 'the date is the NYSDOH FAQ\'s; "expires" is the standing 30-day rule it states',
+  "mcp/adapters/dscsa-small-dispenser-check-v1637.js|2026-11-27|25 or fewer": 'the day FDA fixes the head count on, not a deadline: its page (re-read 2026-11-30, current as of 2026-08-26) still says "as of November 27, 2026", and the future tense is about the exemption, which runs until November 27, 2027',
   "lib/pa/rules.js|2026-01-01|422.568": 'the 7-day deadline began on that day and is in force; "Beginning" names its start',
   "lib/pa/rules.js|2026-03-25|seven": 'the date is the bulletin\'s; "is due within seven days" is the standing rule it states',
 };

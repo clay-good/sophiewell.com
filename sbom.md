@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `031955b06388ef99`
-Generated: 2026-11-26T21:09:57.516Z
+Build ID: `b00a8afd60b0a8e0`
+Generated: 2026-11-30T21:23:07.324Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -913,7 +913,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3088669 | `c0c06fc51b9ff23faa56b2627905d8d42b5972e98897964c504a7ed1bce3a657` |
+| `lib/meta.js` | 3088748 | `d9613aedd09dcf4fbd8bfbefeedc610d191a475804b3586572cddcc40c65bb49` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1035,7 +1035,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/num.js` | 24615 | `c514fa73914197b9ce2ad2d4a9f0392d7b17afcadaced081562c13de2856232f` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
-| `lib/nurse-staffing-ratio-check-v1396.js` | 9223 | `f4fc16e9f231cc085c5009e6a6638637836c3c1883d24fcf4e17f2a2b1dadca1` |
+| `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
 | `lib/nursing-home-staffing-check-v1396.js` | 7698 | `4c8cd87f24ddd72825957f214e47c90ea7bd78baeb190829104e7b175e8ae820` |
 | `lib/nursing-home-staffing-star-v1657.js` | 7505 | `785e53a7bca158f932932eacbb85fbf9a16831f7fea0104c625b2bad13883ffa` |
 | `lib/nursing-hppd-v1657.js` | 3657 | `b58448db425c86555a2ecb42773e85ac761937a97ca791f9edb3f19885165b3a` |
@@ -1046,7 +1046,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/ny-fhcda-surrogate-v1391.js` | 4867 | `6ed2396629e2ff05f2edf944627e52960f0db7c67e54ee6bdb744f8a6bf15216` |
 | `lib/ny-health-care-proxy-check-v1391.js` | 6687 | `42b5c29173e9e95bf784fb2f222946fad1bf59dbb0d17102c476f474d68c7f96` |
 | `lib/ny-hiv-hcv-test-offer-v1395.js` | 5425 | `2c9d52e31f9d42f4a5aec5134491814e39640e2c505f3df25276d54812c4adf0` |
-| `lib/ny-maid-timeline-v1392.js` | 6942 | `c6e145b641f6ddab317265d834fbe7322386bfa1f9962e67bd503a48647dff23` |
+| `lib/ny-maid-timeline-v1392.js` | 8004 | `b64002906c720768e02a0eaa61b5ad619b0a404a8971ea028de0342eaf744f50` |
 | `lib/ny-mhl-hold-clock-v1389.js` | 10182 | `fc5ade7eb542b2e496c8e5904a2317e16d8692fba7ebc12256cfd96763c1765c` |
 | `lib/ny-molst-checklist-router-v1391.js` | 5835 | `fffd6a43c70fd0fd63667b3091b902544b71aee1a41d68c755d7bc52c2ffb105` |
 | `lib/nyha-class-v357.js` | 3947 | `9188475fe8f8841468efbc8dac1433f17a421391156cdcfd2f1357d922e9cceb` |
@@ -3145,7 +3145,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v139.js` | 12916 | `4aa5c0e09761f7dd4e664b53574cae8e6c084edb59b92f5681f19cb29200a436` |
 | `views/group-v1390.js` | 11347 | `028f5667ff6fa028c972d8457d0f33fbe02cba3efca608c0804166f9fbc6359d` |
 | `views/group-v1391.js` | 13704 | `77085464ae29a715e92b789840cf245c2e4405933d99b6fbff8f7e9c84a72f9f` |
-| `views/group-v1392.js` | 9475 | `1c12033a68e6edc9ac70098b95fdcf91b5eaf83941ef0af9843458f3071ddf8f` |
+| `views/group-v1392.js` | 9502 | `6287cc2d7fd401afc31be0432168be3dec47036e29914acc096a35a27f043a30` |
 | `views/group-v1393.js` | 7907 | `8857c26b34755a4d018e58d965df708a386700e222facb4dcc2b5a6584440933` |
 | `views/group-v1394.js` | 9371 | `236976b89802865fa44b696de00ba74f4ce55e2d790d4c5866788c35bb417387` |
 | `views/group-v1395.js` | 10370 | `cc1928f0aec6de1711b580be7f6941508869b1917b1714cf080d1e42f37356aa` |

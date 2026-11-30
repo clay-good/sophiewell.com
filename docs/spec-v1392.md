@@ -125,6 +125,11 @@ user agent. It says a prescription the patient does not fill within 30 days expi
 may re-issue it without restarting the process. `ny-maid-timeline` now states this once a prescription
 is written. It computes no expiry date, because the FAQ does not say what the 30 days run from.
 
+## Update (2026-11-30): New York's regulations are final
+
+10 NYCRR 1008.1 and 35.7 took effect October 28, 2026. `ny-maid-timeline` now states the prescription
+notation and the attending's report. See [spec-v1837](spec-v1837.md).
+
 ## Update (2026-09-19): New Jersey residency
 
 N.J.S.A. 26:16-11 was read (FindLaw, current as of January 1, 2024). No request is granted until the

@@ -151,6 +151,9 @@ rulemaking DPH-19-001E (text dated May 7, 2026; OAL file 2026-0522-01EFP; effect
   review is November 28, 2026, and the tool tells the reader to check that the rule is still in
   force.
 
+**Update (2026-11-30):** OAL lists the readoption as approved November 17, 2026; the text and ratios
+are unchanged. The next review is January 2, 2027. See [spec-v1837](spec-v1837.md).
+
 ## Built (2026-09-19): Safe Harbor deadlines from 22 TAC 217.20
 
 `tx-safe-harbor-decision-aid` now applies the Board of Nursing rule, read on Cornell LII (last

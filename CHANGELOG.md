@@ -80,6 +80,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- New York's medical aid in dying tool now states the final state rule, in effect since October 28, 2026: the
+  "MAID" designation and five-day notation on the prescription, and the attending physician's report within
+  five days of issuing it. Our records had still listed the rule as proposed.
+- The nurse staffing tool says California's emergency staffing rule for acute psychiatric hospitals was
+  readopted. The ratios are unchanged, and it still tells the reader to check that the rule is in force.
+- The citation check now lists state-law reviews due in the next 45 days, before a missed one fails the build.
 - Every calculator whose refusal states a range was checked against its own words, after three were found
   last night saying "from 1 to 365" and accepting less than a day. All 120 enforce what they say; the three
   were exceptions, not the start of a pattern.
