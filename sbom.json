@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:b00a8afd-60b0-58e0-809f-749ed46ee422",
+  "serialNumber": "urn:uuid:f9734600-3588-56f6-8235-5bd4b17a91a0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-30T21:23:07.324Z",
+    "timestamp": "2026-11-30T21:56:55.299Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -18500,7 +18500,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d9613aedd09dcf4fbd8bfbefeedc610d191a475804b3586572cddcc40c65bb49"
+          "content": "05745d2bb4b399ffecf54849f75bc68b008e9afcf129723d8c4753d13ddf4769"
         }
       ],
       "properties": [
@@ -18510,7 +18510,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3088748"
+          "value": "3088747"
         }
       ]
     },
@@ -18752,7 +18752,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5c1315ef6cdfa689571aff5efb685c4b6971e7f5e9e874f38b1180f7cda3021a"
+          "content": "a7aeb0b6b340ec141cb88e80cf3df7dc6ea8fb9953c7dffc4415bf1fa6997f02"
         }
       ],
       "properties": [
@@ -18762,7 +18762,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "8066"
+          "value": "8406"
         }
       ]
     },
@@ -22700,7 +22700,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2d35f06ef7156659d43031144c115c44c6cde4a7ba2eb435e7f536efd1fef9fa"
+          "content": "ba0a65e30d19b3f1d96487e356399b08cfb25e3f9f2f4ff2cfd648db4b455904"
         }
       ],
       "properties": [
@@ -22710,7 +22710,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "75760"
+          "value": "75762"
         }
       ]
     },
@@ -103869,7 +103869,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "b00a8afd60b0a8e0"
+      "value": "f97346003588d6f6"
     },
     {
       "name": "sophiewell:runtimeAssetCount",

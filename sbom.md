@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `b00a8afd60b0a8e0`
-Generated: 2026-11-30T21:23:07.324Z
+Build ID: `f97346003588d6f6`
+Generated: 2026-11-30T21:56:55.299Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -913,7 +913,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3088748 | `d9613aedd09dcf4fbd8bfbefeedc610d191a475804b3586572cddcc40c65bb49` |
+| `lib/meta.js` | 3088747 | `05745d2bb4b399ffecf54849f75bc68b008e9afcf129723d8c4753d13ddf4769` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -925,7 +925,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/methemoglobin-v864.js` | 10799 | `a5b02ff99e54d31439a40d3969db10821d00eec4ae199ca58c124b28548920b8` |
 | `lib/methylene-blue-dose-v1636.js` | 4125 | `4a5dc6ffc386db886db8b4a3f4c7600532082ca535fa5e31e1de376c56687ef5` |
 | `lib/meyers-mckeever-v408.js` | 3443 | `2e1194940bf147d4cb84ef46856ec0dbf67dbabaf76aeea1b45fa1b53d8df1b7` |
-| `lib/mfp-prices-v1506.js` | 8066 | `5c1315ef6cdfa689571aff5efb685c4b6971e7f5e9e874f38b1180f7cda3021a` |
+| `lib/mfp-prices-v1506.js` | 8406 | `a7aeb0b6b340ec141cb88e80cf3df7dc6ea8fb9953c7dffc4415bf1fa6997f02` |
 | `lib/mfp-refund-reconcile.js` | 10697 | `6263b675d1940fda12a7df3950408712f1bfc484aebe6da1ed6832728786bc1b` |
 | `lib/mfp-refund-v1510.js` | 5403 | `3cf3f7b489643282c400a440cd49ada26091099bd3ab3ece9cea9664d33c6e1b` |
 | `lib/mgso4-im-regimen-v1558.js` | 7427 | `a827696c7c0041cc7a12e6a8c49e41d7fc3d39e427e09a442bd6da22a965807b` |
@@ -1113,7 +1113,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/report.js` | 9691 | `d19c531e5ee3d480c96dd548c348b314ebcb37beaa3d5e8f87f70680e783e08d` |
 | `lib/pa/rule-sources.js` | 9357 | `6096fc0fc01b68c012dc97cd18de3e82257cb601cdac1a74ee9421d8e5f2add4` |
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
-| `lib/pa/staleness-ledger.js` | 75760 | `2d35f06ef7156659d43031144c115c44c6cde4a7ba2eb435e7f536efd1fef9fa` |
+| `lib/pa/staleness-ledger.js` | 75762 | `ba0a65e30d19b3f1d96487e356399b08cfb25e3f9f2f4ff2cfd648db4b455904` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |

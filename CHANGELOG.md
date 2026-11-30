@@ -80,6 +80,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Medicare negotiated price check has CMS's file of November 25, 2026, with the 2028 prices. Xeljanz and
+  Xolair, deselected before a price was set, now say so instead of reading as awaiting a price. The weekly
+  refresh had stopped reading this file when CMS renamed it and changed how it writes dates.
 - New York's medical aid in dying tool now states the final state rule, in effect since October 28, 2026: the
   "MAID" designation and five-day notation on the prescription, and the attending physician's report within
   five days of issuing it. Our records had still listed the rule as proposed.

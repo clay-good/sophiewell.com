@@ -10291,10 +10291,10 @@
         },
         {
           "id": "cms-negotiated-prices-file",
-          "label": "Medicare negotiated prices (maximum fair prices) per 30-day equivalent supply for the 40 selected drugs, from the CMS data file of 2026-09-21: 2026 and 2027 prices, the four drugs deselected from 2027, and the 2028 drugs with no price yet, backing partd-mfp-price-check",
+          "label": "Medicare negotiated prices (maximum fair prices) per 30-day equivalent supply for every drug in the CMS data file, with deselected drugs and drugs whose price was never set (the file's edition is in data/mfp-negotiated-prices/manifest.json), backing partd-mfp-price-check",
           "url": "https://www.cms.gov/initiatives/medicare-prescription-drug-affordability/overview/medicare-drug-price-negotiation-program/selected-drugs-negotiated-prices",
           "ruleFamily": "ops-v63",
-          "lastVerified": "2026-09-26"
+          "lastVerified": "2026-11-30"
         },
         {
           "id": "fda-ipledge-rems",

@@ -96,12 +96,12 @@
     "fetchedAt": "2026-10-03"
   },
   "mfp-negotiated-prices": {
-    "url": "https://www.cms.gov/files/zip/cms-negotiation-program-selected-drug-list-maximum-fair-price-data-file-20261102.zip",
-    "edition": "2026-11-02",
-    "sha256": "49fbb15dbf066c4e41d0593e7525dac7dd2633a2d342b6c5c01bdbcceeff3601",
+    "url": "https://www.cms.gov/files/zip/selected-drug-list-mfp-data-file.zip",
+    "edition": "2026-11-25",
+    "sha256": "70b90c5daa3e733dc7a906f303dc2e6d7e1cd15ca2b58fafe22d494caa62fced",
     "etag": null,
-    "lastModified": "Mon, 02 Nov 2026 18:11:48 GMT",
-    "fetchedAt": "2026-11-22"
+    "lastModified": "Wed, 25 Nov 2026 19:42:47 GMT",
+    "fetchedAt": "2026-11-30"
   },
   "aca-ful": {
     "url": "https://data.medicaid.gov/api/1/datastore/query/ce4cf49b-a21b-5a53-bbc3-509414940847/0?limit=5000&offset=0&count=true&results=true&schema=false&keys=true&conditions[0][property]=year&conditions[0][value]=2026&conditions[0][operator]=%3D&conditions[1][property]=month&conditions[1][value]=10&conditions[1][operator]=%3D&sorts[0][property]=ndc&sorts[0][order]=asc",

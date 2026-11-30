@@ -18,13 +18,40 @@ test('the four deselected drugs say so from January 1, 2027', () => {
   }
 });
 
-test('a 2027 drug before its start, and a 2028 drug with no price yet', () => {
+// Which drugs are priced, and through when, is data the refresh rewrites, so these read the file.
+test('a drug before its start says when it starts', () => {
   assert.equal(m({ drug: 'ozempic', date: '2026-09-26' }).bandLabel, 'Not yet in effect');
-  assert.equal(m({ drug: 'biktarvy', date: '2026-09-26' }).bandLabel, 'Price not yet published');
+  const biktarvy = m({ drug: 'biktarvy', date: '2026-09-26' });
+  assert.equal(biktarvy.bandLabel, 'Not yet in effect');
+  assert.match(biktarvy.band, /January 1, 2028: \$2,600\.00/);
 });
 
 test('past the table\'s end it asks instead of printing a stale price', () => {
-  assert.equal(m({ drug: 'eliquis', date: '2028-01-01' }).valid, false);
+  const after = new Date(Date.parse(`${MFP_FILE.validThrough}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  assert.equal(m({ drug: 'eliquis', date: MFP_FILE.validThrough }).valid, true);
+  assert.equal(m({ drug: 'eliquis', date: after }).valid, false);
+});
+
+// spec-v1838: a drug with no period at all. Reading its "last period" threw.
+test('a drug deselected before a price was set says it never had one, by name and by NDC', () => {
+  const never = MFP_FILE.drugs.filter(([, , , periods]) => !periods.length).map(([id]) => id);
+  assert.deepEqual(never, ['xeljanz', 'xolair']);
+  const ndcRows = [{ drug: 'XOLAIR', ndc11: '50242-0040-62', effective: null, end: null, perUnit: null }];
+  for (const r of [...never.flatMap((drug) => ['2026-12-01', '2028-06-01'].map((date) => m({ drug, date }))), m({ ndc: '50242-0040-62', date: '2028-06-01', ndcRows })]) {
+    assert.equal(r.valid, true);
+    assert.equal(r.price, null);
+    assert.equal(r.bandLabel, 'Deselected before a price was set');
+    assert.match(r.band, /It has no negotiated price\./);
+    assert.doesNotMatch(r.notes.join(' '), /First price year|Enter an NDC/);
+  }
+});
+
+test('every drug in the file answers on its first and last covered days without throwing', () => {
+  for (const [id] of MFP_FILE.drugs) for (const date of ['2026-01-01', '2027-01-01', MFP_FILE.validThrough]) {
+    const r = m({ drug: id, date });
+    assert.equal(r.valid, true, `${id} ${date}`);
+    assert.doesNotMatch(`${r.band} ${r.notes.join(' ')}`, /undefined|null|NaN|Invalid/, `${id} ${date}`);
+  }
 });
 
 test('the picker is the CMS file\'s own roster, a blank drug asks, a blank date uses today and says so', () => {

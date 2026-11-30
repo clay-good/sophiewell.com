@@ -73,3 +73,32 @@ test('discover finds the ZIP under the old name and the name CMS used from Novem
   assert.match(old.url, /selected-drug-list-negotiated-prices-20260921\.zip$/);
   assert.equal(await discover(page('/files/zip/unrelated.zip')), null);
 });
+
+// spec-v1838: the file of 2026-11-25 was renamed again, writes 1/1/2028 for 01/01/2028, and lists drugs
+// whose price was never set, with no effective date.
+const NEVER_PRICED = '2028,XOLAIR,OMALIZUMAB,50242-0040,50242-0040-62,,J2357,,,,,,11/23/2026,Deselection Determination,MFP not established';
+
+test('discover finds the name CMS used from November 25, 2026, which carries no date', async () => {
+  const r = await discover({ getText: async () => '<a href="/files/zip/mfp-explanation-ofev.zip">x</a><a href="/files/zip/selected-drug-list-mfp-data-file.zip">y</a>' });
+  assert.equal(r.url, 'https://www.cms.gov/files/zip/selected-drug-list-mfp-data-file.zip');
+});
+
+test('dates without leading zeros are read, and a date that is not m/d/yyyy still stops the run', async () => {
+  const row = '2026,ELIQUIS; ELIQUIS SPRINKLE,APIXABAN,00003-0893,00003-0893-21,,,1/1/2026,12/31/2026,$231.00,$4.145072,,8/5/2024,End Date,';
+  const { records } = await run(zip(csv([row])));
+  assert.deepEqual([records[0].effective, records[0].end, records[0].asOf, records[0].per30], ['2026-01-01', '2026-12-31', '2024-08-05', 231]);
+  await assert.rejects(run(zip(csv([row.replace('1/1/2026', '2026-01-01')]))), /is not m\/d\/yyyy/);
+});
+
+test('a drug deselected before its price was set keeps its rows and has no period', async () => {
+  const { records } = await run(zip(csv([...ROWS, NEVER_PRICED])));
+  const x = records.find((r) => r.drug === 'XOLAIR');
+  assert.deepEqual([x.effective, x.end, x.per30, x.type], [null, null, null, 'Deselection Determination']);
+  assert.equal(builder.shape(x), null);
+  assert.deepEqual(drugTable(records).find(([id]) => id === 'xolair'), ['xolair', 'XOLAIR', 2028, []]);
+});
+
+test('a missing effective date stops the run on any other row, or beside a price', async () => {
+  await assert.rejects(run(zip(csv([NEVER_PRICED.replace('Deselection Determination', 'New IPAY')]))), /has no effective date/);
+  await assert.rejects(run(zip(csv([NEVER_PRICED.replace('J2357,,,,', 'J2357,,,100,')]))), /has no effective date/);
+});

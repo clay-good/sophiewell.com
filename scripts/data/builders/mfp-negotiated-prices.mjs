@@ -9,6 +9,10 @@
 // history. Every row is kept. A row whose end date falls before its effective date is an NDC dropped
 // before its price took effect; it stays in the shard and adds no period to its drug.
 //
+// From the file of 2026-11-25 (spec-v1838), a "Deselection Determination" row is a drug whose price was
+// never set. It has no effective date, end date or price; the row stays in the shard and its drug has no
+// period. A missing effective date on any other row stops the run.
+//
 // The edition is the date in the CSV's own file name (..._20260921.csv). Besides the NDC shard, the run
 // writes drugs.js, the per-drug table partd-mfp-price-check imports: the 30-day price is the same for
 // every NDC of a drug in a period, so each drug's periods are the union of its NDCs', merged where the
@@ -24,23 +28,26 @@ export const LANDING = 'https://www.cms.gov/initiatives/medicare-prescription-dr
 const COLUMNS = ['IPAY', 'Selected Drug Name', 'Active Ingredient Name or Active Moiety Name', 'NDC-9', 'NDC-11', 'HCPCS Code',
   'MFP Effective Date', 'MFP End Date', 'Single MFP per 30 DES', 'NDC-9 MFP per Unit Price', 'As of Date', 'Type of Update'];
 
+const NEVER_PRICED = 'Deselection Determination';
+
 export async function discover(http) {
   const html = await http.getText(LANDING);
   // CMS renamed the file on November 2, 2026: "...selected-drug-list-negotiated-prices..." became
-  // "cms-negotiation-program-selected-drug-list-maximum-fair-price-data-file-20261102.zip". Both match.
-  const [href] = findLinks(html, /selected-drug-list-(negotiated-prices|maximum-fair-price)[^/]*\.zip$/i, LANDING);
+  // "cms-negotiation-program-selected-drug-list-maximum-fair-price-data-file-20261102.zip", and by
+  // November 25 "selected-drug-list-mfp-data-file.zip", with no date. All three match.
+  const [href] = findLinks(html, /selected-drug-list-(negotiated-prices|maximum-fair-price|mfp-data-file)[^/]*\.zip$/i, LANDING);
   if (!href) return null;
   // The edition is set by parse() from the CSV's file name.
   return { url: href, edition: 'pending', expiresOn: null };
 }
 
-// mm/dd/yyyy -> yyyy-mm-dd; '' -> null.
+// m/d/yyyy, with or without leading zeros -> yyyy-mm-dd; '' -> null.
 function isoDate(s, what) {
   const t = String(s || '').trim();
   if (!t) return null;
-  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t);
-  if (!m) throw new Error(`mfp-negotiated-prices: ${what} "${t}" is not mm/dd/yyyy`);
-  return `${m[3]}-${m[1]}-${m[2]}`;
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
+  if (!m) throw new Error(`mfp-negotiated-prices: ${what} "${t}" is not m/d/yyyy`);
+  return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
 }
 
 const money = (s, what) => {
@@ -63,7 +70,7 @@ export function drugTable(records) {
     if (!by.has(r.drug)) by.set(r.drug, { year: r.ipay, periods: [] });
     const d = by.get(r.drug);
     d.year = Math.min(d.year, r.ipay);
-    if (r.end && r.end < r.effective) continue;
+    if (!r.effective || (r.end && r.end < r.effective)) continue;
     d.periods.push([r.effective, r.end, r.per30]);
   }
   const out = [];
@@ -122,8 +129,9 @@ export async function parse(bytes, found = {}, { bounds = true } = {}) {
       per30: money(get(r, 'Single MFP per 30 DES'), `${ndc11} 30-day price`), perUnit: money(get(r, 'NDC-9 MFP per Unit Price'), `${ndc11} unit price`),
       asOf: isoDate(get(r, 'As of Date'), `${ndc11} as-of date`), type: get(r, 'Type of Update'),
     };
-    if (!rec.effective) throw new Error(`mfp-negotiated-prices: ${ndc11} has no effective date`);
-    rec.key = `${ndc11}|${rec.effective}|${rec.end ?? ''}`;
+    const neverPriced = rec.type === NEVER_PRICED && rec.end === null && rec.per30 === null && rec.perUnit === null;
+    if (!rec.effective && !neverPriced) throw new Error(`mfp-negotiated-prices: ${ndc11} has no effective date`);
+    rec.key = `${ndc11}|${rec.effective ?? ''}|${rec.end ?? ''}`;
     if (keys.has(rec.key)) rec.key += `|${records.length}`;
     keys.add(rec.key);
     records.push(rec);
@@ -146,7 +154,7 @@ export default {
   shardKey: () => 'prices',
   discover,
   parse,
-  shape: (r) => (r.ndc11 && r.drug && r.effective ? null : 'a row without NDC-11, drug or effective date'),
+  shape: (r) => (r.ndc11 && r.drug && (r.effective || r.type === NEVER_PRICED) ? null : 'a row without NDC-11, drug or effective date'),
   stableCanaries: [
     { label: 'Eliquis 00003-0893-21: $231.00 per 30 days from 2026-01-01', value: (rs) => (rs.find((r) => r.ndc11 === '00003-0893-21' && r.effective === '2026-01-01') || {}).per30, expect: 231 },
   ],
