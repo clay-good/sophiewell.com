@@ -31,11 +31,18 @@
 // declares max 47 and no min; `feua` declares max 500 and no min, because at a urine creatinine of 1 its
 // fractional excretion leaves the range it reports. A declaration is per SIDE.
 //
-// What is left is NINE, and each has no answerable, every-configuration edge on either side:
+// dipss-mf|dp-age was the tenth, carried here as "the floor is unanswerable and the ceiling moves with
+// another input". The second half was untrue, and driving it said so: the DIPSS age ceiling is a flat
+// `age > 130` that no other field moves, and the library answers AT 130. So dp-age now declares
+// `min: 0, exclusiveMin: true, max: 130` -- the page input already carried that range, and only the agent
+// surface did not. It passes declared-cap-honest (130 is accepted at the worked example) and
+// probe-declared-cap-configs (no configuration answers past 130). ASSUME NOTHING ABOUT AN EDGE WITHOUT
+// DRIVING IT, which is the lesson spec-v1777 wrote and this one repeated.
+//
+// What is left is EIGHT, and each has no answerable, every-configuration edge on either side:
 //
 //   deurenberg-body-fat|db-bmi     both edges leave the body-fat range the tool reports
 //   gmi|gmi-mean                   both edges leave the GMI range
-//   dipss-mf|dp-age                the floor is unanswerable and the ceiling moves with another input
 //   isaric-4c-mortality|is4c-urea  a urea unit select rescales the field, so no static edge holds
 //   chatelut-carboplatin|chc-gfr, iv-iron-course|iic-weight, digoxin-label-dose|dg-weight,
 //   otc-child-label-dose|ocd-weight, pediatric-administered-activity|paa-weight

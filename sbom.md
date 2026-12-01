@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `f97346003588d6f6`
-Generated: 2026-11-30T21:56:55.299Z
+Build ID: `d9748db137057399`
+Generated: 2026-12-01T16:25:56.776Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -2576,7 +2576,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/ohs-diagnosis-v829.js` | 1566 | `c6423562d0e54e473c97c6d5bf5e3d8a139916d39c634e462625ed3f117fa318` |
 | `mcp/adapters/olbi-v785.js` | 1827 | `59544ee694d38bbd06782c0d119ac054bb9a38c94d7653ae26daa461b3520d9d` |
 | `mcp/adapters/onc-staging-v187.js` | 4228 | `843ce5bcc694382c8be6e94724dfdb914397949b4bb1c9a8783ec27643e9c891` |
-| `mcp/adapters/onc-v134.js` | 4263 | `dbad3d717e14313c64d2b8fb37a7787a429e264fee28ea8bd040fb52e168fe84` |
+| `mcp/adapters/onc-v134.js` | 4301 | `472d10e397a25a7d5e3a9b225fa874b4ba1a7a49c0ec78021b7867550e1eb9a8` |
 | `mcp/adapters/oneformula-v167.js` | 4440 | `1794acd2761491812c304cb59221d831f91984079a14475079e55fd4b2304ef2` |
 | `mcp/adapters/op-atropine-titration-v1556.js` | 1633 | `ac9aae3496e3bcbf81da9df6b5c5441f65d3550101d5158d55640f97f7396e03` |
 | `mcp/adapters/ophtho-v164.js` | 2411 | `b6e0605ba371b5e235df23cddcc10458af0a16c98917be650c29721231a26045` |

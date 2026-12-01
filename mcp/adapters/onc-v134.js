@@ -54,7 +54,7 @@ export default [
     summary: 'Dynamic IPSS for primary myelofibrosis (Passamonti 2010): age, WBC, hemoglobin, blasts, and constitutional symptoms give a 0–6 score across four risk groups.',
     compute: F.dipssMf,
     fields: [
-      { dom: 'dp-age', arg: 'age', kind: 'number', label: 'Age (years)' },
+      { dom: 'dp-age', arg: 'age', kind: 'number', label: 'Age (years)', min: 0, exclusiveMin: true, max: 130 },
       { dom: 'dp-wbc', arg: 'wbc', kind: 'number', label: 'White-cell count (×10⁹/L)' },
       { dom: 'dp-hgb', arg: 'hgb', kind: 'number', label: 'Hemoglobin (g/dL)', bound: 'hemoglobin' },
       { dom: 'dp-blast', arg: 'blasts', kind: 'number', label: 'Peripheral blasts (%)' },
