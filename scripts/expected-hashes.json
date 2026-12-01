@@ -49,11 +49,11 @@
   },
   "mcd-articles": {
     "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_article.zip",
-    "edition": "2026-11-16 weekly",
-    "sha256": "ea9e1e1bfd151be3cfbc4c6a3649276e96ada622dd514a71028461d6394863f9",
-    "etag": "\"d8f2f4c64d583229deb82f1feb7e54d6:1795071614.814501\"",
-    "lastModified": "Thu, 19 Nov 2026 07:00:15 GMT",
-    "fetchedAt": "2026-11-22"
+    "edition": "2026-11-23 weekly",
+    "sha256": "38042c34db1dbceed11c40c1851c501201d41e0eef9a10c49c464f2f04ba6146",
+    "etag": "\"fa6fff37725a0003fc4957866ed751c9:1795676417.954552\"",
+    "lastModified": "Thu, 26 Nov 2026 07:00:20 GMT",
+    "fetchedAt": "2026-12-01"
   },
   "purple-book": {
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-September-data-download.csv",
