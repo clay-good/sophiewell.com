@@ -15,7 +15,7 @@ export default [
       { dom: 'chc-cr', arg: 'creatinine', kind: 'number', required: true, label: 'Serum creatinine', min: 18, max: 1326 },
       { dom: 'chc-cr-unit', arg: 'creatinineUnit', kind: 'enum', required: true, values: CH.CREATININE_UNITS.map((x) => x.value), label: 'Creatinine unit' },
       { dom: 'chc-auc', arg: 'targetAuc', kind: 'number', required: true, label: 'Target AUC', unit: 'mg/mL·min', min: 1, max: 10 },
-      { dom: 'chc-gfr', arg: 'gfr', kind: 'number', label: 'GFR, to show the Calvert dose beside it (optional)', unit: 'mL/min' },
+      { dom: 'chc-gfr', arg: 'gfr', kind: 'number', label: 'GFR, to show the Calvert dose beside it (optional)', unit: 'mL/min', min: 5, max: 250 },
     ],
   },
 ];

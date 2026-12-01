@@ -31,25 +31,38 @@
 // declares max 47 and no min; `feua` declares max 500 and no min, because at a urine creatinine of 1 its
 // fractional excretion leaves the range it reports. A declaration is per SIDE.
 //
-// dipss-mf|dp-age was the tenth, carried here as "the floor is unanswerable and the ceiling moves with
-// another input". The second half was untrue, and driving it said so: the DIPSS age ceiling is a flat
-// `age > 130` that no other field moves, and the library answers AT 130. So dp-age now declares
-// `min: 0, exclusiveMin: true, max: 130` -- the page input already carried that range, and only the agent
-// surface did not. It passes declared-cap-honest (130 is accepted at the worked example) and
-// probe-declared-cap-configs (no configuration answers past 130). ASSUME NOTHING ABOUT AN EDGE WITHOUT
-// DRIVING IT, which is the lesson spec-v1777 wrote and this one repeated.
+// Two of the rows carried here had a note that driving refuted, and ASSUME NOTHING ABOUT AN EDGE WITHOUT
+// DRIVING IT is the lesson spec-v1777 wrote and spec-v1840 repeated for both (every one of the eight was
+// then driven, which is how the two were found):
 //
-// What is left is EIGHT, and each has no answerable, every-configuration edge on either side:
+//   dipss-mf|dp-age          "the floor is unanswerable and the ceiling moves with another input" -- the
+//                            second half was untrue. The DIPSS age ceiling is a flat `age > 130` no other
+//                            field moves, and the library answers AT 130. dp-age now declares
+//                            `min: 0, exclusiveMin: true, max: 130`.
+//   chatelut-carboplatin|chc-gfr  bucketed with the dose-table rows, but the measured GFR is bounded
+//                            directly at `[5, 250]` mL/min (`inputFault` on an optional override), a static
+//                            unit-free edge no sex or creatinine-unit configuration moves; the mg/dL
+//                            configuration only fails on the creatinine field, which the gates skip.
+//                            chc-gfr now declares `min: 5, max: 250`.
+//
+// Both pass declared-cap-honest (the edge is accepted at the worked example) and probe-declared-cap-configs
+// (no configuration answers past it).
+//
+// What is left is SEVEN, and each has no answerable, every-configuration edge on either side -- confirmed
+// by driving, not by its note:
 //
 //   deurenberg-body-fat|db-bmi     both edges leave the body-fat range the tool reports
 //   gmi|gmi-mean                   both edges leave the GMI range
-//   isaric-4c-mortality|is4c-urea  a urea unit select rescales the field, so no static edge holds
-//   chatelut-carboplatin|chc-gfr, iv-iron-course|iic-weight, digoxin-label-dose|dg-weight,
-//   otc-child-label-dose|ocd-weight, pediatric-administered-activity|paa-weight
-//                                  a dose table or a weight band makes the bound branch-dependent, which
-//                                  is what probe-declared-cap-configs refuses (spec-v1780)
+//   isaric-4c-mortality|is4c-urea  a urea unit select rescales the field (mmol: ~0.36-111; BUN mg/dL:
+//                                  1-310), so no static edge holds
+//   iv-iron-course|iic-weight, digoxin-label-dose|dg-weight, otc-child-label-dose|ocd-weight,
+//   pediatric-administered-activity|paa-weight
+//                                  a weight unit select, a per-regimen dose table (feraheme is fixed-dose
+//                                  and accepts any weight), or a fixed-activity protocol makes the bound
+//                                  branch-dependent, which is what probe-declared-cap-configs refuses
+//                                  (spec-v1780)
 //
-// Those want the range each tool can answer across, per tool, and the last five want it per BRANCH.
+// Those want the range each tool can answer across, per tool, and the last four want it per BRANCH.
 //
 // NOT GATED, for that reason. The gate that decides whether a declaration may be taken is
 // `probe-declared-cap-configs` plus `declared-cap-honest`, and they run on every push.

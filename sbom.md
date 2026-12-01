@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `d9748db137057399`
-Generated: 2026-12-01T16:25:56.776Z
+Build ID: `fcc025031a473575`
+Generated: 2026-12-01T16:40:42.199Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1867,7 +1867,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/chagas-stage-treatment-v1563.js` | 1525 | `b486767aa75f592047f9ce56d3d30c937a642503f077ab09a4ca3a73991acb2f` |
 | `mcp/adapters/chair-day-planner.js` | 998 | `1e9bc0a4b426fe47fcf82626684fe77676614b1e88b29b7557b1350b00e13368` |
 | `mcp/adapters/chalder-fatigue-v733.js` | 2158 | `5a12a583d995f2ac15f218fa419ba9ca8577c11b013e5c2948613e9c2c45bf5d` |
-| `mcp/adapters/chatelut-carboplatin-v1635.js` | 1668 | `78ff4845b8fd9b4fe824656b426157307354c63abf671455abe4917b31e03241` |
+| `mcp/adapters/chatelut-carboplatin-v1635.js` | 1686 | `66f2dd1414c825abb829104d656daea57a58261cd2dee1aa77aa787f5675fc3f` |
 | `mcp/adapters/chelation-dose-v1636.js` | 1438 | `cb3c4686271812f35a44fb5870cbc65e93789043e7c12f0ae8415e1dbb6e6869` |
 | `mcp/adapters/chemo-dose-verify-v1635.js` | 2167 | `3242ffd979e1fece71233ba6a0c9ba78168baaf9d95fcd8dba59a2c36a8c855d` |
 | `mcp/adapters/chemo-organ-label-dose-v1635.js` | 2222 | `716bbb6277a78ca883c0efbfe6fc52e0a8808ecaadb9cbd05b067e382d4d9de6` |
