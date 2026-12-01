@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `fcc025031a473575`
-Generated: 2026-12-01T16:40:42.199Z
+Build ID: `cb97745e5dd07050`
+Generated: 2026-12-01T18:39:21.034Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1039,7 +1039,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nursing-home-staffing-check-v1396.js` | 7698 | `4c8cd87f24ddd72825957f214e47c90ea7bd78baeb190829104e7b175e8ae820` |
 | `lib/nursing-home-staffing-star-v1657.js` | 7505 | `785e53a7bca158f932932eacbb85fbf9a16831f7fea0104c625b2bad13883ffa` |
 | `lib/nursing-hppd-v1657.js` | 3657 | `b58448db425c86555a2ecb42773e85ac761937a97ca791f9edb3f19885165b3a` |
-| `lib/nutrition-energy-v152.js` | 18368 | `a5e5d8526c4fc58494326f2205b82fcf6fcba2b51a23a99feac3a5e5d0679b83` |
+| `lib/nutrition-energy-v152.js` | 18781 | `d1ad59dc6dcf92c2de5ac4249d1c11b8d4bc92f171c00355e961405df2f0de9f` |
 | `lib/nutrition-maternal-v208.js` | 13898 | `87bc77d0cd2eb03f708b658a0dc31bbe879d4ead770b01d2b8c1299a422160d0` |
 | `lib/nutrition-v276.js` | 3685 | `5e511e6c115a25c49b47227f60072cf08bc5bbfc5d6e778913d234be07a61553` |
 | `lib/ny-aot-kendras-law-v1390.js` | 11496 | `bdca224d434c2160c0143b1ebb75e5d536cb0fa5faa341dbe05b4d97500d4ebf` |
