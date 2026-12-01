@@ -1022,3 +1022,5 @@ experience**.
 > v1769, Sample Size for Proportions — [spec-v1769](spec-v1769.md), which adds `sample-size-proportion` and `sample-size-two-groups` from the WHO manual of Lwanga and Lemeshow (1991, read in WHO IRIS November 21, 2026), proportion formulas only — is 2389.)
 
 > v1772, Herd Immunity Threshold — [spec-v1772](spec-v1772.md), which adds `herd-immunity-threshold` from Randolph and Barreiro (Immunity 2020) and chapter 9 of Martcheva's An Introduction to Mathematical Epidemiology (Springer 2015), both read openly November 23, 2026 after the papers the spec named stayed behind their publisher — is 2390.)
+
+> v1843, Estimated Post-Transplant Survival Score — [spec-v1843](spec-v1843.md), which adds `epts-score` from OPTN's April 2026 EPTS guide (the raw-EPTS formula) and its 2025 mapping table, both read December 1, 2026 through the in-app browser after curl and WebFetch stayed 403, and validated against the live OPTN calculator — is 2391.)

@@ -9617,6 +9617,9 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 ### lib/kdri-kdpi-v1717.js (spec-v1717: KDRI and KDPI, OPTN 2026 guide and 2025 mapping table — clinical disclaimer)
 - `kdri-kdpi`
 
+### lib/epts-score-v1843.js (spec-v1843: Estimated Post-Transplant Survival score, OPTN 2026 guide and 2025 mapping table — clinical disclaimer)
+- `epts-score`
+
 ### lib/ischemia-time-clock-v1661.js (spec-v1661: organ recovery and implant event intervals — clinical disclaimer)
 - `ischemia-time-clock`
 

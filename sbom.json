@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:69af88ce-33e7-58e4-88d1-a7e08476b412",
+  "serialNumber": "urn:uuid:e1001da3-a696-5c1a-8bd3-6cd40e51bf01",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-01T18:44:22.193Z",
+    "timestamp": "2026-12-01T21:46:20.932Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -16,7 +16,7 @@
       "type": "application",
       "name": "sophiewell.com",
       "version": "1.0.0",
-      "description": "Sophie Well - 2390 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
+      "description": "Sophie Well - 2391 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
       "licenses": [
         {
           "license": {
@@ -62,7 +62,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bf800a63913cddcb0aff09fd5dee4336fd62cfb370c906af74505387160c262d"
+          "content": "33e605d12d26aa896979e03e3101e8f467fc9b0a081cea2ac2216f89027ace83"
         }
       ],
       "properties": [
@@ -104,7 +104,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "29cf7433792b0c263a661b3787c3ded28551edb3bbe33f997c283c946dd43884"
+          "content": "c8005e8fd39e1da269fcce59d99ac18ecb62aa4b64d4f74ce79a9b68ae0e5650"
         }
       ],
       "properties": [
@@ -114,7 +114,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "651892"
+          "value": "652114"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cf76c14f0e946e8e92d1fb9b7d821f5e80aa27e942899c930579b225ed45caca"
+          "content": "095df145dbf4aa2a9632df0b40d113bf1eba32e071db7d64fa874d751b78dd98"
         }
       ],
       "properties": [
@@ -450,7 +450,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "147708"
+          "value": "147771"
         }
       ]
     },
@@ -9653,6 +9653,27 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:file:source:lib/epts-score-v1843.js",
+      "type": "file",
+      "name": "lib/epts-score-v1843.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a0b95743d122828005854416f715d51c604f48e09b28c737661211b9617dbf5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "6383"
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:file:source:lib/er-opioid-label-start-v1633.js",
       "type": "file",
       "name": "lib/er-opioid-label-start-v1633.js",
@@ -18500,7 +18521,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "05745d2bb4b399ffecf54849f75bc68b008e9afcf129723d8c4753d13ddf4769"
+          "content": "fd161db681ac012b60b48316ba111ce14dc33c451c642bf97b29183fce0b01f8"
         }
       ],
       "properties": [
@@ -18510,7 +18531,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3088747"
+          "value": "3089727"
         }
       ]
     },
@@ -21850,6 +21871,27 @@
         {
           "name": "sophiewell:bytes",
           "value": "13835"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:file:source:lib/optn-epts.js",
+      "type": "file",
+      "name": "lib/optn-epts.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "73232efcada3aae23f7dab90420ff51bee09c17d0b242757ccdb16894930f846"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "3542"
         }
       ]
     },
@@ -42661,6 +42703,27 @@
         {
           "name": "sophiewell:bytes",
           "value": "1068"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:file:mcp-source:mcp/adapters/epts-score-v1843.js",
+      "type": "file",
+      "name": "mcp/adapters/epts-score-v1843.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f5d8cb735f586486e3ffa3c10e0fe4981b76b79b8f3079757bb1dec5a8903733"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "mcp-source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "1274"
         }
       ]
     },
@@ -63944,7 +64007,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "52409689277c30c89974d0f882918a967c08fa47458b7c4a37003615078aa58e"
+          "content": "2560fa9772af19ad6014fd41bbf2e3d0e6c0261421e5c50cb198c28e372d8f8d"
         }
       ],
       "properties": [
@@ -63954,7 +64017,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "173266"
+          "value": "173367"
         }
       ]
     },
@@ -69478,6 +69541,27 @@
         {
           "name": "sophiewell:bytes",
           "value": "11689"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:file:source:views/group-v1843.js",
+      "type": "file",
+      "name": "views/group-v1843.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d914663d32d499a36f4a04bda30e82f2013b3e6cc209661adb0faf0da2f1d80"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "2606"
         }
       ]
     },
@@ -100210,6 +100294,7 @@
         "urn:sophiewell:file:source:lib/eortc-msg-ifd-v869.js",
         "urn:sophiewell:file:source:lib/eoss-v713.js",
         "urn:sophiewell:file:source:lib/epinephrine-device-weight-band-v1639.js",
+        "urn:sophiewell:file:source:lib/epts-score-v1843.js",
         "urn:sophiewell:file:source:lib/er-opioid-label-start-v1633.js",
         "urn:sophiewell:file:source:lib/erefs-v618.js",
         "urn:sophiewell:file:source:lib/erez-dic-v559.js",
@@ -100791,6 +100876,7 @@
         "urn:sophiewell:file:source:lib/opioid-risk-tool-v709.js",
         "urn:sophiewell:file:source:lib/opps-addendum-b.js",
         "urn:sophiewell:file:source:lib/ops-v63.js",
+        "urn:sophiewell:file:source:lib/optn-epts.js",
         "urn:sophiewell:file:source:lib/optn-kdpi.js",
         "urn:sophiewell:file:source:lib/or-rr-to-nnt-v1634.js",
         "urn:sophiewell:file:source:lib/oral-suspension-course-v1639.js",
@@ -101636,6 +101722,7 @@
         "urn:sophiewell:file:source:views/group-v180.js",
         "urn:sophiewell:file:source:views/group-v181.js",
         "urn:sophiewell:file:source:views/group-v182.js",
+        "urn:sophiewell:file:source:views/group-v1843.js",
         "urn:sophiewell:file:source:views/group-v185.js",
         "urn:sophiewell:file:source:views/group-v186.js",
         "urn:sophiewell:file:source:views/group-v187.js",
@@ -102750,6 +102837,7 @@
         "urn:sophiewell:file:mcp-source:mcp/adapters/eortc-msg-ifd-v869.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/eoss-v713.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/epinephrine-device-weight-band-v1639.js",
+        "urn:sophiewell:file:mcp-source:mcp/adapters/epts-score-v1843.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/er-opioid-label-start-v1633.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/erefs-v618.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/erez-dic-v559.js",
@@ -103869,7 +103957,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "69af88ce33e7a8e4"
+      "value": "e1001da3a696cc1a"
     },
     {
       "name": "sophiewell:runtimeAssetCount",
@@ -103881,7 +103969,7 @@
     },
     {
       "name": "sophiewell:sourceFileCount",
-      "value": "3992"
+      "value": "3996"
     },
     {
       "name": "sophiewell:rootLockedPackageCount",

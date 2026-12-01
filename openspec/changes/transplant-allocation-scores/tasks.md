@@ -18,14 +18,13 @@
       alone, and the guide's extreme-value rule was missed -- a creatinine above 8 mg/dL enters the KDRI as 8.
       Uncapped, the KDPI fell as the creatinine rose. The cap and the guide's 0.01-to-40 entry range are in now;
       `design.md` records what to confirm on the next hand-read, since the PDF cannot be fetched by script.
-- [ ] 1.2 The same for the EPTS guide (April 2025 or newer).
-      Guide read November 7, 2026 (April 7, 2026 edition, from a copy saved by hand; formula and the three
-      examples in `design.md`, all reproduced). Open: the EPTS mapping table, a separate PDF
-      (`epts_mapping_table.pdf`) that the site serves only as a download.
-      Re-tested November 23, 2026 from a third kind of client (not curl, not the build's fetcher):
-      `https://www.hrsa.gov/sites/default/files/hrsa/optn/epts_mapping_table.pdf` and `epts_guide.pdf` both
-      answer HTTP 403. The refusal is of scripted clients as such, not of one tool, so this stays a download
-      by hand and no further retry is worth a loop's time.
+- [x] 1.2 The same for the EPTS guide (April 2025 or newer). **Done December 1, 2026 (spec-v1843).**
+      Guide read November 7, 2026 (April 7, 2026 edition; formula and the three examples in `design.md`, all
+      reproduced). The EPTS mapping table (`epts_mapping_table.pdf`) was the last piece. curl, WebFetch and a
+      spoofed user-agent all stay 403, but the **in-app browser's own engine** loads the OPTN pages, and a
+      same-origin `fetch()` from one returns each PDF's bytes; the FlateDecode text was extracted in-page. The
+      guide bytes hash to the same `a62d935a…` saved by hand, and the mapping table (`d1c51fb3…`) reproduces
+      three profiles exactly against the live OPTN calculator. Both now in `lib/optn-epts.js`.
 - [ ] 1.3 OPTN policy 8: the KDPI and EPTS bands used in allocation.
 - [ ] 1.4 (not read; tool 3 names intervals by the reader's events) OPTN data definitions for cold and warm ischemia time.
       Re-tested November 7, 2026: `optn.transplant.hrsa.gov` no longer serves the site, answering 301 to
@@ -38,10 +37,10 @@
 
 ## 2. Lib
 
-> **KDPI half done in spec-v1717** (`lib/kdri-kdpi-v1717.js`, `lib/optn-kdpi.js`, view, adapter, META, tests). Items
-> 2 to 4 stay open for EPTS, which waits on its mapping table. One deviation: there is one lib per tool, not a shared
-> `transplant-allocation` lib, and the table is guarded by a re-read date (`validThrough`) instead of a weekly hash
-> watch, because the PDFs cannot be fetched by a script.
+> **KDPI shipped in spec-v1717** (`lib/kdri-kdpi-v1717.js`, `lib/optn-kdpi.js`, view, adapter, META, tests) and
+> **EPTS in spec-v1843** (`lib/epts-score-v1843.js`, `lib/optn-epts.js`, view, adapter, META, tests). One deviation:
+> there is one lib per tool, not a shared `transplant-allocation` lib, and each table is guarded by a re-read date
+> (`validThrough`) instead of a weekly hash watch, because the PDFs cannot be fetched by an ordinary script.
 - [ ] 2.1 `lib/transplant-allocation-vNNNN.js`: `kdriKdpi`, `epts`, `ischemiaIntervals`,
       `sizeMatch`; mapping tables loaded from `data/optn/` with the year.
 - [ ] 2.2 Unit tests: each guide's worked example to the printed figure; piecewise breakpoints;

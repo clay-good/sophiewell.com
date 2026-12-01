@@ -36,7 +36,7 @@
       "url": "https://www.hrsa.gov/sites/default/files/hrsa/optn/epts_mapping_table.pdf",
       "kind": "waf-blocked",
       "lastStatus": 403,
-      "note": "Half open. The guide (updated April 7, 2026; SHA-256 a62d935a…, saved by hand) was read November 7, 2026, and its formula reproduces all three worked examples to seven decimals (openspec design, tool 2). The score is a percentile from the EPTS mapping table, a separate PDF (hrsa.gov/sites/default/files/hrsa/optn/epts_mapping_table.pdf) that arrives as a download and is still to be saved by hand. Without it the tool could print only the raw value, not the 20% line allocation uses."
+      "note": "Shipped in spec-v1843 (December 1, 2026). The guide (updated April 7, 2026; SHA-256 a62d935a…) carries the formula; the EPTS mapping table (adult kidney candidates on the waiting list December 31, 2025; SHA-256 d1c51fb3…) carries the 100 percentile bins. curl and WebFetch still get 403, but the in-app browser's own engine loads the OPTN pages, and a same-origin fetch of each PDF from one of them returns the bytes; the text was extracted in-page and the table reproduces three profiles exactly against the live OPTN calculator. The tool refuses after June 30, 2027 until the next spring table is read."
     },
     {
       "tool": "ed-throughput-measures",

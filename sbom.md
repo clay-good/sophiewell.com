@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `69af88ce33e7a8e4`
-Generated: 2026-12-01T18:44:22.193Z
+Build ID: `e1001da3a696cc1a`
+Generated: 2026-12-01T21:46:20.932Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -25,9 +25,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 156584 | `bf800a63913cddcb0aff09fd5dee4336fd62cfb370c906af74505387160c262d` |
+| `index.html` | 156584 | `33e605d12d26aa896979e03e3101e8f467fc9b0a081cea2ac2216f89027ace83` |
 | `styles.css` | 87914 | `1f9a3673b22924aeca160cdf0260f0e81f3387d1f3364153ffe55ae966c3ad1a` |
-| `app.js` | 651892 | `29cf7433792b0c263a661b3787c3ded28551edb3bbe33f997c283c946dd43884` |
+| `app.js` | 652114 | `c8005e8fd39e1da269fcce59d99ac18ecb62aa4b64d4f74ce79a9b68ae0e5650` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3132 | `6910af0b4c65869c6a3d24d17842bb2cc88c7d23f8fb32506fcdbfeec70ce979` |
@@ -48,7 +48,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `report-worker.mjs` | 13434 | `bcbebe960bf79e0cb2038f7ddc216dfb0753a9665f071fa32966d5d460ffc794` |
-| `report-catalog.js` | 147708 | `cf76c14f0e946e8e92d1fb9b7d821f5e80aa27e942899c930579b225ed45caca` |
+| `report-catalog.js` | 147771 | `095df145dbf4aa2a9632df0b40d113bf1eba32e071db7d64fa874d751b78dd98` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 
 ## Source-of-truth modules (lib + views)
@@ -492,6 +492,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/eortc-msg-ifd-v869.js` | 9785 | `846502bc39581253f8ffe1cf38dcd5e926144f344ae528fcfab13c02cc24ba01` |
 | `lib/eoss-v713.js` | 3955 | `150229c936465a637e488f83903837324b8752c7051b42903c784ffbae404441` |
 | `lib/epinephrine-device-weight-band-v1639.js` | 7431 | `809681db0486165d6dde19cf7628a5252fd016431850641111d610cbf69bc278` |
+| `lib/epts-score-v1843.js` | 6383 | `3a0b95743d122828005854416f715d51c604f48e09b28c737661211b9617dbf5` |
 | `lib/er-opioid-label-start-v1633.js` | 10968 | `099f61a5bbd81f56d318f8e82715bd116ec80247ecc78459caa29dc9667acedd` |
 | `lib/erefs-v618.js` | 11260 | `1150b196683116439fd890c8db58d5a091ca149b10d74ab0df6cc1efb717bd70` |
 | `lib/erez-dic-v559.js` | 12920 | `88819108676bf4feac55120576028a291b150ca85c115d3b87875a2794149d5b` |
@@ -913,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3088747 | `05745d2bb4b399ffecf54849f75bc68b008e9afcf129723d8c4753d13ddf4769` |
+| `lib/meta.js` | 3089727 | `fd161db681ac012b60b48316ba111ce14dc33c451c642bf97b29183fce0b01f8` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1073,6 +1074,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/opioid-risk-tool-v709.js` | 4291 | `f7045644de232186fc1701f97df7d861b885bcb0f7e65f61ea735576f30a6dda` |
 | `lib/opps-addendum-b.js` | 5099 | `687323f62e3df7e73b23cd7a837b584e50edb9104d88052908a3dd9047b64621` |
 | `lib/ops-v63.js` | 13835 | `1be3fc0104b29da8d6dc9f757242e037f82e940d4c39db657600934156890284` |
+| `lib/optn-epts.js` | 3542 | `73232efcada3aae23f7dab90420ff51bee09c17d0b242757ccdb16894930f846` |
 | `lib/optn-kdpi.js` | 3335 | `e8cfb6308d0e2781ce0f806122923d3efa1946dd5a8b164b3f6f6785a31a810b` |
 | `lib/or-rr-to-nnt-v1634.js` | 6829 | `bf29f19ac307fec3bbdd35800824a8b18190c321bdc8bde63791f1e6eeb23fe0` |
 | `lib/oral-suspension-course-v1639.js` | 5356 | `3088af191e512049702b22c34d9331a659d20e138f482ec2081f6a741de59d27` |
@@ -2064,6 +2066,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/eortc-msg-ifd-v869.js` | 5250 | `8962a4bc9eb938168b687250b478125bfc5108325dba7c64ca450505c671b8b8` |
 | `mcp/adapters/eoss-v713.js` | 1273 | `fcfce1a420c2b7cbf40863b179dcea93a0c8f07511498d7d7ca8bd4c4c42bfd0` |
 | `mcp/adapters/epinephrine-device-weight-band-v1639.js` | 1068 | `75011bc24f92351f20cbfc2c1a0adce4d929807f8bcc870e05d9f2378a8ae168` |
+| `mcp/adapters/epts-score-v1843.js` | 1274 | `f5d8cb735f586486e3ffa3c10e0fe4981b76b79b8f3079757bb1dec5a8903733` |
 | `mcp/adapters/er-opioid-label-start-v1633.js` | 1493 | `d793f8ad2cf52c6c21c91332f7ab0e8541dda7cc783145a8eef8088f6630fa5f` |
 | `mcp/adapters/erefs-v618.js` | 2861 | `4fb7b838337edde7fb72ef98c97bf85ee1d6210ebf41965dfc126cc1dad45c5a` |
 | `mcp/adapters/erez-dic-v559.js` | 5974 | `6e09cd4a004d070ad82aae046d040822c61cf6c8aea13c826e0d0b9a3703fb5a` |
@@ -3077,7 +3080,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/zargar-caustic-v401.js` | 1423 | `158261bfae30e1660e5888582289b46bef0344c5763a15a9be2c812be5722d4a` |
 | `mcp/adapters/zika-case-def-v1563.js` | 1545 | `09efb04a1b9bceec1819cf865b27f0dfde4579b3c440771247ec65f03b2ba077` |
 | `mcp/adapters/zulewski-v608.js` | 4203 | `4ded89b5c621062a59efb27840c32913189bbc2f6f831bf39f241aecb9968fdf` |
-| `mcp/catalog.js` | 173266 | `52409689277c30c89974d0f882918a967c08fa47458b7c4a37003615078aa58e` |
+| `mcp/catalog.js` | 173367 | `2560fa9772af19ad6014fd41bbf2e3d0e6c0261421e5c50cb198c28e372d8f8d` |
 | `mcp/cpic-disk.js` | 835 | `0330f6f5bef6e8755d0763ae8643c64ab674351720e50fc647619bad2730af4c` |
 | `mcp/fda-ddi-disk.js` | 784 | `c58b9984e45b3c47192aac3d74c36b8170fd654b5be3e096f29919860fdff4e9` |
 | `mcp/fields.js` | 16651 | `d79c1690bad24707043634483ec839282343a0feecfd2ca3f4f1b315ac6c973d` |
@@ -3341,6 +3344,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v180.js` | 7351 | `a5cd0aaced4af92efd84a5cd5fcfa938d16efe014760e34ddda71b08874ef20f` |
 | `views/group-v181.js` | 6087 | `a09a53d955a045e3733b7abc3a556a828d7a47450c7bf73c8e35a6ed2bf89f6a` |
 | `views/group-v182.js` | 11689 | `da1cea638bda919f4c4ef04cfeeb5dde05b56601d5e11dbc96b63f9d57c8ac73` |
+| `views/group-v1843.js` | 2606 | `1d914663d32d499a36f4a04bda30e82f2013b3e6cc209661adb0faf0da2f1d80` |
 | `views/group-v185.js` | 14974 | `517afe756bb3e55760b5903fc5fd65f0f93b56ceef283bb1a80e39c65695f2f3` |
 | `views/group-v186.js` | 10074 | `8c18f2748c8fe213708abd3466a35ccde27276db8b122f39775a0085d50ddd10` |
 | `views/group-v187.js` | 10371 | `c32afab934a92a34b94abe62b04a4a3659fbd09ca240d9b1730c3dd380b5b226` |
