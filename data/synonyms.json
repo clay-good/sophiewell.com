@@ -13847,6 +13847,15 @@
     },
     {
       "phrases": [
+        "epts",
+        "estimated post-transplant survival",
+        "post-transplant survival score"
+      ],
+      "tile": "epts-score",
+      "audience": "clinicians"
+    },
+    {
+      "phrases": [
         "sample size for a proportion",
         "how many subjects to enroll",
         "lwanga lemeshow"
