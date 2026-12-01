@@ -343,6 +343,20 @@ const FINDERS = [
     minJudged: 2,
   },
   {
+    // spec-v1841: the mirror of probe-undeclared-cap for an ENVELOPE. It reaches zero the day its last
+    // declarable field is declared; the seven it still names were each driven and have no answerable,
+    // every-configuration edge (a unit select, a per-regimen dose table, a fixed-activity protocol, or an
+    // output-range guard), so they are judged. Nothing else gated a NEW undeclared envelope before this.
+    probe: 'probe-undeclared-envelope.mjs',
+    what: 'a field whose library refuses outside a lib/bounds.js envelope while the agent surface declares no range, so an agent learns the edge by being refused',
+    fix: 'Drive the field, and if a static every-configuration edge holds declare it on the adapter descriptor '
+      + '(docs/spec-v1840.md, docs/spec-v1841.md), or add it to JUDGED in the finder with the reason no static edge holds',
+    // Its findings are indented one per line; the count line, the sentence after it and the Reach lines are not.
+    isFinding: (l) => l.startsWith('  '),
+    informational: [],
+    minJudged: 7,
+  },
+  {
     // spec-v1800: promoted the day its last row was judged. Its findings CAN be deliberate -- an infusate's
     // electrolytes are not a patient's, a unit converter converts, and a rewarming tool is opened for the
     // record-breaking case -- so unlike probe-borrowed-envelope it carries a ledger.

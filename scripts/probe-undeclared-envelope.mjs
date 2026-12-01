@@ -64,10 +64,13 @@
 //
 // Those want the range each tool can answer across, per tool, and the last four want it per BRANCH.
 //
-// NOT GATED, for that reason. The gate that decides whether a declaration may be taken is
-// `probe-declared-cap-configs` plus `declared-cap-honest`, and they run on every push.
-//
-// Asserts nothing; prints a report.
+// GATED since spec-v1841. Each of the seven was DRIVEN -- its library's accepted edge found per
+// configuration -- and each genuinely lacks an answerable, every-configuration edge, so each is in JUDGED
+// below with that reason. The finder now prints nothing until a NEW undeclared envelope appears, and
+// `test/unit/finder-ledgers.test.js` fails when one does, or when a judged row stops being reached (a
+// field that later gets a declaration leaves this finder's reach and its ledger entry goes stale). The
+// complementary gates stay: `declared-cap-honest` and `probe-declared-cap-configs` hold that any
+// declaration that IS made is honest; this one holds that a declarable field does not go undeclared.
 //
 //   node scripts/probe-undeclared-envelope.mjs
 //   node scripts/probe-undeclared-envelope.mjs --all
@@ -80,7 +83,17 @@ import { envelopeFor } from './lib/quantity-name.mjs';
 import { saysOutOfRange } from './lib/range-sentence.mjs';
 
 // spec-v1822: the rows that have been read, with the reason each one is right.
-const JUDGED = {};
+const JUDGED = {
+  // spec-v1841: each row was driven -- the library's accepted edge found in every configuration -- and
+  // none has a static, answerable edge on either side. See docs/spec-v1840.md and docs/spec-v1841.md.
+  'deurenberg-body-fat|db-bmi': 'both edges leave the body-fat range the tool reports: at BMI 5 or 100 the estimate falls outside 0-100% for some sex, so the output guard refuses the edge',
+  'gmi|gmi-mean': 'the glucose unit select rescales the field (mg/dL 40-600, mmol/L 2.2-33.3), so no single static edge is right for both units',
+  'isaric-4c-mortality|is4c-urea': 'the urea unit select rescales the field (mmol/L ~0.36-111, BUN mg/dL 1-310), so no single static edge is right for both units',
+  'digoxin-label-dose|dg-weight': 'the kg/lb weight unit select rescales the field (kg 0.2-300, lb 0.44-660), so no single static edge is right for both units',
+  'otc-child-label-dose|ocd-weight': 'the lb/kg weight unit select rescales the field, so no single static edge is right for both units',
+  'iv-iron-course|iic-weight': 'the accepted weight range branches by regimen: a weight-based product caps near 400 kg while fixed-dose feraheme accepts any weight',
+  'pediatric-administered-activity|paa-weight': 'the weight bound branches by protocol: weight-scaled protocols cap at 0.2-200 kg, fixed-activity protocols (cystography, sulfur colloid) drop the bound',
+};
 const judgedSeen = new Set();
 const ALL = process.argv.includes('--all');
 
