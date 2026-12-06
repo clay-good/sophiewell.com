@@ -196,10 +196,10 @@
     "tools": [
       "mra-potassium-dose-check"
     ],
-    "splVersion": 25,
-    "publishedOn": "2025-12-01",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 26,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "a3607c6dff190a00342731b9cf30f3c888be5aed35574da9e1d6c32c824dd833"
     }
@@ -488,10 +488,10 @@
     "tools": [
       "epinephrine-device-weight-band"
     ],
-    "splVersion": 21,
-    "publishedOn": "2025-10-06",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 22,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "9871645252db98776c58d5125c7e543b773a64274b2dca809789c96bc0def187"
     }
@@ -1594,10 +1594,10 @@
       "cumulative-dose-limit",
       "chemo-organ-label-dose"
     ],
-    "splVersion": 28,
-    "publishedOn": "2026-05-07",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 29,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "428e6e4546d46804094a37344581bc2cab658036c93ac95b5ca3067abd176f0d",
       "43685-7": "a1aaae86d73e6d6202ededa350ab8da1adfd9cf848f8abad56ccebe4caba6099"
@@ -1755,10 +1755,10 @@
     "tools": [
       "out-of-fridge-discard-date"
     ],
-    "splVersion": 216,
-    "publishedOn": "2026-03-09",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 219,
+    "publishedOn": "2026-11-25",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34069-5": "f5cd9af4219823cdea69a9bc3194b2fa0c3a33883f2d5a345d39642b7a5117bc"
     }
@@ -1779,7 +1779,9 @@
     "sections": {
       "34068-7": "fa8924c127588623fbbcbc24ad8f9912e19f78632cfb131a759bed1caaa6f8dc",
       "43684-0": "547dc73f83147f71928d30d66f6caa5090da633d908e3b946023849a38eaea3f"
-    }
+    },
+    "supersededOn": "2026-12-06",
+    "supersededBy": "version 26 (2026-12-03)"
   },
   {
     "label": "Envarsus XR (tacrolimus extended-release)",
@@ -2612,10 +2614,10 @@
       "cns-renal-dose-check",
       "cockcroft-gault"
     ],
-    "splVersion": 36,
-    "publishedOn": "2026-01-29",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 37,
+    "publishedOn": "2026-11-26",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "628bd744d00b886cb647e91d402b77618f83dc1a9304fbc8fd53f23a5e73b687"
     }
@@ -2737,10 +2739,10 @@
       "basal-insulin-switch",
       "out-of-fridge-discard-date"
     ],
-    "splVersion": 35,
-    "publishedOn": "2025-07-02",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 36,
+    "publishedOn": "2026-11-26",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "21ec73a5b8f78b0ac3658e35255586cb68cf08abd9317a2351fd74e50b1d525d",
       "34069-5": "72fe13faba507d987b03df06dd5cb7afc742c52b3cb93a8bda5426c0b1be9a05"
@@ -3081,10 +3083,10 @@
       "out-of-fridge-discard-date",
       "missed-dose-label-rule"
     ],
-    "splVersion": 40,
-    "publishedOn": "2026-09-02",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 41,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "8c9843965cf5e7ac10f02bcf8d15bc6fadab65127715f4bf1569bf4e78bddb34",
       "34069-5": "e15417da363e5a80d542a3aa7c1a56b83c8ccc8af8b697085073b6e252b973b7"
@@ -3173,10 +3175,10 @@
     "tools": [
       "epinephrine-device-weight-band"
     ],
-    "splVersion": 7,
-    "publishedOn": "2026-04-14",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 8,
+    "publishedOn": "2026-12-04",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "e382b490c625a8f523a70a629c6e4abd3a5c319e94e34b1b3bb2cdcb747275f9"
     }
@@ -3204,10 +3206,10 @@
     "tools": [
       "diabetes-drug-egfr-check"
     ],
-    "splVersion": 22,
-    "publishedOn": "2025-03-24",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 23,
+    "publishedOn": "2026-12-04",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "9810e742997150dcb4007820b94ff17f5f70d5e0abca73a9ae40a27ca88c82f4"
     }
@@ -3239,7 +3241,7 @@
     "splVersion": 161,
     "publishedOn": "2026-10-19",
     "verifiedOn": "2026-10-25",
-    "validThrough": "2027-10-25",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "357b9a4eb808f879a4d0c4fa4c7e79465a67bda01371dc24c23a4b3e7f5cb706"
     }
@@ -3272,7 +3274,9 @@
     "validThrough": "2027-11-15",
     "sections": {
       "34068-7": "4107924ec146a8e2be8b261bcb7c727ab3a21a5d5b6cc7b0f036dae97d4bf96a"
-    }
+    },
+    "supersededOn": "2026-12-06",
+    "supersededBy": "version 49 (2026-11-23)"
   },
   {
     "label": "NicoDerm CQ (nicotine transdermal system), Haleon",
@@ -3615,7 +3619,7 @@
     "splVersion": 35,
     "publishedOn": "2026-10-23",
     "verifiedOn": "2026-10-25",
-    "validThrough": "2027-10-25",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "cde044893086b1e53b8d587f8b6000eb8568d84c11ab3d329eba48fabc4dbb7a"
     }
@@ -3688,10 +3692,10 @@
     "tools": [
       "methemoglobin"
     ],
-    "splVersion": 28,
-    "publishedOn": "2025-06-12",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 29,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "5f07dba380a63c44d23ec8f54e18ed828ea93c95c7b0869349176f4f0c40730f",
       "34070-3": "90e9f18e5b32b75211d4f3f215cecc2bbe7ac6971be10d2b1888d82f4e8bafc4"
@@ -3740,7 +3744,7 @@
     "splVersion": 37,
     "publishedOn": "2025-06-05",
     "verifiedOn": "2026-09-26",
-    "validThrough": "2027-11-01",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "feb166db6ae6a8b279fd0af4fb977ab0aa9e842fd6ca0ea0a7b8e04040d3974e"
     }
@@ -3755,7 +3759,7 @@
     "splVersion": 33,
     "publishedOn": "2026-10-23",
     "verifiedOn": "2026-10-25",
-    "validThrough": "2027-10-25",
+    "validThrough": "2027-12-06",
     "sections": {
       "34069-5": "ded242e4e1c6d53e955cd46bb020c6e1db0c4831104812d22d1e853ec3c265b6"
     }
@@ -3783,10 +3787,10 @@
     "tools": [
       "pgx-label-dose-limit"
     ],
-    "splVersion": 26,
-    "publishedOn": "2026-05-28",
-    "verifiedOn": "2026-10-14",
-    "validThrough": "2027-11-15",
+    "splVersion": 28,
+    "publishedOn": "2026-12-02",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "9bcad186e1ea9e74c1cfd1608d9b8ecdbf033d43b7e3ebf11dc04911d354d824"
     }
@@ -3816,7 +3820,7 @@
     "splVersion": 36,
     "publishedOn": "2025-01-08",
     "verifiedOn": "2026-09-26",
-    "validThrough": "2027-11-01",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "fe373d68f7c316265d28382e13b3981644329b969dd64afe2801521e9528e3b1"
     }
@@ -4383,10 +4387,10 @@
       "out-of-fridge-discard-date",
       "missed-dose-label-rule"
     ],
-    "splVersion": 62,
-    "publishedOn": "2026-08-10",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 63,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "6536b544eeca0f54a71ec5a54b95624d213ecdc59f2cc7ac5a464e464091c474",
       "34069-5": "64bb533f707d27d2cb529d8dfab9a2c993696d9f9e109ae0f3f736010539e55e"
@@ -4475,10 +4479,10 @@
     "tools": [
       "antiviral-renal-dose"
     ],
-    "splVersion": 24,
-    "publishedOn": "2025-12-10",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 25,
+    "publishedOn": "2026-12-04",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "13a270286bc75fc7240a2ae615ceab679fdd3f902dfd60ec54cb78ad24f72c13"
     }
@@ -4582,10 +4586,10 @@
     "tools": [
       "iv-iron-course"
     ],
-    "splVersion": 45,
-    "publishedOn": "2026-03-20",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 46,
+    "publishedOn": "2026-11-26",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "982107c891c7c2e853dc02d81821316f76731be6abb37b6a223b2005353e9ff7"
     }
@@ -4603,7 +4607,9 @@
     "validThrough": "2027-11-15",
     "sections": {
       "34068-7": "aff9565ae516c805af1b6593268ae79907b60f1d37e6beb35fe7f84cff99dc82"
-    }
+    },
+    "supersededOn": "2026-12-06",
+    "supersededBy": "version 59 (2026-12-04)"
   },
   {
     "label": "Victoza (liraglutide) injection, Novo Nordisk",
@@ -4631,10 +4637,10 @@
       "cns-renal-dose-check",
       "hepatic-label-dose"
     ],
-    "splVersion": 63,
-    "publishedOn": "2026-05-13",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 64,
+    "publishedOn": "2026-11-26",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "738715a53b0d2d964cf89480e8c375943720489d51a6937cf78f0cbc432b5333"
     }
@@ -4764,10 +4770,10 @@
       "chemo-organ-label-dose",
       "dpyd-fluoropyrimidine-dose"
     ],
-    "splVersion": 32,
-    "publishedOn": "2026-02-06",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 33,
+    "publishedOn": "2026-12-04",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "f218b75949aef058da9292a2fd536eaab240fea3372776e7979037527bb2e209"
     }
@@ -4812,10 +4818,10 @@
       "out-of-fridge-discard-date",
       "missed-dose-label-rule"
     ],
-    "splVersion": 40,
-    "publishedOn": "2026-09-02",
-    "verifiedOn": "2026-10-12",
-    "validThrough": "2027-11-15",
+    "splVersion": 42,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-06",
+    "validThrough": "2027-12-06",
     "sections": {
       "34068-7": "0e884645accf9522ab84a501e3ff9a91f1736255b0d7e77fdffd3f216160cf52",
       "34069-5": "20c888c854430edb97206046dc1717f12fb54f73bfc4a98de3415d178c75459a"
