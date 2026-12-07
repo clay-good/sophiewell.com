@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:d7772b9e-c9c6-5dc4-8d72-fa13c1c327ee",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-07T20:16:17.868Z",
+    "timestamp": "2026-12-07T20:21:34.885Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -90173,9 +90173,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/cross-spawn",
       "type": "library",
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "scope": "optional",
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -90185,7 +90185,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b95d903963f69d6ceccb668ca7c69189b862f5d9731791e0879487681f4e893184c834e2249cb1d2ecb9d505ddc966ed00736e6b85c9cd429c6b73b3294777bc"
+          "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
         }
       ],
       "licenses": [
@@ -93298,9 +93298,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/minimatch",
       "type": "library",
       "name": "minimatch",
-      "version": "11.0.8",
+      "version": "11.0.11",
       "scope": "optional",
-      "purl": "pkg:npm/minimatch@11.0.8",
+      "purl": "pkg:npm/minimatch@11.0.11",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93310,7 +93310,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9c542e6124d5ac6bf2b15069b39221fb405d9d814dfc28f70bcd7aafafa9ef22be147ad52c61383b837d005c3292b94d96f3361d8b7e45a775522ae8ea1f3c22"
+          "content": "18665f5a7df3a117c5800f02fe342ec363580bd35117c4fd36940045a6f6b75403660e734e77ce32dabfd51cc856fd3f2f900076d1193a0b8655f4180b0b3a6d"
         }
       ],
       "licenses": [
@@ -97712,9 +97712,9 @@
       "bom-ref": "urn:sophiewell:npm:mcp/package-lock.json:node_modules/cross-spawn",
       "type": "library",
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "scope": "required",
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -97724,7 +97724,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b95d903963f69d6ceccb668ca7c69189b862f5d9731791e0879487681f4e893184c834e2249cb1d2ecb9d505ddc966ed00736e6b85c9cd429c6b73b3294777bc"
+          "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
         }
       ],
       "licenses": [
