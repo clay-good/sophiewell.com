@@ -98,6 +98,9 @@ export const CLOCK_DEPENDENT = new Set([
   // re-read date on the copy it holds it says so and points at the OPTN calculator rather than mapping a
   // KDRI to a percentile from a table that is a reference year out of date.
   'kdri-kdpi',
+  // spec-v1843: the same for the OPTN EPTS mapping table (lib/optn-epts.js, re-read by 2027-06-30); past
+  // that date epts-score says the table is due for a re-read and points at the OPTN calculator.
+  'epts-score',
   'mat-injection-admin-deadline',
   'overpayment-60day',
   'pa-turnaround',
