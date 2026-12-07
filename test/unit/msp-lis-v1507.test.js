@@ -41,3 +41,18 @@ test('blank required inputs ask; a year with no limits on file asks', () => {
   assert.equal(x({ ...b, unearned: '1000', marital: '' }).valid, false);
   assert.match(x({ ...b, unearned: '1000', year: '2031' }).message, /not on file/);
 });
+
+test('2027: CMS published the Extra Help limits, SSA not yet the MSP limits, so the screen asks', async () => {
+  const { DATED_MSP_LIS } = await import('../../lib/msp-lis-v1507.js');
+  const { DATED_INCOME } = await import('../../lib/income-screens-v1506.js');
+  assert.deepEqual(DATED_MSP_LIS['msp-lis-resources-2027'].values.lis, [17210, 34340]);
+  assert.deepEqual(DATED_MSP_LIS['msp-lis-resources-2027'].values.lisBurial, [18710, 37340]);
+  // Stand in for the 2027 poverty guidelines, which the weekly refresh brings in when HHS publishes them.
+  const had = 'poverty-guidelines-2027' in DATED_INCOME;
+  if (!had) DATED_INCOME['poverty-guidelines-2027'] = { ...DATED_INCOME['poverty-guidelines-2026'], edition: '2027', validThrough: '2028-02-28' };
+  try {
+    assert.match(x({ ...b, year: '2027', unearned: '1000' }).message, /SSA has not yet published the 2027 Medicare Savings Program resource limits/);
+  } finally {
+    if (!had) delete DATED_INCOME['poverty-guidelines-2027'];
+  }
+});

@@ -186,5 +186,7 @@ test('the freshness report calls a lapsed family expired and a replaced year sup
   assert.equal(by['hospice-cap-2027'], 'current');
   assert.equal(by['snf-coinsurance-2026'], 'superseded');
   assert.equal(by['snf-coinsurance-2027'], 'current');
-  assert.equal(by['msp-lis-resources-2026'], 'expired');
+  assert.equal(by['msp-lis-resources-2026'], 'superseded');
+  // Poverty guidelines stay current through February of the next year, then lapse if no new year came in.
+  assert.equal(by['poverty-guidelines-2026'], 'expired');
 });

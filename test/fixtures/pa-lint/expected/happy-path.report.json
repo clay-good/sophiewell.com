@@ -10388,10 +10388,10 @@
         },
         {
           "id": "medicare-msp-lis-resources",
-          "label": "Medicare Savings Program and Extra Help resource limits per calendar year: 2026 MSP $9,950 / $14,910 (SSA POMS HI 00815.023, TN 64), Extra Help $16,590 / $33,100 or $18,090 / $36,100 with burial funds (CMS memo, October 31, 2025), backing extra-help-msp-screen",
-          "url": "https://www.cms.gov/files/document/cy2026-lis-resource-limits-memo.pdf",
+          "label": "Medicare Savings Program and Extra Help resource limits per calendar year: 2026 MSP $9,950 / $14,910 (SSA POMS HI 00815.023, TN 64), Extra Help $16,590 / $33,100 or $18,090 / $36,100 with burial funds (CMS memo, October 31, 2025); 2027 Extra Help $17,210 / $34,340 or $18,710 / $37,340 (CMS memo, November 5, 2026); 2027 MSP not yet in POMS (still TN 64 on 2026-12-07), backing extra-help-msp-screen",
+          "url": "https://www.cms.gov/files/document/cy2027-lis-resource-limits-memo-g-pdf.pdf",
           "ruleFamily": "ops-v63",
-          "lastVerified": "2026-09-26"
+          "lastVerified": "2026-12-07"
         },
         {
           "id": "medicare-hospice-cap",

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `fc51176ddc4d9c74`
-Generated: 2026-12-07T20:06:28.294Z
+Build ID: `d7772b9ec9c6edc4`
+Generated: 2026-12-07T20:16:17.868Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -709,7 +709,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/imid-rems-v1511.js` | 5593 | `2b59dc0eb1d917836f44f300f1dacc5d0b86029308ba62c51fd5e2a0691e5f1c` |
 | `lib/in-use-discard-time-v1630.js` | 7471 | `58f9bd23f6d91dad105648457222c387251ac48b9c9ad83a7c475199d69f09ca` |
 | `lib/incidence-prevalence-v1659.js` | 3403 | `d0ad14adfaec87f34f2570d159f9104caeb09c736f8b45754d2691c8030e620a` |
-| `lib/income-screens-v1506.js` | 10087 | `b6dbe4a8db7002938287ecee895ea26f0af1f5c8248db39ed5be00aad3531bd0` |
+| `lib/income-screens-v1506.js` | 10310 | `4745f800ce96e27dae734778a6144c8ef2442ae6cea7713841a2461b4cb7f5db` |
 | `lib/ind-annual-report-due-v1635.js` | 5241 | `fecf8ed13ca1740bbe4e2275f5ff918d1796ae43acfc4fc259ec377d519e596b` |
 | `lib/ind-safety-report-clock-v1635.js` | 7707 | `389487fc8d10ac949208db15c5e5eda0d6244d1ba2c142cc224c35f20a511584` |
 | `lib/indomethacin-headache-ichd3-v819.js` | 10773 | `b731d0f0e7cde7786b4a7f81bd494701fd3da67fa3bf570b797725eca9e9e2a2` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3089964 | `fcad10e76d390df886903c12f14619244c9a5a16429387d2463c9bb71815fa4e` |
+| `lib/meta.js` | 3089991 | `d7b3c2d24cee87cde1d0a762737075664aba06d130d3ad9e937f58ab8d917312` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -953,7 +953,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/mra-potassium-dose-check-v1632.js` | 11356 | `f6aff23d70e338ee7e4786a2733a08a08ffa55305eecad1cbb3ac70ffffb0645` |
 | `lib/mrc-power-v428.js` | 3225 | `1fb2d34bd33ba632438a2017caac8f57e05274cc3b5f63b364da13faf1f30f3a` |
 | `lib/mrecist-v1475.js` | 6544 | `5a70c1017dbabca97b31fc9d874786ae5d14000d3f4b5d0344d523194b467d13` |
-| `lib/msp-lis-v1507.js` | 7898 | `1befd77f1fd23ae1fe6707e7f8fe7e042ddf1b9e7ad8ce771436008585e9422e` |
+| `lib/msp-lis-v1507.js` | 8736 | `6e9d5bfaf32c65ef35d2f17670cd56169efa725ea71d7a457bb1f409c448abd8` |
 | `lib/msu-disc-herniation-v1468.js` | 6130 | `d5bb56edf551383c2fc2a94a8f98a8c91afda9fa88f9aa24bd19cbffca913383` |
 | `lib/mswat-v557.js` | 12726 | `42864d2132d5a9190cb5e39258683442aa5f4f0bf48f1436a0e2e84ebab34b42` |
 | `lib/mtm-eligibility-check-v1638.js` | 7133 | `acbacd19205b803bc9b5614416f5570efbb78f2180e15a6ac8feb68d1247983d` |
@@ -1115,7 +1115,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/report.js` | 9691 | `d19c531e5ee3d480c96dd548c348b314ebcb37beaa3d5e8f87f70680e783e08d` |
 | `lib/pa/rule-sources.js` | 9357 | `6096fc0fc01b68c012dc97cd18de3e82257cb601cdac1a74ee9421d8e5f2add4` |
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
-| `lib/pa/staleness-ledger.js` | 76009 | `e88a7ce77bf81d85b7f69616b149cb86dc06b52e38e19fc0c09ed23b5ed72070` |
+| `lib/pa/staleness-ledger.js` | 76323 | `ae3e0cd74df40a62bc0f1f1b1d9a1786b6523803ad9f887843b5bcf02a58797e` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
