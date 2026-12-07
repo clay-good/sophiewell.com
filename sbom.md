@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `c16dae9b5fb70084`
-Generated: 2026-12-07T19:37:14.370Z
+Build ID: `033592189712dc70`
+Generated: 2026-12-07T19:56:31.719Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -224,8 +224,8 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/ca-eoloa-timeline-v1392.js` | 7134 | `96dbec76b817a907c6765c519847674f8fcf256d6a1aeddc310f17c1ae97d1e4` |
 | `lib/ca-grave-disability-sb43-v1390.js` | 6506 | `f6a08cd4b24a578d50a28631781d50e23186427dc33016d9b43f326ac6e8df89` |
 | `lib/ca-homeless-discharge-1262-5-v1399.js` | 4563 | `c48069bec6280f37d49d6e78b57b24aef154c7c4612e9634d08de574cf8ccc56` |
-| `lib/ca-np-103-104-tracker-v1397.js` | 8676 | `6723d503337efefb7bd1038cc7c965ae6e55c103f9e27434edd2f6f0d197c193` |
-| `lib/ca-safe-surrender-v1394.js` | 5026 | `6ef4dcb902a0dfc72c1b64b6074f9fa7057fae639e129a60ab146d083ee33fb9` |
+| `lib/ca-np-103-104-tracker-v1397.js` | 9051 | `150f747883846f5795c608a4b444b3b0518a3664bdf479ee11e5630fdb6a03da` |
+| `lib/ca-safe-surrender-v1394.js` | 6766 | `67c5d354982d0580adf9b197e2d730844b371f6813f4f310a80adace4edae195` |
 | `lib/ca-surrogate-decisionmaker-v1391.js` | 5747 | `af50c690f83e0fcb892b2fcbe8daca5bca140787c98c196743f13eb8aceaa899` |
 | `lib/ca-valley-fever-test-prompt-v1398.js` | 4154 | `f77d0cd44994464e6e814a3e3b2cc61a9b589356391a0d8711d79c24a3594031` |
 | `lib/ca-wpv-report-clock-v1396.js` | 5210 | `b4edda041362e26f8411b809251c30480c91e1a6750d97259f6f567f0ae6c49f` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3089602 | `a9fc73c39851a9f3e3b2143492134033f25733e47275734528bce4e845d941a5` |
+| `lib/meta.js` | 3089923 | `1e9157693494a1b8bf55fbfe862c798a62e9eee8ea4def2fa4749f4fbe2705c2` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1093,7 +1093,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/otp-admission-clock-v1637.js` | 7975 | `66af295a1fcefecacef06920b1729d842a70a91359a1a95cac4d8c0f769057e7` |
 | `lib/otp-take-home-limit-v1637.js` | 8299 | `e37a9b8c820c29e16b6918f359e1ee57926725618f0fa62890f47dbe10cc21bc` |
 | `lib/ottawa-bowel-prep-v670.js` | 3829 | `230547b220183ed6b5bd4bfc719c2c5119c4b54e96a1c1bafec86dade709d2f8` |
-| `lib/oud-telemedicine-rx-window-v1637.js` | 10239 | `e1614adc832f764a9d22e8824404da6a801b4989f0fa9d80112ae3a0e44ca0a5` |
+| `lib/oud-telemedicine-rx-window-v1637.js` | 12334 | `b9545e8cbd66e06c8cffdd6cd9f0a9676ffe9c25bf9d74acab69c3e1045cb502` |
 | `lib/out-of-fridge-discard-date-v1639.js` | 18356 | `ea34c8f38b05aa8946287e346d59081dceb21be376865315c955585cc235436a` |
 | `lib/outbreak-attack-rates-v1655.js` | 6738 | `a717d78e520b45dada064ba0b62721c9c12f10e6fb66c091bbccbc1ef2781f7a` |
 | `lib/outerbridge-v337.js` | 4253 | `ad534eb30540f5c20eba3ed176649fbc040b2772ac9d2de4d81d73db68d68311` |
@@ -1821,7 +1821,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/ca-grave-disability-sb43-v1390.js` | 1770 | `6a6e39b9a28679d385f1098cbc8797fa69741b7ff215c2740f493ee556c9e223` |
 | `mcp/adapters/ca-homeless-discharge-1262-5-v1399.js` | 2210 | `1860ea7b75366183ca30952f113641538a3269dc46cfcb01c395fd95eb29abe9` |
 | `mcp/adapters/ca-np-103-104-tracker-v1397.js` | 2005 | `142ba5f6df4bbac64c3430b7a37bc20061714142a95f33f2e4cdeffc99d7bca9` |
-| `mcp/adapters/ca-safe-surrender-v1394.js` | 1103 | `daeba3d1f0dfdecdb3aac9be7172484c9144a0b2ec82f5b38b94eeaa52afa1d0` |
+| `mcp/adapters/ca-safe-surrender-v1394.js` | 1124 | `0b9ab19ceffbe21ff5a2ae33928f4347be274fec60d1878463ff34787f6134b8` |
 | `mcp/adapters/ca-surrogate-decisionmaker-v1391.js` | 1969 | `eb744552079b12be186930f57fa784913283487ebaabbb83fe5f90e0cc9174d1` |
 | `mcp/adapters/ca-valley-fever-test-prompt-v1398.js` | 1498 | `dbd28e66d784fc6bf19ebc4d708f1a26a4260a5c356aaa0f1138b7b933c4a0ac` |
 | `mcp/adapters/ca-wpv-report-clock-v1396.js` | 1612 | `42f94ae4e87bb087920993ea8985af81ea3665ee0e594a6e7cd75ae0d493ac8c` |
@@ -2604,7 +2604,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/otp-admission-clock-v1637.js` | 1657 | `b6f6489ec166b95509294c6f9eaae8c4bd30081b037bc30cb5093ef96d4a97ea` |
 | `mcp/adapters/otp-take-home-limit-v1637.js` | 1635 | `9584397004c9f46b4ad7eda054ea6779b5af66f5dbca65c009b49a59cf3db4c5` |
 | `mcp/adapters/ottawa-bowel-prep-v670.js` | 1649 | `a713a154e4d5917597d068b16df4d2443fa2008cdf13a4a8324a15fcb3d1e87b` |
-| `mcp/adapters/oud-telemedicine-rx-window-v1637.js` | 1806 | `28918bee28b692f37940e1cd2f183bdf0ea0678a1836e9c6a88a033a699968e5` |
+| `mcp/adapters/oud-telemedicine-rx-window-v1637.js` | 1882 | `25f867265f38a1d9847f359a35b725e373aef0428af29f5a9c0434632a0305a9` |
 | `mcp/adapters/out-of-fridge-discard-date-v1639.js` | 1933 | `d7e3d1c92ce2488786f0ded6b845b80ebcef4b44e0f61bc62a56a17bdade2d12` |
 | `mcp/adapters/outbreak-attack-rates-v1655.js` | 1412 | `28923127aa5b868930cf5344f4ab9910dbb46769b5677f6663b8d418d3530019` |
 | `mcp/adapters/outerbridge-v337.js` | 1485 | `227b6dcbf64100dc4df70c3ee3319ceb92fd4d72925cbf5a74097b80e202e5ee` |

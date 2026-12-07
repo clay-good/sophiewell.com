@@ -41,16 +41,24 @@ test('telemedicine: six calendar months from the first prescription, read to end
 test('telemedicine: the temporary rule covers through December 31, 2026 and is not assumed after it', () => {
   const any = (prescribedOn) => tele({ prescribedOn, schedule: 'schedule-2', purpose: 'any-other-purpose' });
   assert.deepEqual([any('2026-12-31').flag, any('2026-12-31').authorities], ['covered', ['21 CFR 1307.41']]);
-  assert.deepEqual([any('2027-01-01').flag, any('2027-01-01').covered], ['check-the-rule-in-force', false]);
+  // 91 FR 77660 (Dec 2, 2026): 1307.42 carries the same authority, audio-video only, Jan 1 to Aug 15, 2027.
+  assert.deepEqual([any('2027-01-01').flag, any('2027-01-01').authorities], ['covered', ['21 CFR 1307.42']]);
+  assert.match(any('2027-01-01').band, /audio and video/);
+  assert.match(any('2027-01-01').note, /audio-only visit does not qualify/);
+  assert.deepEqual(any('2027-08-15').authorities, ['21 CFR 1307.42']);
+  assert.deepEqual([any('2027-08-16').flag, any('2027-08-16').covered], ['check-the-rule-in-force', false]);
+  assert.match(any('2027-08-16').note, /1306\.41 to 1306\.47.*1307\.43/);
   assert.equal(any('2023-05-11').flag, 'no-authority-found');
   assert.equal(any('2023-05-12').flag, 'covered');
-  // An OUD prescription inside its six months is still covered in 2027 by 1306.51.
-  assert.deepEqual(tele({ prescribedOn: '2027-02-01', firstTelemedicineRx: '2026-11-01' }).authorities, ['21 CFR 1306.51']);
+  // An OUD prescription inside its six months is covered in 2027 by 1306.51, and by 1307.42 too.
+  assert.deepEqual(tele({ prescribedOn: '2027-02-01', firstTelemedicineRx: '2026-11-01' }).authorities, ['21 CFR 1306.51', '21 CFR 1307.42']);
+  assert.deepEqual(tele({ prescribedOn: '2027-09-01', firstTelemedicineRx: '2027-08-01' }).authorities, ['21 CFR 1306.51']);
 });
 
 test('telemedicine: the VA rule, an in-person evaluation, and refusals', () => {
   const va = tele({ prescribedOn: '2027-03-01', schedule: 'schedule-2', purpose: 'any-other-purpose', va: 'va-prescriber-with-va-patient-evaluated', pdmp: 'pdmp-unavailable' });
-  assert.deepEqual(va.authorities, ['21 CFR 1306.52']);
+  assert.deepEqual(va.authorities, ['21 CFR 1306.52', '21 CFR 1307.42']);
+  assert.deepEqual(tele({ prescribedOn: '2027-09-01', schedule: 'schedule-2', purpose: 'any-other-purpose', va: 'va-prescriber-with-va-patient-evaluated', pdmp: 'pdmp-reviewed' }).authorities, ['21 CFR 1306.52']);
   assert.match(va.note, /limited to a 7-day supply/);
   assert.equal(oudTelemedicineRxWindow({ prescribedOn: '2026-10-12', inPerson: 'inperson-evaluation-done' }).flag, 'inperson-evaluation-done');
   assert.match(oudTelemedicineRxWindow({}).message, /^Enter the date of the prescription/);

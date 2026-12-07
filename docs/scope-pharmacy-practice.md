@@ -87,7 +87,7 @@ that a builder would otherwise get wrong.
 | CPIC's CYP2D6 activity values moved after the 2019 consensus paper (*9 and *41 are now 0.25) | Activity values are pinned data, never constants |
 | The 12-digit NDC is final (91 FR 10749; effective March 7, 2033) | A correction to `ndc-convert` and one shared normalizer |
 | The DSCSA small-dispenser exemption runs to November 27, 2027; the 9 g pseudoephedrine limit binds the purchaser, not the seller; the methadone "30 mg" first-dose line is gone from 42 CFR 8.12 | [v1637](spec-v1637.md) written from the current text |
-| The temporary telemedicine prescribing rule (21 CFR 1307.41) expires December 31, 2026 | `oud-telemedicine-rx-window` fails closed on January 1, 2027 |
+| The temporary telemedicine prescribing rule (21 CFR 1307.41) expires December 31, 2026; the Special Registration final rule (91 FR 77660, December 2, 2026) carries it to August 15, 2027 as 21 CFR 1307.42, audio-video only | `oud-telemedicine-rx-window` applies 1307.42 for January 1 to August 15, 2027 and names the special registrations after it (re-read 2026-12-07) |
 | Appendix PP gives the gradual-dose-reduction pattern for the first year only; "then annually" is not in it. The psychotropic guidance moved from F758 to F605 | `gdr-attempt-check` covers the first year |
 | Three Part D thresholds at 90 MME differ at the boundary (≥ 90 on a day; > 90 average over six months; ≥ 90 average over 90 days) | Three separate checks in [v1638](spec-v1638.md), never one |
 | The 2027 Star Ratings Technical Notes replace the adherence measures' stay adjustment for measurement year 2026 | A correction to `pdc-star` |
@@ -141,7 +141,7 @@ Every spec ends with its own list. The program-wide items:
 - **Sources that blocked scripted access** (cdc.gov, nrc.gov, several publishers) were read
   through a browser or an open copy; each spec says which copy.
 - **Currency.** Everything is as of October 10, 2026. Dated rules with a known next change:
-  21 CFR 1307.41 (December 31, 2026), the DSCSA small-dispenser exemption (November 27, 2027),
+  21 CFR 1307.41 (December 31, 2026; then 1307.42 to August 15, 2027, added 2026-12-07), the DSCSA small-dispenser exemption (November 27, 2027),
   the Medicare thresholds published each spring, the direct final rule 91 FR 59988 (effective
   February 4, 2027), the 12-digit NDC (March 7, 2033).
 

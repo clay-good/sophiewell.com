@@ -7,7 +7,7 @@ import * as TW from '../../lib/oud-telemedicine-rx-window-v1637.js';
 export default [
   {
     id: 'oud-telemedicine-rx-window',
-    summary: 'Which federal rule covers a controlled-substance prescription issued by telemedicine. For a prescriber who has not seen the patient in person: the opioid use disorder rule gives six calendar months from the first prescription (21 CFR 1306.51); the VA rule has no time limit (1306.52); the temporary rule covers Schedule II to V through December 31, 2026 (1307.41).',
+    summary: 'Which federal rule covers a controlled-substance prescription issued by telemedicine. For a prescriber who has not seen the patient in person: the opioid use disorder rule gives six calendar months from the first prescription (21 CFR 1306.51); the VA rule has no time limit (1306.52); the temporary rule covers Schedule II to V through December 31, 2026 (1307.41), and its successor through August 15, 2027 for audio-video visits (1307.42).',
     compute: TW.oudTelemedicineRxWindow,
     fields: [
       { dom: 'otw-date', arg: 'prescribedOn', kind: 'string', required: true, label: 'Date of the prescription (YYYY-MM-DD)' },
