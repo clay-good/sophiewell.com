@@ -28,7 +28,13 @@ test('IRMAA: brackets by filing status, and the boundaries', () => {
   assert.equal(ir({ filing: 'single', magi: '500000', year: '2026' }).partBAdjustment, 487);
   assert.equal(ir({ filing: 'mfs', magi: '120000', year: '2026' }).partBAdjustment, 446.3);
   assert.equal(ir({ filing: 'mfs', magi: '391000', year: '2026' }).partDAdjustment, 91);
-  assert.match(ir({ filing: 'single', magi: '200000', year: '2027' }).message, ASKING);
+  assert.match(ir({ filing: 'single', magi: '200000', year: '2028' }).message, ASKING);
+  // 2027 brackets (CMS fact sheet of November 17, 2026).
+  assert.equal(ir({ filing: 'single', magi: '112000', year: '2027' }).partBAdjustment, 0);
+  assert.equal(ir({ filing: 'single', magi: '112001', year: '2027' }).partBAdjustment, 83.7);
+  assert.equal(ir({ filing: 'joint', magi: '300000', year: '2027' }).partDAdjustment, 39.7);
+  assert.equal(ir({ filing: 'mfs', magi: '387999', year: '2027' }).partBAdjustment, 460.6);
+  assert.equal(ir({ filing: 'mfs', magi: '388000', year: '2027' }).partDAdjustment, 96.4);
   assert.match(ir({}).message, ASKING);
 });
 

@@ -21,6 +21,10 @@ test('SNF: 3 inpatient days not counting discharge, and the 30-day window', () =
   assert.equal(sq({ inpatientAdmit: '2026-10-02', inpatientDischarge: '2026-10-04' }).qualifies, false);
   assert.equal(sq({ inpatientAdmit: '2026-10-01', inpatientDischarge: '2026-10-04', snfAdmit: '2026-11-04' }).bandLabel, 'SNF admission too late');
   assert.match(sq({ inpatientAdmit: '2026-10-01', inpatientDischarge: '2026-10-04', daysUsed: '25' }).notes.join(' '), /0 fully covered days and 75 coinsurance days/);
+  // The daily rate is the one for the year the SNF care starts, not a fixed 2026 figure.
+  assert.match(sq({ inpatientAdmit: '2026-10-01', inpatientDischarge: '2026-10-04', daysUsed: '25' }).notes.join(' '), /\$217 a day in 2026/);
+  assert.match(sq({ inpatientAdmit: '2026-12-28', inpatientDischarge: '2026-12-31', snfAdmit: '2027-01-02', daysUsed: '25' }).notes.join(' '), /\$222 a day in 2027/);
+  assert.match(sq({ inpatientAdmit: '2028-01-03', inpatientDischarge: '2028-01-07', daysUsed: '25' }).notes.join(' '), /2028 daily amount, which is not on file/);
 });
 
 test('hospice: 90, 90, then 60-day periods, and the recertification window', () => {

@@ -36,7 +36,7 @@ test('medicare-cost-share Part B: annual deductible then 20% of the allowed; par
 test('medicare-cost-share Part A: day-banded inpatient stay and SNF day-21-100 coinsurance', () => {
   // 95-day stay, deductible not yet met, 5 lifetime-reserve days elected:
   // $1,736 deductible + 30 x $434 (days 61-90) + 5 x $868 (LRD) = $19,096.
-  const a = medicareCostShare({ part: 'A', lengthOfStay: 95, deductibleApplies: true, lifetimeReserveElected: 5 });
+  const a = medicareCostShare({ part: 'A', year: 2026, lengthOfStay: 95, deductibleApplies: true, lifetimeReserveElected: 5 });
   assert.equal(a.deductibleCents, PART_A_INPATIENT_DEDUCTIBLE_CY2026);
   assert.equal(a.days6190, 30);
   assert.equal(a.coins6190Cents, 1302000);
@@ -44,10 +44,10 @@ test('medicare-cost-share Part A: day-banded inpatient stay and SNF day-21-100 c
   assert.equal(a.coinsLrdCents, 434000);
   assert.equal(a.patientCents, 1909600);
   // Day 91+ with no LRD elected -> uncovered days flagged, patient liable for all.
-  const noLrd = medicareCostShare({ part: 'A', lengthOfStay: 95, deductibleApplies: true, lifetimeReserveElected: 0 });
+  const noLrd = medicareCostShare({ part: 'A', year: 2026, lengthOfStay: 95, deductibleApplies: true, lifetimeReserveElected: 0 });
   assert.equal(noLrd.uncoveredDays, 5);
   // SNF: days 1-20 free, days 21-100 at $217/day; 30 days -> 10 coinsurance days.
-  const snf = medicareCostShare({ part: 'SNF', snfDays: 30 });
+  const snf = medicareCostShare({ part: 'SNF', year: 2026, snfDays: 30 });
   assert.equal(snf.coinsuranceDays, 10);
   assert.equal(snf.patientCents, 217000);
   assert.equal(medicareCostShare({ part: 'SNF', snfDays: 15 }).patientCents, 0);
@@ -198,3 +198,21 @@ test('allowedAmount names the cost-share terms that were not entered', () => {
   const full = allowedAmount({ billedChargeCents: 100000, allowedCents: 60000, deductibleRemainingCents: 10000, coinsurancePct: 20, copayCents: 0 });
   assert.doesNotMatch(full.note, /not entered/);
 });
+
+// The amounts follow the year of service; CY2027 from CMS's fact sheet of November 17, 2026.
+test('medicare-cost-share: the year of service picks the CMS amounts, and a year not on file asks', () => {
+  const d26 = new Date(Date.UTC(2026, 11, 7)); const d27 = new Date(Date.UTC(2027, 0, 2));
+  const a = (now, extra = {}) => medicareCostShare({ part: 'A', lengthOfStay: 95, deductibleApplies: true, lifetimeReserveElected: 5, ...extra }, now);
+  assert.equal(a(d26).patientCents, 173600 + 30 * 43400 + 5 * 86800);
+  assert.equal(a(d27).patientCents, 177600 + 30 * 44400 + 5 * 88800);
+  assert.equal(a(d27, { year: '2026' }).patientCents, a(d26).patientCents, 'an entered year overrides today');
+  assert.equal(medicareCostShare({ part: 'SNF', snfDays: 30 }, d27).patientCents, 10 * 22200);
+  const b = medicareCostShare({ part: 'B', allowedCents: 50000 }, d27);
+  assert.equal(b.patientCents, 29200 + Math.round((50000 - 29200) * 0.2));
+  assert.equal(b.year, 2027);
+  assert.match(b.note, /CMS CY2027 amounts/);
+  assert.throws(() => medicareCostShare({ part: 'SNF', snfDays: 30, year: 2025 }, d27), /2025 are not on file.*SNF daily coinsurance/);
+  assert.equal(medicareCostShare({ part: 'SNF', snfDays: 30, year: 2025, snfDailyCents: 20950 }, d27).patientCents, 10 * 20950);
+  assert.throws(() => medicareCostShare({ part: 'B', allowedCents: 100, year: '20x6' }, d27), /four-digit year/);
+});
+

@@ -218,26 +218,28 @@ export const renderers = {
 
   // ----- 2.1 medicare-cost-share -------------------------------------------
   'medicare-cost-share'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'The Medicare patient liability that lands on the statement -- Part B (annual deductible then 20% of the approved amount), Part A inpatient (the per-benefit-period deductible, days 61-90 and lifetime-reserve coinsurance), or SNF (days 21-100 daily coinsurance). This is the share BEFORE any Medigap / secondary coverage -- run cob-calc to coordinate it. Defaults are the CY2026 CMS amounts; override for a prior year.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'The Medicare patient liability that lands on the statement -- Part B (annual deductible then 20% of the approved amount), Part A inpatient (the per-benefit-period deductible, days 61-90 and lifetime-reserve coinsurance), or SNF (days 21-100 daily coinsurance). This is the share BEFORE any Medigap / secondary coverage -- run cob-calc to coordinate it. The amounts are the CMS figures for the year of service (2026 and 2027 are on file); enter the deductible remaining to override it.' }));
     root.appendChild(selectField('Coverage', 'mc-part', [
       { value: 'B', text: 'Part B (outpatient / physician)' },
       { value: 'A', text: 'Part A inpatient hospital' },
       { value: 'SNF', text: 'Skilled nursing facility (SNF)' },
     ]));
     root.appendChild(moneyField('Part B: Medicare-approved amount ($)', 'mc-allowed', '500'));
-    root.appendChild(moneyField('Part B: deductible remaining ($)', 'mc-ded', '283', '283'));
+    root.appendChild(numField('Year of service (blank: this year)', 'mc-year', String(new Date().getUTCFullYear())));
+    root.appendChild(moneyField('Part B: deductible remaining ($)', 'mc-ded', 'the full deductible for the year'));
     root.appendChild(numField('Part A / SNF: length of stay (days)', 'mc-days', '95'));
     root.appendChild(numField('Part A: lifetime-reserve days elected', 'mc-lrd', '0', '0'));
     root.appendChild(checkField('Part A: per-benefit-period deductible not yet met', 'mc-ded-applies', true));
     const o = out(); root.appendChild(o);
-    wire(['mc-part', 'mc-allowed', 'mc-ded', 'mc-days', 'mc-lrd', 'mc-ded-applies'], () => safe(o, () => {
+    wire(['mc-part', 'mc-year', 'mc-allowed', 'mc-ded', 'mc-days', 'mc-lrd', 'mc-ded-applies'], () => safe(o, () => {
       const part = str('mc-part') || 'B';
+      const year = rawEmpty('mc-year') ? undefined : str('mc-year');
       let r;
       if (part === 'B') {
         if (rawEmpty('mc-allowed')) { o.appendChild(el('p', { class: 'muted', text: 'Enter the Medicare-approved amount.' })); return; }
-        r = Pat.medicareCostShare({ part: 'B',
+        r = Pat.medicareCostShare({ part: 'B', year,
           allowedCents: Pat.dollarsToCents(numv('mc-allowed')),
-          deductibleRemainingCents: rawEmpty('mc-ded') ? Pat.PART_B_DEDUCTIBLE_CY2026 : Pat.dollarsToCents(numv('mc-ded')) });
+          deductibleRemainingCents: rawEmpty('mc-ded') ? undefined : Pat.dollarsToCents(numv('mc-ded')) });
         const afterDed = r.allowedCents - r.deductibleAppliedCents;
         o.appendChild(el('h2', { text: `Patient owes ${usd(r.patientCents)}` }));
         verdictLine(o, r.note);
@@ -251,7 +253,7 @@ export const renderers = {
         ]));
       } else if (part === 'A') {
         if (rawEmpty('mc-days')) { o.appendChild(el('p', { class: 'muted', text: 'Enter the length of stay in days.' })); return; }
-        r = Pat.medicareCostShare({ part: 'A',
+        r = Pat.medicareCostShare({ part: 'A', year,
           lengthOfStay: numv('mc-days'),
           deductibleApplies: checked('mc-ded-applies'),
           lifetimeReserveElected: rawEmpty('mc-lrd') ? 0 : numv('mc-lrd') });
@@ -267,7 +269,7 @@ export const renderers = {
         ]));
       } else {
         if (rawEmpty('mc-days')) { o.appendChild(el('p', { class: 'muted', text: 'Enter the SNF length of stay in days.' })); return; }
-        r = Pat.medicareCostShare({ part: 'SNF', snfDays: numv('mc-days') });
+        r = Pat.medicareCostShare({ part: 'SNF', year, snfDays: numv('mc-days') });
         o.appendChild(el('h2', { text: `Patient owes ${usd(r.patientCents)}` }));
         verdictLine(o, r.note, r.uncoveredDays > 0 ? 'flag' : null);
         o.appendChild(derivation([
@@ -278,7 +280,7 @@ export const renderers = {
           ['Patient responsibility', usd(r.patientCents)],
         ]));
       }
-      o.appendChild(postureNote('SSA Title XVIII; CMS CY2026 Medicare cost-sharing amounts. This is the rule\'s math, not a coverage determination -- it is the patient share BEFORE Medigap / secondary coverage. The Medicare 2% Sequestration Adjustment reduces the program payment, NOT this patient share.'));
+      o.appendChild(postureNote(`SSA Title XVIII; CMS CY${r.year} Medicare cost-sharing amounts. This is the rule's math, not a coverage determination -- it is the patient share BEFORE Medigap / secondary coverage. The Medicare 2% Sequestration Adjustment reduces the program payment, NOT this patient share.`));
     }));
   },
 

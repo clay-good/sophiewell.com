@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `033592189712dc70`
-Generated: 2026-12-07T19:56:31.719Z
+Build ID: `fc51176ddc4d9c74`
+Generated: 2026-12-07T20:06:28.294Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -175,7 +175,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
 | `lib/billing-v80.js` | 26530 | `92eb0b9d47dd435357aad884cd5b083021cd9008632ab44c329864b0ea9fa8c7` |
 | `lib/billing-v81.js` | 16760 | `a6fab93c9220fdd227e21f3dd6c5f624f246ce3ea0741e6dab46a906ae759c05` |
-| `lib/billing-v82.js` | 26501 | `6008ec7621b241ea541c981777f4da48817698deac690522d19d552055fada64` |
+| `lib/billing-v82.js` | 28657 | `1cd29be00c154a376e4bee0e7caf2f27cae58f031685ea7aa486ba41f2c8b62c` |
 | `lib/billing-v83.js` | 21528 | `284251bb90c87242d8982a29c6f05c452e320fc79af24f2a918fd5a2f635b863` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
 | `lib/biological-variation-goals-v923.js` | 8513 | `bc3a936df6486d59cb2ba906d5bb5b4b9d2c8ed536754fce98960ce2bc33da74` |
@@ -709,7 +709,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/imid-rems-v1511.js` | 5593 | `2b59dc0eb1d917836f44f300f1dacc5d0b86029308ba62c51fd5e2a0691e5f1c` |
 | `lib/in-use-discard-time-v1630.js` | 7471 | `58f9bd23f6d91dad105648457222c387251ac48b9c9ad83a7c475199d69f09ca` |
 | `lib/incidence-prevalence-v1659.js` | 3403 | `d0ad14adfaec87f34f2570d159f9104caeb09c736f8b45754d2691c8030e620a` |
-| `lib/income-screens-v1506.js` | 9258 | `a59497359b693b7f0ff091e7f44c22c97b6a5c2f6dd568797a101d0023bcc7b5` |
+| `lib/income-screens-v1506.js` | 10087 | `b6dbe4a8db7002938287ecee895ea26f0af1f5c8248db39ed5be00aad3531bd0` |
 | `lib/ind-annual-report-due-v1635.js` | 5241 | `fecf8ed13ca1740bbe4e2275f5ff918d1796ae43acfc4fc259ec377d519e596b` |
 | `lib/ind-safety-report-clock-v1635.js` | 7707 | `389487fc8d10ac949208db15c5e5eda0d6244d1ba2c142cc224c35f20a511584` |
 | `lib/indomethacin-headache-ichd3-v819.js` | 10773 | `b731d0f0e7cde7786b4a7f81bd494701fd3da67fa3bf570b797725eca9e9e2a2` |
@@ -902,7 +902,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/medicaid-work-requirement-v1507.js` | 7613 | `7a08ebc1f16c9a865fa47f6749563942663188900847956e25f3c20d2789b570` |
 | `lib/medicare-enrollment-window-v1507.js` | 7140 | `a8f803861ad2ed79384db7b6bdf81da301c543af15c5adef68998378c9272a97` |
 | `lib/medicare-ffs-pa-required.js` | 18451 | `b67a800ff90c6849b10625581b1d7b87522ad6087bbfa02b7de69e725cd7bdc9` |
-| `lib/medicare-penalties-v1507.js` | 12356 | `cdb182d8e6fd5d7d70954fd7314696f45151ac299ebb393f31ad6fc64623d790` |
+| `lib/medicare-penalties-v1507.js` | 13116 | `262ae2aa5dc8c139fe07326d39561a5eb2aba7d97ed2e3bc4535a1b031a0ad2b` |
 | `lib/medicare-reprice.js` | 5486 | `cc45eddf3a4d8121cc87cc3661f5179750663e0249c30b3a90c5bce56b744d34` |
 | `lib/medication-v4.js` | 19883 | `ec1a5b03c1a214b577e1e939df47e290b9302aed73cdf5e8fc2df359674dad5e` |
 | `lib/medication-v5.js` | 26686 | `0260a6d610cf757f9055bc8ff97fd0d210544212f4e2fe7dae89b4d94600137d` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3089923 | `1e9157693494a1b8bf55fbfe862c798a62e9eee8ea4def2fa4749f4fbe2705c2` |
+| `lib/meta.js` | 3089964 | `fcad10e76d390df886903c12f14619244c9a5a16429387d2463c9bb71815fa4e` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1115,7 +1115,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/report.js` | 9691 | `d19c531e5ee3d480c96dd548c348b314ebcb37beaa3d5e8f87f70680e783e08d` |
 | `lib/pa/rule-sources.js` | 9357 | `6096fc0fc01b68c012dc97cd18de3e82257cb601cdac1a74ee9421d8e5f2add4` |
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
-| `lib/pa/staleness-ledger.js` | 75762 | `ba0a65e30d19b3f1d96487e356399b08cfb25e3f9f2f4ff2cfd648db4b455904` |
+| `lib/pa/staleness-ledger.js` | 76009 | `e88a7ce77bf81d85b7f69616b149cb86dc06b52e38e19fc0c09ed23b5ed72070` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
@@ -1218,7 +1218,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/posas-observer-scar-v691.js` | 3977 | `f877402f561d191792a87be50347867def2e627e6d889a77b801198aeb5698a9` |
 | `lib/posas-patient-scar-v783.js` | 4310 | `58b2fefabafaf9466dd29beb9821909c3fd3feaa9e2f76cfcca6333f18035481` |
 | `lib/poseidon-v549.js` | 14748 | `6f735f481301ef1351a1368d1b8a7e646fedb538a15dc65c38291438478b75e4` |
-| `lib/post-acute-clocks-v1514.js` | 40971 | `47f427663475ff90c032c55efb36f4671bbd708dfe7b13792cfb1ab621f779f0` |
+| `lib/post-acute-clocks-v1514.js` | 41589 | `633beefd8f5cc77f036486a9d41689703fd3d34b9e22a16312e99f6f057bc049` |
 | `lib/powers-ratio-v1454.js` | 6850 | `ca80d3aaa568bfe3d4c4d6c01aaa04e626dacf97c671246fb002c354b2836841` |
 | `lib/pph-who-2025-v1558.js` | 10490 | `f68e34398a883f08b6068e7e3f52a6b882b1a3ec34191635b25e4a0c4147009d` |
 | `lib/ppi-omeprazole-equivalent-v1633.js` | 4212 | `6680839ae8e8d8acea9714949f296f969a00ec342af2a476ddac41fb6400522e` |
@@ -1774,7 +1774,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/billing-v79.js` | 4083 | `b9e2b6d30732d37281f43d6a41149b9dba2a6beee9abf5460a3a9a02437f497b` |
 | `mcp/adapters/billing-v80.js` | 5617 | `3effb3f380cddf6bebb5ebc46afbd09c69b39a865eabc7fbaf08b5e61315e505` |
 | `mcp/adapters/billing-v81.js` | 5117 | `775deac55c581a985d50672e9a183cab3abd7b7d563454b32de5c776973390e1` |
-| `mcp/adapters/billing-v82.js` | 5051 | `a09f1784d255c9126137a96959e2aa3479633b32d07cb62808ca4ba20e21d932` |
+| `mcp/adapters/billing-v82.js` | 5290 | `2af64032a2340b1ba08b29809ed668ff22e954627d12f2e431ee4cd0db614636` |
 | `mcp/adapters/billing-v83.js` | 6219 | `bd3978f5dc5e1c6541da825a2afe81b7bf5607629ad35db8b93d4997e2290868` |
 | `mcp/adapters/bilsky-escc-v604.js` | 4923 | `6fbc81158f881ba1faf75315a4e11d687980024727881f433a4e25096f919ed7` |
 | `mcp/adapters/biological-variation-goals-v923.js` | 1935 | `bdfd9f2447fcf0be7ee50ff18d9dd21ffb2b714431fbccd0cd18699ab287f58a` |
@@ -3104,7 +3104,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `vendored/tesseract/worker.min.js` | 123724 | `aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc` |
 | `views/group-a.js` | 577 | `eed37c656d1fa00c097a07f07db4b1b6ac7a0a74bafc210978265a1d90856bd7` |
 | `views/group-b.js` | 75287 | `db16efb1a2900e8c8712510364abfdc6a719cc5d4c48c4e8759d014481b2e7d2` |
-| `views/group-c.js` | 26643 | `c139c073fd2c3a107f1865ff5e41dd671e988a06b16fe6d0efb050d6da2e060c` |
+| `views/group-c.js` | 26934 | `c160cb7bcf4f750dda10747f035fe118781348fad1d3a8a2d6a2b783bbe0e6b6` |
 | `views/group-e.js` | 58963 | `ed98a9f437842de90efccd8faf5d6056455dbcbc23e006b79191c5ddfcdd7770` |
 | `views/group-f.js` | 58552 | `b7a8e2cfa129a413c218a9b735f739f792a5ff434826fd8a6d12e1ae43ac5c35` |
 | `views/group-g.js` | 255998 | `d45ebdcb36c39efeba12a47b099af7c486ea7b3c5b5d0d5c81861e904432348e` |

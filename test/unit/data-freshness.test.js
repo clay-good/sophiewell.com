@@ -184,5 +184,7 @@ test('the freshness report calls a lapsed family expired and a replaced year sup
   const by = Object.fromEntries(rows.map((r) => [r.id, r.status]));
   assert.equal(by['hospice-cap-2026'], 'superseded');
   assert.equal(by['hospice-cap-2027'], 'current');
-  assert.equal(by['snf-coinsurance-2026'], 'expired');
+  assert.equal(by['snf-coinsurance-2026'], 'superseded');
+  assert.equal(by['snf-coinsurance-2027'], 'current');
+  assert.equal(by['msp-lis-resources-2026'], 'expired');
 });

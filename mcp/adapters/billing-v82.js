@@ -19,7 +19,7 @@ const usd = (v) => Math.round(v * 100);
 export default [
   {
     id: 'medicare-cost-share',
-    summary: 'Medicare patient cost-share: Part B deductible then coinsurance (or Part A deductible/coinsurance days) on the allowed amount, before any Medigap/secondary.',
+    summary: 'Medicare patient cost-share: Part B deductible then coinsurance (or Part A deductible/coinsurance days) on the allowed amount, before any Medigap/secondary. The CMS amounts follow the year of service (2026 or 2027).',
     // Also surface the amount subject to coinsurance (allowed minus deductible).
     compute: (a) => {
       const r = C.medicareCostShare(a);
@@ -31,7 +31,8 @@ export default [
     fields: [
       { dom: 'mc-part', arg: 'part', kind: 'enum', values: ['A', 'B', 'SNF'], required: true, label: 'Medicare benefit: A (inpatient hospital), B (outpatient), or SNF' },
       { dom: 'mc-allowed', arg: 'allowedCents', kind: 'number', required: true, label: 'Medicare-allowed amount', unit: '$', to: usd },
-      { dom: 'mc-ded', arg: 'deductibleRemainingCents', kind: 'number', label: 'Remaining deductible (defaults to the current Part B deductible)', unit: '$', to: usd, min: 0, max: 10000000 },
+      { dom: 'mc-ded', arg: 'deductibleRemainingCents', kind: 'number', label: 'Remaining deductible (defaults to the full Part B deductible for the year)', unit: '$', to: usd, min: 0, max: 10000000 },
+      { dom: 'mc-year', arg: 'year', kind: 'number', label: 'Year of service (defaults to this year; CMS amounts for 2026 and 2027 are on file)', min: 1966, max: 2100 },
     ],
   },
   {

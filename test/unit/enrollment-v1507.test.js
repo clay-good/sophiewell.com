@@ -12,8 +12,10 @@ test('Part B: 10% per full 12 months on the year\'s premium', () => {
 });
 
 test('Part B and Part D ask for a year with no published figure, and accept one entered', () => {
-  assert.match(pb({ monthsLate: '24', year: '2027' }).message, ASKING);
-  assert.equal(pb({ monthsLate: '24', year: '2027', premium: '210' }).monthlyPenalty, 42);
+  assert.match(pb({ monthsLate: '24', year: '2028' }).message, ASKING);
+  assert.equal(pb({ monthsLate: '24', year: '2028', premium: '210' }).monthlyPenalty, 42);
+  // CMS's 2027 standard premium, $209.40 (fact sheet of November 17, 2026).
+  assert.equal(pb({ monthsLate: '24', year: '2027' }).monthlyPenalty, 41.88);
   assert.match(pd({ gap1Start: '2025-01-15', gap1End: '2026-03-31', year: '2028' }).message, ASKING);
 });
 
@@ -53,7 +55,9 @@ test('Part A premium: quarter tiers and the 10%-for-twice-the-years increase', (
   const r = pa({ quarters: '34', year: '2026', monthsLate: '30' });
   assert.equal(r.increase, 31.1);
   assert.match(r.band, /for 4 years/);
-  assert.match(pa({ quarters: '34', year: '2027' }).message, ASKING);
+  assert.match(pa({ quarters: '34', year: '2028' }).message, ASKING);
+  assert.match(pa({ quarters: '34', year: '2027' }).band, /\$328\.00 a month in 2027/);
+  assert.match(pa({ quarters: '10', year: '2027' }).band, /\$597\.00 a month in 2027/);
 });
 
 test('enrollment window: a birthday on the first makes the month before the month of eligibility', () => {

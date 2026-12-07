@@ -10473,10 +10473,10 @@
         },
         {
           "id": "billing-medicare-cost-share",
-          "label": "The CMS CY2026 Medicare cost-sharing amounts (announced 2025-11-14) backing medicare-cost-share: Part A inpatient deductible $1,736/benefit period, days 61-90 coinsurance $434/day, lifetime-reserve $868/day, SNF days 21-100 $217/day; Part B annual deductible $283 then 20% of the approved amount; Part B standard premium $202.90 (backing partb-late-penalty); premium Part A $311 (30-39 quarters) and $565 (under 30) (backing parta-premium); the 2026 Part B and Part D IRMAA brackets (backing irmaa). SSA Title XVIII; CMS annual cost-sharing notice. Overridable per call for a prior year.",
-          "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+          "label": "The CMS Medicare cost-sharing amounts backing medicare-cost-share, by year of service. CY2027 (announced 2026-11-17): Part A inpatient deductible $1,776/benefit period, days 61-90 coinsurance $444/day, lifetime-reserve $888/day, SNF days 21-100 $222/day; Part B annual deductible $292 then 20% of the approved amount; Part B standard premium $209.40 (backing partb-late-penalty); premium Part A $328 (30-39 quarters) and $597 (under 30) (backing parta-premium); the 2027 Part B and Part D IRMAA brackets (backing irmaa). CY2026 (announced 2025-11-14): $1,736, $434, $868, $217, $283, premium $202.90, Part A $311 and $565. SSA Title XVIII; CMS annual cost-sharing notice. Overridable per call for another year.",
+          "url": "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
           "ruleFamily": "billing-v82",
-          "lastVerified": "2026-10-07"
+          "lastVerified": "2026-12-07"
         },
         {
           "id": "billing-cob-msp-methods",

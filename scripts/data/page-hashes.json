@@ -91,6 +91,10 @@
     "sha256": "131b46c79f5b59294ac3d1a7c19353c572e40e21adde0b0c6c4bb503120a265a",
     "recorded": "2026-10-13"
   },
+  "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles": {
+    "sha256": "80d47f6daa3b325c5910567d5ff94dca7767b0a194e9c61d866d50d28eccf3a8",
+    "recorded": "2026-12-07"
+  },
   "https://www.cms.gov/newsroom/fact-sheets/fiscal-year-2027-hospice-wage-index-payment-rate-update-hospice-quality-reporting-program": {
     "sha256": "7cc76eee900efc9a8b18a2598e685a9aaf518182bac77e1d0c5005b975b0374b",
     "recorded": "2026-10-03"
