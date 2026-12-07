@@ -6,26 +6,26 @@
   "agency": "FDA",
   "status": "public-domain",
   "cadence": "monthly",
-  "recordCount": 1746,
+  "recordCount": 1749,
   "shardLayout": "shards",
   "shards": [
     {
       "name": "all.json",
-      "sha256": "57ae92546157234bb7bd23cdc5f5941c5112c9a7158a10d536ccb2d4ae47487f",
-      "records": 1746,
-      "bytes": 486309
+      "sha256": "319e49c5a31b61ec5bd8c93f205044dd19cb53ac23b25d645e86ff867d297a0a",
+      "records": 1749,
+      "bytes": 487228
     }
   ],
   "notes": "One record per marketed licensed biological product from the full listing in the monthly data download: proprietary and proper names, license type, strength, dosage form, route, presentation, marketing status, and the reference product of a 351(k) biosimilar or interchangeable. Discontinued products are dropped.",
   "coverage": "full",
-  "sourceEdition": "2026-09",
-  "effectiveFrom": "2026-09-01",
-  "fetchedAt": "2026-10-13",
-  "contentChangedAt": "2026-10-13",
-  "expiresOn": "2027-01-01",
-  "nextExpected": "2026-11-01",
-  "sourceSha256": "b9d04a8b1ea9c6605fdeff01127f0de32cb092534a40441b036e39c9665974e6",
-  "recordsSha256": "737e4e13c00c2908e0a0b087440271c8f8dcb513cb1240efec51e42d230a110d",
+  "sourceEdition": "2026-10",
+  "effectiveFrom": "2026-10-01",
+  "fetchedAt": "2026-12-07",
+  "contentChangedAt": "2026-12-07",
+  "expiresOn": "2027-02-01",
+  "nextExpected": "2026-12-01",
+  "sourceSha256": "f688373c4f1fd274fbfad55d2f7228d00dcea54672f2f17348c5c107ab9fadf1",
+  "recordsSha256": "779a2dd2bc94687ce8f61e6c0e359569ae0e1d29ded9eab51ea5bfab58a83b96",
   "recordBounds": {
     "min": 1000,
     "max": 5000

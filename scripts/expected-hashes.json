@@ -56,12 +56,12 @@
     "fetchedAt": "2026-12-01"
   },
   "purple-book": {
-    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-September-data-download.csv",
-    "edition": "2026-09",
-    "sha256": "b9d04a8b1ea9c6605fdeff01127f0de32cb092534a40441b036e39c9665974e6",
-    "etag": "\"06780b9151dd1:0\"",
-    "lastModified": "Wed, 30 Sep 2026 17:32:54 GMT",
-    "fetchedAt": "2026-10-13"
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv",
+    "edition": "2026-10",
+    "sha256": "f688373c4f1fd274fbfad55d2f7228d00dcea54672f2f17348c5c107ab9fadf1",
+    "etag": "\"8067ca99dc66dd1:0\"",
+    "lastModified": "Wed, 28 Oct 2026 13:02:35 GMT",
+    "fetchedAt": "2026-12-07"
   },
   "orange-book": {
     "url": "https://www.fda.gov/media/76860/download?attachment",
