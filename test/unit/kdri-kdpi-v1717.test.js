@@ -99,3 +99,7 @@ test('the guide\'s own entry range for creatinine is accepted, and a unit slip s
   assert.equal(kdriKdpi({ ...example, creatinine: 0 }, now).valid, false);
   assert.equal(kdriKdpi({ ...example, creatinine: 150 }, now).valid, false, 'µmol/L typed as mg/dL');
 });
+
+test('an out-of-range value is refused in the house wording, which asks the reader to check it', () => {
+  assert.equal(kdriKdpi({ ...example, heightCm: 500 }).message, 'Height (cm) must be between 30 and 250. Check the value entered.');
+});

@@ -73,3 +73,8 @@ test('refusals: blanks, a pediatric age, a non-integer transplant count, and out
 test('the table is refused after its re-read date', () => {
   assert.match(eptsScore({ age: 50, diabetes: 'none', yearsOnDialysis: 5, priorTransplants: 0 }, new Date('2027-07-01T12:00:00Z')).message, /past its re-read date/);
 });
+
+test('an out-of-range value is refused in the house wording, which asks the reader to check it', () => {
+  assert.equal(eptsScore({ age: 5, diabetes: 'none', yearsOnDialysis: 5, priorTransplants: 0 }).message, 'Candidate age (years) must be between 18 and 99. Check the value entered.');
+  assert.equal(eptsScore({ age: 50, diabetes: 'none', yearsOnDialysis: 95, priorTransplants: 0 }).message, 'Years on dialysis must be between 0 and 90. Check the value entered.');
+});

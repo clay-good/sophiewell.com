@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `037eba9f9a164baf`
-Generated: 2026-12-07T21:27:51.735Z
+Build ID: `3fb0c4773fe91fce`
+Generated: 2026-12-07T22:50:31.030Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -766,7 +766,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/kadish-v443.js` | 3108 | `75d880fa7d037d9c0f95a49002d8072db568e4628e994117a2ddd9b63d35e2bb` |
 | `lib/kanavel-signs-v1444.js` | 2626 | `9499499b27bd04e8ac91582c31d575a411b68b98f1d970c3f25b4b543e48a5ce` |
 | `lib/katagiri-v606.js` | 12532 | `556d89dfed353c6839348ce1df2b1e867e8912adc71050a506982dede8f145ca` |
-| `lib/kdri-kdpi-v1717.js` | 8286 | `b1a7449f8bdd94a065ac2dff6e0031259c355250e16f18ce4774aeb2abd179c0` |
+| `lib/kdri-kdpi-v1717.js` | 8409 | `75440aaba3351718334069267141b8d57efdab70fa6e0d9883128ec252f717aa` |
 | `lib/kennedy-edentulous-v719.js` | 5218 | `0acbb98949908d90c41a208f1ee94bea2ab998669ec0c4e30e5ea384ba8b3443` |
 | `lib/ketorolac-limit-check-v1632.js` | 7793 | `e5102fc211ef78f6e6302f24b483cba25a3fbe4f9c9909b277a9ba22844733b8` |
 | `lib/keyboard.js` | 4876 | `631f85b7b49a68ca7aa8e3c3d31cfbfbefb44360a5aace83305ed27d5e0d8ee0` |
