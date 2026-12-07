@@ -1772,13 +1772,13 @@
       "hepatic-label-dose",
       "label-titration-calendar"
     ],
-    "splVersion": 25,
-    "publishedOn": "2026-07-07",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 26,
+    "publishedOn": "2026-12-03",
+    "verifiedOn": "2026-12-07",
+    "validThrough": "2027-12-07",
     "sections": {
-      "34068-7": "fa8924c127588623fbbcbc24ad8f9912e19f78632cfb131a759bed1caaa6f8dc",
-      "43684-0": "547dc73f83147f71928d30d66f6caa5090da633d908e3b946023849a38eaea3f"
+      "34068-7": "03cf381eef97fcbc165d8fe50b68df132996f90cb6252e17ff347e826d7276ce",
+      "43684-0": "b49c75b1eefa7ac896a9d6a340ce543de740edfb9860d74ed893aba0d90a5199"
     }
   },
   {
@@ -3266,12 +3266,12 @@
     "tools": [
       "gabapentinoid-renal-dose"
     ],
-    "splVersion": 48,
-    "publishedOn": "2026-08-06",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 49,
+    "publishedOn": "2026-11-23",
+    "verifiedOn": "2026-12-07",
+    "validThrough": "2027-12-07",
     "sections": {
-      "34068-7": "4107924ec146a8e2be8b261bcb7c727ab3a21a5d5b6cc7b0f036dae97d4bf96a"
+      "34068-7": "da7f23643f6f8213206df4b61f13c8bef0f5145f8eb3383869038b9408242ccd"
     }
   },
   {
@@ -4597,12 +4597,12 @@
     "tools": [
       "hepatic-label-dose"
     ],
-    "splVersion": 58,
-    "publishedOn": "2026-03-02",
-    "verifiedOn": "2026-10-11",
-    "validThrough": "2027-11-15",
+    "splVersion": 59,
+    "publishedOn": "2026-12-04",
+    "verifiedOn": "2026-12-07",
+    "validThrough": "2027-12-07",
     "sections": {
-      "34068-7": "aff9565ae516c805af1b6593268ae79907b60f1d37e6beb35fe7f84cff99dc82"
+      "34068-7": "d305f7fae921d195b6e653b4e5ee16fbf495736f97350030d9d6fac2d1a73d08"
     }
   },
   {
