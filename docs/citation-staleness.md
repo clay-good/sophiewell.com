@@ -867,10 +867,10 @@ carries the specific date that could change it.
 | tx-ooh-dnr-validity | HSC 166.003, 166.082-166.092 | TX | 2026-09-18 | read on the official mirror | 2027-06-01 |
 | tx-in-hospital-dnr-pathway | HSC 166.203-166.205 | TX | 2026-09-18 | SB 11 (2019) | 2027-06-01 |
 | ny-maid-timeline | PHL 2899-e, 2899-f; 10 NYCRR 1008.1; NYSDOH MAID FAQ (August 2026) | NY | 2026-11-30 (FAQ 2026-09-19) | 10 NYCRR 1008.1 and 35.7 adopted without changes, effective 2026-10-28 (State Register, October 28, 2026, HLT-22-26-00001-A); health.ny.gov refused the fetch on 2026-11-30, so the FAQ's 30-day expiry was not re-read | 2027-01-02 |
-| nj-maid-timeline | N.J.S.A. 26:16-10, 26:16-11 | NJ | 2026-09-18 | FindLaw text current as of 2024-01-01; waiver bills pending | 2027-01-02 |
+| nj-maid-timeline | N.J.S.A. 26:16-10, 26:16-11 | NJ | 2026-12-07 | FindLaw text current as of 2024-01-01, unchanged; waiver bills S710 / A3705 still in committee since 2026-01-13 (NJ Legislature bill history) | 2027-07-01 |
 | ca-eoloa-timeline | HSC 443.2, 443.3 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | SB 380 (2021); SB 403 (2025) repealed the 443.215 sunset | 2027-10-15 |
 | tx-ethics-review-timeline | HSC 166.046 | TX | 2026-09-18 | 2023 amendments (25 days) | 2027-06-01 |
-| nj-death-religious-exemption | N.J.S.A. 26:6A-5 | NJ | 2026-09-18 | FindLaw text current as of 2024-01-01 | 2027-01-02 |
+| nj-death-religious-exemption | N.J.S.A. 26:6A-5 | NJ | 2026-12-07 | FindLaw text current as of 2024-01-01, unchanged; no 2026 bill found citing 26:6A-5 | 2027-10-15 |
 | tx-death-cert-deadline | HSC 193.005 | TX | 2026-09-18 | read on the official mirror | 2027-06-01 |
 | prenatal-infection-screening-schedule | TX HSC 81.090; CA HSC 120685, 125085, 125090; NY PHL 2308, 10 NYCRR 69-1.3(n), 69-3, 405.21; N.J.S.A. 26:4-49.1, N.J.A.C. 8:61-4.2 to 4.4 | NY, NJ, CA, TX | 2026-09-19 | CA follows the latest CDPH guideline; NY syphilis FAQ publication 21452 (February 2026) | 2027-01-02 |
 | nys-newborn-screen-planner | Wadsworth Specimen Collection Guide (March 2026) | NY | 2026-09-18 | program guide, updated March 2026 | 2027-03-01 |

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `d15a6487ac7f317a`
-Generated: 2026-12-07T20:39:26.233Z
+Build ID: `6a97be98add03cb1`
+Generated: 2026-12-07T20:46:21.744Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3090069 | `df408917cca87b9ad9bc3dc2623094b1cbbd2139e9678ea227cf09914c6b312d` |
+| `lib/meta.js` | 3090069 | `1ec931521778849794434f1607ffd11d9319340e028700080eb50fce98707d54` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1015,8 +1015,8 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/niosh-hazardous-drugs-2024.js` | 14360 | `40ac366550f2b0be1477acdfec4c2660d88a81ec33fd9c88be8f3eef66fc27a9` |
 | `lib/niosh-lifting-v885.js` | 13876 | `3f949de9a04bc52d28bff292d6a8e60ef122570688d76923d783bf81fa14d506` |
 | `lib/nj-civil-commitment-clock-v1389.js` | 8730 | `51d797c21e03b7813e6f1320674806c403f5e6ae81350cb74edf8d0a5bca3113` |
-| `lib/nj-death-religious-exemption-v1392.js` | 2704 | `2ae2c32b17619f6de03ffc44faa2d079ab16626f7ee8348c431a9fb2344abb9f` |
-| `lib/nj-maid-timeline-v1392.js` | 5094 | `e20a3d632ec035e0d034c080e6e9e23c485a7f00c47facc1f8a751370d23eedd` |
+| `lib/nj-death-religious-exemption-v1392.js` | 2704 | `e7dbe770b06ee8459dc7b77d352cdb2626d454e0e569c27da6cffa2af15eb633` |
+| `lib/nj-maid-timeline-v1392.js` | 5094 | `b8896606d926f2ea6c3a303def16043d6df5d5472fbc641601ec57135a1346ef` |
 | `lib/nmosd-2015-v823.js` | 9091 | `1a3ac685cc57b8cc6a9db1415144bbc18aea289b5c634bb72500c90e349acca0` |
 | `lib/nms-criteria-v870.js` | 8245 | `22f0472ea8e35a034d5bdeaa6db6cfc2da75ade7e83aa3baef0b46047e6b54b9` |
 | `lib/nohria-stevenson-v369.js` | 4429 | `26571c3b11db66d7650f7f044e6f5e99134ec131fb7a5d7bf12eb8c19d3c5a96` |
