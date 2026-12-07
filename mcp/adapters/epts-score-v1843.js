@@ -6,7 +6,7 @@ import * as E from '../../lib/epts-score-v1843.js';
 export default [
   {
     id: 'epts-score',
-    summary: 'The Estimated Post-Transplant Survival (EPTS) percentage for an adult kidney candidate, from OPTN\'s formula (age, current diabetes of any type, any prior solid organ transplant, years on dialysis) and its 2025 mapping table. EPTS 20% or less earns priority for KDPI 20% or less kidneys.',
+    summary: 'EPTS for an adult kidney candidate from age, diabetes, any prior transplant and years on dialysis, mapped with OPTN\'s 2025 table. Diabetes of any type and any number of prior solid organ transplants count the same. EPTS 20% or less earns priority for KDPI 20% or less kidneys.',
     compute: E.eptsScore,
     fields: [
       { dom: 'epts-age', arg: 'age', kind: 'number', min: 18, max: 99, required: true, label: 'Candidate age (years)' },
