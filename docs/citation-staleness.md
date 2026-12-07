@@ -840,7 +840,7 @@ carries the specific date that could change it.
 | tx-emergency-detention-clock | HSC 573.021(b)-(c) | TX | 2026-09-18 | Acts 2017, S.B. 344 (S.B. 1164, 2025, left the time rule unchanged) | 2027-06-01 |
 | tx-protective-custody-hearing-clock | HSC 574.025(b), 574.005 | TX | 2026-09-18 | Acts 2015, S.B. 219 (574.025) | 2027-06-01 |
 | ny-mhl-hold-clock | MHL 9.39, 9.37, 9.40, 9.13, 9.27; GCL 24 | NY | 2026-09-18 | text read at nysenate.gov | 2027-01-02 |
-| nj-civil-commitment-clock | N.J.S.A. 30:4-27.10, 27.12, 27.20; R. 4:74-7; 30:4-27.9a window | NJ | 2026-09-18 | Directive #06-25 (27.9a extended to 2026-08-31) | 2027-01-02 |
+| nj-civil-commitment-clock | N.J.S.A. 30:4-27.10, 27.12, 27.20; R. 4:74-7; 30:4-27.9a window | NJ | 2026-09-18 (the 27.9a window re-read 2026-12-07) | P.L.2026, c.59 (S4407, approved 2026-07-30) moved the 27.9a window to 2027-04-30 (Supplement to Directive #06-25, 2026-08-17); review before it lapses | 2027-04-15 |
 | ca-5150-hold-timeline | WIC 5150, 5250, 5256, 5260, 5270.15 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2024, ch. 492 (SB 1511), 5250 | 2027-10-15 |
 | ca-ed-psych-detention-1799 | HSC 1799.111 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2023, ch. 637 (SB 43) | 2027-10-15 |
 | ca-5585-minor-hold | WIC 5585.50 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2013, ch. 23 (AB 82) | 2027-10-15 |

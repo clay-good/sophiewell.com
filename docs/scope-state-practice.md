@@ -104,7 +104,7 @@ spec-v1386 (Medi-Cal v1379–v1380, Texas v1381–v1382, New Jersey v1385, New Y
 | Texas "majority of adult children" surrogate rule | Not in HSC 313.004 or 166.039 as read. Do not build from memory. |
 | New Jersey default-surrogate finder | New Jersey has no general default-surrogate statute (N.J.S.A. 26:14-5 covers research only). |
 | NY Nurse Practitioner Modernization Act status | The July 1, 2026 sunset's renewal is unconfirmed; the SED page returns 404. |
-| NJ 72-hour hospital hold extension (N.J.S.A. 30:4-27.9a) | Scheduled to sunset August 31, 2025; extension unconfirmed. Excluded from v1389's NJ clock. |
+| NJ 72-hour hospital hold extension (N.J.S.A. 30:4-27.9a) | Extended by P.L.2025, c.108 to August 31, 2026, then by P.L.2026, c.59 to April 30, 2027 (Supplement to Directive #06-25, August 17, 2026). Not computed by v1389's NJ clock, which names the window. |
 | CA well-baby nursery 1:8 | Cited by union summaries; absent from 22 CCR §70217 as read. |
 | CA pharmacist PrEP/PEP furnishing (B&P §4052.02/.03) | Statute text did not load; only secondary summaries. |
 | TX trauma service area lookup | The county list lives on a DSHS page not yet fetched. |

@@ -35,7 +35,7 @@ test('voluntary discharge: the later of 48 hours and the end of the next working
 });
 
 test('the 30:4-27.9a continued hold is not offered, and says why', () => {
-  assert.match(nj({ mode: 'screening', start: '2026-09-18T23:00' }).continuedHoldNote, /August 31, 2026/);
+  assert.match(nj({ mode: 'screening', start: '2026-09-18T23:00' }).continuedHoldNote, /P\.L\.2026, c\.59 extended the window for these orders to April 30, 2027/);
 });
 
 test('no route or no start prints no deadline', () => {
