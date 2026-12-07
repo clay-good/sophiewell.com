@@ -74,6 +74,25 @@ test('ss: 72 hours or younger; CPS within 48 hours; 14-day reclaim', () => {
   assert.equal(ss({ ageHours: '', surrendered: '2026-09-18T03:00' }).valid, false);
 });
 
+// AB 1628, the KID Act (Stats. 2026, ch. 534): 30 days of age or younger from January 1, 2027.
+test('ss: the KID Act limit applies by the date custody was accepted', () => {
+  assert.equal(ss({ ageHours: '80', surrendered: '2026-12-31T23:59' }).eligible, false, '72 hours still applies on Dec 31');
+  const jan = ss({ ageHours: '80', surrendered: '2027-01-01T00:00' });
+  assert.equal(jan.eligible, true);
+  assert.equal(jan.limit, '30 days of age or younger');
+  assert.match(jan.band, /3 completed days/);
+  // 30 days of age lasts until the 31st birthday-day: 743 hours is 30 completed days, 744 is 31.
+  assert.equal(ss({ ageHours: '743', surrendered: '2027-02-01T10:00' }).eligible, true);
+  const late = ss({ ageHours: '744', surrendered: '2027-02-01T10:00' });
+  assert.equal(late.eligible, false);
+  assert.equal(late.bandLabel, 'Older than 30 days');
+  assert.match(late.band, /1255\.7\(h\)/);
+  // The duties did not change: 48-hour notice and the 14-day reclaim.
+  assert.equal(jan.cpsBy, '2027-01-03T00:00');
+  assert.match(jan.steps.join(' '), /Friday, January 15, 2027/);
+  assert.match(ss({ ageHours: '30', surrendered: '2026-09-18T03:00' }).caveats.join(' '), /January 1, 2027/);
+});
+
 // spec-v1394: New York -- syphilis 28 to 32 weeks and at delivery; HIV expedited to 12 hours; HBsAg 24 to 48.
 test('prenatal: NY delivery with no HIV or hepatitis B result -- 12-hour HIV, 24-to-48-hour HBsAg, syphilis always', () => {
   const r = pns({ state: 'NY', setting: 'delivery', ga: '39', hivFirst: 'no', hbv: 'no' });

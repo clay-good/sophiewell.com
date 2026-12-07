@@ -841,26 +841,26 @@ carries the specific date that could change it.
 | tx-protective-custody-hearing-clock | HSC 574.025(b), 574.005 | TX | 2026-09-18 | Acts 2015, S.B. 219 (574.025) | 2027-06-01 |
 | ny-mhl-hold-clock | MHL 9.39, 9.37, 9.40, 9.13, 9.27; GCL 24 | NY | 2026-09-18 | text read at nysenate.gov | 2027-01-02 |
 | nj-civil-commitment-clock | N.J.S.A. 30:4-27.10, 27.12, 27.20; R. 4:74-7; 30:4-27.9a window | NJ | 2026-09-18 | Directive #06-25 (27.9a extended to 2026-08-31) | 2027-01-02 |
-| ca-5150-hold-timeline | WIC 5150, 5250, 5256, 5260, 5270.15 | CA | 2026-09-18 | Stats. 2024, ch. 492 (SB 1511), 5250 | 2027-01-02 |
-| ca-ed-psych-detention-1799 | HSC 1799.111 | CA | 2026-09-18 | Stats. 2023, ch. 637 (SB 43) | 2027-01-02 |
-| ca-5585-minor-hold | WIC 5585.50 | CA | 2026-09-18 | Stats. 2013, ch. 23 (AB 82) | 2027-01-02 |
+| ca-5150-hold-timeline | WIC 5150, 5250, 5256, 5260, 5270.15 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2024, ch. 492 (SB 1511), 5250 | 2027-10-15 |
+| ca-ed-psych-detention-1799 | HSC 1799.111 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2023, ch. 637 (SB 43) | 2027-10-15 |
+| ca-5585-minor-hold | WIC 5585.50 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2013, ch. 23 (AB 82) | 2027-10-15 |
 | pmp-check-required | NY PHL 3343-a(2); N.J.A.C. 13:45A-35.9; CA HSC 11165.4; TX HSC 481.0764-.0765 | NY, NJ, CA, TX | 2026-09-18 | CA: Stats. 2023, ch. 144 (AB 1731); TX: Acts 2019, S.B. 1564 | 2027-01-02 |
 | acute-opioid-rx-limit | NY PHL 3331(5); N.J.A.C. 13:35-7.6; TX HSC 481.07636 | NY, NJ, TX | 2026-09-18 | TX: Acts 2019, H.B. 2174 | 2027-01-02 |
 | tx-aprn-pa-controlled-delegation | Occ. Code 157.0511 | TX | 2026-09-18 | Acts 2013, S.B. 406 | 2027-06-01 |
 | nurse-license-training-requirements | NY SSL 413 (Ch. 25, L. 2024); Educ. Law 6505-b; N.J.A.C. 13:37-5.3; 16 CCR 1451; 22 TAC 216.3 | NY, NJ, CA, TX | 2026-11-21 (NY child-abuse page re-read; NJ/CA/TX 2026-09-18) | Ch. 25, L. 2024 (deadline 2026-11-17 passed with no extension; copy now "was due by") | 2027-01-02 |
-| ca-np-103-104-tracker | B&P 2837.103, 2837.104 | CA | 2026-09-18 | AB 890 (2020), as amended | 2027-01-02 |
+| ca-np-103-104-tracker | B&P 2837.103, 2837.104 | CA | 2026-12-07 | AB 890 (2020), as amended; SB 1302 (Stats. 2026, ch. 429) lets the 103 transition to practice be completed in a board-identified state from 2027-01-01 | 2027-10-15 |
 | tx-prescriptive-authority-agreement | Occ. Code 157.0512 | TX | 2026-09-18 | Acts 2019, H.B. 278 (repealed former (f-1)) | 2027-06-01 |
 | mandated-report-router | NY SSL 415, PHL 2803-d; N.J.S.A. 9:6-8.10, 52:27D-409; CA PC 11166, 11160, WIC 15630; TX Fam. Code 261.101, HRC 48.051 | NY, NJ, CA, TX | 2026-09-18 | TX: S.B. 571 (2025), 48th -> 24th hour | 2027-01-02 |
 | ny-hiv-hcv-test-offer | PHL 2781-a, 2171 | NY | 2026-09-18 | text read at nysenate.gov | 2027-01-02 |
-| ca-adverse-event-1279 | HSC 1279.1 | CA | 2026-09-18 | Stats. 2007, ch. 130 | 2027-01-02 |
+| ca-adverse-event-1279 | HSC 1279.1 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | Stats. 2007, ch. 130 | 2027-10-15 |
 | tx-sa-forensic-exam-window | CCP 56A.303; HSC 323.004 | TX | 2026-09-18 | read on the official mirror | 2027-06-01 |
 | minor-self-consent | CA Fam. Code 6922-6929, 7002, 7050; TX Fam. Code 1.104, 31.006, 32.003; NY PHL 2504, 2305, MHL 33.21, 22.11; N.J.S.A. 9:17A-1, 9:17A-4 | NY, NJ, CA, TX | 2026-09-19 | CA: AB 260 (2025); NY text updated 2025-08-08; NJ FindLaw current as of 2024-01-01 | 2027-01-02 |
 | ny-aot-kendras-law | MHL 9.60(c) | NY | 2026-09-18 | read on nysenate.gov | 2027-01-02 |
-| ca-grave-disability-sb43 | WIC 5008(h) | CA | 2026-09-18 | SB 43 (2023); SB 1238 (2024) | 2027-01-02 |
-| ca-care-court-eligibility | WIC 5972; WIC 5970.5 | CA | 2026-09-18 | SB 27 (2025), effective 2026-01-01; high volatility | 2027-01-02 |
+| ca-grave-disability-sb43 | WIC 5008(h) | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | SB 43 (2023); SB 1238 (2024) | 2027-10-15 |
+| ca-care-court-eligibility | WIC 5972; WIC 5970.5 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | SB 27 (2025), effective 2026-01-01; high volatility | 2027-10-15 |
 | tx-emergency-detention-criteria | HSC 573.001, 573.012, 573.022 | TX | 2026-09-18 | SB 1164 (2025) | 2027-06-01 |
 | ny-fhcda-surrogate | PHL 2994-b, 2994-d | NY | 2026-09-18 | read on nysenate.gov | 2027-01-02 |
-| ca-surrogate-decisionmaker | Prob. Code 4711, 4712, 4715 | CA | 2026-09-18 | AB 2338 (2022) | 2027-01-02 |
+| ca-surrogate-decisionmaker | Prob. Code 4711, 4712, 4715 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | AB 2338 (2022) | 2027-10-15 |
 | tx-surrogate-consent-hierarchy | HSC 313.004; 166.039 | TX | 2026-09-18 | read on the official mirror | 2027-06-01 |
 | ny-health-care-proxy-check | PHL 2980, 2981 | NY | 2026-09-18 | read on nysenate.gov | 2027-01-02 |
 | ny-molst-checklist-router | NYSDOH MOLST checklists and form DOH-5003 (06/25) | NY | 2026-09-19 | form and checklists revised June 2025 | 2027-01-02 |
@@ -868,7 +868,7 @@ carries the specific date that could change it.
 | tx-in-hospital-dnr-pathway | HSC 166.203-166.205 | TX | 2026-09-18 | SB 11 (2019) | 2027-06-01 |
 | ny-maid-timeline | PHL 2899-e, 2899-f; 10 NYCRR 1008.1; NYSDOH MAID FAQ (August 2026) | NY | 2026-11-30 (FAQ 2026-09-19) | 10 NYCRR 1008.1 and 35.7 adopted without changes, effective 2026-10-28 (State Register, October 28, 2026, HLT-22-26-00001-A); health.ny.gov refused the fetch on 2026-11-30, so the FAQ's 30-day expiry was not re-read | 2027-01-02 |
 | nj-maid-timeline | N.J.S.A. 26:16-10, 26:16-11 | NJ | 2026-09-18 | FindLaw text current as of 2024-01-01; waiver bills pending | 2027-01-02 |
-| ca-eoloa-timeline | HSC 443.2, 443.3 | CA | 2026-09-19 | SB 380 (2021); SB 403 (2025) repealed the 443.215 sunset | 2027-01-02 |
+| ca-eoloa-timeline | HSC 443.2, 443.3 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | SB 380 (2021); SB 403 (2025) repealed the 443.215 sunset | 2027-10-15 |
 | tx-ethics-review-timeline | HSC 166.046 | TX | 2026-09-18 | 2023 amendments (25 days) | 2027-06-01 |
 | nj-death-religious-exemption | N.J.S.A. 26:6A-5 | NJ | 2026-09-18 | FindLaw text current as of 2024-01-01 | 2027-01-02 |
 | tx-death-cert-deadline | HSC 193.005 | TX | 2026-09-18 | read on the official mirror | 2027-06-01 |
@@ -876,13 +876,13 @@ carries the specific date that could change it.
 | nys-newborn-screen-planner | Wadsworth Specimen Collection Guide (March 2026) | NY | 2026-09-18 | program guide, updated March 2026 | 2027-03-01 |
 | tx-neonatal-level-match | 25 TAC 133.186-133.189 | TX | 2026-09-18 | amended effective 2023-06-22; read on Cornell LII | 2027-06-01 |
 | tx-maternal-level-reference | 25 TAC 133.206-133.209 | TX | 2026-09-18 | amended effective 2023-01-08; read on Cornell LII | 2027-06-01 |
-| ca-safe-surrender | HSC 1255.7 | CA | 2026-09-18 | read on leginfo | 2027-01-02 |
-| ca-apot-calculator | HSC 1797.120, 1797.120.5 | CA | 2026-09-18 | AB 40 (2023) | 2027-01-02 |
-| ca-homeless-discharge-1262-5 | HSC 1262.5(n), (o) | CA | 2026-09-18 | SB 1152 (2018) | 2027-01-02 |
+| ca-safe-surrender | HSC 1255.7 | CA | 2026-12-07 | AB 1628 (KID Act, Stats. 2026, ch. 534): 30 days of age from 2027-01-01 | 2027-10-15 |
+| ca-apot-calculator | HSC 1797.120, 1797.120.5 | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | AB 40 (2023) | 2027-10-15 |
+| ca-homeless-discharge-1262-5 | HSC 1262.5(n), (o) | CA | 2026-12-07 (no 2026 chapter on any cited section, per leginfo's chaptered-bill cross-reference) | SB 1152 (2018) | 2027-10-15 |
 | aqi-pm25 | EPA AQI Technical Assistance Document (May 2026) | US | 2026-09-18 | PM2.5 breakpoints revised 2024 | 2027-06-01 |
-| calosha-outdoor-heat | 8 CCR 3395 | CA | 2026-09-18 | read on dir.ca.gov | 2027-01-02 |
-| calosha-indoor-heat | 8 CCR 3396 | CA | 2026-09-18 | read on dir.ca.gov | 2027-01-02 |
-| calosha-wildfire-smoke | 8 CCR 5141.1 | CA | 2026-09-18 | read on dir.ca.gov | 2027-01-02 |
+| calosha-outdoor-heat | 8 CCR 3395 | CA | 2026-12-07 (dir.ca.gov history unchanged; nothing on OSHSB's proposed or approved lists for the section) | read on dir.ca.gov | 2027-07-01 |
+| calosha-indoor-heat | 8 CCR 3396 | CA | 2026-12-07 (dir.ca.gov history unchanged; nothing on OSHSB's proposed or approved lists for the section) | read on dir.ca.gov | 2027-07-01 |
+| calosha-wildfire-smoke | 8 CCR 5141.1 | CA | 2026-12-07 (dir.ca.gov history unchanged; nothing on OSHSB's proposed or approved lists for the section) | read on dir.ca.gov | 2027-07-01 |
 | ca-valley-fever-test-prompt | CDPH CAHAN, January 18, 2024 | CA | 2026-09-18 | health advisory | 2027-01-02 |
 | npep-2025 | CDC nPEP guideline, MMWR Recomm Rep 2025;74(RR-1) | US | 2026-09-18 | erratum MMWR 2025;74(35) | 2027-06-01 |
 | doxy-pep | CDC doxy-PEP guideline, MMWR Recomm Rep 2024;73(RR-2) | US | 2026-09-18 | 2024 guideline | 2027-06-01 |
@@ -969,7 +969,7 @@ carries the specific date that could change it.
 | depot-injection-window | CDC U.S. Selected Practice Recommendations for Contraceptive Use, 2024: timing of repeat DMPA injections (13 weeks; up to 15 weeks without back-up), beside the FDA labels | US | 2026-10-12 | 2024 edition (MMWR Recomm Rep 73(RR-3)), read in the PMC full text; the labels are watched weekly on DailyMed | 2027-10-12 |
 | emergency-contraception-window | CDC U.S. Selected Practice Recommendations for Contraceptive Use, 2024: emergency contraception within 5 days, beside the Plan B One-Step and ella labels | US | 2026-10-12 | 2024 edition (MMWR Recomm Rep 73(RR-3)), read in the PMC full text; the labels are watched weekly on DailyMed | 2027-10-12 |
 | nurse-staffing-ratio-check | 22 CCR 70217(a); 22 CCR 71215.1 (emergency); 10 NYCRR 405.22(5) | CA, NY | 2026-09-19 (71215.1 and its readoption read 2026-11-30) | 71215.1 emergency rule effective 2026-06-01, lasts 180 days unless readopted; CDPH's notice of November 2, 2026 proposes readopting the same text (DPH-19-001E_Text.pdf, May 7, 2026) to be in effect 2026-11-28; OAL lists file 2026-1109-02EEFP as approved 2026-11-17. The effective date itself was not confirmed. A readoption lasts at most 180 days, so counted from the approval it ends no later than 2027-05-15, the date to use for the review after this one; permanent rules are due by 2027-07-31 | 2027-01-02 |
-| ca-wpv-report-clock | 8 CCR 3342(b), (g) | CA | 2026-09-18 | read on dir.ca.gov | 2027-01-02 |
+| ca-wpv-report-clock | 8 CCR 3342(b), (g) | CA | 2026-12-07 (dir.ca.gov history unchanged; nothing on OSHSB's proposed or approved lists for the section) | read on dir.ca.gov | 2027-07-01 |
 | mandatory-overtime-check | NY Labor Law 167; N.J.S.A. 34:11-56a33, N.J.A.C. 8:43E-8; TX HSC 258.002-258.005 | NY, NJ, TX | 2026-09-19 | NJ FindLaw text current as of 2024-01-01 | 2027-01-02 |
 | staffing-committee-check | NY PHL 2805-t; TX HSC 257.004 | NY, TX | 2026-09-19 | read on nysenate.gov and the official mirror | 2027-01-02 |
 | tx-workplace-violence-plan-audit | HSC 331.002-331.004 | TX | 2026-09-19 | SB 240 (2023) | 2027-06-01 |
