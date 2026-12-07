@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `e1001da3a696cc1a`
-Generated: 2026-12-01T21:46:20.932Z
+Build ID: `c16dae9b5fb70084`
+Generated: 2026-12-07T19:37:14.370Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -25,7 +25,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 156584 | `33e605d12d26aa896979e03e3101e8f467fc9b0a081cea2ac2216f89027ace83` |
+| `index.html` | 156647 | `f4f49b91e458bf8110bc0e89cf1b6d3e15c322d102ea1f25855e93b737f379cb` |
 | `styles.css` | 87914 | `1f9a3673b22924aeca160cdf0260f0e81f3387d1f3364153ffe55ae966c3ad1a` |
 | `app.js` | 652114 | `c8005e8fd39e1da269fcce59d99ac18ecb62aa4b64d4f74ce79a9b68ae0e5650` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
@@ -35,7 +35,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `sw.js` | 6994 | `215b6fa7b871cac7b775393d28a00c11ff3ccd1ce1b3230b378bcb8d8f881b40` |
 | `site.webmanifest` | 709 | `0e0de4da60590a12e8b27a0ae2a2f5ffdb6500b7d2b78f93631ec2f64ed3d5ce` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
-| `sitemap.xml` | 301253 | `0d22ae59ec420aa745c4c17b0a9912376dbc146d84ef227816f38adb107820b2` |
+| `sitemap.xml` | 301374 | `537d8f3d860b41f96afae5fcf0557b3b445df05b8ec068f4d6b285ae105debd4` |
 | `_headers` | 2063 | `1a500c03dd4add8641287d189c20f15afa3657931417b11ea2a51f39b501773f` |
 | `logo.png` | 63440 | `11afaf1b0d3ca68393d202e4810bf766b5b6d591b4e3ec52f41d3cacaa4616ec` |
 | `favicon.ico` | 3682 | `8dd13c4dd66de0c9ec93c2c1561e5fec1902f144b677d3581cf56b124b04a1b8` |
@@ -245,7 +245,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/capsule-fill-v1629.js` | 5825 | `9130b15cc0aec3910a4d82837b5e0028a70210b602800538187b7f988318e01c` |
 | `lib/capthus-v535.js` | 9809 | `81fbb6c35a184a482dabda87982c0e5734dc89657ed80cd1d0eebe91a45079b0` |
 | `lib/carboxyhemoglobin-v865.js` | 9909 | `fb15cab8e571e1b0fe8506e1db9f553d82e22ec67bdebd538a8a664f5f1f8b93` |
-| `lib/cardiac-renal-dose-check-v1632.js` | 6576 | `605f5b3d8593fa8b352e68e140b1f321f7d90b52386cf99cf23c5606efaadbce` |
+| `lib/cardiac-renal-dose-check-v1632.js` | 6602 | `9a4ade3c817026fd53ead0a7f2569d285f24443656a397b3a00f6d6d2250766f` |
 | `lib/cardiac-sarcoidosis-v791.js` | 5366 | `8c0e0450b93ebe15170e42ca7716bd27d364bf9305c542ef7845479e541a9e29` |
 | `lib/cardio-v101.js` | 13494 | `c697b14e6f7c736bf43b1c23718d7f11489b1bad407611beb55b85d91070a419` |
 | `lib/cardio-v102.js` | 17924 | `579b9620988ad471cde111f8d08ed48e7b566b290e81a98c4600bf5b11cd28ce` |
@@ -559,7 +559,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/function-v154.js` | 15818 | `951748895886486c66e5fba976a11efcd3c087ceac9a7b148520e1de8d925e53` |
 | `lib/furst-ratio-v794.js` | 5001 | `ff65a6c36069bef711d72d27c67faa82f7b129c860e28f5dcb051377e457e557` |
 | `lib/g8-geriatric-v710.js` | 4794 | `5b55da66543b9fe8b55de53684e461139ed234d9bce71d09d73dac824a8f492d` |
-| `lib/gabapentinoid-renal-dose-v1632.js` | 8453 | `1c323a1cbe558430509c8226c40ad0c8a23cd0c5c6dbc9553a5a5128b48375f6` |
+| `lib/gabapentinoid-renal-dose-v1632.js` | 8598 | `957c50afa73ed8de4de137860b5ed9215c8f87eb36ac51812662b9e0908b60ed` |
 | `lib/gadolinium-nsf-v895.js` | 9843 | `1b238cda2427d15feed05c36c97b49cf9e5c8e9458caf6e699c983b9a3d15558` |
 | `lib/gags-v554.js` | 9717 | `16025728cdf25220164e6a54efd23761ead7aede41982203a3735f3c98f806a1` |
 | `lib/gamma-quantile.js` | 1967 | `83cd62e9b6aceb3df2e16bfe1065107ad5c4dc224bc6c95be32741a65cb2c3a5` |
@@ -648,7 +648,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/hep-v124.js` | 21233 | `ebbe2a63fb92db9c94a54b5f1876452984082a25a4101c7c4494ad1a4363924a` |
 | `lib/hep-v125.js` | 16354 | `a974b383da46b6624f8349b5d604c4dc13c2b63de66483a65faf09f8b9c346ee` |
 | `lib/hepatic-iron-index-v932.js` | 7686 | `a267b83a46977f886b3b110bffe8cd76135cc29a2e2d309bc1a549e96970268f` |
-| `lib/hepatic-label-dose-v1632.js` | 8955 | `25d94563d9eebf714fb093f4e2d00de63352315f5818d12d0bfcd9c2ccfdd3de` |
+| `lib/hepatic-label-dose-v1632.js` | 9048 | `008527c7c786ecfc571aca97e08e71d90cd8f58957e9421b445288ac04a33798` |
 | `lib/hepatology-gibleed-v201.js` | 22832 | `517611b4fc8549d474d34e287243b978f482fc2e0d319b05fb7a3b7c0f61eeb1` |
 | `lib/hepatology-prognosis-v220.js` | 14067 | `d515a61951870993e27b1bed035b14f846aa8eb61d4ab2590a7c7e92fda89b2b` |
 | `lib/hepatopulmonary-syndrome-v1243.js` | 6349 | `0f03342e754a9be8ca9ed24ca97cc057e01126418dbc0261403c26deb5468345` |
@@ -786,11 +786,11 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/lab-interpret.js` | 31474 | `823abfe5877d39cc1a7f3a7911b53d368ba8dccc2bae254d2691e772f241f698` |
 | `lib/lab-stats.js` | 2566 | `0ba85e42d062c175fa5505be5c86e339b2f4c0e9f6b51d6b954f6617eb2c570b` |
 | `lib/label-dose.js` | 8030 | `32955c2d3c6dab36d25f512f012a722c3d6955f7c3ac719e75c3c7f4d44cd99f` |
-| `lib/label-editions.js` | 68931 | `6d593b4d7155f3a71c51a19f9cb6a5385d448519247ce9b0ef41c0486fec04ad` |
+| `lib/label-editions.js` | 68931 | `72435bec501564c2ab37170defc1dfe222540ed5756f8f6bb99b2f7d9f03c038` |
 | `lib/label-formulation-switch-v1633.js` | 9255 | `c842e3adafe95a74dd710fcb4c749592c7ad127984d5c1ed35eccd1da7b7e7e8` |
 | `lib/label-gate.js` | 4326 | `fd5031c8a1f22c1150e7cb6fa3c5f8bcee966f1a81dedee3a554498529fc4111` |
 | `lib/label-row.js` | 2619 | `1cc6cfcb0b55aad9fac77f007b06516bca0ca29bafba89cc1b2a26513fdf54a1` |
-| `lib/label-titration-calendar-v1633.js` | 22366 | `af0294980557c425068518878fd7cf25b07c63dd4ec0f28742bbf6da1cc2d70d` |
+| `lib/label-titration-calendar-v1633.js` | 22392 | `47b73c1b293831ec9d6fde1e505091b9de04ff9f16082c622183185278cbd912` |
 | `lib/labor-care-guide-alert-v1558.js` | 11243 | `495991521029a2423f162525701fa922cd70f2360896c878c95d0ffadec65c14` |
 | `lib/lachman-acl-v355.js` | 3449 | `2701b7cc6516bed901e192949123b54c48145672c9f86dc346b12636cdee23ec` |
 | `lib/lai-antipsychotic-missed-dose-v1639.js` | 20473 | `aa975e537225e3e09e2928b68e38d36c5e8295ec9bd2cd539cc8807536d809ed` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3089727 | `fd161db681ac012b60b48316ba111ce14dc33c451c642bf97b29183fce0b01f8` |
+| `lib/meta.js` | 3089602 | `a9fc73c39851a9f3e3b2143492134033f25733e47275734528bce4e845d941a5` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -2066,7 +2066,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/eortc-msg-ifd-v869.js` | 5250 | `8962a4bc9eb938168b687250b478125bfc5108325dba7c64ca450505c671b8b8` |
 | `mcp/adapters/eoss-v713.js` | 1273 | `fcfce1a420c2b7cbf40863b179dcea93a0c8f07511498d7d7ca8bd4c4c42bfd0` |
 | `mcp/adapters/epinephrine-device-weight-band-v1639.js` | 1068 | `75011bc24f92351f20cbfc2c1a0adce4d929807f8bcc870e05d9f2378a8ae168` |
-| `mcp/adapters/epts-score-v1843.js` | 1274 | `f5d8cb735f586486e3ffa3c10e0fe4981b76b79b8f3079757bb1dec5a8903733` |
+| `mcp/adapters/epts-score-v1843.js` | 1264 | `cf81852ec63d82856dc70a616f9ce84a93914cb8e7d188e6eb7a31018076425d` |
 | `mcp/adapters/er-opioid-label-start-v1633.js` | 1493 | `d793f8ad2cf52c6c21c91332f7ab0e8541dda7cc783145a8eef8088f6630fa5f` |
 | `mcp/adapters/erefs-v618.js` | 2861 | `4fb7b838337edde7fb72ef98c97bf85ee1d6210ebf41965dfc126cc1dad45c5a` |
 | `mcp/adapters/erez-dic-v559.js` | 5974 | `6e09cd4a004d070ad82aae046d040822c61cf6c8aea13c826e0d0b9a3703fb5a` |

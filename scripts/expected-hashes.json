@@ -117,14 +117,14 @@
     "sha256": "cf05986205e39c3f64806a7a291ca4144639cdd7b0deaed6ec60b1662688c41a",
     "etag": null,
     "lastModified": null,
-    "fetchedAt": "2026-11-22"
+    "fetchedAt": "2026-12-07"
   },
   "fda-ddi-examples": {
     "url": "https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems",
     "edition": "2026-05-29",
-    "sha256": "90cbce8316dd7d0736d64b01987f905a8206683b65bf949eeaa828d9b7167227",
-    "etag": "\"1795275900\"",
-    "lastModified": "Sat, 21 Nov 2026 15:45:00 GMT",
-    "fetchedAt": "2026-11-22"
+    "sha256": "333fa9f501d8703e243cc4317044099185823a03c43c5d15c6b5cb62bee685a5",
+    "etag": "\"1796660299\"",
+    "lastModified": "Mon, 07 Dec 2026 16:18:19 GMT",
+    "fetchedAt": "2026-12-07"
   }
 }

@@ -55,3 +55,26 @@ test('a header that moved, or an indicator that is not 1-3, fails the parse', ()
   const bad = makeZip([{ name: 'MCR_MUE_PractitionerServices_Eff_10-01-2026.csv', data: Buffer.from(text.replace('99213,2,3 Date', '99213,2,7 Date'), 'latin1') }]);
   assert.throws(() => settingRows(bad, 'practitioner', { bounds: false }), /99213 has MUE/);
 });
+
+test('discover: the quarter-first names CMS used from 2027 Q1 are read too', async () => {
+  // The live page of 2026-12-07 listed only medicare-ncci-q1-2027-<setting>-mue-table.zip, beside the
+  // quarterly additions/deletions files, which are not tables and must not match.
+  const html = ['practitioner-services', 'facility-outpatient-hospital-services', 'dme-supplier-services']
+    .map((s) => `<a href="/files/zip/medicare-ncci-q1-2027-${s}-mue-table.zip">x</a>`)
+    .concat('<a href="/files/zip/medicare-ncci-q1-2027-practitioner-mue-quarterly-additions-deletions-revisions.zip">x</a>')
+    .join('\n');
+  const found = await discover({ getText: async () => `${read('landing.html')}\n${html}` });
+  assert.equal(found.edition, '2027 Q1');
+  assert.match(found.url, /q1-2027-practitioner-services-mue-table\.zip$/);
+  assert.match(found.urls.hospital, /q1-2027-facility-outpatient/);
+  assert.match(found.urls.dme, /q1-2027-dme-supplier-services/);
+  assert.equal(found.effectiveFrom, '2027-01-01');
+});
+
+test('settingRows: a revised member (_R1, as 2027 Q1 shipped) is found', () => {
+  const name = 'MCR_MUE_PractitionerServices_Eff_10-01-2026.csv';
+  const revised = makeZip([{ name: name.replace('.csv', '_R1.csv'), data: read(name) }]);
+  const { member, rows } = settingRows(revised, 'practitioner', { bounds: false });
+  assert.equal(member, 'MCR_MUE_PractitionerServices_Eff_10-01-2026_R1.csv');
+  assert.ok(rows.find((r) => r.code === '99213'));
+});

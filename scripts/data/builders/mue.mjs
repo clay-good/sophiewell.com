@@ -18,7 +18,10 @@ export const SETTINGS = {
   dme: { slug: 'dme-supplier-services', bounds: { min: 2500, max: 4000 } },
 };
 
-const LINK = /\/files\/zip\/medicare-ncci-(\d{4})-q([1-4])-(practitioner-services|facility-outpatient-hospital-services|dme-supplier-services)-mue-table\.zip$/i;
+// CMS named the files year-first through 2026 Q4 (medicare-ncci-2026-q4-...) and quarter-first from
+// 2027 Q1 (medicare-ncci-q1-2027-...). The year-first pattern alone found no link at all for 2027 Q1,
+// so the weekly refresh failed while the page carried all three tables. Either order is read.
+const LINK = /\/files\/zip\/medicare-ncci-(?:(\d{4})-q([1-4])|q([1-4])-(\d{4}))-(practitioner-services|facility-outpatient-hospital-services|dme-supplier-services)-mue-table\.zip$/i;
 const iso = (d) => d.toISOString().slice(0, 10);
 
 // Quarter N of a year takes effect on its first day; the next quarter's
@@ -37,9 +40,10 @@ export async function discover(http) {
   const byQuarter = new Map();
   for (const href of findLinks(html, LINK, LANDING)) {
     const m = LINK.exec(href);
-    const k = `${m[1]}-${m[2]}`;
-    if (!byQuarter.has(k)) byQuarter.set(k, { year: Number(m[1]), q: Number(m[2]), urls: {} });
-    const setting = Object.keys(SETTINGS).find((s) => SETTINGS[s].slug === m[3].toLowerCase());
+    const year = Number(m[1] || m[4]); const q = Number(m[2] || m[3]);
+    const k = `${year}-${q}`;
+    if (!byQuarter.has(k)) byQuarter.set(k, { year, q, urls: {} });
+    const setting = Object.keys(SETTINGS).find((s) => SETTINGS[s].slug === m[5].toLowerCase());
     byQuarter.get(k).urls[setting] = href;
   }
   // The newest quarter with all three settings posted.
@@ -59,7 +63,9 @@ export async function discover(http) {
 // settingRows(zipBytes, setting) -> { member, rows: [{ code, mue, mai, rationale }] }.
 // The per-setting row bounds are checked here; tests on trimmed fixtures turn them off.
 export function settingRows(bytes, setting, { bounds = true } = {}) {
-  const hit = zipFind(bytes, /MCR_MUE_\w+_Eff_\d{2}-\d{2}-\d{4}\.csv$/i);
+  // A re-issued table carries a revision suffix: 2027 Q1's practitioner and hospital members are
+  // MCR_MUE_PractitionerServices_Eff_01-01-2027_R1.csv, which the bare-date pattern did not find.
+  const hit = zipFind(bytes, /MCR_MUE_\w+?_Eff_\d{2}-\d{2}-\d{4}(?:_R\d+)?\.csv$/i);
   if (!hit) throw new Error(`mue: no ${setting} CSV member`);
   const { header, rows } = skipPreamble(parseCsv(decode(hit.data, 'latin1')), (r) => /^HCPCS\/\s*CPT Code$/i.test((r[0] || '').trim()));
   if (!/MUE Values/i.test(header[1] || '') || !/Adjudication Indicator/i.test(header[2] || '') || !/Rationale/i.test(header[3] || '')) {
@@ -114,6 +120,12 @@ export default {
   ],
   canaries: {
     '2026 Q4': [
+      { label: '99213 practitioner', value: edit('99213', 'practitioner'), expect: 2 },
+      { label: '71046 practitioner', value: edit('71046', 'practitioner'), expect: 2 },
+      { label: '71046 outpatient hospital', value: edit('71046', 'hospital'), expect: 3 },
+    ],
+    // Read 2026-12-07 from the _R1 practitioner and outpatient hospital CSVs: unchanged from 2026 Q4.
+    '2027 Q1': [
       { label: '99213 practitioner', value: edit('99213', 'practitioner'), expect: 2 },
       { label: '71046 practitioner', value: edit('71046', 'practitioner'), expect: 2 },
       { label: '71046 outpatient hospital', value: edit('71046', 'hospital'), expect: 3 },
