@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `56ca97e8b76a98e0`
-Generated: 2026-12-07T20:53:52.669Z
+Build ID: `037eba9f9a164baf`
+Generated: 2026-12-07T21:27:51.735Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -492,7 +492,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/eortc-msg-ifd-v869.js` | 9785 | `846502bc39581253f8ffe1cf38dcd5e926144f344ae528fcfab13c02cc24ba01` |
 | `lib/eoss-v713.js` | 3955 | `150229c936465a637e488f83903837324b8752c7051b42903c784ffbae404441` |
 | `lib/epinephrine-device-weight-band-v1639.js` | 7431 | `809681db0486165d6dde19cf7628a5252fd016431850641111d610cbf69bc278` |
-| `lib/epts-score-v1843.js` | 6383 | `3a0b95743d122828005854416f715d51c604f48e09b28c737661211b9617dbf5` |
+| `lib/epts-score-v1843.js` | 6557 | `8fcccf7b3ab3836fac361834d5a84629cd22ef7f872a2251d43885697c3a2011` |
 | `lib/er-opioid-label-start-v1633.js` | 10968 | `099f61a5bbd81f56d318f8e82715bd116ec80247ecc78459caa29dc9667acedd` |
 | `lib/erefs-v618.js` | 11260 | `1150b196683116439fd890c8db58d5a091ca149b10d74ab0df6cc1efb717bd70` |
 | `lib/erez-dic-v559.js` | 12920 | `88819108676bf4feac55120576028a291b150ca85c115d3b87875a2794149d5b` |

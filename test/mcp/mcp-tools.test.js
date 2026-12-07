@@ -795,9 +795,9 @@ test('peds-bmi-percentile takes weight and height from an agent when BMI is not 
 // scripts/probe-unsupplied-input.mjs: for a year with no published figure, partaPremium asks for the premium,
 // and neither the page nor the adapter had a field for it (Part B's tile did).
 test('parta-premium accepts the premium for a year with no published figure', async () => {
-  const ask = JSON.stringify(await dispatch('compute_calculator', { id: 'parta-premium', inputs: { 'pap-quarters': '34', 'pap-year': '2027' } }));
-  assert.ok(/Enter the 2027 reduced Part A premium/.test(ask), ask.slice(0, 200));
-  const done = JSON.stringify(await dispatch('compute_calculator', { id: 'parta-premium', inputs: { 'pap-quarters': '34', 'pap-year': '2027', 'pap-premium': '320' } }));
+  const ask = JSON.stringify(await dispatch('compute_calculator', { id: 'parta-premium', inputs: { 'pap-quarters': '34', 'pap-year': '2028' } }));
+  assert.ok(/Enter the 2028 reduced Part A premium/.test(ask), ask.slice(0, 200));
+  const done = JSON.stringify(await dispatch('compute_calculator', { id: 'parta-premium', inputs: { 'pap-quarters': '34', 'pap-year': '2028', 'pap-premium': '320' } }));
   assert.ok(done.includes('"premium":320'), done.slice(0, 200));
 });
 
