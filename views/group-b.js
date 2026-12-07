@@ -140,7 +140,8 @@ function verdictLine(o, text, tone) { o.appendChild(el('p', { class: tone || nul
 export const renderers = {
   // ----- 2.1 rvu-payment ----------------------------------------------------
   'rvu-payment'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Computes the Medicare-allowed amount for one professional line from RVUs, the locality GPCI, and the conversion factor. Enter the RVUs and GPCIs from the CMS PFS files for your code and locality; the conversion factor starts at the CY2026 figure. Change it to model a percent-of-Medicare contract. This is the fee-schedule math, not a payment guarantee.' }));
+    const cfOnFile = Bill.conversionFactorFor(new Date().getUTCFullYear());
+    root.appendChild(el('p', { class: 'notice', text: `Computes the Medicare-allowed amount for one professional line from RVUs, the locality GPCI, and the conversion factor. Enter the RVUs and GPCIs from the CMS PFS files for your code and locality; the conversion factor starts at the CMS figure for CY${cfOnFile.year} (nonqualifying APM). Change it to model a percent-of-Medicare contract. This is the fee-schedule math, not a payment guarantee.` }));
 
     root.appendChild(moneyField('Work RVU', 'rvu-work', '1.92'));
     root.appendChild(moneyField('Practice-expense RVU (non-facility)', 'rvu-penf', '1.5'));
@@ -149,7 +150,7 @@ export const renderers = {
     root.appendChild(moneyField('Work GPCI', 'rvu-wg', '1.000'));
     root.appendChild(moneyField('Practice-expense GPCI', 'rvu-peg', '1.000'));
     root.appendChild(moneyField('Malpractice GPCI', 'rvu-mpg', '1.000'));
-    root.appendChild(moneyField('Conversion factor ($ per RVU)', 'rvu-cf', String(Bill.PFS_CONVERSION_FACTOR_CY2026)));
+    root.appendChild(moneyField('Conversion factor ($ per RVU)', 'rvu-cf', String(cfOnFile.cf)));
     root.appendChild(field('Units', 'rvu-units', { type: 'number', inputmode: 'numeric', placeholder: '1' }));
 
     const o = out(); root.appendChild(o);
@@ -157,8 +158,8 @@ export const renderers = {
     // spec-v1622: this tile used to fill RVUs from a typed code and GPCIs from
     // a locality list, both read from data/mpfs -- five hand-written example
     // codes and four example localities, answering as if they were the fee
-    // schedule. The inputs are the reader's now; the CF default is the dated
-    // CY2026 constant in lib/billing-v78.js.
+    // schedule. The inputs are the reader's now; the CF default is the year's
+    // factor from PFS_CONVERSION_FACTOR_BY_YEAR in lib/billing-v78.js.
 
     function run() {
       safe(o, () => {
@@ -700,7 +701,8 @@ export const renderers = {
     root.appendChild(field('Base units (from the ASA Relative Value Guide)', 'an-base', { type: 'number', inputmode: 'decimal', placeholder: '5' }));
     root.appendChild(field('Anesthesia time (minutes)', 'an-time', { type: 'number', inputmode: 'numeric', placeholder: '60' }));
     root.appendChild(field('Modifying units (physical status / qualifying circumstances)', 'an-mod', { type: 'number', inputmode: 'decimal', placeholder: '0' }));
-    root.appendChild(moneyField('Anesthesia conversion factor ($ per unit; CY2026 national, non-qualifying APM: 20.4975)', 'an-cf', '20.4975'));
+    const anCf = Bill.conversionFactorFor(new Date().getUTCFullYear(), Em.ANESTHESIA_CF_BY_YEAR);
+    root.appendChild(moneyField(`Anesthesia conversion factor ($ per unit; CY${anCf.year} national, non-qualifying APM: ${anCf.cf})`, 'an-cf', String(anCf.cf)));
     root.appendChild(selectField('Medical-direction modifier', 'an-dir', [
       // spec-v1143 (rule 8/9): a select always carries a value, and this one
       // opened on the highest-paying row of the table. The reader chooses.

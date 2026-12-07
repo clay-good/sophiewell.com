@@ -10458,10 +10458,10 @@
         },
         {
           "id": "billing-pfs-conversion-factor",
-          "label": "CMS Physician Fee Schedule conversion factor (CY2026: $33.4009 per RVU nonqualifying APM, $33.5675 qualifying APM; annual PFS Final Rule) backing rvu-payment. Overridable per call to model a percent-of-Medicare contract.",
+          "label": "CMS Physician Fee Schedule conversion factor by year of service (CY2026: $33.4009 per RVU nonqualifying APM, $33.5675 qualifying APM; CY2027: $32.6286 and $32.9548, CY 2027 PFS Final Rule, FR Doc. 2026-22743; annual PFS Final Rule) backing rvu-payment. Overridable per call to model a percent-of-Medicare contract.",
           "url": "https://www.cms.gov/medicare/payment/fee-schedules/physician",
           "ruleFamily": "billing-v78",
-          "lastVerified": "2026-09-29"
+          "lastVerified": "2026-12-07"
         },
         {
           "id": "billing-sequestration-rate",
@@ -10556,10 +10556,10 @@
         },
         {
           "id": "billing-anesthesia-cf-direction",
-          "label": "The anesthesia payment formula ((base+time+modifying units) x CF; time units = minutes / 15, to one decimal), the national anesthesia conversion factor placeholder (CY2026 $20.4975 non-qualifying APM, ANES2026 in the RVU26D file; entered, never assumed), and the medical-direction percentages (AA/QZ 100%, QK/QY/QX 50%, AD flat 3 base units) backing anesthesia-units. CMS Pub. 100-04 Ch. 12 50; ASA RVG base units entered, not shipped.",
+          "label": "The anesthesia payment formula ((base+time+modifying units) x CF; time units = minutes / 15, to one decimal), the national anesthesia conversion factor placeholder by year of service (CY2026 $20.4975 non-qualifying APM, ANES2026 in the RVU26D file; CY2027 $20.1056, CY 2027 PFS Final Rule; entered, never assumed), and the medical-direction percentages (AA/QZ 100%, QK/QY/QX 50%, AD flat 3 base units) backing anesthesia-units. CMS Pub. 100-04 Ch. 12 50; ASA RVG base units entered, not shipped.",
           "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c12.pdf",
           "ruleFamily": "billing-v80",
-          "lastVerified": "2026-10-07"
+          "lastVerified": "2026-12-07"
         },
         {
           "id": "billing-hcpcs-drug-units",

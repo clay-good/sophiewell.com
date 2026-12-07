@@ -185,3 +185,18 @@ test('mppr: past five surgical procedures, the sixth and later are by report wit
   assert.equal(mppr({ lines: [{ feeCents: 100000 }, { feeCents: 50000 }] }).atLeast, undefined);
   assert.equal(mppr({ lines: Array.from({ length: 6 }, () => ({ feeCents: 1000 })), mode: 'endoscopy' }).atLeast, undefined, 'the endoscopy rule has no five-procedure cap');
 });
+
+test('conversion factor on file follows the year of service (CY 2027 PFS Final Rule)', async () => {
+  const { conversionFactorFor, PFS_CONVERSION_FACTOR_BY_YEAR } = await import('../../lib/billing-v78.js');
+  const { ANESTHESIA_CF_BY_YEAR } = await import('../../lib/billing-v80.js');
+  assert.deepEqual(conversionFactorFor(2026), { year: 2026, cf: 33.4009 });
+  assert.deepEqual(conversionFactorFor(2027), { year: 2027, cf: 32.6286 });
+  // A later year starts from the latest factor on file, and says which year that is.
+  assert.deepEqual(conversionFactorFor(2028), { year: 2027, cf: 32.6286 });
+  assert.equal(conversionFactorFor(2025), null);
+  assert.deepEqual(conversionFactorFor(2027, ANESTHESIA_CF_BY_YEAR), { year: 2027, cf: 20.1056 });
+  // The 2027 factor is the one the RVU27A file carries.
+  const { readFileSync } = await import('node:fs');
+  const shipped = JSON.parse(readFileSync(new URL('../../data/mpfs/conversion-factor.json', import.meta.url), 'utf8'));
+  assert.equal(PFS_CONVERSION_FACTOR_BY_YEAR[2027], shipped.conversionFactor);
+});

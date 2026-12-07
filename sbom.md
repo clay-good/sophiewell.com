@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `6a97be98add03cb1`
-Generated: 2026-12-07T20:46:21.744Z
+Build ID: `56ca97e8b76a98e0`
+Generated: 2026-12-07T20:53:52.669Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -171,9 +171,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/bi-rads-v322.js` | 5295 | `22615c3018830dc91339396fc952be1aa0e111df6eaef1fdb5f223942fdc4ccb` |
 | `lib/biffl-bcvi-v436.js` | 3300 | `a1bfde85051febe4916a21db1bf8850bada786470c51db16ffe7f2aeaccccc0e` |
 | `lib/bigliani-acromion-v488.js` | 2861 | `52b33e049e6db1a656f37ce906fe5035a3ad1a32ba42b68e817b919813f211ae` |
-| `lib/billing-v78.js` | 13536 | `0f26b4d3b179177701841019cf6011b0eef8dd727816ad4db9b5e15cbef1f44b` |
+| `lib/billing-v78.js` | 14332 | `128e4f622e252608546dd8e8106c3610275d0440f4c4d1532b617f5c1bd1afab` |
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
-| `lib/billing-v80.js` | 26530 | `92eb0b9d47dd435357aad884cd5b083021cd9008632ab44c329864b0ea9fa8c7` |
+| `lib/billing-v80.js` | 26804 | `dc725c9d19aea5ce806d687655dc7cefda90c453e04b74cc9ae0d4c15ea5d536` |
 | `lib/billing-v81.js` | 16760 | `a6fab93c9220fdd227e21f3dd6c5f624f246ce3ea0741e6dab46a906ae759c05` |
 | `lib/billing-v82.js` | 28657 | `1cd29be00c154a376e4bee0e7caf2f27cae58f031685ea7aa486ba41f2c8b62c` |
 | `lib/billing-v83.js` | 21528 | `284251bb90c87242d8982a29c6f05c452e320fc79af24f2a918fd5a2f635b863` |
@@ -1115,7 +1115,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/report.js` | 9691 | `d19c531e5ee3d480c96dd548c348b314ebcb37beaa3d5e8f87f70680e783e08d` |
 | `lib/pa/rule-sources.js` | 9357 | `6096fc0fc01b68c012dc97cd18de3e82257cb601cdac1a74ee9421d8e5f2add4` |
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
-| `lib/pa/staleness-ledger.js` | 76323 | `ae3e0cd74df40a62bc0f1f1b1d9a1786b6523803ad9f887843b5bcf02a58797e` |
+| `lib/pa/staleness-ledger.js` | 76477 | `60070cb62daa7d9d6bceef18a285ed999693600266baa46033fe2fefa3a50534` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
@@ -3103,7 +3103,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `vendored/tesseract/tesseract.min.js` | 66695 | `a8e29918d098b2b06e1012bdaeffb4aec0445c5d5654709023e0bd1f442a80e8` |
 | `vendored/tesseract/worker.min.js` | 123724 | `aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc` |
 | `views/group-a.js` | 577 | `eed37c656d1fa00c097a07f07db4b1b6ac7a0a74bafc210978265a1d90856bd7` |
-| `views/group-b.js` | 75287 | `db16efb1a2900e8c8712510364abfdc6a719cc5d4c48c4e8759d014481b2e7d2` |
+| `views/group-b.js` | 75523 | `d81ddcaddbf9e9500005532ee824a3dc3e0a6caef2b77283c17fac38783080ee` |
 | `views/group-c.js` | 26934 | `c160cb7bcf4f750dda10747f035fe118781348fad1d3a8a2d6a2b783bbe0e6b6` |
 | `views/group-e.js` | 58963 | `ed98a9f437842de90efccd8faf5d6056455dbcbc23e006b79191c5ddfcdd7770` |
 | `views/group-f.js` | 58552 | `b7a8e2cfa129a413c218a9b735f739f792a5ff434826fd8a6d12e1ae43ac5c35` |
