@@ -72,5 +72,5 @@ test('spec-v1741: a weight past the envelope is refused, a heavy real one and th
   assert.match(tenX.band, /plausible range for weight/);
   assert.equal(nacDosing({ weight: 250, regimen: 'three-bag' }).valid, true);
   assert.equal(nacDosing({ weight: 120, regimen: 'three-bag' }).band,
-    'NAC three-bag (21 h), dose fixed at 100 kg and above (entered 120 kg): bag 1 15000 mg in 200 mL over 1 h, bag 2 5000 mg in 500 mL over 4 h, bag 3 10000 mg in 1000 mL over 16 h (total 30000 mg).');
+    'NAC three-bag (21 h), dose fixed at 100 kg and above (entered 120 kg): bag 1 15,000 mg in 200 mL over 1 h, bag 2 5000 mg in 500 mL over 4 h, bag 3 10,000 mg in 1000 mL over 16 h (total 30,000 mg).');
 });

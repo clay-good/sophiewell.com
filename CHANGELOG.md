@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Nine tools printed a five-digit quantity without the thousands separator they use everywhere else: an
+  acetylcysteine bag as "15000 mg", a WBC as "18000 cells/uL" in the same sentence as "the 15,000 threshold",
+  a DDD as "100000 g" beside "1,200 g". At four digits the eye reads a bare figure correctly; at five it has
+  to count them, and a dose sits one glance away from a tenth and ten times itself.
 - Twenty tools handed back the reference data every one of their later answers is built from, instead of a
   copy of it: the compatible donors for a blood type, a label's dose range, the four readings of an isolated
   anti-HBc, the cutoff table a gestational-diabetes answer is judged against. Pushing one entry onto the

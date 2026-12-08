@@ -14,7 +14,8 @@ test('WBC >= 15,000 alone is severe (the META example)', () => {
   assert.equal(r.category, 'severe');
   assert.equal(r.severe, true);
   assert.equal(r.fulminant, false);
-  assert.match(r.band, /WBC 18000 cells\/uL is at or above the 15,000 threshold/);
+  // spec-v1851: the reader's WBC is written the same way as the threshold it is read against.
+  assert.match(r.band, /WBC 18,000 cells\/uL is at or above the 15,000 threshold/);
   assert.match(r.band, /creatinine 1.2 mg\/dL is below 1.5/);
 });
 

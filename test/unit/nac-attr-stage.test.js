@@ -97,7 +97,9 @@ test('median survival is null for stages 1 and 2 because none was reached', () =
 // Sourcing holes.
 test('the rounded cut-point and its modest sensitivity are stated', () => {
   const r = at(1000, 60);
-  assert.match(r.bandText, new RegExp(String(YOUDEN_OPTIMAL)));
+  // spec-v1851: printed with the separator the file's own comments use for this figure.
+  assert.match(r.bandText, /10,461/);
+  assert.equal(YOUDEN_OPTIMAL, 10461);
   assert.match(r.bandText, /a stage below 4 is not reassurance/);
 });
 

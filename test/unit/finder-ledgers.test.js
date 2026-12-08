@@ -445,6 +445,19 @@ const FINDERS = [
     minJudged: 0,
   },
   {
+    // spec-v1851. A quantity of five or more digits printed without the thousands separator the rest of the
+    // catalog prints -- "bag 1 15000 mg", "WBC 18000 cells/uL is at or above the 15,000 threshold". Only
+    // tools that group a quantity somewhere themselves are read, which is what makes a bare figure a
+    // contradiction rather than a style, and only answers, not refusals quoting back a nonsense entry.
+    probe: 'probe-ungrouped-quantity.mjs',
+    what: 'a five-digit quantity printed without the separator its own library writes elsewhere',
+    fix: 'Wrap the figure in `grouped` from lib/num.js where it is printed (docs/spec-v1851.md), or add it '
+      + 'to JUDGED in the finder with the reason this figure is written bare on purpose',
+    isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
+    informational: ['probe-ungrouped-quantity:'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-unit-equivalent.mjs',
     what: 'an answer that moves when the same quantity is entered in another unit',
     fix: 'Fix the conversion (docs/spec-v1771.md), or add it to JUDGED in the finder with the reason the difference is right',
