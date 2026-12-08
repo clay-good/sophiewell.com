@@ -9493,6 +9493,9 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 ### lib/case-mix-index-v1657.js (spec-v1657: case mix index from DRG weights — administrative disclaimer)
 - `case-mix-index`
 
+### lib/ed-throughput-measures-v1657.js (spec-v1657: CMS OP-18 and OP-22 from the OQR manual v20.0 — administrative disclaimer)
+- `ed-throughput-measures`
+
 ### lib/staffing-grid-v1657.js (spec-v1657: shift staffing grid — administrative disclaimer)
 - `staffing-grid`
 

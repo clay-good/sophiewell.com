@@ -1,7 +1,7 @@
 // spec-v1657: unit and facility operations arithmetic.
 // nursing-hppd, pbj-hours-per-resident-day, pbj-case-mix-adjusted-hours, nursing-home-staffing-star,
 // staff-turnover-rate, fte-from-hours, bed-occupancy-alos, overtime-agency-share, unit-budget-variance,
-// case-mix-index, staffing-grid.
+// case-mix-index, staffing-grid, ed-throughput-measures.
 
 import { el, clear } from '../lib/dom.js';
 import { resultRow } from '../lib/result-copy.js';
@@ -16,6 +16,7 @@ import * as OT from '../lib/overtime-agency-share-v1657.js';
 import * as BUD from '../lib/unit-budget-variance-v1657.js';
 import * as CMI from '../lib/case-mix-index-v1657.js';
 import * as GRID from '../lib/staffing-grid-v1657.js';
+import * as EDT from '../lib/ed-throughput-measures-v1657.js';
 
 const NA = { value: '', text: '— choose —' };
 function selectField(root, label, id, options) {
@@ -160,6 +161,13 @@ export const renderers = {
     areaField(root, 'MS-DRG relative weights, one discharge per line, or a weight and a count', 'cmi-weights', '1.2345\n0.8765, 3');
     numField(root, 'Payment rate per weight of 1.0 ($, optional)', 'cmi-rate', '');
     tool(root, [['cmi-weights', 'weights'], ['cmi-rate', 'rate']], CMI.caseMixIndex);
+  },
+  'ed-throughput-measures'(root) {
+    selectField(root, 'Measure', 'edt-measure', EDT.MEASURE_OPTIONS);
+    areaField(root, 'OP-18 visits, one per line: arrival, ED departure, discharge code, and "yes" for a psychiatric or mental health principal diagnosis', 'edt-visits', '2027-01-05 14:30, 2027-01-05 17:45, 1\n2027-01-06 10:00, 2027-01-06 19:20, 1, yes');
+    numField(root, 'OP-22: patients who left without being evaluated by a physician, APN or PA', 'edt-lwbs', 'e.g. 42');
+    numField(root, 'OP-22: patients who presented to the ED', 'edt-presented', 'e.g. 2100');
+    tool(root, [['edt-measure', 'measure'], ['edt-visits', 'visits'], ['edt-lwbs', 'lwbs'], ['edt-presented', 'presented']], EDT.edThroughput);
   },
   'staffing-grid'(root) {
     numField(root, 'Target HPPD', 'sg-hppd', 'e.g. 8');

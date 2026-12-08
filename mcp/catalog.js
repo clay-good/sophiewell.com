@@ -1147,6 +1147,7 @@ import bedOccupancyAlosV1657 from './adapters/bed-occupancy-alos-v1657.js';
 import overtimeAgencyShareV1657 from './adapters/overtime-agency-share-v1657.js';
 import unitBudgetVarianceV1657 from './adapters/unit-budget-variance-v1657.js';
 import caseMixIndexV1657 from './adapters/case-mix-index-v1657.js';
+import edThroughputMeasuresV1657 from './adapters/ed-throughput-measures-v1657.js';
 import staffingGridV1657 from './adapters/staffing-grid-v1657.js';
 import leveyJenningsLimitsV1658 from './adapters/levey-jennings-limits-v1658.js';
 import cliaPtAcceptanceV1658 from './adapters/clia-pt-acceptance-v1658.js';
@@ -2566,6 +2567,7 @@ const ADAPTER_MODULES = [
   ['overtime-agency-share-v1657', overtimeAgencyShareV1657],
   ['unit-budget-variance-v1657', unitBudgetVarianceV1657],
   ['case-mix-index-v1657', caseMixIndexV1657],
+  ['ed-throughput-measures-v1657', edThroughputMeasuresV1657],
   ['staffing-grid-v1657', staffingGridV1657],
   ['levey-jennings-limits-v1658', leveyJenningsLimitsV1658],
   ['clia-pt-acceptance-v1658', cliaPtAcceptanceV1658],

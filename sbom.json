@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:7a7e5aff-fdf1-5bfe-8306-c51a5db35ff1",
+  "serialNumber": "urn:uuid:79af0e00-d69a-5b59-88f0-990e03ad30e1",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T04:19:48.889Z",
+    "timestamp": "2026-12-08T13:59:15.440Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -16,7 +16,7 @@
       "type": "application",
       "name": "sophiewell.com",
       "version": "1.0.0",
-      "description": "Sophie Well - 2391 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
+      "description": "Sophie Well - 2392 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
       "licenses": [
         {
           "license": {
@@ -62,7 +62,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f4f49b91e458bf8110bc0e89cf1b6d3e15c322d102ea1f25855e93b737f379cb"
+          "content": "a60a776b3644c5d5d19a19f32fe2687cda84f4d89deda9725f96622a9b611db1"
         }
       ],
       "properties": [
@@ -72,7 +72,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "156647"
+          "value": "156752"
         }
       ]
     },
@@ -104,7 +104,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c8005e8fd39e1da269fcce59d99ac18ecb62aa4b64d4f74ce79a9b68ae0e5650"
+          "content": "863b1f21a6dcd25ad9eadc566e25b9f776ab83fa4ec0e5dca6e71b9ed9906174"
         }
       ],
       "properties": [
@@ -114,7 +114,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "652114"
+          "value": "652318"
         }
       ]
     },
@@ -272,7 +272,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "537d8f3d860b41f96afae5fcf0557b3b445df05b8ec068f4d6b285ae105debd4"
+          "content": "0aae61fe58123e2874473645234a9c5c171551e882a82457eacc236ed41cee22"
         }
       ],
       "properties": [
@@ -282,7 +282,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "301374"
+          "value": "301507"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "095df145dbf4aa2a9632df0b40d113bf1eba32e071db7d64fa874d751b78dd98"
+          "content": "0eccd76c57ba17ea8e8e2f9b89f652389255e210841dc29b9c6160640a2912cb"
         }
       ],
       "properties": [
@@ -450,7 +450,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "147771"
+          "value": "147888"
         }
       ]
     },
@@ -8893,6 +8893,27 @@
         {
           "name": "sophiewell:bytes",
           "value": "18463"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:file:source:lib/ed-throughput-measures-v1657.js",
+      "type": "file",
+      "name": "lib/ed-throughput-measures-v1657.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b013a03a3abebecd2b5b8c70a0ed2c09be9e0ea4e2f13ce9994eebcbaec3bd2f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "10901"
         }
       ]
     },
@@ -18521,7 +18542,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "51cdbbfdc003d62b783f00121a6f6f0f9b3c98d4be4d366fda3e96943aefd817"
+          "content": "b5575aa8769b41849afebf6669c51cc77515cc7f90a2a54407f0dd449a0aa213"
         }
       ],
       "properties": [
@@ -18531,7 +18552,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3090197"
+          "value": "3091089"
         }
       ]
     },
@@ -41951,6 +41972,27 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:file:mcp-source:mcp/adapters/ed-throughput-measures-v1657.js",
+      "type": "file",
+      "name": "mcp/adapters/ed-throughput-measures-v1657.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "679b654878255be49ebba11c815441c105a84ad8556bb69f5b1060691add045e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "mcp-source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "1235"
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:file:mcp-source:mcp/adapters/eddecision-v107.js",
       "type": "file",
       "name": "mcp/adapters/eddecision-v107.js",
@@ -64007,7 +64049,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2560fa9772af19ad6014fd41bbf2e3d0e6c0261421e5c50cb198c28e372d8f8d"
+          "content": "4a449999811d48e2c3b8089a1fdc8712c7a36914592ed88d45f0bb22b768eb83"
         }
       ],
       "properties": [
@@ -64017,7 +64059,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "173367"
+          "value": "173514"
         }
       ]
     },
@@ -68858,7 +68900,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dfb72adff5acc04742116ddf9c91f3004723777912ee2bd5e7ad59851b62d66f"
+          "content": "b24cc10701aff94d8e73341e378e55e8f31f55e0e9d904226e1dbb2f9b98413e"
         }
       ],
       "properties": [
@@ -68868,7 +68910,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "11652"
+          "value": "12462"
         }
       ]
     },
@@ -100258,6 +100300,7 @@
         "urn:sophiewell:file:source:lib/ecst-carotid-v1242.js",
         "urn:sophiewell:file:source:lib/ectopy-burden-v1704.js",
         "urn:sophiewell:file:source:lib/ed-decision-v218.js",
+        "urn:sophiewell:file:source:lib/ed-throughput-measures-v1657.js",
         "urn:sophiewell:file:source:lib/eddecision-v107.js",
         "urn:sophiewell:file:source:lib/edinburgh-caa-v610.js",
         "urn:sophiewell:file:source:lib/edinburgh-claudication-v702.js",
@@ -102801,6 +102844,7 @@
         "urn:sophiewell:file:mcp-source:mcp/adapters/ecst-carotid-v1242.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/ectopy-burden-v1704.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/ed-decision-v218.js",
+        "urn:sophiewell:file:mcp-source:mcp/adapters/ed-throughput-measures-v1657.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/eddecision-v107.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/edinburgh-caa-v610.js",
         "urn:sophiewell:file:mcp-source:mcp/adapters/edinburgh-claudication-v702.js",
@@ -103957,7 +104001,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "7a7e5afffdf19bfe"
+      "value": "79af0e00d69a5b59"
     },
     {
       "name": "sophiewell:runtimeAssetCount",
@@ -103969,7 +104013,7 @@
     },
     {
       "name": "sophiewell:sourceFileCount",
-      "value": "3996"
+      "value": "3998"
     },
     {
       "name": "sophiewell:rootLockedPackageCount",

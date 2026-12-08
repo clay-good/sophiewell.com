@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `7a7e5afffdf19bfe`
-Generated: 2026-12-08T04:19:48.889Z
+Build ID: `79af0e00d69a5b59`
+Generated: 2026-12-08T13:59:15.440Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -25,9 +25,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 156647 | `f4f49b91e458bf8110bc0e89cf1b6d3e15c322d102ea1f25855e93b737f379cb` |
+| `index.html` | 156752 | `a60a776b3644c5d5d19a19f32fe2687cda84f4d89deda9725f96622a9b611db1` |
 | `styles.css` | 87914 | `1f9a3673b22924aeca160cdf0260f0e81f3387d1f3364153ffe55ae966c3ad1a` |
-| `app.js` | 652114 | `c8005e8fd39e1da269fcce59d99ac18ecb62aa4b64d4f74ce79a9b68ae0e5650` |
+| `app.js` | 652318 | `863b1f21a6dcd25ad9eadc566e25b9f776ab83fa4ec0e5dca6e71b9ed9906174` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3132 | `6910af0b4c65869c6a3d24d17842bb2cc88c7d23f8fb32506fcdbfeec70ce979` |
@@ -35,7 +35,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `sw.js` | 6994 | `215b6fa7b871cac7b775393d28a00c11ff3ccd1ce1b3230b378bcb8d8f881b40` |
 | `site.webmanifest` | 709 | `0e0de4da60590a12e8b27a0ae2a2f5ffdb6500b7d2b78f93631ec2f64ed3d5ce` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
-| `sitemap.xml` | 301374 | `537d8f3d860b41f96afae5fcf0557b3b445df05b8ec068f4d6b285ae105debd4` |
+| `sitemap.xml` | 301507 | `0aae61fe58123e2874473645234a9c5c171551e882a82457eacc236ed41cee22` |
 | `_headers` | 2063 | `1a500c03dd4add8641287d189c20f15afa3657931417b11ea2a51f39b501773f` |
 | `logo.png` | 63440 | `11afaf1b0d3ca68393d202e4810bf766b5b6d591b4e3ec52f41d3cacaa4616ec` |
 | `favicon.ico` | 3682 | `8dd13c4dd66de0c9ec93c2c1561e5fec1902f144b677d3581cf56b124b04a1b8` |
@@ -48,7 +48,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `report-worker.mjs` | 13434 | `bcbebe960bf79e0cb2038f7ddc216dfb0753a9665f071fa32966d5d460ffc794` |
-| `report-catalog.js` | 147771 | `095df145dbf4aa2a9632df0b40d113bf1eba32e071db7d64fa874d751b78dd98` |
+| `report-catalog.js` | 147888 | `0eccd76c57ba17ea8e8e2f9b89f652389255e210841dc29b9c6160640a2912cb` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 
 ## Source-of-truth modules (lib + views)
@@ -456,6 +456,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/ecst-carotid-v1242.js` | 6245 | `cfc8ab0f58975dffa37c97ab643003bfd8223068aa448f087678d92cc5d76a8f` |
 | `lib/ectopy-burden-v1704.js` | 4039 | `5b7498b32602f635ba672c7545723258175354f23019bf23f74b1271c075e234` |
 | `lib/ed-decision-v218.js` | 18463 | `4d039496612e5c5dd75b1621d4f37d50e578d30f34181503794c073bcbdd2f0e` |
+| `lib/ed-throughput-measures-v1657.js` | 10901 | `b013a03a3abebecd2b5b8c70a0ed2c09be9e0ea4e2f13ce9994eebcbaec3bd2f` |
 | `lib/eddecision-v107.js` | 16284 | `3c65ddcb9217d809044cba3a780f75c06b33202f2d1c03f21baebb7a9d09de12` |
 | `lib/edinburgh-caa-v610.js` | 10304 | `fb5605e75a11370d90b16fc49949021691ed4ede58851ccc5bc6fcb199698944` |
 | `lib/edinburgh-claudication-v702.js` | 5035 | `297c5fc34263f6b57507236d4e43bd1e7a6fa6a8046f60bc6ef4adf4dde9097f` |
@@ -914,7 +915,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3090197 | `51cdbbfdc003d62b783f00121a6f6f0f9b3c98d4be4d366fda3e96943aefd817` |
+| `lib/meta.js` | 3091089 | `b5575aa8769b41849afebf6669c51cc77515cc7f90a2a54407f0dd449a0aa213` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -2030,6 +2031,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/ecst-carotid-v1242.js` | 1762 | `fdbbc6ed6b5527acae193e7a33fcfc708e3b4a949678101d11a124693dc38ef0` |
 | `mcp/adapters/ectopy-burden-v1704.js` | 1152 | `bd15e9bca6b11e2284aeb9484483e09c15afb632111f2d2b4360ede8b3b7690b` |
 | `mcp/adapters/ed-decision-v218.js` | 8485 | `64eaf42f7292f42c38702945820004a5db3a47db98431ff44a672de5350bc84f` |
+| `mcp/adapters/ed-throughput-measures-v1657.js` | 1235 | `679b654878255be49ebba11c815441c105a84ad8556bb69f5b1060691add045e` |
 | `mcp/adapters/eddecision-v107.js` | 4726 | `2814f090480c110976ca013ee42d6514734111bedfacacf10e885ec256f4f4c7` |
 | `mcp/adapters/edinburgh-caa-v610.js` | 3852 | `8ef271b9e97bf5be1ffc2f4bb701cf6481e525d493c8d87f99050db6bf2236a4` |
 | `mcp/adapters/edinburgh-claudication-v702.js` | 1837 | `7da44a6d472f728213634cc841b64f85f9a882d38f7c41d062f57d315ec3cc55` |
@@ -3080,7 +3082,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/zargar-caustic-v401.js` | 1423 | `158261bfae30e1660e5888582289b46bef0344c5763a15a9be2c812be5722d4a` |
 | `mcp/adapters/zika-case-def-v1563.js` | 1545 | `09efb04a1b9bceec1819cf865b27f0dfde4579b3c440771247ec65f03b2ba077` |
 | `mcp/adapters/zulewski-v608.js` | 4203 | `4ded89b5c621062a59efb27840c32913189bbc2f6f831bf39f241aecb9968fdf` |
-| `mcp/catalog.js` | 173367 | `2560fa9772af19ad6014fd41bbf2e3d0e6c0261421e5c50cb198c28e372d8f8d` |
+| `mcp/catalog.js` | 173514 | `4a449999811d48e2c3b8089a1fdc8712c7a36914592ed88d45f0bb22b768eb83` |
 | `mcp/cpic-disk.js` | 835 | `0330f6f5bef6e8755d0763ae8643c64ab674351720e50fc647619bad2730af4c` |
 | `mcp/fda-ddi-disk.js` | 784 | `c58b9984e45b3c47192aac3d74c36b8170fd654b5be3e096f29919860fdff4e9` |
 | `mcp/fields.js` | 16651 | `d79c1690bad24707043634483ec839282343a0feecfd2ca3f4f1b315ac6c973d` |
@@ -3311,7 +3313,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v165.js` | 10575 | `bc3f3b3fe1cddf43d5b5ab8e99063a80d75ecaf527ed9fe608bbed3c8c59b1a9` |
 | `views/group-v1655.js` | 8364 | `7cf9e31b765a24cbb3354d4806d19d0deda7611624e048a929d171893f5b5047` |
 | `views/group-v1656.js` | 7193 | `f8b6a82c137a362f61e4270cc0d85972fa4c5c3296c4fc1a0ac26eb58f8553b0` |
-| `views/group-v1657.js` | 11652 | `dfb72adff5acc04742116ddf9c91f3004723777912ee2bd5e7ad59851b62d66f` |
+| `views/group-v1657.js` | 12462 | `b24cc10701aff94d8e73341e378e55e8f31f55e0e9d904226e1dbb2f9b98413e` |
 | `views/group-v1658.js` | 6490 | `bafc46aeb1b1c2edf0aa3e48bb7f263f212ac5ca07eb95fd3d6a15be7014f796` |
 | `views/group-v1659.js` | 8516 | `aefb2242dd2bae2272c688384d1a234ad61eac70a0cc0be123c5fdad3feff0f2` |
 | `views/group-v166.js` | 6698 | `15f2b9e088bbfd84cc2c31c8014f6d84ecd313459cf16ebe7f401b08871ce8d5` |

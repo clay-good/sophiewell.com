@@ -1511,6 +1511,7 @@ const UTILITIES = [
   { id: 'overtime-agency-share', name: 'Overtime and Agency Share of Worked Hours and the Premium Paid', group: 'H', audiences: ['clinicians', 'educators'], clinical: false },
   { id: 'unit-budget-variance', name: 'Unit Budget Variance: Flexible Budget, Spending and Volume Variances', group: 'H', audiences: ['clinicians', 'educators'], clinical: false },
   { id: 'case-mix-index', name: 'Case Mix Index (CMI) From MS-DRG Relative Weights', group: 'H', audiences: ['clinicians', 'educators'], clinical: false },
+  { id: 'ed-throughput-measures', name: 'ED Throughput: Median Arrival-to-Departure and Left Without Being Seen (CMS OP-18, OP-22)', group: 'H', audiences: ['clinicians', 'educators'], clinical: false },
   { id: 'staffing-grid', name: 'Shift Staffing Grid From Census and Target HPPD', group: 'H', audiences: ['clinicians', 'educators'], clinical: false },
   { id: 'reportable-condition-urgency', name: 'Reportable Disease: Report Now or Later? (NY, NJ, CA, TX)', group: 'M', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'safe-haven-infant-check', name: 'Safe Haven Infant Check (NY, NJ, TX)', group: 'M', audiences: ['clinicians', 'educators'], clinical: true },

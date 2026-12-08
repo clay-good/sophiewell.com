@@ -1,6 +1,7 @@
 # spec-v1657 — Unit and facility operations arithmetic
 
-> Status: **SHIPPED (2026-10-19)**: eleven tools. One more is specified and gated (below).
+> Status: **SHIPPED (2026-10-19)**: eleven tools; the twelfth, `ed-throughput-measures`, shipped December 8, 2026
+> once the owner accepted the AMA CPT license for the manual download (below).
 
 The build of the [unit-operations-metrics](../openspec/changes/unit-operations-metrics/proposal.md) change
 proposed in [spec-v1654](spec-v1654.md). The CMS numbers were read on October 19, 2026 in the *Nursing Home
@@ -22,6 +23,7 @@ the *Hospital Provider Cost Report Data Dictionary* (updated March 2024).
 | `unit-budget-variance` | Flexible budget, spending, volume and total variances | identity |
 | `case-mix-index` | CMI from pasted MS-DRG weights | identity |
 | `staffing-grid` | Staff per shift for each census at a target HPPD | identity |
+| `ed-throughput-measures` | OP-18 median arrival-to-departure minutes, overall and by its three strata, from pasted visits; OP-22 left without being seen | OQR Specifications Manual v20.0 |
 
 ## The gates, as read
 
@@ -30,7 +32,7 @@ the *Hospital Provider Cost Report Data Dictionary* (updated March 2024).
 | 1.1 The Five-Star guide | Still the September 2026 edition. Table A2 and Table 3 match the design row for row. The exclusion list has **six** criteria: the design had four and missed "total nurse staffing ... is zero", over all days and over weekends. |
 | 1.2 The FTE basis | The cost report data dictionary defines "FTE - Employees on Payroll" by sample weeks: hours in the first week of each quarter ÷ 160, or of the first and seventh months ÷ 80. That method ships beside the period method. |
 | 1.3 IPPS Table 5 | Not bundled. The design allowed pasted weights, so `case-mix-index` takes them and says which table they come from. |
-| 1.4 OQR manual (OP-18, OP-22) | Not read: QualityNet's manual page is a script-rendered shell with no document text. Tool 11 stays gated. |
+| 1.4 OQR manual (OP-18, OP-22) | Read December 8, 2026: the ED-Throughput set v20.0 (encounters 2027; SHA-256 `f8aa363d…`) and the data dictionary (`cc164bef…`), after the owner accepted the CPT license. Tool 11 shipped. |
 
 ## What changed from the proposal
 
@@ -46,14 +48,28 @@ the *Hospital Provider Cost Report Data Dictionary* (updated March 2024).
 
 ### 11. `ed-throughput-measures` — ED Throughput: Median Arrival-to-Departure and Left Without Being Seen (CMS OP-18, OP-22)
 
-**Build gate.** The Hospital OQR Specifications Manual was not read: its page renders as of December 7, 2026
-(Version 20.0), but downloading any part of it accepts the AMA's CPT license, which is the owner's decision. On
-October 19, 2026 the same page had returned a script-rendered shell with no document text. The OP-18
-population, its strata and arrival time, and the OP-22 numerator and denominator have to be read in the
-ED-Throughput measure set PDF before the tool states them; a copy the owner saves by hand would unblock it.
+**Built December 8, 2026** from the Hospital OQR Specifications Manual v20.0 (encounters January 1 to December
+31, 2027), read after the owner accepted the AMA's CPT license for the download. The page is a single-page
+application whose files come from a five-minute signed address, which is why a script got only its shell before.
+
+- **OP-18 population.** Discharged ED visits with an ED E/M code on the manual's OP Table 1.0; the reader applies the
+  table before pasting. No CPT code or descriptor is reproduced.
+- **The algorithm, as the narrative states it.** Discharge code missing: rejected. Codes 6 (expired), 7 (left
+  against medical advice) and 8 (not documented or UTD): excluded. Arrival or departure UTD: not computable.
+  Departure before arrival: rejected. The value is ED departure date and time minus encounter date and arrival
+  time, in minutes; arrival is the earliest documented arrival time.
+- **The strata.** OP-18a every counted visit; OP-18c a principal diagnosis on OP Table 7.01 (the reader marks it);
+  OP-18d discharge code 4a or 4d only (4b and 4c are not transfers here); OP-18b neither.
+- **The median.** The manual reports a median and does not say how an even count is split; the tool averages the
+  two middle times and says so.
+- **OP-22.** Left without being evaluated by a physician/APN/PA ÷ presented (signed in to be evaluated for
+  emergency services), with the manual's rule that a resident, intern or supervised credentialed provider counts
+  as seen. More who left than presented is refused.
 
 ## Proof
 
+- `test/unit/ed-throughput-measures-v1657.test.js`: the even-count median, every stratum (4b is not a transfer, a
+  visit can be both psychiatric and transfer), codes 6 to 8, UTD, rejected cases, malformed lines and OP-22's order.
 - `test/unit/unit-operations-v1657.test.js`: every Table A2 boundary row, every Table 3 star boundary, the
   rescaling arithmetic (260 × 380 ÷ 330 = 299), lowest points not rescaled, all six exclusions, the four-day RN
   exception, the 160 and 80 divisors, a mid-period bed change, and the flexible budget split.

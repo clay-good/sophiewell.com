@@ -13485,6 +13485,16 @@
     },
     {
       "phrases": [
+        "lwbs",
+        "ed throughput",
+        "op-18 median ed time",
+        "op-22 left without being seen"
+      ],
+      "tile": "ed-throughput-measures",
+      "audience": "clinicians"
+    },
+    {
+      "phrases": [
         "staffing grid from hppd"
       ],
       "tile": "staffing-grid",

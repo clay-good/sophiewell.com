@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- CMS's emergency department throughput measures from the Hospital OQR Specifications Manual for 2027: OP-18, the
+  median minutes from arrival to departure for discharged patients, overall and for its three groups (excluding
+  psychiatric and transfer patients, psychiatric patients, transfers), from a pasted list of visits with the
+  manual's exclusions applied and listed by line; and OP-22, the share who left without being seen.
 - The Estimated Post-Transplant Survival (EPTS) score for adult kidney candidates, from OPTN's April 2026 guide and
   its 2025 mapping table, checked against OPTN's own calculator. It says whether the candidate falls in the 20% or
   less group that gets priority for the longest-lasting kidneys, and it stops answering once the table is due to

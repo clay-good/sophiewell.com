@@ -1024,3 +1024,5 @@ experience**.
 > v1772, Herd Immunity Threshold — [spec-v1772](spec-v1772.md), which adds `herd-immunity-threshold` from Randolph and Barreiro (Immunity 2020) and chapter 9 of Martcheva's An Introduction to Mathematical Epidemiology (Springer 2015), both read openly November 23, 2026 after the papers the spec named stayed behind their publisher — is 2390.)
 
 > v1843, Estimated Post-Transplant Survival Score — [spec-v1843](spec-v1843.md), which adds `epts-score` from OPTN's April 2026 EPTS guide (the raw-EPTS formula) and its 2025 mapping table, both read December 1, 2026 through the in-app browser after curl and WebFetch stayed 403, and validated against the live OPTN calculator — is 2391.)
+
+> v1657 (tool 11), ED Throughput — [spec-v1657](spec-v1657.md), which adds `ed-throughput-measures` from CMS's Hospital OQR Specifications Manual v20.0 (OP-18 and its three strata, OP-22), read December 8, 2026 once the owner accepted the AMA CPT license for the download, with no CPT code or descriptor reproduced — is 2392.)

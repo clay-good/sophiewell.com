@@ -12,12 +12,12 @@
 - [x] 1.2 (read in the cost report data dictionary: sample weeks ÷ 160 or ÷ 80) CMS cost report Worksheet S-3 Part II instructions: the FTE hours basis (tool 6).
 - [x] 1.3 (shipped with pasted weights only) CMS IPPS Table 5 for the current fiscal year: fetch, hash, manifest (tool 10), or
       ship with pasted weights only.
-- [ ] 1.4 (not read: QualityNet returned a script shell; tool 11 stays gated. Re-checked November 23, 2026: cmit.cms.gov answers an automated client but its measure API is not at the documented path, and the OQR manual is not served under cms.gov/files; the manual itself, not another guess at a URL, is what this needs) Hospital OQR Specifications Manual, current version: OP-18 and OP-22 (tool 11).
-      November 7, 2026: in a browser the page renders (2027 v20.0, 2026 v19.0a), but each PDF opens only after
-      the reader accepts the AMA CPT license, an owner decision; scripts still get the HTML shell.
+- [x] 1.4 (read December 8, 2026: the owner accepted the AMA CPT license for the download; ED-Throughput set v20.0
+      and the data dictionary read, tool 11 built) The Hospital OQR Specifications Manual: OP-18 population, strata,
+      arrival time, OP-22 numerator and denominator.
 
 ## 2. Lib
-- [x] 2.1 (one lib per tool, `lib/*-v1657.js`; `edThroughput` not built) `lib/unit-ops-vNNNN.js`: `hppd`, `pbjHoursPerResidentDay`, `pbjCaseMixAdjusted`,
+- [x] 2.1 (one lib per tool, `lib/*-v1657.js`; `edThroughput` built December 8, 2026) `lib/unit-ops-vNNNN.js`: `hppd`, `pbjHoursPerResidentDay`, `pbjCaseMixAdjusted`,
       `staffingStar`, `turnoverRate`, `fteFromHours`, `bedOccupancy`, `overtimeAgencyShare`,
       `flexibleBudgetVariance`, `caseMixIndex`, `edThroughput`, `staffingGrid`. Pure; the
       star cut points live in a data module with the edition string.
