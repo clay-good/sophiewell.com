@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:56e17c50-7a32-530e-8b1e-0daa7f3012e7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-07T23:52:28.214Z",
+    "timestamp": "2026-12-08T00:56:54.320Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -91577,9 +91577,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/glob",
       "type": "library",
       "name": "glob",
-      "version": "13.0.6",
+      "version": "14.0.8",
       "scope": "optional",
-      "purl": "pkg:npm/glob@13.0.6",
+      "purl": "pkg:npm/glob@14.0.8",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -91589,7 +91589,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "5a3972ae89669bcb83a66fe8806c976576f567e09ad81f0d6c9c2a0558346b12bd19b05ea12ef2195eaf8d79d87469ba5f9de27a112ec716f288aa7c42637857"
+          "content": "c3af1ca0f8131464d02fde20b5d7049f9a52b4b442c9261f6b88b12008ef18f06de6602c2c673889d63ad6c5948b2f123b711f675d143f30207274a2933621ee"
         }
       ],
       "licenses": [
@@ -94243,9 +94243,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/path-scurry",
       "type": "library",
       "name": "path-scurry",
-      "version": "2.0.2",
+      "version": "3.0.3",
       "scope": "optional",
-      "purl": "pkg:npm/path-scurry@2.0.2",
+      "purl": "pkg:npm/path-scurry@3.0.3",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -94255,7 +94255,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "dcefe2555b0900fb0e9e9c1621e0fe77acffecf9aa029c9078f52d0a77636ad8fff48e4bca51efb79aa5b856814f7239877af57a37d1d39e9cf850aff8d9cd5e"
+          "content": "21eddcdc5fbb5893940abd2bf15f2e12e9d8e528f83c6143a0166f170ec998726cffe1f91992be1ac20cf2d1cc719cbb736ed98fe53534e715cea942eed049a6"
         }
       ],
       "licenses": [
@@ -94270,9 +94270,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/path-scurry/node_modules/lru-cache",
       "type": "library",
       "name": "lru-cache",
-      "version": "11.5.1",
+      "version": "11.5.4",
       "scope": "optional",
-      "purl": "pkg:npm/lru-cache@11.5.1",
+      "purl": "pkg:npm/lru-cache@11.5.4",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -94282,7 +94282,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "44f8a6c3feda31dbf6a2a46bc4ac2f65770f7f006b9ff259db161c63d1eeb3fe8b692dd538029558a5a034b0854a23a6d444978a78ec0e589d554ec996708dd8"
+          "content": "07c9c90938bc26e49a0c1834b4176722657a8f93b60976aa29f763db86530856f28af37c299d99f912f76878f02407cbbad0fd70d9ce6c6e122205b880cb9f8b"
         }
       ],
       "licenses": [
@@ -97024,9 +97024,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/ws",
       "type": "library",
       "name": "ws",
-      "version": "8.21.0",
+      "version": "8.23.1",
       "scope": "optional",
-      "purl": "pkg:npm/ws@8.21.0",
+      "purl": "pkg:npm/ws@8.23.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -97036,7 +97036,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "56ca76f1bec345c8a6150bebaaed967a4df3d626310c25aa1d807c42c9e4fd2e117da090ccf18fc8136e563255ddc77a5222ad52da7ab0d33bee05afcdc087fa"
+          "content": "d6bcd60d237434e8b7b69c201ec404c63591a0a506b630a427681945a691b738582dba0ccad388f698fd3d4ef20a0637edabaa75de0ec8ba1f6436e47ae6663c"
         }
       ],
       "licenses": [
