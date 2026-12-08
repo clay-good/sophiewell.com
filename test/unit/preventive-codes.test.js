@@ -13,6 +13,14 @@ test('screening codes resolve to their service and the reason 147.130 reaches it
   assert.equal(preventiveCode(' 71271 ', NOW).service, 'lung cancer screening');
 });
 
+test('the chart\'s 2026 Q4 update: the stool RNA colorectal screen and the mRNA flu vaccine are in', () => {
+  // Re-read December 8, 2026: 0421U effective June 8, 2026; 90616 effective August 5, 2026.
+  assert.equal(preventiveCode('0421U', NOW).service, 'colorectal cancer screening');
+  assert.equal(preventiveCode('90616', NOW).service, 'a flu vaccine');
+  // The same update's crisis codes (safety planning, follow-up calls) and the diagnostic-path codes are not screening.
+  for (const c of ['G0560', 'G0544', '00811', 'G0500', '99153']) assert.equal(preventiveCode(c, NOW), null, c);
+});
+
 test('dual-use, Medicare-only and non-USPSTF codes are left out', () => {
   for (const c of ['80061', '83036', '82947', '77080', '87491', '86592', '80081', 'G0438', 'G0102', 'G0327', '0537U', 'M0201', '99213', '', null]) assert.equal(preventiveCode(c, NOW), null, String(c));
 });

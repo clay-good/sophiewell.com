@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `c755d45ab3dfb1e5`
-Generated: 2026-12-08T01:28:48.028Z
+Build ID: `253e49c174aa11ca`
+Generated: 2026-12-08T02:25:48.800Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -901,7 +901,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/medicaid-ura-v1510.js` | 3708 | `62d3f17aa5e10e9af55f427f16069d947d6db6ea8cc898eca37a2300b2d96200` |
 | `lib/medicaid-work-requirement-v1507.js` | 7613 | `7a08ebc1f16c9a865fa47f6749563942663188900847956e25f3c20d2789b570` |
 | `lib/medicare-enrollment-window-v1507.js` | 7140 | `a8f803861ad2ed79384db7b6bdf81da301c543af15c5adef68998378c9272a97` |
-| `lib/medicare-ffs-pa-required.js` | 18451 | `b67a800ff90c6849b10625581b1d7b87522ad6087bbfa02b7de69e725cd7bdc9` |
+| `lib/medicare-ffs-pa-required.js` | 20996 | `c374aae2b174b891929f95ae2085d8918a27bd6ddb4fbb0c76d6b3145236caab` |
 | `lib/medicare-penalties-v1507.js` | 13116 | `262ae2aa5dc8c139fe07326d39561a5eb2aba7d97ed2e3bc4535a1b031a0ad2b` |
 | `lib/medicare-reprice.js` | 5486 | `cc45eddf3a4d8121cc87cc3661f5179750663e0249c30b3a90c5bce56b744d34` |
 | `lib/medication-v4.js` | 19883 | `ec1a5b03c1a214b577e1e939df47e290b9302aed73cdf5e8fc2df359674dad5e` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3090069 | `1ec931521778849794434f1607ffd11d9319340e028700080eb50fce98707d54` |
+| `lib/meta.js` | 3090126 | `65af9bb379f19c91adc23e02ebe25aa80645107dfb25524e9b40dd06e371fa8e` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -953,7 +953,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/mra-potassium-dose-check-v1632.js` | 11356 | `f6aff23d70e338ee7e4786a2733a08a08ffa55305eecad1cbb3ac70ffffb0645` |
 | `lib/mrc-power-v428.js` | 3225 | `1fb2d34bd33ba632438a2017caac8f57e05274cc3b5f63b364da13faf1f30f3a` |
 | `lib/mrecist-v1475.js` | 6544 | `5a70c1017dbabca97b31fc9d874786ae5d14000d3f4b5d0344d523194b467d13` |
-| `lib/msp-lis-v1507.js` | 8736 | `6e9d5bfaf32c65ef35d2f17670cd56169efa725ea71d7a457bb1f409c448abd8` |
+| `lib/msp-lis-v1507.js` | 8961 | `44d93e639d5caa01ec3ed6ff24cd63da68f621fb06f9bae90ed3ade8be4e0129` |
 | `lib/msu-disc-herniation-v1468.js` | 6130 | `d5bb56edf551383c2fc2a94a8f98a8c91afda9fa88f9aa24bd19cbffca913383` |
 | `lib/mswat-v557.js` | 12726 | `42864d2132d5a9190cb5e39258683442aa5f4f0bf48f1436a0e2e84ebab34b42` |
 | `lib/mtm-eligibility-check-v1638.js` | 7133 | `acbacd19205b803bc9b5614416f5570efbb78f2180e15a6ac8feb68d1247983d` |
@@ -1115,7 +1115,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/report.js` | 9691 | `d19c531e5ee3d480c96dd548c348b314ebcb37beaa3d5e8f87f70680e783e08d` |
 | `lib/pa/rule-sources.js` | 9357 | `6096fc0fc01b68c012dc97cd18de3e82257cb601cdac1a74ee9421d8e5f2add4` |
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
-| `lib/pa/staleness-ledger.js` | 76477 | `60070cb62daa7d9d6bceef18a285ed999693600266baa46033fe2fefa3a50534` |
+| `lib/pa/staleness-ledger.js` | 76507 | `86ec48429408b45b1e16f063d28e279e6a077f636af53677c3e4390f2c39e9d6` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
@@ -1231,7 +1231,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/prenatal-infection-screening-schedule-v1394.js` | 14385 | `9d278f1f06d33353a7783070fcbb6266f959c1fc122492acc0951d49cf688c45` |
 | `lib/preop-fasting-v897.js` | 10063 | `ed23427c48116fc437eb20583c10f3c5211f1b3d5d0692d5ac7a7f37986d5b53` |
 | `lib/pressure-injury-stage-v359.js` | 4749 | `b286894ea7f911cf8ed86221f1440080f129fe5b621bfd78f9788bd5abe16cbb` |
-| `lib/preventive-codes.js` | 5908 | `1d07f0a6c500d40db41499b8ad0e775ac3ad2c6d576dfed69beb672ad6eafdaa` |
+| `lib/preventive-codes.js` | 6268 | `f5aa5090fa942dea7ad2219254716be8bd3b2448a825ec7a22d9d4bdc82a0ec6` |
 | `lib/preventive-cost-share-check.js` | 11251 | `932c8d8c7a61bb037de2d494ae35600e271adee2537153d4d164883b898f3ac1` |
 | `lib/preventive-owed.js` | 13628 | `98b28c9d894e2c3ba11d330ed0de3237e9ccf800bb237788c2ba015103fe6f96` |
 | `lib/priapism-gas-v859.js` | 10782 | `bea4d61c8a8c9afb1337a2305e9c2673a5dcb28425b9c80c54f71401887c31df` |
@@ -1340,7 +1340,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/robinson-clavicle-v1479.js` | 5556 | `4e10c1a1bba581fbcddffee45f8c9ef317d966cb95c426c21b4db866f070d1f8` |
 | `lib/rockwood-ac-v487.js` | 4114 | `86eca56af675219c672040d3b2a187e02633e255e45db01c91b93efccb980cfb` |
 | `lib/rome-ecopd-v804.js` | 8585 | `cb810b5dd574fe37696b3798d88d596f710451f4a2c9838389277427fc0415a9` |
-| `lib/room-air-changes-v1630.js` | 7951 | `f70a0cd29e3e361db0a1d00af05fd1e4acd127dff0897a8d6f113687173f757c` |
+| `lib/room-air-changes-v1630.js` | 8131 | `9e9bcbe7e4017858dc31e2b92d2cccefff7d1b848769a9eb8d8d422037f7fd54` |
 | `lib/rop-stage-v446.js` | 3594 | `43991004160342a2c6eda1fab7bb7775d7cd9743f90f396012f99ed941487c62` |
 | `lib/rope-score-v850.js` | 7788 | `14b4a4dfdbe398693a8ecc1fe32bd43ad802c60287b4e18638707c4d8d82e159` |
 | `lib/ross-hf-peds-v368.js` | 3656 | `fad8260eae2c6c117dfee9177dfbf5f2a20042e72b049799b94588ae426449ce` |
@@ -2432,7 +2432,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/medicaid-ura-v1510.js` | 1356 | `f98fa032f99b79b55ca89da5329664feb7d371520b4449a3f89729df90cd8d3b` |
 | `mcp/adapters/medicaid-work-requirement-v1507.js` | 1959 | `74c26c1526e5ba36140d99a501fc982b7af38889af9a5727854c4e0234d64afb` |
 | `mcp/adapters/medicare-enrollment-window-v1507.js` | 1007 | `3786ee42e578f18681ba86c898d79f2f35a6c4bed0e4daf3bcb431bffad9e9d0` |
-| `mcp/adapters/medicare-ffs-pa-required.js` | 1018 | `eebf12722cfdb13ba2cb6688fc051983b0a304aa3191f706013d7e2c937bdcc1` |
+| `mcp/adapters/medicare-ffs-pa-required.js` | 1076 | `9dd02d7727a18b0378e4943c1fe6499b8a1ab58ba10652fc741d12889e65bf8f` |
 | `mcp/adapters/medicare-penalties-v1507.js` | 2887 | `4a7e699f755e857dada7798c72eb2005ddc1783029808a92e534ad3947e00fa5` |
 | `mcp/adapters/medication-v4.js` | 11109 | `4d3a25166d70aef4e0cad21445306dca9a650b761347020dbd9fb50e0b791d29` |
 | `mcp/adapters/medication-v5.js` | 12802 | `0235f664cc84df30b46a4e4a3634415e4dc266142c915fb339d3e1067fedd6a1` |

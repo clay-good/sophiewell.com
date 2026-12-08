@@ -7,7 +7,7 @@ const vals = (xs) => xs.map((x) => x.value);
 export default [
   {
     id: 'medicare-ffs-pa-required',
-    summary: 'Whether Original Medicare requires prior authorization for a code. The CMS outpatient, DMEPOS, ambulance, surgical center and WISeR lists, by setting, state and date of service.',
+    summary: 'Whether Original Medicare requires prior authorization for a code. The CMS outpatient, DMEPOS (with its probationary list for newly enrolled suppliers), ambulance, surgical center and WISeR lists, by setting, state and date of service.',
     compute: MF.medicareFfsPaRequired,
     fields: [
       { dom: 'mfpa-code', arg: 'code', kind: 'string', required: true, label: 'HCPCS or CPT code' },

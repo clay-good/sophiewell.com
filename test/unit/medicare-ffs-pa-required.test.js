@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { medicareFfsPaRequired as m } from '../../lib/medicare-ffs-pa-required.js';
+import { medicareFfsPaRequired as m, PPA_CODES } from '../../lib/medicare-ffs-pa-required.js';
 import { opdPaOn, CMS_OPD_PA_CODES, opdPaCategoryFor } from '../../lib/pa/cms-opd-pa-list.js';
 
 test('WISeR: a Texas date in 2026 for a listed code is required; the same code in Kansas is not', () => {
@@ -53,6 +53,27 @@ test('DMEPOS: phased start dates by state; a blank state is disclosed', () => {
   assert.equal(m({ code: 'K0856', setting: 'dmepos', state: 'KS', serviceDate: '2026-01-05' }).bandLabel, 'Prior authorization required');
   const blank = m({ code: 'L0648', setting: 'dmepos', serviceDate: '2022-05-01' });
   assert.ok(blank.notes.some((n) => /No state was entered/.test(n)));
+});
+
+test('DMEPOS probationary list: from October 15, 2026, required only for a newly enrolled supplier', () => {
+  const r = m({ code: 'L1812', setting: 'dmepos', state: 'KS', serviceDate: '2026-12-01' });
+  assert.equal(r.bandLabel, 'Required for a newly enrolled supplier');
+  assert.equal(r.abnormal, true);
+  assert.match(r.band, /approved on or after Oct 15, 2026, for one year from its first claim/);
+  assert.match(r.band, /Other suppliers are not on this list/);
+  assert.match(m({ code: 'L1812', setting: 'dmepos', state: 'KS', serviceDate: '2026-10-14' }).band, /^Not required on .*began on Oct 15, 2026/);
+  assert.equal(m({ code: 'E0748', setting: 'dmepos', state: 'TX', serviceDate: '2027-02-01' }).bandLabel, 'Required for a newly enrolled supplier');
+  // Only for a supplier: the same code in an office is not on this list.
+  assert.equal(m({ code: 'L1812', setting: 'office', state: 'KS', serviceDate: '2026-12-01' }).bandLabel, 'Not required');
+  // CMS's FAQ: "the PPA List includes 40 codes: 38 orthoses and 2 osteogenesis stimulators."
+  assert.equal(PPA_CODES.size, 40);
+  assert.equal([...PPA_CODES].filter((c) => c.startsWith('L')).length, 38);
+  // A code on both lists: the required DMEPOS list decides the label, and both entries are shown.
+  for (const c of PPA_CODES) {
+    const both = m({ code: c, setting: 'dmepos', state: 'NY', serviceDate: '2027-06-01' });
+    assert.ok(both.programs.some((p) => p.program === 'PPA'), c);
+    if (both.programs.some((p) => p.status === 'required')) assert.equal(both.bandLabel, 'Prior authorization required', c);
+  }
 });
 
 test('ambulance and surgical center programs are prior authorization or prepayment review, by state', () => {

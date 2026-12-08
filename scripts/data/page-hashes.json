@@ -16,8 +16,8 @@
     "recorded": "2026-10-15"
   },
   "https://www.cdc.gov/infection-control/hcp/environmental-control/appendix-b-air.html": {
-    "sha256": "141208fca5444d6f7eb20acb938a0d6b01b489df7fe2f8354b95078e2154d08a",
-    "recorded": "2026-10-11"
+    "sha256": "606ba95e37e424964dc1d8eb1eaf0de35eea1ed62f23b611078ad38eab8bd130",
+    "recorded": "2026-12-08"
   },
   "https://www.cdc.gov/infection-control/hcp/healthcare-personnel-epidemiology-control/group-a-streptococcus.html": {
     "sha256": "7dfc6b7099511f2fa177b095e6de00729db8398ad4a06ba1e1711a16404822ae",
@@ -64,12 +64,16 @@
     "recorded": "2026-10-15"
   },
   "https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-and-pre-claim-review-initiatives": {
-    "sha256": "cbe3888093282af30e01117c061af768d5973529e16da8afd4a094889b4aa56e",
-    "recorded": "2026-10-03"
+    "sha256": "a549580680136e30a5a562afcd2b17316ffba3951607c70da9946c1355041ef0",
+    "recorded": "2026-12-08"
+  },
+  "https://www.cms.gov/data-research/monitoring-programs/medicare-fee-service-compliance-programs/prior-authorization-pre-claim-review-initiatives/probationary-prior-authorization-process-newly-enrolled-suppliers-certain-durable-medical-equipment": {
+    "sha256": "397bb0140914274a301dcc60202d6a49513ab91b04252c7ed241483e5fca2186",
+    "recorded": "2026-12-08"
   },
   "https://www.cms.gov/files/document/cy2026-lis-resource-limits-memo.pdf": {
-    "sha256": "d0e19604575af33f82f52fa010e2c265eaa6e5011c5e60015015ec7b2bdc0996",
-    "recorded": "2026-10-03"
+    "sha256": "90f921955845acf3e25e300bc668370d2d1ac8f307da38d5f217facdd1fa3ef2",
+    "recorded": "2026-12-08"
   },
   "https://www.cms.gov/files/document/cy2027-lis-resource-limits-memo-g-pdf.pdf": {
     "sha256": "c1e8f6d6a88de82add70f87475c7f4281693793d8b862170382f3423e5ce8f96",
@@ -80,20 +84,20 @@
     "recorded": "2026-10-15"
   },
   "https://www.cms.gov/medicare/prevention/prevntiongeninfo/medicare-preventive-services/mps-quickreferencechart-1.html": {
-    "sha256": "4b4836b6b2a4d1946ed739bcfd640bda0d941ccd754a3b358ed1dbd0c5a2e5c6",
-    "recorded": "2026-10-07"
+    "sha256": "8ec7d8c3753eabecc3b4553915bdf7316f09cbde1f204e621ea44419957a2e01",
+    "recorded": "2026-12-08"
   },
   "https://www.cms.gov/medicare/prevention/prevntiongeninfo/medicare-preventive-services/scripts/services.js": {
-    "sha256": "21c9172715adad0937b92963dd1142569c959943d441f9b425f3d05e4602336f",
-    "recorded": "2026-10-07"
+    "sha256": "83b073e2808ca9d73beb4b232ed2eecb62df2ce5f66b4539fa50635d33fb309c",
+    "recorded": "2026-12-08"
   },
   "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/usersguide.pdf": {
     "sha256": "5b071101f281a986bf10d289cdac88e704c557ff6e586a375111dfbeca41239c",
     "recorded": "2026-10-20"
   },
   "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles": {
-    "sha256": "131b46c79f5b59294ac3d1a7c19353c572e40e21adde0b0c6c4bb503120a265a",
-    "recorded": "2026-10-13"
+    "sha256": "a834ff7c2cc348b0f4400503b47be8d0d18805432dfc27fbf8549c4d7406f834",
+    "recorded": "2026-12-08"
   },
   "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles": {
     "sha256": "80d47f6daa3b325c5910567d5ff94dca7767b0a194e9c61d866d50d28eccf3a8",
@@ -104,12 +108,12 @@
     "recorded": "2026-10-03"
   },
   "https://www.cms.gov/newsroom/fact-sheets/medicare-part-d-2027-national-average-monthly-bid-amount-information": {
-    "sha256": "254bd12df94cde67785011fa910089a2fc743664a333fdefaeed12c3853c3837",
-    "recorded": "2026-10-13"
+    "sha256": "21c28e12527dd84e599db7b807f4cb93128b1a1bc3b46f299d86044209bdd6c6",
+    "recorded": "2026-12-08"
   },
   "https://www.cms.gov/priorities/innovation/innovation-models/wiser": {
-    "sha256": "d283724ea08f40f47c397b4104218191c510b6ae4ccea635ffe77a1f0644f218",
-    "recorded": "2026-10-03"
+    "sha256": "1873d21f25908fdf26fca3d641d71ac74108377816db6835bc4e1ebe5a8f75f7",
+    "recorded": "2026-12-08"
   },
   "https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/exemptions-under-drug-supply-chain-security-act": {
     "sha256": "03dc1153787ace403f5d5381bd3a9269109ff58c0cfe6c8df9f9b573162e5552",
@@ -188,7 +192,7 @@
     "recorded": "2026-10-07"
   },
   "https://www.medicare.gov/health-drug-plans/part-d/basics/costs": {
-    "sha256": "89c430d0e78494a5dccc722e1a7e0395f9fb2776bae834ac080b4a344bab5718",
-    "recorded": "2026-10-03"
+    "sha256": "266d37ced18ed32005dfcbdb61933f64e7255b83f17c4da38e23939cc3da643e",
+    "recorded": "2026-12-08"
   }
 }
