@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { breachNotificationDeadlines, lintGenerator, GENERATOR_ELEMENTS } from '../../lib/regulatory.js';
+import { breachNotificationDeadlines, lintGenerator, GENERATOR_ELEMENTS, roaResponseTerms } from '../../lib/regulatory.js';
 
 test('breach: small breach (<500) uses individual + HHS-annual deadlines', () => {
   const r = breachNotificationDeadlines({ discoveryDate: '2026-03-15', affectedIndividuals: 10 });
@@ -129,4 +129,17 @@ test('breach-clock: the affected count is a number or nothing', () => {
   const zero = breachNotificationDeadlines({ ...ok, affectedIndividuals: 0 });
   assert.match(zero.threshold, /<500/);
   assert.equal(zero.mediaNoticeDeadline, null);
+});
+
+test('right of access: 30 days until the amended 164.524(b)(2) must be complied with on July 19, 2027, then 15 calendar days', () => {
+  // 91 FR 74848 (November 19, 2026): effective January 19, 2027, compliance by July 19, 2027.
+  for (const d of ['2026-12-08', '2027-01-19', '2027-07-18']) {
+    const r = roaResponseTerms(d);
+    assert.deepEqual([r.amended, r.days, r.extension], [false, 30, 30], d);
+    assert.match(r.ask, /^Please respond within 30 days\./);
+  }
+  const r = roaResponseTerms('2027-07-19');
+  assert.deepEqual([r.amended, r.days, r.extension], [true, 15, 30]);
+  assert.match(r.ask, /as soon as practicable, and no later than 15 calendar days after you receive it \(45 CFR 164\.524\(b\)\(2\)\)/);
+  assert.match(r.ask, /one extension of no more than 30 calendar days/);
 });

@@ -22,3 +22,9 @@
 
 ## Status
 - PASS
+
+**December 8, 2026.** The HIPAA Privacy Rule final rule of November 19, 2026 (91 FR 74848, FR Doc. 2026-23429)
+revises 164.524(b)(2) to "as soon as practicable, but no later than 15 calendar days after receipt of the
+request", with one extension of no more than 30 calendar days, effective January 19, 2027 with compliance
+required by July 19, 2027. The notice now says so, and a letter dated on or after July 19, 2027 asks for the
+15-day window (`roaResponseTerms` in `lib/regulatory.js`). The fee paragraph is still 164.524(c)(4).

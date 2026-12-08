@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `253e49c174aa11ca`
-Generated: 2026-12-08T02:25:48.800Z
+Build ID: `4e3e590290a6f573`
+Generated: 2026-12-08T03:04:41.318Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -878,7 +878,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/masld-criteria-v837.js` | 15709 | `4365fee976909151807c30c92a840caef99deae2c6a46c0893b30381244a6982` |
 | `lib/mason-radial-head-v341.js` | 4841 | `5f3e5f6a2c2324d646a167f847a587dc1068e54cfb876bc4723212ea057cd4e2` |
 | `lib/massive-transfusion-v265.js` | 3240 | `7ad4d1d86063fdd077546be5d6381ea4a5024ef669389f88abdfe07850903b29` |
-| `lib/mat-injection-admin-deadline-v1637.js` | 3757 | `c063d3a6259273504f0dcba9c55886e286c731e93bd5f7e71edb58cf43779f86` |
+| `lib/mat-injection-admin-deadline-v1637.js` | 3940 | `9113c1f1b0dfff7a181a18f5e405924e1e887c1173b3b4cc27e836ab311984de` |
 | `lib/max-credible-allele-frequency-v1697.js` | 9117 | `a028103e4e8f5db7f893f2819d39bdbd3a2b6bd6b308fe4ddc86fd3deefacc0c` |
 | `lib/max-ich-v1453.js` | 6302 | `f7bb8c025b5f0fac7f3185cc6c3b0f7ade1f622a305a16ca9c3bd4d9250b69fb` |
 | `lib/mayfield-perilunate-v414.js` | 4219 | `dbec2e4abce7912c621e5cee9f8bdb1fa3555240da1d08a3f75f448fd0297fc4` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3090126 | `65af9bb379f19c91adc23e02ebe25aa80645107dfb25524e9b40dd06e371fa8e` |
+| `lib/meta.js` | 3090196 | `fc93eb0d8960a4751c050212b1aad32833e5a99afa2b44115f77da3aefdb9a26` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1302,7 +1302,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/reference-change-value-v920.js` | 10569 | `de2304845e943baf8aa2d41d5398f59b4f2562dba27f3025af6fb34df6abc5b7` |
 | `lib/regan-morrey-v404.js` | 3237 | `6b740bafcf5b1f9e8e306ba3b6863513bc950c73c0f6c46d00a095816929c04a` |
 | `lib/region-footing-v1093.js` | 3587 | `ab6509b0a1999202d9fb7783a94d21f6f8b34146baa1bf65d539800d8b778147` |
-| `lib/regulatory.js` | 10236 | `5c6ad943f4f3aa86f9d182994a6e3904cded72f4651660946b4ad91958387b5d` |
+| `lib/regulatory.js` | 11724 | `fdcbdc3ee6df60868cb7d7f81f5210ae33c02d26992bbe2c1968f1235cedfe59` |
 | `lib/rehab-v240.js` | 8713 | `802a547ecc4a7fca8a52765e50e0a75f6fb35b04bb84f3a7b137fa2424e66aeb` |
 | `lib/reid-bronchiectasis-v450.js` | 3073 | `9809861f8d6ce7f9543cfb95473e2c325891c69181ebe4b3f463f7cdc54c2949` |
 | `lib/reimers-migration-percentage-v703.js` | 4204 | `cf404e866f093df4ce1d65cd4e9a3e0db3417efd5db841806ed02468b9a8218d` |
@@ -3104,7 +3104,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `vendored/tesseract/worker.min.js` | 123724 | `aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc` |
 | `views/group-a.js` | 577 | `eed37c656d1fa00c097a07f07db4b1b6ac7a0a74bafc210978265a1d90856bd7` |
 | `views/group-b.js` | 75523 | `d81ddcaddbf9e9500005532ee824a3dc3e0a6caef2b77283c17fac38783080ee` |
-| `views/group-c.js` | 26934 | `c160cb7bcf4f750dda10747f035fe118781348fad1d3a8a2d6a2b783bbe0e6b6` |
+| `views/group-c.js` | 27116 | `4aa04b15dd3953857e02057f9f448efc57c99f7b6e39b5dff6a61fc0121f5a76` |
 | `views/group-e.js` | 58963 | `ed98a9f437842de90efccd8faf5d6056455dbcbc23e006b79191c5ddfcdd7770` |
 | `views/group-f.js` | 58552 | `b7a8e2cfa129a413c218a9b735f739f792a5ff434826fd8a6d12e1ae43ac5c35` |
 | `views/group-g.js` | 255998 | `d45ebdcb36c39efeba12a47b099af7c486ea7b3c5b5d0d5c81861e904432348e` |

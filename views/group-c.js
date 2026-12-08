@@ -11,7 +11,7 @@
 import { el, clear } from '../lib/dom.js';
 import { fmt, usDateLong } from '../lib/num.js';
 import { renderPrintable, renderCompleteness } from '../lib/print.js';
-import { lintGenerator } from '../lib/regulatory.js';
+import { lintGenerator, roaResponseTerms } from '../lib/regulatory.js';
 import * as Pat from '../lib/billing-v82.js';
 
 function field(label, id, type = 'text', placeholder = '') {
@@ -160,7 +160,7 @@ export const renderers = {
 
   'hipaa-roa'(root) {
     root.appendChild(el('p', { class: 'notice', text:
-      '45 CFR 164.524 grants you the right to access your own records. Covered entities must respond within 30 days (one 30-day extension possible).' }));
+      '45 CFR 164.524 grants you the right to access your own records. Covered entities must respond within 30 days (one 30-day extension possible). From July 19, 2027, an amendment shortens this to no later than 15 calendar days, with one extension of up to 30 calendar days; a letter dated from then asks for the shorter window.' }));
     const inputs = [
       ['Patient name', 'roa-pt'],
       ['Date of birth', 'roa-dob'],
@@ -177,6 +177,7 @@ export const renderers = {
     root.appendChild(printRegion);
     btn.addEventListener('click', () => {
       const v = (id) => document.getElementById(id).value || '[blank]';
+      const today = new Date().toISOString().slice(0, 10);
       renderPrintable(printRegion, {
         title: 'HIPAA Right of Access Request - 45 CFR 164.524',
         warnings: ['Fee cap reminder: covered entities may only charge a reasonable, cost-based fee (labor, supplies, postage). Per-page or flat "search" fees are generally not allowed.'],
@@ -190,7 +191,7 @@ export const renderers = {
             `Pursuant to 45 CFR 164.524 I request access to my designated record set for the dates ${v('roa-range')}.`,
             `Specifically: ${v('roa-recs')}.`,
             `Format requested: ${v('roa-fmt')}. Delivery: ${v('roa-deliver')}.`,
-            `Please respond within 30 days. If you must extend, you may take one additional 30 days with written notice. The fee is limited to actual labor, supplies, and postage as required by 45 CFR 164.524(c)(4).`,
+            `${roaResponseTerms(today).ask} The fee is limited to actual labor, supplies, and postage as required by 45 CFR 164.524(c)(4).`,
           ] },
           { heading: 'Signature', paragraphs: [
             `Signed: __________________________  Date: __________`,
