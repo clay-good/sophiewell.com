@@ -431,6 +431,18 @@ const FINDERS = [
     minJudged: 1,
   },
   {
+    // spec-v1849. A library holds its reference data in a module constant and returns it, not a copy: the
+    // caller is handed the data every later answer is built from. blood-compat built its own sentence from
+    // the array it returned, so one push onto an answer changed what the next answer said.
+    probe: 'probe-shared-array.mjs',
+    what: 'an answer that hands back the data every other answer is built from',
+    fix: 'Return a copy -- `[...CONST]` at the return (docs/spec-v1849.md) -- or add it to JUDGED in the '
+      + 'finder with the reason the live array is what the caller is meant to hold',
+    isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
+    informational: ['probe-shared-array:'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-unit-equivalent.mjs',
     what: 'an answer that moves when the same quantity is entered in another unit',
     fix: 'Fix the conversion (docs/spec-v1771.md), or add it to JUDGED in the finder with the reason the difference is right',

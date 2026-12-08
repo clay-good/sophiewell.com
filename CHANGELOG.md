@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Fourteen tools handed back the reference data every one of their later answers is built from, instead of a
+  copy of it: the compatible donors for a blood type, a label's dose range, the four readings of an isolated
+  anti-HBc. Pushing one entry onto the donors a transfusion answer returned changed what the NEXT answer
+  said, in a sentence that cites AABB. Each now returns a copy.
 - Twelve tools printed float noise into their own sentences -- "the 0.3999999999999999 units left on the
   authorization", "29.950000000000003 mg remain under the ceiling", "3.950000000000003 unfilled of 44.95
   budgeted positions". Each figure is now rounded where it is computed, and the shared display helper no

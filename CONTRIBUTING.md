@@ -360,9 +360,10 @@ node scripts/probe-blank-as-zero.mjs       # a BLANK field read as an entered 0,
 node scripts/probe-band-contradiction.mjs  # the only finder that reads what a tool says about its OWN OUTPUT: a figure printed under a line it did not clear, driven to each cutoff the prose names and one step either side. Each line is paired with the figure written in front of it, which is how a sentence says which of its figures a line is about (docs/spec-v1844.md, docs/spec-v1847.md)
 node scripts/probe-band-edge.mjs           # the other half: a band that turns where its wording does not say it does, or under ONE printed figure -- bisected to the finest value a reader can type, over each field and a staircase across all of them, judged ledger and all (docs/spec-v1845.md, docs/spec-v1846.md)
 node scripts/probe-raw-float.mjs           # float noise printed into an answer: a subtraction, a division or a unit conversion interpolated into prose without being rounded, so the reader sees sixteen digits of a quantity measured to one. The rule is twelve SIGNIFICANT decimals, which no measurement or published coefficient here reaches (docs/spec-v1848.md)
+node scripts/probe-shared-array.mjs        # an answer that hands back the data every OTHER answer is built from: a module-level constant returned instead of a copy, so a push onto one answer changes the next one. Driven over every branch, because a different branch returns a different constant (docs/spec-v1849.md)
 ```
 
-**A finder with a judged ledger belongs in `test/unit/finder-ledgers.test.js`**, which holds thirty-nine of them
+**A finder with a judged ledger belongs in `test/unit/finder-ledgers.test.js`**, which holds forty of them
 in both directions: an unjudged row fails the gate, so it is a decision someone takes rather than a line in
 a report that already prints known ones, and a judged row the finder no longer reaches fails too, so a
 reason cannot outlive what it describes. Negative-test both directions when you add one, by removing a
