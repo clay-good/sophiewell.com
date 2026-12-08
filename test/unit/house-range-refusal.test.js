@@ -2,7 +2,8 @@
 // (lib/num.js rangeFault), or opens by asking for the value. A hand-worded one ("Candidate age must be
 // from 18 to 99 years.") reads to the e2e partial-answer sweep as a result shown while a required input
 // is unset: epts-score failed CI that way on 2026-12-07, and 29 refusals in other tools were worded the
-// same. This keeps new ones from drifting.
+// same, as were 91 more that said a value "is outside a plausible range", "is out of range" or "cannot be
+// negative" and stopped. This keeps new ones from drifting.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -16,14 +17,15 @@ const NOT_A_RANGE = new Map([
 ]);
 
 test('every out-of-range refusal in lib/ ends on "Check the value entered." or asks for the value', () => {
-  const RANGE = /message: (['`])((?:(?!\1).)*must be (?:from|between|at least|at most)(?:(?!\1).)*)\1/g;
+  const RANGE = /message: (['`])((?:(?!\1).)*(?:must be (?:from|between|at least|at most)|is outside (?:a plausible range|its range) of|is out of range|cannot be negative)(?:(?!\1).)*)\1/g;
   const bad = [];
   for (const f of readdirSync(LIB).filter((n) => n.endsWith('.js')).sort()) {
     if (NOT_A_RANGE.has(f)) continue;
     const text = readFileSync(new URL(f, LIB), 'utf8');
     for (const m of text.matchAll(RANGE)) {
       const msg = m[2].trim();
-      if (/check the values? entered\.?$/i.test(msg) || /^(Enter|Choose|Answer)\b/.test(msg)) continue;
+      // It asks: ends on the house sentence, opens on an imperative, or says what to enter or leave blank.
+      if (/check the values? entered\.?$/i.test(msg) || /^(Enter|Choose|Answer)\b/.test(msg) || /\b(Enter|Leave it blank|leave it blank)\b/.test(msg)) continue;
       bad.push(`${f}: ${msg.slice(0, 100)}`);
     }
   }
