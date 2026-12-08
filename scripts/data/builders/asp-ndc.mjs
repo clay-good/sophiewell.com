@@ -6,7 +6,8 @@
 // its HCPCS code, the code's dosage (the billing unit, "10 MG"), the package size and quantity, and the
 // billable units per item and per package. The short descriptor is dropped (CPT descriptors are the
 // AMA's); the labeler and drug name are kept so a reader can see the match. Links are found on the
-// landing page by name.
+// landing page by name. From January 2027 CMS names the CSV the "Medicare Part B NDC-HCPCS Crosswalk", with
+// the same columns.
 
 import { findLinks } from '../discover.mjs';
 import { zipFind } from '../zip.mjs';
@@ -22,6 +23,10 @@ export async function discover(http) {
   const found = [];
   for (const href of findLinks(html, LINK, LANDING)) {
     if (/seasonal|vaccine/i.test(href)) continue;
+    // CMS posts a quarter's crosswalk early as a "preliminary file" (January 2027's on December 7, 2026), before
+    // the quarter starts and before its ASP prices post. The prices builder takes only final files, so this
+    // waits for the final one too, and the two stay on one quarter.
+    if (/preliminary/i.test(href)) continue;
     const m = LINK.exec(href);
     found.push({ href, year: Number(m[2]), q: MONTHS[m[1].toLowerCase()] });
   }
@@ -37,7 +42,7 @@ const ndc11 = (s) => {
 };
 
 export async function parse(bytes, found = {}, { bounds = true } = {}) {
-  const hit = zipFind(bytes, /section 508 version of .*\bASP NDC-HCPCS Crosswalk.*\.csv$/i);
+  const hit = zipFind(bytes, /section 508 version of .*\b(?:ASP|Medicare Part B) NDC-HCPCS Crosswalk.*\.csv$/i);
   if (!hit) throw new Error('asp-ndc: no section 508 ASP crosswalk CSV member');
   const all = parseCsv(decode(hit.data, 'latin1'));
   const { header, rows } = skipPreamble(all, (r) => /^_\d{4}_CODE$/i.test((r[0] || '').trim()));

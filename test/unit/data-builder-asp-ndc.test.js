@@ -22,6 +22,25 @@ test('discover: the newest quarter\'s crosswalk, never the seasonal vaccine one'
   assert.match(found.url, /october-2026-ndc-hcpcs-crosswalk-final\.zip$/);
 });
 
+test('discover: a preliminary file is skipped; the newest final quarter is taken', async () => {
+  // CMS posted January 2027's crosswalk on December 7, 2026 as a "preliminary file", before its prices.
+  const html = readFileSync(join(FIX, 'landing.html'), 'utf8')
+    + '<a href="/files/zip/january-2027-ndc-hcpcs-crosswalk-preliminary-file.zip">January 2027 NDC-HCPCS Crosswalk Preliminary File (ZIP)</a>';
+  const found = await discover({ getText: async () => html });
+  assert.equal(found.edition, '2026 Q4');
+  const final = await discover({ getText: async () => html.replace('preliminary-file', 'final') });
+  assert.equal(final.edition, '2027 Q1');
+});
+
+test('parse: from January 2027 the CSV is named the Medicare Part B crosswalk, same columns', async () => {
+  const renamed = makeZip([{ name: 'section 508 version of January 2027 Medicare Part B NDC-HCPCS Crosswalk 120726.csv', data: csv },
+    { name: 'section 508 version of January 2027 OPPS NDC-HCPCS Crosswalk 120726.csv', data: 'x' }]);
+  const { records } = await parse(renamed, { edition: '2027 Q1' }, { bounds: false });
+  assert.deepEqual(records.map((r) => r.ndc), ['00069130510', '50242006001', '50242006101']);
+  // The OPPS and AWP crosswalks in the same ZIP are never taken for it.
+  await assert.rejects(parse(makeZip([{ name: 'section 508 version of January 2027 OPPS NDC-HCPCS Crosswalk 120726.csv', data: csv }]), {}, { bounds: false }), /no section 508 ASP crosswalk CSV member/);
+});
+
 test('parse: one record per 11-digit NDC, every code it bills under, the non-NDC row named', async () => {
   const { records, ancillary } = await parse(zipOf(csv), { edition: '2026 Q4' }, { bounds: false });
   assert.deepEqual(records.map((r) => r.ndc), ['00069130510', '50242006001', '50242006101']);
