@@ -410,11 +410,12 @@ const FINDERS = [
     // an edge. Gated at zero, with no ledger.
     probe: 'probe-band-edge.mjs',
     what: 'a band that turns where its own wording does not say it does, or under one printed figure',
-    fix: 'Print the figure at the precision the cutoff needs with `decimalsBeside` in lib/num.js, or move '
-      + 'the cutoff the wording states (docs/spec-v1845.md)',
+    fix: 'Print the figure at the precision the cutoff needs with `decimalsBeside` in lib/num.js, move the '
+      + 'cutoff the wording states (docs/spec-v1845.md), or add it to JUDGED in the finder with the reason '
+      + 'one figure can carry two readings there (docs/spec-v1846.md)',
     isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
     informational: ['probe-band-edge:'],
-    minJudged: 0,
+    minJudged: 1,
   },
   {
     probe: 'probe-unit-equivalent.mjs',

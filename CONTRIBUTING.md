@@ -358,7 +358,7 @@ node scripts/probe-note-lost-in-a-branch.mjs  # a tile that owns a gap in some c
 node scripts/probe-undeclared-envelope.mjs  # a field whose library refuses outside a lib/bounds.js envelope while the agent surface publishes no range -- the fourth question about a declaration, and NOT gated: an envelope can be enforced while its edge is unanswerable (docs/spec-v1822.md)
 node scripts/probe-blank-as-zero.mjs       # a BLANK field read as an entered 0, where that moves the answer and nothing says so -- the DRIVEN half of probe-blank-coercions' grep, with a judged ledger (docs/spec-v1832.md)
 node scripts/probe-band-contradiction.mjs  # the only finder that reads what a tool says about its OWN OUTPUT: a figure printed under a line it did not clear, driven to each cutoff the prose names and one step either side (docs/spec-v1844.md)
-node scripts/probe-band-edge.mjs           # the other half: a band that turns where its wording does not say it does, or under ONE printed figure -- bisected to the finest value a reader can type (docs/spec-v1845.md)
+node scripts/probe-band-edge.mjs           # the other half: a band that turns where its wording does not say it does, or under ONE printed figure -- bisected to the finest value a reader can type, over each field and a staircase across all of them, judged ledger and all (docs/spec-v1845.md, docs/spec-v1846.md)
 ```
 
 **A finder with a judged ledger belongs in `test/unit/finder-ledgers.test.js`**, which holds thirty-eight of them

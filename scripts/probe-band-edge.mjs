@@ -53,7 +53,11 @@ const ALL = process.argv.includes('--all');
 
 // A cutoff that is stated, sits beside a real turn, and is not the turn -- each read, with the reason the
 // difference is right.
-const JUDGED = {};
+const JUDGED = {
+  'pc-ptsd5:all fields:same-figure': 'two different situations both score 0 -- no traumatic event reported, '
+    + 'so the five symptom items are not asked, and an event reported with no symptoms -- and each reading '
+    + 'says which it is. The screen is not banded on the figure there, and the gate is a different field.',
+};
 
 // A reading that says it cannot be read is not a band of this figure, so a change into or out of one is not
 // a turn. dead-space answers "the fraction is non-positive, which is physiologically implausible" when the
@@ -64,7 +68,14 @@ const PROSE_KEYS = ['band', 'recommendation', 'summary', 'verdict', 'severity', 
 const proseOf = (r) => PROSE_KEYS.filter((k) => typeof r?.[k] === 'string').map((k) => r[k]).join(' | ');
 // The sentence without its figures: the band's identity. A band that prints the reader's value, the running
 // total and a percentage changes none of those words when the value moves inside the band.
-const shapeOf = (s) => s.replace(/-?\d[\d,]*(?:\.\d+)?/g, '#').replace(/\s+/g, ' ').trim();
+// A token carrying both a letter and a digit is a CODE the tool is reporting, not wording that changes with
+// the band: "AO Spine A4 N3 M1" and "AO Spine B1 N3 M1" are one reading of one score, and reading the change
+// from one to the other as a band edge put two of spec-v1846's rows in the report.
+const shapeOf = (s) => s
+  .replace(/\b(?=[^\s]*[A-Za-z])(?=[^\s]*\d)[A-Za-z0-9*+.-]+\b/g, '#')
+  .replace(/-?\d[\d,]*(?:\.\d+)?/g, '#')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 const run = (e, inputs) => {
   try {
@@ -88,63 +99,103 @@ function values(x) {
 const rows = [];
 const judgedSeen = new Set();
 let series = 0, turns = 0;
+
+// What a field's low and high end are, for the staircase below. An enum walks its own options in order; a
+// number goes from its declared floor (or a fifth of the example) to its ceiling (or five times).
+function ladder(f, ex) {
+  if (f.kind === 'enum' && Array.isArray(f.values) && f.values.length > 1) return f.values.map(String);
+  if (f.kind !== 'number') return null;
+  const x = Number(ex[f.dom]);
+  const lo = Number.isFinite(f.min) ? f.min : (Number.isFinite(x) && x > 0 ? Math.round(x * 20) / 100 : 0);
+  const hi = Number.isFinite(f.max) ? f.max : (Number.isFinite(x) && x > 0 ? Math.round(x * 500) / 100 : 10);
+  if (!(hi > lo)) return null;
+  return [lo, (lo + hi) / 2, hi].map((v) => String(Math.round(v * 100) / 100));
+}
+
 for (const [id, e] of REGISTRY) {
   if (ONLY && !ONLY.has(id)) continue;
   const ex = META[id]?.example?.fields;
   if (!ex || !e.fields) continue;
   if (!run(e, { ...ex })) continue;
 
+  // The series this tool is read over. One per field, which is how a cutoff on THAT field's own quantity is
+  // reached; and one staircase across every field at once, which is how a SCORE's bands are reached at all.
+  //
+  // spec-v1846: the per-field sweep found 61 series in a catalog of 2,392, because moving one item of an
+  // instrument moves its score by a point or two and the band does not change. Vesikari, PCDAI, the MRC sum
+  // -- every item-scored instrument there is -- were outside the finder entirely. The staircase starts from
+  // every field at its low end and raises one field one step at a time to its high end, so the score walks
+  // its whole range and crosses every band, and each pair of neighbouring steps is one item apart.
+  const plans = [];
   for (const f of e.fields) {
-    if (f.kind !== 'number') continue;
-    const obs = [];
-    const stated = new Map();
-    for (const v of values(Number(ex[f.dom]))) {
-      const r = run(e, { ...ex, [f.dom]: String(v) });
-      if (!r) continue;
-      const score = scoreOf(r);
-      const prose = proseOf(r);
-      if (score === null || !prose || UNREADABLE.test(prose)) continue;
-      obs.push({ v, score: printed(prose, score), shape: shapeOf(prose), prose });
-      for (const c of claimsIn(prose).claims) {
-        for (const k of c.op === 'in' ? [c.a, c.b] : [c.a]) if (!stated.has(k)) stated.set(k, c.said);
-      }
-      // A legend states every band at once and spec-v1844 reads none of it, which is right there and wrong
-      // here: a legend is the clearest statement of where the turns are. Read its cutoffs back in.
-      for (const m of prose.matchAll(/\b(-?\d[\d,]*(?:\.\d+)?)\s+or\s+(?:more|above|higher|greater|less|fewer|below|lower)\b/gi)) {
-        const k = Number(m[1].replace(/,/g, ''));
-        if (!stated.has(k)) stated.set(k, m[0].trim());
-      }
+    const rungs = ladder(f, ex);
+    if (!rungs) continue;
+    if (f.kind === 'number') plans.push({ dom: f.dom, bisect: true, inputs: values(Number(ex[f.dom])).map((v) => ({ ...ex, [f.dom]: String(v) })) });
+    else plans.push({ dom: f.dom, bisect: false, inputs: rungs.map((v) => ({ ...ex, [f.dom]: v })) });
+  }
+  const ladders = e.fields.map((f) => ({ f, rungs: ladder(f, ex) })).filter((x) => x.rungs);
+  if (ladders.length > 1) {
+    const stair = [];
+    const cur = { ...ex };
+    for (const { f, rungs } of ladders) cur[f.dom] = rungs[0];
+    stair.push({ ...cur });
+    for (const { f, rungs } of ladders) {
+      for (const v of rungs.slice(1)) { cur[f.dom] = v; stair.push({ ...cur }); }
     }
-    if (obs.length < 4 || stated.size === 0) continue;
-    obs.sort((a, b) => a.score - b.score);
-    const shapes = new Set(obs.map((o) => o.shape));
-    if (shapes.size < 2) continue;  // the field does not move the band: nothing to place a cutoff against
-    series += 1;
+    plans.push({ dom: 'all fields', bisect: false, inputs: stair });
+  }
 
-    // Where the band really turns: between two neighbouring figures whose sentence shape differs. A spread
-    // of values finds the turn inside a wide bracket -- "somewhere between 6 and 8" -- which is no use for
-    // placing a cutoff, so each bracket is then BISECTED on the field until the two figures either side of
-    // the turn are as close as the field can make them. Without this the finder's first run reported three
-    // rows and all three were its own step size: a cutoff of 6 against a turn it had only located to (6, 8].
-    const at = (v) => {
-      const r = run(e, { ...ex, [f.dom]: String(v) });
+  for (const plan of plans) {
+    const read = (inputs) => {
+      const r = run(e, inputs);
       if (!r) return null;
       const score = scoreOf(r);
       const prose = proseOf(r);
       return score === null || !prose || UNREADABLE.test(prose) ? null
-        : { v, score: printed(prose, score), shape: shapeOf(prose), prose };
+        : { inputs, score: printed(prose, score), shape: shapeOf(prose), prose };
     };
-    // Bisection stops at two decimals: that is the finest value a reader can type into a number box, and a
-    // turn located between 30.000092 mm and 30 mm is a turn nobody can stand either side of. The finder's
-    // second run reported one of those, and the row said more about the bisection than about the tool.
-    const narrow = (a, b) => {
-      for (let i = 0; i < 24 && b.v - a.v > 0.01 + 1e-9; i += 1) {
-        const mid = at(Math.round(((a.v + b.v) / 2) * 100) / 100);
-        if (mid && (mid.v <= a.v || mid.v >= b.v)) break;
-        if (!mid) break;
-        if (mid.shape === a.shape) a = mid; else b = mid;
+    const obs = [];
+    const stated = new Map();
+    for (const inputs of plan.inputs) {
+      const o = read(inputs);
+      if (!o) continue;
+      obs.push(o);
+      for (const c of claimsIn(o.prose).claims) {
+        for (const k of c.op === 'in' ? [c.a, c.b] : [c.a]) if (!stated.has(k)) stated.set(k, c.said);
       }
-      return [a, b];
+      // A legend states every band at once and spec-v1844 reads none of it, which is right there and wrong
+      // here: a legend is the clearest statement of where the turns are. Read its cutoffs back in.
+      for (const m of o.prose.matchAll(/\b(-?\d[\d,]*(?:\.\d+)?)\s+or\s+(?:more|above|higher|greater|less|fewer|below|lower)\b/gi)) {
+        const k = Number(m[1].replace(/,/g, ''));
+        if (!stated.has(k)) stated.set(k, m[0].trim());
+      }
+    }
+    if (obs.length < 3 || stated.size === 0) continue;
+    obs.sort((a, b) => a.score - b.score);
+    if (new Set(obs.map((o) => o.shape)).size < 2) continue;  // the band does not move: nothing to place
+    series += 1;
+
+    // Where the band really turns: between two neighbouring figures whose sentence shape differs. A spread of
+    // values finds the turn inside a wide bracket -- "somewhere between 6 and 8" -- which is no use for
+    // placing a cutoff, so a single-number series BISECTS each bracket until the two figures either side of
+    // the turn are as close as the field can make them. Without this the finder's first run reported three
+    // rows and all three were its own step size: a cutoff of 6 against a turn located only to (6, 8].
+    //
+    // Bisection stops at two decimals: that is the finest value a reader can type into a number box, and a
+    // turn located between 30.000092 mm and 30 mm is a turn nobody can stand either side of. The second run
+    // reported one of those, and the row said more about the bisection than about the tool.
+    const narrow = (a, b) => {
+      if (!plan.bisect) return [a, b];
+      let [lo, hi] = [a, b];
+      const vOf = (o) => Number(o.inputs[plan.dom]);
+      for (let i = 0; i < 24 && Math.abs(vOf(hi) - vOf(lo)) > 0.01 + 1e-9; i += 1) {
+        const mv = Math.round(((vOf(lo) + vOf(hi)) / 2) * 100) / 100;
+        if (mv <= Math.min(vOf(lo), vOf(hi)) || mv >= Math.max(vOf(lo), vOf(hi))) break;
+        const mid = read({ ...lo.inputs, [plan.dom]: String(mv) });
+        if (!mid) break;
+        if (mid.shape === lo.shape) lo = mid; else hi = mid;
+      }
+      return [lo, hi];
     };
     const intervals = [];
     for (let i = 1; i < obs.length; i += 1) {
@@ -153,49 +204,55 @@ for (const [id, e] of REGISTRY) {
       intervals.push([a.score, b.score, a.prose, b.prose]);
     }
     turns += intervals.length;
-    if (!intervals.length) continue;
 
     // One turn at a time, explained by the cutoff nearest it.
     //
     // Asking it the other way round -- for each stated cutoff, is there a turn there -- reports every cutoff
     // the prose names about some other band or some other quantity, because none of them sits at a turn in
     // THIS figure. A turn is the thing that needs explaining, and the cutoff nearest it is the explanation;
-    // if that nearest cutoff is not inside the bracket the turn was narrowed to, the wording and the code
-    // disagree about where the band changes.
+    // if that nearest cutoff is not inside the bracket, the wording and the code disagree about where the
+    // band changes.
     //
-    // The tolerance is one whole step, and only where the figure is a whole number: that is where an
-    // off-by-one can hide (a `<` for a `<=`, a 7 written 6) and where "one step away" means anything. On a
-    // continuous figure the bracket itself is the test, since the two sides are a hundredth of an input
-    // apart, and a cutoff further away than that is about another band.
+    // A cutoff is only placed against a TIGHT bracket -- a whole step apart on a whole-number figure, which
+    // is where an off-by-one hides, or a hundredth of an input on a continuous one. A wider bracket says
+    // nothing about where inside it the turn is, and reporting from one would be reporting the step size.
     const whole = obs.every((o) => Number.isInteger(o.score));
-    const tol = whole ? 1 : 0;
     for (const [lo, hi, aProse, bProse] of intervals) {
       const [a, b] = [Math.min(lo, hi), Math.max(lo, hi)];
       // The plainest form of the same disagreement, and the one that needs no cutoff at all: the band turns
       // and the figure printed either side of the turn is the SAME number. Whatever the wording says, the
       // reader is shown one figure given two different readings, so the figure they are reading cannot be
-      // the one the band was decided from. This is the rule that holds the spec-v1845 fixes in place: both
-      // of them printed one figure on both sides of their edge before the fix.
+      // the one the band was decided from. This is the rule all three spec-v1845 defects were found by, and
+      // the one that holds those fixes in place.
       if (a === b) {
-        const key = `${id}:${f.dom}:same-figure`;
-        if (JUDGED[key]) { judgedSeen.add(key); if (ALL) console.log(`JUDGED\t${id}\t${f.dom}\tsame figure\t${JUDGED[key]}`); continue; }
-        rows.push({ id, dom: f.dom, said: `the same figure ${a} on both sides of the turn`, c: a, iv: [lo, hi, aProse, bProse] });
+        const key = `${id}:${plan.dom}:same-figure`;
+        if (JUDGED[key]) { judgedSeen.add(key); if (ALL) console.log(`JUDGED\t${id}\t${plan.dom}\tsame figure\t${JUDGED[key]}`); continue; }
+        rows.push({ id, dom: plan.dom, said: `the same figure ${a} on both sides of the turn`, iv: [lo, hi, aProse, bProse] });
         continue;
       }
+      // The cutoff rule is for a series this finder can NARROW -- one number field, bisected to a hundredth
+      // of an input. Over a picklist or the staircase the bracket is as wide as an item step, and on an
+      // item-scored instrument every turn then has some other band's cutoff sitting one point away: five of
+      // spec-v1846's eight rows were that, and none was a defect. An instrument that prints its score and
+      // not its edges is not wrong for doing so. The same-figure rule above needs no cutoff and runs on
+      // every series.
+      if (!plan.bisect) continue;
+      const tight = whole ? b - a <= 1 : b - a <= 0.02 * Math.max(1, Math.abs(a));
+      if (!tight) continue;
       let near = null;
       for (const [c, said] of stated) {
         const d = c >= a && c <= b ? 0 : Math.min(Math.abs(c - a), Math.abs(c - b));
         if (near === null || d < near.d) near = { c, said, d };
       }
-      if (!near || near.d === 0 || near.d > tol) continue;
-      const key = `${id}:${f.dom}:${near.c}`;
-      if (JUDGED[key]) { judgedSeen.add(key); if (ALL) console.log(`JUDGED\t${id}\t${f.dom}\t${near.said}\t${JUDGED[key]}`); continue; }
-      rows.push({ id, dom: f.dom, said: near.said, c: near.c, iv: [lo, hi, aProse, bProse] });
+      if (!near || near.d === 0 || near.d > (whole ? 1 : 0)) continue;
+      const key = `${id}:${plan.dom}:${near.c}`;
+      if (JUDGED[key]) { judgedSeen.add(key); if (ALL) console.log(`JUDGED\t${id}\t${plan.dom}\t${near.said}\t${JUDGED[key]}`); continue; }
+      rows.push({ id, dom: plan.dom, said: near.said, iv: [lo, hi, aProse, bProse] });
     }
   }
 }
 
-console.log(`\nprobe-band-edge: ${series} field series with a band that moves, ${turns} turns read, ${rows.length} stated cutoff(s) not at the turn.\n`);
+console.log(`\nprobe-band-edge: ${series} series with a band that moves, ${turns} turns read, ${rows.length} stated cutoff(s) not at the turn.\n`);
 for (const r of rows) {
   console.log(`${r.id}\t${r.dom}\tstates "${r.said}"`);
   console.log(`  turns between ${r.iv[0]} and ${r.iv[1]}`);
