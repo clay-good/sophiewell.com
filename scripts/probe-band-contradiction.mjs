@@ -31,17 +31,20 @@ import { REGISTRY } from '../mcp/catalog.js';
 const ONLY = process.env.TOOLS ? new Set(process.env.TOOLS.split(',')) : null;
 const VERBOSE = process.argv.includes('--verbose');
 
+// A number as these sentences write one, including a negative written with a true minus sign: a WHO z-score
+// cutoff of "-5" is printed with U+2212, and reading it as +5 is how spec-v1847 found itself holding a z of
+// -11.63 against "or above +5" (and would have missed a contradiction at any negative cutoff).
 // A number as these sentences write one: -2.16, 1,200, 4.2, 96. Not a year inside a citation and not an
 // ordinal suffix, both of which are dropped by the claim shapes below rather than here.
-const NUM = String.raw`-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?`;
-const toNum = (s) => Number(String(s).replace(/,/g, ''));
+const NUM = String.raw`[-−]?\d{1,3}(?:,\d{3})+(?:\.\d+)?|[-−]?\d+(?:\.\d+)?`;
+const toNum = (s) => Number(String(s).replace(/,/g, '').replace(/\u2212/g, '-'));
 
 // A trailing unit or clause end, so "under 4712(b)" (a statute) and "code 3: a pocket" are not read as
 // cutoffs: a cutoff is a bare quantity, not a number glued to a letter or an opening bracket.
 const TAIL = String.raw`(?!\d|[.,]\d|\s*[(\[]|[a-zA-Z])`;
 // Counting nouns that make "over N" mean "across N", not "greater than N": "12 steps over 339 minutes",
 // "over 6 discharges", "0.5 mg over 30 seconds". A real cutoff in time says "more than"/"at least".
-const ACROSS = String.raw`(?!\s*(?:seconds?|minutes?|hours?|days?|weeks?|months?|discharges?|doses?|steps?|visits?|admissions?|patients?|records?|claims?|lines?|items?)\b)`;
+const ACROSS = String.raw`(?!\s*(?:seconds?|minutes?|hours?|days?|weeks?|months?|discharges?|doses?|steps?|visits?|admissions?|patients?|records?|claims?|lines?|items?|opportunities|actions|observations|events?|samples?|units?|INRs?|readings?|values?|results?)\b)`;
 
 // The comparison shapes. Each yields { op, a, b } where op says what a reported value must satisfy.
 //
@@ -71,19 +74,32 @@ const CLAIMS = [
 //  - an enumeration of the rows or bands a value fell BETWEEN, where every quantity named is one the tool is
 //    explicitly saying does not apply ("the nearest rows are 1,000 to 1,125 mg and 1,250 to 1,375 mg"), and
 //    a target set beside a measurement that has not met it.
-const NOT_A_CUTOFF = /sensitivit|specificit|predictive value|likelihood ratio|area under|c-statistic|confidence interval|\bCI\b|cohort|derivation|validation|patients|study|trial|per cent of|percent of|% of|published|reported in|median|mean of|was\b|were\b|n\s*=|\bversus\b|\bvs\b|per year|annually|\bAUC\b|\bnot\b|\bno\b|\bnor\b|\bneither\b|nearest row|falls between|the label gives|the label does|rows? of the|\btable\b|both are shown|\btarget\b|cut ?point|\bif given\b|\bwould\b|\bunless\b|\beach\b|\bper\b|\bwhen\b|\bonce\b|\bif\b|change of|\bchange\b|smallest|meaningful|\bscored\b|\bgraded\b|\brated\b|\bcoded\b|\bsurfaces?\b|\bsites?\b/i;
+const NOT_A_CUTOFF = /sensitivit|specificit|predictive value|likelihood ratio|area under|c-statistic|confidence interval|\bCI\b|cohort|derivation|validation|patients|study|trial|per cent of|percent of|% of|published|reported in|median|mean of|was\b|were\b|n\s*=|\bversus\b|\bvs\b|per year|annually|\bAUC\b|\bnot\b|\bno\b|\bnor\b|\bneither\b|nearest row|falls between|the label gives|the label does|rows? of the|\btable\b|both are shown|\btarget\b|cut ?point|\bif given\b|\bwould\b|\bunless\b|\beach\b|\bper\b|\bwhen\b|\bonce\b|\bif\b|asks for|\brequires\b|the rule|stratum of|reaches the|would reach|change of|\bchange\b|smallest|meaningful|\bscored\b|\bgraded\b|\brated\b|\bcoded\b|\bsurfaces?\b|\bsites?\b/i;
+
+// Guards that belong to the SENTENCE, not the clause.
+//
+// An enumeration of the rows or bands a value fell between puts its quantities in brackets, so the clause
+// around one of them is the bracket and carries none of the words that make it an enumeration: "11.9 mg a
+// day falls between rows of the Brixadi label's table (6 mg or less, 8 to 10, 12 to 16, 18 to 24 mg)".
+// spec-v1847's first run read four of those as cutoffs the figure had missed, which is exactly backwards --
+// the sentence is saying none of them applies. A REQUIREMENT reads the same way across a clause boundary:
+// "the definition is not met: ... the rule asks for more than 2" states what the rule wants, not what this
+// figure did. Negation stays a clause rule: "MRC sum 48/60: at or above 48 -- ICU-acquired weakness is not
+// met" negates the conclusion, not the comparison, and the comparison there is exactly what to check.
+const NOT_ABOUT_THIS_VALUE = /nearest row|falls between|the label gives|the label does|rows? of the|\btable\b|both are shown|asks for|\brequires\b|label's row|the row for/i;
 
 // The clause a match sits in: a cutoff is qualified by the words beside it, not by a sentence two clauses
 // away, and "(negative predictive value about 96%)" must not disqualify the "below 4.2" in front of it.
 const CLAUSE = /[.;:()\[\]]|--|\u2014|\u2013\s/;
-function clauseAround(text, at, len) {
+function clauseSpan(text, at, len) {
   let lo = 0, hi = text.length;
   for (const m of text.matchAll(new RegExp(CLAUSE, 'g'))) {
     if (m.index + m[0].length <= at) lo = m.index + m[0].length;
     else if (m.index >= at + len) { hi = m.index; break; }
   }
-  return text.slice(lo, hi);
+  return { lo, hi, text: text.slice(lo, hi) };
 }
+const clauseAround = (text, at, len) => clauseSpan(text, at, len).text;
 
 // The claims a sentence makes, and the sentence with every claim blanked out -- a claim's own cutoff must not
 // be read back as a value that satisfies it, which would make every sentence agree with itself.
@@ -96,6 +112,7 @@ function claimsIn(text) {
     while ((m = re.exec(text))) {
       masked = masked.slice(0, m.index) + ' '.repeat(m[0].length) + masked.slice(m.index + m[0].length);
       if (NOT_A_CUTOFF.test(clauseAround(text, m.index, m[0].length))) continue;
+      if (NOT_ABOUT_THIS_VALUE.test(text)) continue;
       if (DIMENSION.test(text.slice(m.index + m[0].length))) continue;
       out.push(op === 'in'
         ? { op, a: toNum(m[1]), b: toNum(m[2]), said: m[0].trim(), clause: clauseAround(text, m.index, m[0].length) }
@@ -110,12 +127,14 @@ function claimsIn(text) {
   return { claims: out.filter((c) => perClause.get(c.clause) === 1), masked };
 }
 
-// A cutoff counted in time, in people or in THINGS is not a cutoff on the figure the sentence reports.
+// A cutoff counted in time, in people or in THINGS is not a cutoff on the figure the sentence reports. The
+// unit may sit a word or two behind the number -- "more than 2 consecutive calendar days" -- so a couple of
+// words are stepped over to find it (spec-v1847).
 // "predicts survival under 3 weeks" and "burden over 2 drug(s)" are statements about something else that
 // happen to sit in the same sentence as the score, and both were in the second draft's rows. A cutoff in a
 // unit of MEASURE stays, because a reported figure often is one -- a salicylate over 100 mg/dL, a platelet
 // count above 50,000/mm3 -- and dropping those would have cost the finder most of its reach.
-const DIMENSION = /^\s*(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|drugs?|drug\(s\)|beats?|breaths?|discharges?|members?|sextants?|capsules?|tablets?|doses?|bags?|episodes?|times?|surfaces?|sites?|teeth|items?|visits?|admissions?|steps?|records?|claims?|lines?|patients?|children|infants?)\b/i;
+const DIMENSION = /^\s*(?:[a-z]+\s+){0,2}(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|drugs?|drug\(s\)|beats?|breaths?|discharges?|members?|sextants?|capsules?|tablets?|doses?|bags?|episodes?|times?|surfaces?|sites?|teeth|items?|visits?|admissions?|steps?|records?|claims?|lines?|patients?|children|infants?)\b/i;
 
 const satisfied = (c, v) => {
   if (!Number.isFinite(v)) return false;
@@ -139,6 +158,93 @@ function scoreOf(r) {
   for (const k of SCORE_KEYS) if (typeof r?.[k] === 'number' && Number.isFinite(r[k])) return r[k];
   return null;
 }
+
+// spec-v1847: the figure a sentence is about is not always one of those nine keys.
+//
+// A page prints the figures its library reports -- a urine output in mL/kg/h, a predicted mortality, a daily
+// dose -- and the band beside them names a cutoff in the same unit. 23 of those figure/cutoff pairs sit
+// within 2% of each other at the worked examples alone, and none was being read, because `scoreOf` stops at
+// the first of its own key names. So the subject of a sentence is the reported figure it prints EARLIEST:
+// these sentences lead with the figure they are about ("Urine output 0.4 mL/kg/h over 6 hours: oliguria").
+// A key whose name says it holds the cutoff rather than the reading is not a subject -- comparing a threshold
+// with itself is not a claim about anyone's value.
+const CUTOFF_KEY = /threshold|cutoff|cutpoint|limit|target|min|max/i;
+
+// The figure a PARTICULAR claim is about: the reported figure written nearest before it, in its own clause.
+//
+// One sentence can carry two figures and two lines -- "WBC 14,400 cells/uL is below the 15,000 threshold and
+// creatinine 1.2 mg/dL is below 1.5" -- and reading the sentence's first figure against both of its claims
+// reported 161 rows, every one of them the creatinine's line held against the white cell count. Each clause
+// says which figure it is about by putting it in front of its line, which is how anyone reads it.
+//
+// A key whose NAME says it holds a cutoff rather than a reading is not a subject: comparing a threshold with
+// itself is not a claim about anyone's value.
+function subjectFor(r, sentence, claim) {
+  const masked = claimsIn(sentence).masked;
+  const at = sentence.indexOf(claim.said);
+  if (at < 0) return null;
+  const figures = [];
+  for (const [k, v] of Object.entries(r || {})) {
+    if (typeof v !== 'number' || !Number.isFinite(v) || CUTOFF_KEY.test(k)) continue;
+    if (ORDINAL_KEY.test(k)) continue;
+    figures.push(v);
+  }
+  // The LAST number written before the line, and it has to be one of the tool's own figures.
+  //
+  // Three drafts got here. Taking the sentence's primary score read the creatinine's line against the white
+  // cell count ("WBC 14,400 cells/uL is below the 15,000 threshold and creatinine 1.2 mg/dL is below 1.5").
+  // Taking the nearest figure inside the claim's own clause lost the canonical shape, where a colon stands
+  // between the figure and its line ("Forns index 1.22: below 4.2"). Falling back to the only figure in the
+  // sentence read a line belonging to a number the result object does not carry ("Kinetic eGFR 47.22 mL/min;
+  // the baseline estimate was 100 (60 or more)" -- the 60 is the BASELINE's band).
+  //
+  // What every one of those sentences has in common is word order: whatever a line is about is written
+  // immediately before it. So the subject is the last number there is before the line, and when that number
+  // is not a figure the tool reported, the claim is about something this finder cannot see and is skipped.
+  // A number inside a bracket the line is not itself inside is a breakdown, not the subject: "Surgical Risk
+  // Scale 10 (CEPOD 1 + ASA 4 + BUPA 5): a score of 8 or more is a common high-risk threshold" would
+  // otherwise hold the score's line against the last term of its own sum.
+  const inBrackets = bracketDepth(masked, at) > 0;
+  let last = null;
+  for (const m of masked.matchAll(new RegExp(NUM, 'g'))) {
+    if (m.index >= at) break;
+    if (!inBrackets && bracketDepth(masked, m.index) > 0) continue;
+    last = { at: m.index, printed: toNum(m[0]), tail: masked.slice(m.index + m[0].length, m.index + m[0].length + 12) };
+  }
+  if (!last) return null;
+  // A line carrying a unit is about a figure printed in that unit. "Highest BPE code 3: a pocket of 3.5 to
+  // 5.5 mm" names a depth, and the 3 before it is a code; the sentence says so by not putting mm after it.
+  // The line's unit may be written inside it ("between 2.9 and 3.4 g/dL") or straight after it ("more than 6
+  // mm deep"); either way the figure it is about is printed in that unit.
+  const unit = UNIT_IN_CLAIM.exec(claim.said) || UNIT_IN_CLAIM.exec(sentence.slice(at + claim.said.length, at + claim.said.length + 10));
+  if (unit && !new RegExp(`^\\W*${unit[0]}\\b`, 'i').test(last.tail)) return null;
+  const shown = figures.find((v) => sameFigure(v, last.printed));
+  return shown === undefined ? null : { at: last.at, v: shown, printed: last.printed };
+}
+
+// A figure whose own name says it is an ordinal -- a grade, a code, a stage -- is not a length, so a range in
+// millimetres is not a line it crossed but the DEFINITION of the ordinal it already is: "Ellman grade 3, type
+// A: a partial-thickness articular-side tear more than 6 mm deep".
+// A figure whose own name says it is an ordinal is never the subject of an arithmetic line. These sentences
+// compare an ordinal by NAME ("Ellman grade 3, type A: a tear more than 6 mm deep", "Level 1 hypoglycemia
+// (glucose 54 mg/dL): below 70, at or above 54") and the line beside it belongs to the measurement that put
+// it in that grade, not to the grade's own number.
+const ORDINAL_KEY = /grade|code|stage|class|type|level|band|category|rank/i;
+
+// How many unclosed brackets stand before a position.
+function bracketDepth(text, at) {
+  let d = 0;
+  for (let i = 0; i < at; i += 1) {
+    if (text[i] === '(' || text[i] === '[') d += 1;
+    else if ((text[i] === ')' || text[i] === ']') && d > 0) d -= 1;
+  }
+  return d;
+}
+const UNIT_IN_CLAIM = /\b(?:mg|mcg|ng|g|kg|mL|L|cm|mm|mmol|mEq|IU|units?|points?)\b/i;
+
+// A figure of 1.22 printed as "1.22" or "1.2" is the same figure: a tool is allowed to round what it shows,
+// and the rounded display is checked as well as the figure itself.
+const sameFigure = (v, n) => [v, Math.round(v * 100) / 100, Math.round(v * 10) / 10, Math.round(v)].some((x) => x === n);
 
 // Is the figure written in this sentence? A score of 1.22 printed as "1.22" or "1.2" both count: the tool is
 // allowed to round what it displays, and a rounded display is checked against the rounded figure too.
@@ -194,18 +300,17 @@ for (const [id, e] of REGISTRY) {
   const look = (inputs, where) => {
     const r = run(e, inputs);
     if (!r) return [];
-    const score = scoreOf(r);
     const prose = proseOf(r);
     const parsed = prose.map((s) => ({ s, ...claimsIn(s) }));
     const cuts = [];
-    for (const { s, claims, masked } of parsed) {
-      const shown = score === null ? null : printsScore(masked, score);
+    for (const { s, claims } of parsed) {
       for (const c of claims) {
         cuts.push(c.a);
         if (c.op === 'in') cuts.push(c.b);
-        if (shown === null) continue;
+        const subject = subjectFor(r, s, c);
+        if (!subject) continue;
         checked += 1;
-        const vals = [score, shown];
+        const vals = [subject.v, subject.printed];
         if (VERBOSE) console.log(`  ${id} [${where}] "${c.said}" vs ${vals.join(', ')}`);
         if (vals.some((v) => satisfied(c, v))) continue;
         const key = `${id}|${c.said}|${s}`;
@@ -232,4 +337,4 @@ for (const r of rows) {
   console.log(`  reported: ${r.vals.join(', ')}\n`);
 }
 }
-export { claimsIn, satisfied, scoreOf, printsScore };
+export { claimsIn, satisfied, scoreOf, subjectFor, printsScore };

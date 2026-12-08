@@ -18,7 +18,7 @@
 // that apart from a clean catalog is to show it a contradiction and watch it speak.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { claimsIn, satisfied, scoreOf, printsScore } from '../../scripts/probe-band-contradiction.mjs';
+import { claimsIn, satisfied, scoreOf, printsScore, subjectFor } from '../../scripts/probe-band-contradiction.mjs';
 
 const claims = (s) => claimsIn(s).claims;
 const said = (s) => claims(s).map((c) => c.said);
@@ -88,4 +88,53 @@ test('a claim is never satisfied by its own cutoff read back out of the sentence
   const { masked } = claimsIn('Forns index 5.0: between 4.2 and 6.9 is indeterminate');
   assert.ok(!masked.includes('4.2') && !masked.includes('6.9'), `the cutoffs are still readable: ${masked}`);
   assert.ok(masked.includes('5.0'), 'the figure the sentence is about survives the blanking');
+});
+
+// spec-v1847: which figure a line is about.
+//
+// The finder used to read the tool's primary score against every line in the sentence. That is fine while a
+// sentence carries one figure and wrong as soon as it carries two, and it left every other figure a page
+// prints -- a urine output in mL/kg/h, a predicted mortality, a daily dose -- unread, though 23 of those sit
+// within 2% of a cutoff their own band states. `subjectFor` pairs each line with the last figure written
+// before it, and the sentences below are the four drafts it took, each one a real answer from the catalog.
+test('a line is about the figure written immediately before it', () => {
+  const r = { wbc: 14400, creatinine: 1.2 };
+  const s = 'Non-severe CDI: WBC 14400 cells/uL is below the 15,000 threshold and creatinine 1.2 mg/dL is below 1.5.';
+  const c = claimsIn(s).claims.find((x) => x.said === 'below 1.5');
+  assert.ok(c, 'the creatinine line is read');
+  assert.equal(subjectFor(r, s, c).v, 1.2, 'the creatinine, not the white cell count in front of it');
+});
+
+test('a colon between the figure and its line changes nothing', () => {
+  const s = 'Forns index 1.22: below 4.2 -- significant fibrosis is ruled out';
+  const [c] = claimsIn(s).claims;
+  assert.equal(subjectFor({ score: 1.22 }, s, c).v, 1.22);
+});
+
+test('a bracketed breakdown is not the subject', () => {
+  const r = { score: 10, cepod: 1, asa: 4, bupa: 5 };
+  const s = 'Surgical Risk Scale 10 (CEPOD 1 + ASA 4 + BUPA 5): a score of 8 or more is a common high-risk threshold.';
+  const c = claimsIn(s).claims.find((x) => x.said === '8 or more');
+  assert.equal(subjectFor(r, s, c).v, 10, 'the total, not the last term of its own sum');
+});
+
+test('a line about a figure the result does not carry is not read', () => {
+  // The 60 belongs to the BASELINE estimate, which is prose here and not a reported figure.
+  const s = 'Kinetic eGFR 47.22 mL/min (15 to 29); the baseline estimate was 100 (60 or more).';
+  const c = claimsIn(s).claims.find((x) => x.said === '60 or more');
+  assert.equal(subjectFor({ kineticEgfr: 47.22 }, s, c), null);
+});
+
+test('a line carrying a unit is about a figure printed in that unit', () => {
+  const s = 'Highest BPE code 3: a pocket of 3.5 to 5.5 mm, in the upper left sextant.';
+  const c = claimsIn(s).claims.find((x) => x.said.includes('3.5'));
+  assert.ok(c, 'the depth range is read as a line');
+  assert.equal(subjectFor({ worst: 3 }, s, c), null, 'a code of 3 is not a depth in millimetres');
+});
+
+test('a negative cutoff written with a true minus sign keeps its sign', () => {
+  const [c] = claimsIn('z below −5 is flagged').claims;
+  assert.equal(c.a, -5, 'read as +5, a z of -11 would have looked like it cleared the line');
+  assert.ok(satisfied(c, -11.63));
+  assert.ok(!satisfied(c, -2));
 });
