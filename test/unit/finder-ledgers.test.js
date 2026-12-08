@@ -404,6 +404,19 @@ const FINDERS = [
     minJudged: 0,
   },
   {
+    // spec-v1845: the other half of the same agreement -- not whether the figure clears the line printed
+    // beside it, but whether the band turns where the wording says it does. Its three rows were all one
+    // defect: a band read from an unrounded value and printed rounded, so one figure stood on both sides of
+    // an edge. Gated at zero, with no ledger.
+    probe: 'probe-band-edge.mjs',
+    what: 'a band that turns where its own wording does not say it does, or under one printed figure',
+    fix: 'Print the figure at the precision the cutoff needs with `decimalsBeside` in lib/num.js, or move '
+      + 'the cutoff the wording states (docs/spec-v1845.md)',
+    isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
+    informational: ['probe-band-edge:'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-unit-equivalent.mjs',
     what: 'an answer that moves when the same quantity is entered in another unit',
     fix: 'Fix the conversion (docs/spec-v1771.md), or add it to JUDGED in the finder with the reason the difference is right',

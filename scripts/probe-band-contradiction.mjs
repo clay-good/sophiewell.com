@@ -38,7 +38,7 @@ const toNum = (s) => Number(String(s).replace(/,/g, ''));
 
 // A trailing unit or clause end, so "under 4712(b)" (a statute) and "code 3: a pocket" are not read as
 // cutoffs: a cutoff is a bare quantity, not a number glued to a letter or an opening bracket.
-const TAIL = String.raw`(?![\d.,]|\s*[(\[]|[a-zA-Z])`;
+const TAIL = String.raw`(?!\d|[.,]\d|\s*[(\[]|[a-zA-Z])`;
 // Counting nouns that make "over N" mean "across N", not "greater than N": "12 steps over 339 minutes",
 // "over 6 discharges", "0.5 mg over 30 seconds". A real cutoff in time says "more than"/"at least".
 const ACROSS = String.raw`(?!\s*(?:seconds?|minutes?|hours?|days?|weeks?|months?|discharges?|doses?|steps?|visits?|admissions?|patients?|records?|claims?|lines?|items?)\b)`;

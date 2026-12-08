@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:79af0e00-d69a-5b59-88f0-990e03ad30e1",
+  "serialNumber": "urn:uuid:62d26873-940e-55a6-84d7-8048217883b8",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-08T13:59:15.440Z",
+    "timestamp": "2026-12-08T21:06:51.012Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -3128,7 +3128,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "406c29853e0b07a17d19c6af236e837d772b55ed577fec3cc3774230c9b1fa56"
+          "content": "ba5ce4a12a3dcdc2a5311e9afb93dc718907606adb00e7fe15220d025791df3e"
         }
       ],
       "properties": [
@@ -3138,7 +3138,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "4698"
+          "value": "4874"
         }
       ]
     },
@@ -12830,7 +12830,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ee4d95ba8a01adbdf22b4a932d07b51e70c7d5424de9c025ae9c761497c05d65"
+          "content": "f554bc60f451bbdc47ca0a4fc4e7e88fd6ed9c7db04a7f206aaf39c8cc7bdefe"
         }
       ],
       "properties": [
@@ -12840,7 +12840,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "15033"
+          "value": "15562"
         }
       ]
     },
@@ -13061,7 +13061,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3c968dfaf917bced1aeffedd1933c0f4f0d5cfdfb562fc3f96063b6517d6bafc"
+          "content": "3a63239799ba09b7518d9b6ae9ca504892d7794d2156c90ed2c10264a34137f2"
         }
       ],
       "properties": [
@@ -13071,7 +13071,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "25264"
+          "value": "25729"
         }
       ]
     },
@@ -21041,7 +21041,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c514fa73914197b9ce2ad2d4a9f0392d7b17afcadaced081562c13de2856232f"
+          "content": "ad353171d538ba5d517cf5c123b201fee9c018f4f1ccc97df02ae9c73afaeaee"
         }
       ],
       "properties": [
@@ -21051,7 +21051,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "24615"
+          "value": "26106"
         }
       ]
     },
@@ -104001,7 +104001,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "79af0e00d69a5b59"
+      "value": "62d26873940e55a6"
     },
     {
       "name": "sophiewell:runtimeAssetCount",

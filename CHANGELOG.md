@@ -91,6 +91,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Three tools printed a figure that contradicted the band beside it at the edge: a NAFLD Fibrosis Score of
+  0.6759 showed as "0.68" while being called indeterminate against a 0.676 ceiling, a Blackburne-Peel index
+  just above 1.00 showed as "1.000", and a dead-space fraction of 0.6004 showed as "0.6" beside the words
+  "over 0.6". Each now prints the decimals it takes to stay on its own side of the cutoff it is read against;
+  away from an edge, nothing changes.
 - The EPTS score refuses years on dialysis longer than the candidate has been alive. An age of 30 with 40 years on
   dialysis had scored 18%, inside the priority group.
 - The HIPAA right-of-access letter asks for a reply within 30 days now, and within 15 days for requests from

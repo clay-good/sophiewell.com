@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `79af0e00d69a5b59`
-Generated: 2026-12-08T13:59:15.440Z
+Build ID: `62d26873940e55a6`
+Generated: 2026-12-08T21:06:51.012Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -181,7 +181,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/biological-variation-goals-v923.js` | 8513 | `bc3a936df6486d59cb2ba906d5bb5b4b9d2c8ed536754fce98960ce2bc33da74` |
 | `lib/bismuth-corlette-v399.js` | 4794 | `f7884e0732444c307302a8a7b6e14c583a70106ec23f27066fda87049d196a26` |
 | `lib/bisphosphonate-renal-check-v1632.js` | 5051 | `fb71f20d9ea06c4cb85c094033b388018440e64ebe6913cf0873cd85fb3c87e3` |
-| `lib/blackburne-peel-v1469.js` | 4698 | `406c29853e0b07a17d19c6af236e837d772b55ed577fec3cc3774230c9b1fa56` |
+| `lib/blackburne-peel-v1469.js` | 4874 | `ba5ce4a12a3dcdc2a5311e9afb93dc718907606adb00e7fe15220d025791df3e` |
 | `lib/bland-altman-v924.js` | 8409 | `91e3a28eac78e80a3149ab5b7ea72f16408479254006ef13a2eaccbdfe5999ae` |
 | `lib/blood-4h-window-v1414.js` | 5628 | `d45ff96a55b04ee3e10e559ab6e3aa438eade22f62d9c01b85aab6df458537cf` |
 | `lib/bologna-por-v588.js` | 14437 | `93a9a1fb450d1cda18066f929f2196a526a1986e67a7ffac910c010991ad04e1` |
@@ -643,7 +643,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/heme-v132.js` | 18509 | `6d4c6ff2e0b94d49548604bd4b6ba4177b8d2051655d2bd4ddf04fccd4097362` |
 | `lib/hemederm-v245.js` | 9468 | `db1f3a64b25e691a454e2711031e0902f1a9cab64616a75c0c6f3305a0aaa029` |
 | `lib/hemo-v194.js` | 14321 | `3f9e345d226e5cf6d397652cfa3ebdc3de4df085e39fdbec7272d6b8210992e8` |
-| `lib/hemodynamics-v87.js` | 15033 | `ee4d95ba8a01adbdf22b4a932d07b51e70c7d5424de9c025ae9c761497c05d65` |
+| `lib/hemodynamics-v87.js` | 15562 | `f554bc60f451bbdc47ca0a4fc4e7e88fd6ed9c7db04a7f206aaf39c8cc7bdefe` |
 | `lib/hemonc-v94.js` | 25856 | `28b3c049ad31c5244c62805b55cbe101a7c0b8d2440ad96dd70d7eb3e039b668` |
 | `lib/hep-fibrosis-portal-v212.js` | 8270 | `ee3e12f5c10578d0b487b8bcfa8b7bdff59089f91de4cb7d737db485bfec7289` |
 | `lib/hep-v124.js` | 21233 | `ebbe2a63fb92db9c94a54b5f1876452984082a25a4101c7c4494ad1a4363924a` |
@@ -654,7 +654,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/hepatology-prognosis-v220.js` | 14067 | `d515a61951870993e27b1bed035b14f846aa8eb61d4ab2590a7c7e92fda89b2b` |
 | `lib/hepatopulmonary-syndrome-v1243.js` | 6349 | `0f03342e754a9be8ca9ed24ca97cc057e01126418dbc0261403c26deb5468345` |
 | `lib/hepgi-v190.js` | 13839 | `ab095cf2eaf8275410e6bf9b652801957bd57bc3f0b0279667a5b36e8ac2c26f` |
-| `lib/hepgi-v93.js` | 25264 | `3c968dfaf917bced1aeffedd1933c0f4f0d5cfdfb562fc3f96063b6517d6bafc` |
+| `lib/hepgi-v93.js` | 25729 | `3a63239799ba09b7518d9b6ae9ca504892d7794d2156c90ed2c10264a34137f2` |
 | `lib/herbert-scaphoid-v1241.js` | 6072 | `56b3a6e0c50dbaef9aba6b750bee9ffe6e7507963780b04e9bdfc6b956bb8fe1` |
 | `lib/herd-immunity-v1772.js` | 7165 | `fa39c7308fcd11818d2f412cb8ae4b6584f373cc0d794832c67ccd963963d4e5` |
 | `lib/herring-pillar-v347.js` | 4295 | `5402d155c338948987f458750b247521fc6ba36f5a20d9501eb4b97e6ae52794` |
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11758 | `35f75433e2290fe9f2b93a6f79962c5d5fad98e5df6699650703da2efbc1d644` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 24615 | `c514fa73914197b9ce2ad2d4a9f0392d7b17afcadaced081562c13de2856232f` |
+| `lib/num.js` | 26106 | `ad353171d538ba5d517cf5c123b201fee9c018f4f1ccc97df02ae9c73afaeaee` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
