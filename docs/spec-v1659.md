@@ -1,6 +1,9 @@
 # spec-v1659 — Public health epidemiology measures
 
-> Status: **SHIPPED (2026-10-19)**: seven tools. Four more are specified and gated (below).
+> Status: **SHIPPED (2026-10-19)**: seven tools. The four that were gated here have all since been built:
+> `daly` in [spec-v1690](spec-v1690.md) (November 7, 2026), `sample-size-proportion` and
+> `sample-size-two-groups` in [spec-v1769](spec-v1769.md) (November 21), and `herd-immunity-threshold` in
+> [spec-v1772](spec-v1772.md) (November 23). Nothing in this change is gated any longer.
 
 The build of the [public-health-epidemiology](../openspec/changes/public-health-epidemiology/proposal.md) change
 proposed in [spec-v1654](spec-v1654.md). CDC's *Principles of Epidemiology in Public Health Practice*, 3rd ed.,
@@ -25,7 +28,7 @@ October 19, 2026.
 |---|---|
 | 1.1 Age standardization | The design pointed to §4, which is natality. Age adjustment is in §3: "a weighted average of the age-specific mortality rates", with Table 3.6 (Alaska and Florida, 2002). |
 | 1.7 The 2000 standard | NCHS Statistical Notes 20 returned 403. SEER's "Standard Populations - 19 Age Groups" table was read and transcribed by script (page sha256 `4b834ce6…0d1733`); its 19 rows sum to the printed 274,633,642. |
-| 1.2, 1.3, 1.4, 1.5, 1.6 | Not read. The population attributable fraction, the SMR interval, and tools 6, 9, 10 and 11 stay gated. |
+| 1.2, 1.3, 1.4, 1.5, 1.6 | Not read at the time. Tools 6, 9, 10 and 11 were gated on it and have since been built (see the status above); the population attributable fraction and the SMR interval were not taken up here. |
 
 ## What changed from the proposal
 
@@ -41,15 +44,13 @@ October 19, 2026.
 - **Search phrases leave "age", "incidence" and "years" with their owners.** "years" stays with the YEARS algorithm
   for PE.
 
-## Specified, not built
+## Specified here, built later
 
 ### 6. `herd-immunity-threshold` — Herd Immunity Threshold From R0 and Coverage Needed
 
-**Build gate, re-tested November 7, 2026 and still shut.** Fine 1993 (*Epidemiol Rev*) and Fine, Eames
-and Heymann 2011 (*Clin Infect Dis* 52:911, doi:10.1093/cid/cir007) are behind the publisher. The only
-full texts reachable are a course-site PDF and a document-sharing upload, neither a publisher copy nor
-a verified reprint. The threshold and the imperfect-vaccine correction must be read in one of those
-papers first.
+**Shipped November 23, 2026 in [spec-v1772](spec-v1772.md).** The gate recorded here was Fine 1993
+(*Epidemiol Rev*) and Fine, Eames and Heymann 2011 (*Clin Infect Dis* 52:911,
+doi:10.1093/cid/cir007), both behind the publisher. That spec records the source actually used.
 
 ### 9. `daly` — DALYs From Deaths and Prevalent Cases (YLL + YLD)
 
@@ -60,14 +61,13 @@ the YLL and YLD formulas and the no-discounting / no-age-weights rule were read 
 
 ### 10. `sample-size-proportion` — Sample Size for a Proportion or a Mean
 
-**Build gate, re-tested November 7, 2026 and still shut.** Lwanga and Lemeshow 1991 is a priced WHO
-publication (ISBN 9241544058) with no copy in WHO IRIS; the reachable PDFs are third-party scans on
-university and document-sharing servers, which are not the verified reprints the owner's November rule
-allows. This needs a copy of the manual, not another search.
+**Shipped November 21, 2026 in [spec-v1769](spec-v1769.md), proportion formulas only.** The gate
+recorded here was Lwanga and Lemeshow 1991, a priced WHO publication (ISBN 9241544058) with no copy in
+WHO IRIS.
 
 ### 11. `sample-size-two-groups` — Sample Size to Compare Two Proportions or Two Means
 
-**Build gate.** The same manual.
+**Shipped November 21, 2026 in [spec-v1769](spec-v1769.md).** The same manual, read the same way.
 
 ## Proof
 

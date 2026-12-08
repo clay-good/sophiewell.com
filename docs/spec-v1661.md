@@ -1,6 +1,8 @@
 # spec-v1661 — Transplant size match and event intervals
 
-> Status: **SHIPPED (2026-10-19)**: two tools. KDPI and EPTS are specified and gated (below).
+> Status: **SHIPPED (2026-10-19)**: two tools. The two gated here have since been built:
+> `kdri-kdpi` in [spec-v1717](spec-v1717.md) (November 7, 2026) and `epts-score` in
+> [spec-v1843](spec-v1843.md) (December 1, 2026). Nothing in this change is gated any longer.
 
 The part of the [transplant-allocation-scores](../openspec/changes/transplant-allocation-scores/proposal.md) change
 proposed in [spec-v1654](spec-v1654.md) that needs no OPTN coefficient.
@@ -24,13 +26,15 @@ proposed in [spec-v1654](spec-v1654.md) that needs no OPTN coefficient.
 
 ### 1. `kdri-kdpi` — Kidney Donor Risk Index and Profile Index (OPTN)
 
-**Build gate.** The OPTN *Guide to Calculating and Interpreting the KDPI* returned 403 to every fetcher on October 19,
-2026, and the browser offered a file download. A human download of the guide unblocks it, as for spec-v1636; no
-coefficient is stated anywhere in this repository until then.
+**Shipped November 7, 2026 in [spec-v1717](spec-v1717.md).** The gate recorded here was that the OPTN
+*Guide to Calculating and Interpreting the KDPI* returned 403 to every fetcher on October 19, 2026 and the
+browser offered a file download instead. That spec records how the guide was finally read, and the
+coefficients live in `lib/optn-kdpi.js`.
 
 ### 2. `epts-score` — Estimated Post-Transplant Survival Score (OPTN)
 
-**Build gate.** The same, for the EPTS guide.
+**Shipped December 1, 2026 in [spec-v1843](spec-v1843.md).** The same gate, for the EPTS guide, and the
+same answer: the in-app browser loads the page, and a same-origin `fetch()` returns the PDF bytes.
 
 ## Proof
 
