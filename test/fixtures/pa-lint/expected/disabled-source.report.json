@@ -9915,7 +9915,7 @@
           "label": "AMA CPT code set (short descriptors)",
           "url": "https://www.ama-assn.org/practice-management/cpt",
           "ruleFamily": "core",
-          "lastVerified": "2026-05-28"
+          "lastVerified": "2026-12-08"
         },
         {
           "id": "cms-hcpcs",
@@ -10489,7 +10489,7 @@
           "label": "The pricing-before-informational modifier-sequencing convention and the pricing/informational classification of the common CPT/HCPCS modifiers backing modifier-order. CMS Pub. 100-04 Ch. 12 / 23 modifier-reporting guidance and payer claim-editing convention.",
           "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c12.pdf",
           "ruleFamily": "billing-v79",
-          "lastVerified": "2026-06-13"
+          "lastVerified": "2026-12-08"
         },
         {
           "id": "billing-em-mdm-2023-edition",
@@ -10552,7 +10552,7 @@
           "label": "The CPT 96360-96379 infusion/injection/hydration initial-code hierarchy (chemo > therapeutic > hydration; within a category, infusion > push), the one-initial-per-encounter rule, and the 16-minute infusion-to-push reclassification floor backing infusion-hierarchy. AMA CPT 96360-96379; CMS Pub. 100-04 Ch. 12.",
           "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c12.pdf",
           "ruleFamily": "billing-v81",
-          "lastVerified": "2026-06-15"
+          "lastVerified": "2026-12-08"
         },
         {
           "id": "billing-medicare-cost-share",

@@ -17,7 +17,7 @@
         "R-PA-051"
       ],
       "url": "https://www.ama-assn.org/practice-management/cpt",
-      "lastVerified": "2026-05-28"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "cms-hcpcs",
@@ -1161,7 +1161,7 @@
       "ruleFamily": "billing-v79",
       "rules": [],
       "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c12.pdf",
-      "lastVerified": "2026-06-13"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "billing-em-mdm-2023-edition",
@@ -1249,7 +1249,7 @@
       "ruleFamily": "billing-v81",
       "rules": [],
       "url": "https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c12.pdf",
-      "lastVerified": "2026-06-15"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "billing-medicare-cost-share",

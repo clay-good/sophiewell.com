@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { snapshots, compare, markdown, compareVersions } from '../../scripts/data/watch-upstream.mjs';
 
-const SHA = '5333564a710f80d7740180b9ffab8dbdcba9b502';
+const SHA = '6855f04377ec6e87f88798cd618a27a826eebd2a';
 
 test('the pins are read from the modules, not a list kept by hand', () => {
   const found = snapshots();

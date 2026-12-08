@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `880429531ba4e0d7`
-Generated: 2026-12-08T03:20:27.298Z
+Build ID: `eaa7fa1d26b90d42`
+Generated: 2026-12-08T03:31:51.341Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -675,7 +675,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/hpt-compare.js` | 11578 | `1e392066b7fab47e3ac203baebfccbb694cf0b2a609837e85c3acbc2bc875d91` |
 | `lib/hpt-run.js` | 1166 | `0ff2da236fa006832e353c621e53148b94af49a8737a4cabd56e4bb5bcdf0188` |
 | `lib/hpt-stream-v1515.js` | 6222 | `2f413226b33bee298d3b6324419a177a99bdfd4258eabfa16b83891e693b9bd2` |
-| `lib/hpt-v1515.js` | 23770 | `292e13960351576652be8f97bc50079e1aa1f571f92ee4cf34d74fd1d701fe4e` |
+| `lib/hpt-v1515.js` | 23864 | `e8760006a0a3ff1796cd0e0f3aa99f61209055165cf622d95d6622e6a21d9ba9` |
 | `lib/hpt-worker.js` | 1092 | `7d62f64cc7c26dadf569116ce948df0b9c5f030da26338f5ad4384617dd3660d` |
 | `lib/hrs-aki-v808.js` | 5530 | `1c0f95ac894d64cfa61e232142bcea6c972b1eb9d79dd7ce9a9a2bc88d44d40b` |
 | `lib/hrsa-womens-guidelines.js` | 10999 | `a6cd000bf2761a092f621fa1e968e22f5cf3bc1f29a1cbfccb89883f192ce7bc` |
@@ -1115,7 +1115,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/report.js` | 9691 | `d19c531e5ee3d480c96dd548c348b314ebcb37beaa3d5e8f87f70680e783e08d` |
 | `lib/pa/rule-sources.js` | 9357 | `6096fc0fc01b68c012dc97cd18de3e82257cb601cdac1a74ee9421d8e5f2add4` |
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
-| `lib/pa/staleness-ledger.js` | 76507 | `86ec48429408b45b1e16f063d28e279e6a077f636af53677c3e4390f2c39e9d6` |
+| `lib/pa/staleness-ledger.js` | 76507 | `c675b34556b1e4b310a37bd87f6b985d066f649ef13beab0eaf9d9aa275e7bac` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
