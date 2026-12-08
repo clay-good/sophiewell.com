@@ -363,9 +363,10 @@ node scripts/probe-band-edge.mjs           # the other half: a band that turns w
 node scripts/probe-raw-float.mjs           # float noise printed into an answer: a subtraction, a division or a unit conversion interpolated into prose without being rounded, so the reader sees sixteen digits of a quantity measured to one. The rule is twelve SIGNIFICANT decimals, which no measurement or published coefficient here reaches (docs/spec-v1848.md)
 node scripts/probe-shared-result.mjs       # an answer that hands back the data every OTHER answer is built from: a module-level array or object returned instead of a copy, so a write to one answer changes the next one. Driven over every branch, because a different branch returns a different constant, and into every row of a list, because copying a list leaves its rows shared (docs/spec-v1849.md, docs/spec-v1850.md)
 node scripts/probe-ungrouped-quantity.mjs  # a five-digit quantity printed without a thousands separator -- "bag 1 15000 mg", one glance from 1500 and 150000. Read only in tools that group a quantity somewhere themselves, so a bare figure is a contradiction and not a style, and only in answers, never in a refusal quoting back a nonsense entry (docs/spec-v1851.md)
+node scripts/probe-plural-agreement.mjs    # a count of one printed with the plural noun beside it -- "Fever 1 days", "aPTT 1 seconds", "Mean 1 minutes" -- and a rank with the wrong ordinal ending, "the 1th of 1 times". 309 libraries write this agreement by hand; 87 answers forgot.
 ```
 
-**A finder with a judged ledger belongs in `test/unit/finder-ledgers.test.js`**, which holds forty-one of them
+**A finder with a judged ledger belongs in `test/unit/finder-ledgers.test.js`**, which holds forty-two of them
 in both directions: an unjudged row fails the gate, so it is a decision someone takes rather than a line in
 a report that already prints known ones, and a judged row the finder no longer reaches fails too, so a
 reason cannot outlive what it describes. Negative-test both directions when you add one, by removing a

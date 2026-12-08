@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- 87 answers across 81 calculators printed a count of exactly one with the plural noun beside it: "Fever 1
+  days + 4/5 principal features", "aPTT 1 seconds", "Expected bladder capacity 90 mL for age 1 years". One
+  built its ordinals by appending "th" and said "the 1th of 1 times". 309 libraries already wrote this
+  agreement by hand, one of them four lines above the sentence that forgot; the rule is now in one place and
+  a build gate keeps it there.
 - The spec records said work was still to do when it was finished. 28 of the 44 specs not marked shipped had
   every tool they name already in the catalog, which hid the ten that genuinely were never built: asked what
   was left, the records answered with 43 specs, almost all of them done. Each status line now states the
