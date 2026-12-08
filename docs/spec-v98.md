@@ -1,6 +1,8 @@
 # spec-v98.md — Pediatrics: Kawasaki criteria, Kocher septic-hip, PIM3 mortality, and the CATCH head-CT rule (+4 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Ninth feature spec (wave 2) of the
+> Status: **SHIPPED.** Proposed 2026-06-16; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 18 tools this spec names are in the live
+> catalog ([spec-v1852](spec-v1852.md)). Ninth feature spec (wave 2) of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program. Adds **4**
 > deterministic pediatric decision rules and prognostic scores that fill confirmed
 > gaps **after** an exhaustive check against the existing Pediatrics & Neonatal

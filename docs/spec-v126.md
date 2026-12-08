@@ -1,6 +1,8 @@
 # spec-v126.md — GI disease activity & severity: CDAI, UCEIS, SES-CD, HAPS, Balthazar CTSI, and modified Marshall (+6 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the [spec-v100](spec-v100.md)
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 8 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the [spec-v100](spec-v100.md)
 > MDCalc Parity Completion program, **Wave 5** (GI / hepatology / nephrology /
 > acid-base / urology). Adds **6** deterministic GI disease-activity and pancreatitis-
 > severity instruments that fill confirmed gaps in the IBD and pancreatitis clusters.

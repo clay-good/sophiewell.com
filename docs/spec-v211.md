@@ -1,6 +1,8 @@
 # spec-v211.md — Hematology-oncology risk stratification: the EUTOS score, the ELN 2022 AML genetic-risk classification, COMPASS-CAT, the IMPROVEDD VTE score, and the HCT-CI (+5 tiles)
 
-> Status: **PROPOSED (2026-07-02).** Third feature spec of the **Advanced Prognostic &
+> Status: **SHIPPED.** Proposed 2026-07-02; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 17 tools this spec names are in the live
+> catalog ([spec-v1852](spec-v1852.md)). Third feature spec of the **Advanced Prognostic &
 > Risk-Equation Instruments** program ([spec-v209](spec-v209.md) §1.1). Adds **5**
 > deterministic hematology-oncology risk-stratification instruments. **Each tile was
 > verified absent by a direct scan of `app.js`** (zero id / name / keyword hits at draft):

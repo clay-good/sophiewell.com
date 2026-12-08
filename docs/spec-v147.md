@@ -1,6 +1,8 @@
 # spec-v147.md — Rheumatology activity & classification: CDAI, SDAI, 2010 ACR/EULAR RA, SLEDAI-2K, 2015 gout, CASPAR, and 2016 fibromyalgia (+7 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 6 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the
 > [spec-v100](spec-v100.md) **MDCalc Parity Completion** program, **Wave 8**
 > (Surgery / anesthesia / ortho / rheum / geriatrics / pharmacy). Adds **7**
 > deterministic rheumatology disease-activity and classification instruments that

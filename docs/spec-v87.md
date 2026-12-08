@@ -1,6 +1,8 @@
 # spec-v87.md — Hemodynamics & ICU physiology: the Swan-Ganz resistance suite, mechanical power, and dead-space fraction (+3 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Second feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-16; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 8 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Second feature spec of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program. Adds **3**
 > deterministic critical-care physiology calculators that fill the gap between the
 > oxygen-content/oxygenation tiles the catalog already ships (`cao2-do2`,

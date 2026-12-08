@@ -1,6 +1,8 @@
 # spec-v97.md — Perioperative risk prediction: Gupta MICA, Gupta respiratory failure, Arozullah pneumonia, El-Ganzouri airway, and POSPOM (+5 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Wave 2 of the
+> Status: **SHIPPED.** Proposed 2026-06-16; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 6 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Wave 2 of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program
 > ([§4](spec-v85.md) roster). Adds **5** deterministic perioperative risk
 > instruments that fill confirmed gaps in the catalog's surgical-risk surface: two

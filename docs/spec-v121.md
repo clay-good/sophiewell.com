@@ -1,6 +1,8 @@
 # spec-v121.md — Neuromuscular: GBS & myasthenia: EGRIS, mEGOS, Brighton GBS, and MGFA + MG-ADL (+4 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the [spec-v100](spec-v100.md)
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 2 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the [spec-v100](spec-v100.md)
 > MDCalc Parity Completion program, **Wave 4 (Neurology / neurosurgery / psychiatry)**.
 > Adds **4** deterministic Guillain-Barré-syndrome and myasthenia-gravis instruments
 > that fill confirmed gaps. None duplicates a live tile.

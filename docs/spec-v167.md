@@ -1,6 +1,8 @@
 # spec-v167.md — One-formula subspecialty gaps: mean airway pressure, cerebroplacental ratio, toe-brachial index, stool osmotic gap, pure tone average, and Rutgeerts (+6 tiles)
 
-> Status: **PROPOSED (2026-06-23).** **Closing spec** of the
+> Status: **SHIPPED.** Proposed 2026-06-23; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 9 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). **Closing spec** of the
 > [spec-v162](spec-v162.md) **Cross-Discipline Completion** program. Adds **6**
 > deterministic single-formula instruments, each filling a named hole in a
 > different subspecialty (ventilation, fetal Doppler, vascular, GI, audiology, IBD

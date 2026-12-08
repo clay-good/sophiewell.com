@@ -1,6 +1,8 @@
 # spec-v88.md — Endocrine & oncologic emergencies: DKA/HHS classification, Calvert carboplatin dose, and Cairo-Bishop tumor lysis (+3 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Third feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-16; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 16 tools this spec names are in the live
+> catalog ([spec-v1852](spec-v1852.md)). Third feature spec of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program. Adds **3**
 > deterministic high-acuity calculators across endocrinology and oncology: the
 > ADA hyperglycemic-crisis (DKA vs HHS) diagnostic and severity classifier, the

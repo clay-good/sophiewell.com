@@ -1,6 +1,8 @@
 # spec-v201.md — Hepatology & GI-bleed prognosis: the Glasgow-Blatchford score, the CLIF-C AD score, the Hepamet fibrosis score, the CLIP score, and Agile 3+ (+5 tiles)
 
-> Status: **PROPOSED (2026-07-02).** Third feature spec of the **Deep Subspecialty
+> Status: **SHIPPED.** Proposed 2026-07-02; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 11 tools this spec names are in the live
+> catalog ([spec-v1852](spec-v1852.md)). Third feature spec of the **Deep Subspecialty
 > Quantitation** program ([spec-v199](spec-v199.md) §1.1). Adds **5** deterministic
 > hepatology and upper-GI-bleeding prognostic instruments. **Each tile was verified
 > absent by a direct scan of `app.js`** (zero id / name / keyword hits at draft): the

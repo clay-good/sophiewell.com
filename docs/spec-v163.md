@@ -1,6 +1,8 @@
 # spec-v163.md — EBM bedside math: Fagan post-test probability, diagnostic 2×2, and NNT/ARR (+3 tiles)
 
-> Status: **PROPOSED (2026-06-23).** Feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-23; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 3 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the
 > [spec-v162](spec-v162.md) **Cross-Discipline Completion** program. Adds **3**
 > deterministic evidence-based-medicine computes that fill a confirmed gap — the
 > catalog cites sensitivity/likelihood-ratios in tile notes but has **no tool to

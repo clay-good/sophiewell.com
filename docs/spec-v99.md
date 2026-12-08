@@ -1,6 +1,8 @@
 # spec-v99.md — ID, critical-care & burns: Duke endocarditis, Pitt bacteremia, SAPS II, Lund-Browder TBSA, and refeeding risk (+5 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Final feature spec of **Wave 2** and the
+> Status: **SHIPPED.** Proposed 2026-06-16; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 12 tools this spec names are in the live
+> catalog ([spec-v1852](spec-v1852.md)). Final feature spec of **Wave 2** and the
 > **closing spec of the [spec-v85](spec-v85.md) Advanced Clinical Calculators
 > program.** Adds **5** deterministic infectious-disease, critical-care, and burns
 > decision rules that fill confirmed gaps. None duplicates a live tile.

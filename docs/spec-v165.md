@@ -1,6 +1,8 @@
 # spec-v165.md — Radiology classification & quantification: ACR TI-RADS, adrenal CT washout, Bosniak, and CT effective dose (+4 tiles)
 
-> Status: **PROPOSED (2026-06-23).** Feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-23; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 5 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the
 > [spec-v162](spec-v162.md) **Cross-Discipline Completion** program. Adds **4**
 > deterministic radiology classification/quantification instruments that fill a
 > confirmed gap — diagnostic radiology has **no** structured-reporting classifier

@@ -1,6 +1,8 @@
 # spec-v164.md — Ophthalmology: IOL power, visual-acuity converter, and ocular perfusion pressure (+3 tiles)
 
-> Status: **PROPOSED (2026-06-23).** Feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-23; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 3 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the
 > [spec-v162](spec-v162.md) **Cross-Discipline Completion** program. Adds **3**
 > deterministic ophthalmology computes that fill a confirmed gap — ophthalmology
 > has **zero** tiles in the live catalog. None duplicates a live tile.

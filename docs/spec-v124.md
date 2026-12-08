@@ -1,6 +1,8 @@
 # spec-v124.md — Hepatology function & fibrosis: ALBI grade, MELD-XI, Forns index, BARD score, Fatty Liver Index, and Lok index (+6 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the [spec-v100](spec-v100.md)
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 8 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the [spec-v100](spec-v100.md)
 > MDCalc Parity Completion program, **Wave 5** (GI / hepatology / nephrology /
 > acid-base / urology). Adds **6** deterministic hepatology function-and-fibrosis
 > instruments that fill confirmed gaps beside `meld-childpugh` and `fib4`. None

@@ -1,6 +1,8 @@
 # spec-v125.md — Hepatology severity & encephalopathy: PELD, CLIF-C ACLF, Glasgow alcoholic hepatitis, West Haven, and Hepatic Steatosis Index (+5 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the [spec-v100](spec-v100.md)
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 8 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the [spec-v100](spec-v100.md)
 > MDCalc Parity Completion program, **Wave 5** (GI / hepatology / nephrology /
 > acid-base / urology). Adds **5** deterministic hepatology severity and
 > encephalopathy instruments that fill confirmed gaps beside `meld-childpugh`. None

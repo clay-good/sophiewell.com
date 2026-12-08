@@ -1,6 +1,8 @@
 # spec-v95.md — Neurology outcome scales & grading: modified Rankin, GOS-E, Hoehn-Yahr, Spetzler-Martin, House-Brackmann, and MIDAS (+6 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Wave 2 feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-16; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 6 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Wave 2 feature spec of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program. Adds **6**
 > deterministic neurology **outcome scales and grading systems** that fill a
 > confirmed gap: the catalog carries the *acute* neuro scores

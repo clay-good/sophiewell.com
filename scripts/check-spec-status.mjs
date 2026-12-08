@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+// spec-v1852: a spec whose status says PROPOSED when every tool it names has shipped.
+//
+// The record is read by whoever picks up the next chunk of work, and 25 specs told them that work was still
+// to do: spec-v164 said PROPOSED for an ophthalmology pass whose `iol-power` and `visual-acuity-converter`
+// have been in the catalog for months. A reader cannot tell a stale heading from a real one, so the open
+// work is invisible in the same breath as the finished work.
+//
+// The rule. For every spec marked PROPOSED or IN PROGRESS, take the tool ids it names in backticks, drop the
+// ones that are not tools (audience labels like `nursing-icu`, CI gate names like `example-correctness`,
+// group modules like `group-v25`), and resolve the working names that shipped under another id. Then:
+//
+//   every named tool is in the catalog  ->  the status is stale, and this fails
+//   some named tool is absent           ->  the spec is open, and OPEN below must say what is left
+//
+// A spec that names no tool at all is a doctrine or program document and is left alone.
+//
+//   node scripts/check-spec-status.mjs
+
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { REGISTRY } from '../mcp/catalog.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DOCS = join(ROOT, 'docs');
+
+// Backticked kebab tokens that are not tool ids.
+const NOT_A_TOOL = new RegExp('^(?:'
+  + 'internal-medicine|emergency-medicine|critical-care|primary-care|family-medicine|hospital-medicine'
+  + '|nursing-[a-z]+|physical-medicine-rehabilitation|physical-therapy|occupational-therapy'
+  + '|respiratory-therapy|speech-language-pathology|social-work|sports-medicine|pain-medicine'
+  + '|trauma-surgery|cardiac-surgery|vascular-surgery|burn-surgery|transplant-medicine'
+  + '|interventional-radiology|medical-physics|clinical-epidemiology|movement-disorders'
+  + '|neurocritical-care|sleep-medicine|dialysis-nursing|maternal-fetal-medicine|infectious-disease'
+  + '|pediatric-[a-z-]+|heart-failure|wound-care|long-term-care|palliative-care'
+  + '|example-correctness|mobile-no-hscroll|mobile-touch-targets|tool-interactions|no-network|grep-check'
+  + '|all-tools|group-v\\d+|[a-z-]+-v\\d+'
+  + ')$');
+
+// A working name in a spec, and the id it shipped under.
+const SHIPPED_AS = {
+  'calcium-correction': 'corrected-calcium',
+  'chads-vasc': 'chads',
+  'co-cn-antidote': 'cyanide-antidote-dose',
+  'corrected-retic': 'retic-index',
+  'edmonton-frail': 'edmonton-frail-scale',
+  'finnegan-nas': 'finnegan',
+  'four-ts': 'four-ts-hit',
+  'mecki-score': 'mecki',
+  'mets-activity': 'dasi',
+  'new-ballard': 'ballard',
+  'qtc-suite': 'qtc',
+  'stroke-volume-index': 'hemodynamic-suite',
+  'toe-pressure-index': 'toe-brachial-index',
+  'valproate-correction': 'valproate-albumin-normalized',
+};
+
+// The specs that are still open, and what is left in each. Read at spec-v1852; a reason here is a statement
+// about the catalog, so it is checked: the ids must still be absent, or this gate says the row is stale.
+const OPEN = {
+  'spec-v100': 'abc-mtp and mayo-adhesive, of the 76 the parity program names; the other 74 shipped.',
+  'spec-v150': 'crib-ii and gail-bcrat. The program charter itself ships no tile.',
+  'spec-v162': 'The charter parks six by name as "implementable but low-frequency, parked pending a request": crib-ii, esas-r, gail-bcrat, poisoning-severity-score, qt-dispersion, toe-pressure-index.',
+  'spec-v1654': 'screen-ppv-from-prior and total-error-vs-clia, of the seven programs it proposes; the rest shipped in spec-v1655 to spec-v1662.',
+  'spec-v166': 'lithium-maintenance; the other eight shipped.',
+  'spec-v172': 'Ten of 69, every one of them held at §4 licensing review or on a proprietary item set: bates-jensen, clinical-frailty-scale, crib-ii, gail-bcrat, iqcode-short, mds-cps, medication-regimen-complexity, mitchell-mri, schonberg-index, suemoto-index.',
+  'spec-v202': 'advance-cvd, seattle-hf and ukpds-risk, the three published risk engines of the wave; qrisk3 and maggic shipped.',
+  'spec-v203': 'clinical-frailty-scale (licensing review) and garvan-fracture.',
+  'spec-v204': 'estimated-blood-volume and transfusion-volume; both quantities are already computed and printed inside max-allowable-blood-loss and peds-transfusion-volume.',
+  'spec-v207': 'abc-mtp, cahp-score and crash2-mortality.',
+  'spec-v208': 'pg-sga, which is a licensed instrument.',
+  'spec-v209': 'arvc-risk and seattle-hf.',
+  'spec-v212': 'balad-2.',
+  'spec-v85': 'co-cn-antidote of 83; it shipped as cyanide-antidote-dose, and 82 others shipped under their own names.',
+  'spec-v86': 'co-cn-antidote, which shipped as cyanide-antidote-dose.',
+  'spec-v96': 'All six: HAM-D, HAM-A, MADRS, MDQ, Y-BOCS and PCL-5. The catalog ships the unrestricted screeners and the clinician scales whose wording may be restated; these are named in prose, not as ids, so nothing here is checked against the catalog.',
+};
+
+const STATUS = /^>?\s*Status:\s*\*\*([A-Z][A-Z ]*)/m;
+const ID = /`([a-z][a-z0-9]*(?:-[a-z0-9]+){1,6})`/g;
+
+const stale = [];
+const unledgered = [];
+const staleLedger = [];
+let open = 0;
+let read = 0;
+
+for (const file of readdirSync(DOCS).filter((n) => /^spec-v\d+\.md$/.test(n)).sort()) {
+  const src = readFileSync(join(DOCS, file), 'utf8');
+  const status = STATUS.exec(src);
+  if (!status) continue;
+  const word = status[1].trim();
+  if (word !== 'PROPOSED' && word !== 'IN PROGRESS') continue;
+  read += 1;
+
+  const named = new Set();
+  for (const m of src.matchAll(ID)) {
+    const id = m[1];
+    if (/\.(?:js|mjs|md|json)$/.test(id) || id.startsWith('spec-') || NOT_A_TOOL.test(id)) continue;
+    named.add(id);
+  }
+  const missing = [...named].filter((id) => !REGISTRY.has(id) && !(SHIPPED_AS[id] && REGISTRY.has(SHIPPED_AS[id])));
+  const spec = file.replace('.md', '');
+
+  if (!named.size) continue; // doctrine or program text, no tool to check
+  if (!missing.length) {
+    if (OPEN[spec]) staleLedger.push(`${spec}: the ledger says work is left, but every tool it names is in the catalog`);
+    else stale.push(`${spec}: marked ${word}, and all ${named.size} tool(s) it names are in the catalog`);
+    continue;
+  }
+  open += 1;
+  if (!OPEN[spec]) unledgered.push(`${spec}: marked ${word} with ${missing.length} tool(s) absent (${missing.sort().join(', ')}) and no row in OPEN`);
+}
+
+const faults = [...stale, ...unledgered, ...staleLedger];
+if (faults.length) {
+  console.error('check-spec-status: FAIL');
+  for (const f of faults) console.error(`  ${f}`);
+  console.error('\nA status line is read as the state of the work. Correct it, or say what is left in OPEN in');
+  console.error('scripts/check-spec-status.mjs (docs/spec-v1852.md).');
+  process.exit(1);
+}
+
+console.log(`check-spec-status: clean (${read} spec(s) not marked shipped, ${open} open with a ledger row, ${Object.keys(OPEN).length} ledger rows).`);

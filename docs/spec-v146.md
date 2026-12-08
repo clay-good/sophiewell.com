@@ -1,6 +1,8 @@
 # spec-v146.md — Spinal tumor & trauma classification: SINS, Revised Tokuhashi, Tomita, TLICS, and SLIC (+5 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 7 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the
 > [spec-v100](spec-v100.md) **MDCalc Parity Completion** program, **Wave 8**
 > (Surgery / anesthesia / ortho / rheum / geriatrics / pharmacy). Adds **5**
 > deterministic spinal tumor and trauma classification instruments that fill

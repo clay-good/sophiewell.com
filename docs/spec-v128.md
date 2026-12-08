@@ -1,6 +1,8 @@
 # spec-v128.md — Renal excretion & dialysis math: FE-phosphate, FE-magnesium, nPCR/nPNA, standard Kt/V, and electrolyte-free water clearance (+5 tiles)
 
-> Status: **PROPOSED (2026-06-17).** Feature spec of the [spec-v100](spec-v100.md)
+> Status: **SHIPPED.** Proposed 2026-06-17; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 4 tools this spec names are in the live catalog
+> ([spec-v1852](spec-v1852.md)). Feature spec of the [spec-v100](spec-v100.md)
 > MDCalc Parity Completion program, **Wave 5** (GI / hepatology / nephrology /
 > acid-base / urology). Adds **5** deterministic renal-excretion and dialysis-math
 > tiles that fill confirmed gaps beside `fena-feurea` and `ktv-urr`. None duplicates

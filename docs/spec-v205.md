@@ -1,6 +1,8 @@
 # spec-v205.md — Pulmonology, COPD & sleep severity: the LENT prognostic score, the ADO index, the DOSE index, the COPD Assessment Test, and the Sleep Apnea Clinical Score (+5 tiles)
 
-> Status: **PROPOSED (2026-07-02).** Second feature spec of the **Frontline & Bedside
+> Status: **SHIPPED.** Proposed 2026-07-02; the status line still said PROPOSED long after the work landed,
+> and was corrected December 8, 2026 on one verified fact: all 18 tools this spec names are in the live
+> catalog ([spec-v1852](spec-v1852.md)). Second feature spec of the **Frontline & Bedside
 > Decision Instruments** program ([spec-v204](spec-v204.md) §1.1). Adds **5**
 > deterministic pulmonology, COPD-severity, malignant-effusion, and sleep instruments.
 > **Each tile was verified absent by a direct scan of `app.js`** (zero id / name /

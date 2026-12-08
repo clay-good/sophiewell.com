@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The spec records said work was still to do when it was finished. 28 of the 44 specs not marked shipped had
+  every tool they name already in the catalog, which hid the ten that genuinely were never built: asked what
+  was left, the records answered with 43 specs, almost all of them done. Each status line now states the
+  verified fact, the ten remaining tools are listed with the reason each is held, and a new build gate will
+  not let a status line outlive its work again.
 - Nine tools printed a five-digit quantity without the thousands separator they use everywhere else: an
   acetylcysteine bag as "15000 mg", a WBC as "18000 cells/uL" in the same sentence as "the 15,000 threshold",
   a DDD as "100000 g" beside "1,200 g". At four digits the eye reads a bare figure correctly; at five it has
