@@ -49,4 +49,4 @@ tools ship. The reason is the spec's own sentence, not a summary written here.
 
 | Tool | Name | Why it is not built |
 |---|---|---|
-| 11. `ed-throughput-measures` | ED Throughput: Median Arrival-to-Departure and Left Without Being Seen (CMS OP-18, OP-22) | The Hospital OQR Specifications Manual was not read: QualityNet's manual page returned a script-rendered shell with no document text on October 19, 2026. |
+| 11. `ed-throughput-measures` | ED Throughput: Median Arrival-to-Departure and Left Without Being Seen (CMS OP-18, OP-22) | The Hospital OQR Specifications Manual was not read: its page renders as of December 7, 2026 (Version 20.0), but downloading any part of it accepts the AMA's CPT license, which is the owner's decision. |

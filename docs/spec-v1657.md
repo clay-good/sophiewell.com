@@ -46,9 +46,11 @@ the *Hospital Provider Cost Report Data Dictionary* (updated March 2024).
 
 ### 11. `ed-throughput-measures` — ED Throughput: Median Arrival-to-Departure and Left Without Being Seen (CMS OP-18, OP-22)
 
-**Build gate.** The Hospital OQR Specifications Manual was not read: QualityNet's manual page returned a
-script-rendered shell with no document text on October 19, 2026. The OP-18 population, its strata and arrival
-time, and the OP-22 numerator and denominator have to be read there before the tool states them.
+**Build gate.** The Hospital OQR Specifications Manual was not read: its page renders as of December 7, 2026
+(Version 20.0), but downloading any part of it accepts the AMA's CPT license, which is the owner's decision. On
+October 19, 2026 the same page had returned a script-rendered shell with no document text. The OP-18
+population, its strata and arrival time, and the OP-22 numerator and denominator have to be read in the
+ED-Throughput measure set PDF before the tool states them; a copy the owner saves by hand would unblock it.
 
 ## Proof
 
