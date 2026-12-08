@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `4e3e590290a6f573`
-Generated: 2026-12-08T03:04:41.318Z
+Build ID: `04998c8a93fe32b8`
+Generated: 2026-12-08T03:09:55.221Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -383,7 +383,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/de-winter-pattern-v1443.js` | 3588 | `55058d3040772d5dbe9cd92f4f1485cc502781c96c1bf756c27eb4f4e78a11b1` |
 | `lib/dea-222-validity-v1637.js` | 6279 | `f08cf5467a2da490d3b4131ac2300641b86420394ecfae21465b3978bad9517d` |
 | `lib/dea-number-check-v1637.js` | 3997 | `bacf7d99faff4c508d7fcad73df2ed33d34ba27ff3d96156a2ce981b099e2b99` |
-| `lib/dea-registration-renewal-v1637.js` | 11649 | `bca26ee78f25491807fc2e10ca5df95de77ec9417f6876a7c8f7e5b72a748ab3` |
+| `lib/dea-registration-renewal-v1637.js` | 12026 | `dee538ca834877b0bfb559ef66631b4524ff4184ad5b9df5b657071dc604d049` |
 | `lib/deadline.js` | 10174 | `42be78ebaa183486dee246c7ad470814cb79298c4f5fcd5fe93da9baa3692f92` |
 | `lib/dean-fluorosis-cfi-v1484.js` | 3666 | `6f2b2dc31e0dbbfe227805df0e65db9001698fbc80d59238fef29278f2f7c378` |
 | `lib/deauville-v314.js` | 3653 | `06e9bfdbf337b56c341a3ac22ee5452152e62e19faca722bd33f7ae609c78119` |
@@ -914,7 +914,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3090196 | `fc93eb0d8960a4751c050212b1aad32833e5a99afa2b44115f77da3aefdb9a26` |
+| `lib/meta.js` | 3090197 | `0245090acbcca9eed37a777b3086f469798753077ec88dba6551045ed489751a` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |

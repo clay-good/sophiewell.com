@@ -17,6 +17,13 @@ test('renewal: 60 days, the 45-day mark, the reinstatement month and the next 36
   assert.deepEqual([f.reinstatementEnds, f.nextExpiration], ['2025-03-31', '2028-02-29']);
 });
 
+test('renewal: the 45-day extension is 1301.36(i) through 2026 and (j) from January 1, 2027 (91 FR 77660 re-lettered it)', () => {
+  const at = (expires) => deaRegistrationRenewal({ kind: 'pharmacy-hospital-practitioner', expires }, now).notes.find((n) => /^Apply by/.test(n));
+  assert.match(at('2027-02-14'), /\(1301\.36\(i\)\)\.$/); // 45-day mark December 31, 2026
+  assert.match(at('2027-02-15'), /\(1301\.36\(j\)\)\.$/); // 45-day mark January 1, 2027
+  assert.match(at('2027-03-31'), /\(1301\.36\(j\)\)\.$/);
+});
+
 test('renewal: 120 days for a bulk manufacturer or importer of Schedule I or II', () => {
   const r = deaRegistrationRenewal({ kind: 'bulk-manufacturer-or-importer', expires: '2027-03-31' }, now);
   assert.equal(r.earliestApplication, '2026-12-01');
