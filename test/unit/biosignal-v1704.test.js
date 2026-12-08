@@ -92,7 +92,7 @@ test('spec-v1715 review fixes: unit slips are refused; the 2013 Arms comparison 
   assert.equal(burden({ totalBeats: 100000, ventricular: 5000, monitoredHours: 1e-300 }).valid, false);
   assert.equal(burden({ totalBeats: 100000, ventricular: 5000, monitoredHours: 24 }).valid, true);
   const mk = (f) => { const L = []; for (let s = 1; s <= 12; s += 1) for (let k = 0; k < 3; k += 1) { const sa = 60 + ((s * 3 + k) % 39); L.push([`S${s}`, f(sa), sa].join(',')); } return L.join('\n'); };
-  assert.match(arms({ sensor: 'transmittance', pairs: mk((sa) => (sa + 1) / 100).replace(/,(\d+)$/gm, (a, b) => `,${b / 100}`) }).message, /percentages/);
-  const r = arms({ sensor: 'transmittance', pairs: mk((sa) => (sa < 70 ? sa - 3 : sa + 1)) });
+  assert.match(arms({ sensor: 'transmittance', pairs: mk((sa) => (sa + 1) / 100).replace(/,(\d+)$/gm, (a, b) => `,${b / 100}`) }, NOW).message, /percentages/);
+  const r = arms({ sensor: 'transmittance', pairs: mk((sa) => (sa < 70 ? sa - 3 : sa + 1)) }, NOW);
   assert.match(r.notes.join(' '), /over the 29 pairs with SpO2 from 70% to 100% \(7 outside that range left out/);
 });

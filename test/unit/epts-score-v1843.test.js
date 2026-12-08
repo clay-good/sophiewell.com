@@ -75,6 +75,13 @@ test('the table is refused after its re-read date', () => {
 });
 
 test('an out-of-range value is refused in the house wording, which asks the reader to check it', () => {
-  assert.equal(eptsScore({ age: 5, diabetes: 'none', yearsOnDialysis: 5, priorTransplants: 0 }).message, 'Candidate age (years) must be between 18 and 99. Check the value entered.');
-  assert.equal(eptsScore({ age: 50, diabetes: 'none', yearsOnDialysis: 95, priorTransplants: 0 }).message, 'Years on dialysis must be between 0 and 90. Check the value entered.');
+  assert.equal(eptsScore({ age: 5, diabetes: 'none', yearsOnDialysis: 5, priorTransplants: 0 }, now).message, 'Candidate age (years) must be between 18 and 99. Check the value entered.');
+  assert.equal(eptsScore({ age: 50, diabetes: 'none', yearsOnDialysis: 95, priorTransplants: 0 }, now).message, 'Years on dialysis must be between 0 and 90. Check the value entered.');
+});
+
+test('years on dialysis longer than the candidate has been alive is refused, not scored', () => {
+  // Age 30 with 40 years on dialysis scored EPTS 18%, inside the 20%-or-less longevity-matching group.
+  assert.equal(eptsScore({ age: 30, diabetes: 'none', yearsOnDialysis: 40, priorTransplants: 0 }, now).message,
+    'The years on dialysis (40) is above the candidate age (30); time on dialysis cannot be longer than the candidate has been alive. Check the values entered.');
+  assert.equal(eptsScore({ age: 30, diabetes: 'none', yearsOnDialysis: 30, priorTransplants: 0 }, now).valid, true);
 });
