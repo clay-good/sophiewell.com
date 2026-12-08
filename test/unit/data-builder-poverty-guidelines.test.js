@@ -52,6 +52,14 @@ test('the newest year is the one the API echoes back, so an unpublished year is 
   assert.equal(found.edition, String(year), `${year + 1} echoes back as 2026, so it is not published`);
 });
 
+test('in January, before the new year posts, last year is the newest and the run goes on', async () => {
+  // On 2027-01-02 the clock's year is 2027, which HHS posts in mid-January: until then it echoes back as 2026.
+  const found = await builder.discover(fakeHttp([2025, 2026]), new Date('2027-01-10T12:00:00Z'));
+  assert.equal(found.edition, '2026');
+  // Three years with nothing new is a real stop, not a gap to wait out (the API echoes 2026 for each).
+  await assert.rejects(() => builder.discover(fakeHttp(), new Date('2030-01-10T12:00:00Z')), /none of 2031, 2030 or 2029 is published/);
+});
+
 test('a probe year the API refuses does not stop the run, but a refusal for the current year does', async () => {
   const year = new Date().getUTCFullYear();
   if (!TABLE[year]) TABLE[year] = TABLE[2026];

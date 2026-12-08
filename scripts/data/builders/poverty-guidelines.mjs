@@ -34,23 +34,25 @@ export function answer(bytes, year, region, size) {
   return income;
 }
 
-export async function discover(http) {
-  const y = new Date().getUTCFullYear();
+export async function discover(http, now = new Date()) {
+  const y = now.getUTCFullYear();
   let latest = null;
   // The newest published year: next year's appears in January. An unpublished year echoes back as another.
+  // So from January 1 until HHS publishes, the current year is not out yet and last year's is still the
+  // newest: the run falls back to it instead of failing every weekly refresh until the new year posts.
   // It can also refuse the request outright -- ASPE answered 403 for 2027 on October 4, 2026, which stopped
   // the whole weekly run. The probe year's own HTTP failure is not this builder's failure, and because it is
   // expected to be refused it opts out of the refusal retry (retryRefusals: false) so it fails fast instead
   // of waiting out the backoff; the current year is retried through a momentary 403/404 and, if it is still
-  // refused after that, is left to throw.
-  for (const year of [y + 1, y]) {
-    const current = year === y;
+  // refused after that, is left to throw. Last year's is retried and thrown the same way.
+  for (const year of [y + 1, y, y - 1]) {
+    const probe = year === y + 1;
     let r;
-    try { r = await http.get(urlOf(year, 'us', 1), current ? {} : { retryRefusals: false }); }
-    catch (err) { if (current) throw err; continue; }
+    try { r = await http.get(urlOf(year, 'us', 1), probe ? { retryRefusals: false } : {}); }
+    catch (err) { if (!probe) throw err; continue; }
     try { answer(r.bytes, year, 'us', 1); latest = year; break; } catch { /* not published */ }
   }
-  if (!latest) throw new Error(`poverty-guidelines: neither ${y + 1} nor ${y} is published`);
+  if (!latest) throw new Error(`poverty-guidelines: none of ${y + 1}, ${y} or ${y - 1} is published`);
   const urls = [];
   for (let year = FIRST_YEAR; year <= latest; year += 1) for (const region of REGIONS) for (const size of SIZES) urls.push(urlOf(year, region, size));
   return { url: urls[0], parts: urls.slice(1), edition: String(latest), effectiveFrom: `${latest}-01-01`, nextExpected: `${latest + 1}-01-31`, expiresOn: `${latest + 1}-03-31` };
