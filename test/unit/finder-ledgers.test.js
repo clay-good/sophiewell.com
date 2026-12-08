@@ -393,6 +393,17 @@ const FINDERS = [
     minJudged: 1,
   },
   {
+    // spec-v1844: zero on its first clean run, and gated there. Its reach is measured in the line it prints
+    // -- the comparisons it READ -- because a parser that has been quietened says nothing in exactly the way
+    // a clean catalog does; test/unit/band-contradiction.test.js is the other half, and shows it speaking.
+    probe: 'probe-band-contradiction.mjs',
+    what: 'an answer that reports a figure and names a line that figure did not clear, in one sentence',
+    fix: 'Fix the band edge or the sentence so the two halves of the answer agree (docs/spec-v1844.md)',
+    isFinding: (l) => /^[a-z0-9-]+ {2}\[/.test(l),
+    informational: ['probe-band-contradiction:'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-unit-equivalent.mjs',
     what: 'an answer that moves when the same quantity is entered in another unit',
     fix: 'Fix the conversion (docs/spec-v1771.md), or add it to JUDGED in the finder with the reason the difference is right',

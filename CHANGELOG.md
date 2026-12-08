@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Every answer that reports a figure and names the line that figure fell on is now checked against itself, so a
+  band edge that stops matching the sentence printed beside it fails the build. A reader sees both halves of an
+  answer at once -- "Forns index 1.22: below 4.2" -- and nothing had held them to saying the same thing.
 - CMS's emergency department throughput measures from the Hospital OQR Specifications Manual for 2027: OP-18, the
   median minutes from arrival to departure for discharged patients, overall and for its three groups (excluding
   psychiatric and transfer patients, psychiatric patients, transfers), from a pasted list of visits with the
