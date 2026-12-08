@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// spec-v1849: an answer that hands back the data every other answer is built from.
+// spec-v1849, widened in spec-v1850: an answer that hands back the data every other answer is built from.
 //
 // A library holds its reference data in a module-level constant -- the compatible donors for a blood type,
 // a label's dose range, the four readings of an isolated anti-HBc -- and returns it. Not a copy of it: the
@@ -11,18 +11,22 @@
 // is built from the same array. Nothing in the catalog does this today; a consumer sorting a list in place to
 // display it, or a test pushing a row, is all it takes, and the corruption shows up in a different answer.
 //
-// The question, asked of every array an answer returns, at any depth:
+// The question, asked of every array AND every object an answer returns, at any depth:
 //
-//   compute -> push a marker onto the array -> compute again -> is the marker still there?
+//   compute -> write a marker into it -> compute again -> is the marker still there?
 //
-// A fresh array cannot carry it. Only one that outlives the call can. So this reports no judgement about how
-// the data is stored, only that the caller was handed the live copy.
+// A fresh array or object cannot carry it. Only one that outlives the call can. So this reports no judgement
+// about how the data is stored, only that the caller was handed the live copy.
+//
+// Arrays and objects are the same question and one of them is not enough. `ridley-jopling` already returned
+// `BACTERIAL_INDEX_SCALE.slice()`, a copy of the array whose seven rows were every one of them the live
+// object, and the array half of this finder read that as safe.
 //
 // Asserts nothing; prints a report. test/unit/finder-ledgers.test.js gates it at zero.
 //
-//   node scripts/probe-shared-array.mjs
-//   TOOLS=blood-compat node scripts/probe-shared-array.mjs
-//   node scripts/probe-shared-array.mjs --all     # the judged rows too, with their reasons
+//   node scripts/probe-shared-result.mjs
+//   TOOLS=blood-compat node scripts/probe-shared-result.mjs
+//   node scripts/probe-shared-result.mjs --all     # the judged rows too, with their reasons
 
 import { META } from '../lib/meta.js';
 import { REGISTRY } from '../mcp/catalog.js';
@@ -30,21 +34,23 @@ import { REGISTRY } from '../mcp/catalog.js';
 const ONLY = process.env.TOOLS ? new Set(process.env.TOOLS.split(',')) : null;
 const ALL = process.argv.includes('--all');
 
-const MARKER = '__probe-shared-array__';
+const MARKER = '__probe-shared-result__';
 
-// Arrays a tool returns on purpose as the one live copy, each read.
+// Arrays and objects a tool returns on purpose as the one live copy, each read.
 const JUDGED = {};
 
-// Every array an answer holds, by the path to reach it. Cycles are walked once.
-function arrayPaths(v, path = '', seen = new Set(), out = []) {
+// Every array and every nested object an answer holds, by the path to reach it. Cycles are walked once. The
+// answer itself is left out: it is built fresh by every library here, and writing to it proves nothing.
+function holderPaths(v, path = '', seen = new Set(), out = []) {
   if (!v || typeof v !== 'object' || seen.has(v)) return out;
   seen.add(v);
   if (Array.isArray(v)) {
     out.push(path);
-    v.forEach((x, i) => arrayPaths(x, `${path}[${i}]`, seen, out));
+    v.forEach((x, i) => holderPaths(x, `${path}[${i}]`, seen, out));
     return out;
   }
-  for (const k of Object.keys(v)) arrayPaths(v[k], path ? `${path}.${k}` : k, seen, out);
+  if (path) out.push(path);
+  for (const k of Object.keys(v)) holderPaths(v[k], path ? `${path}.${k}` : k, seen, out);
   return out;
 }
 
@@ -60,7 +66,7 @@ function reach(root, path) {
 const rows = [];
 const judgedSeen = new Set();
 let toolsRead = 0;
-let arraysRead = 0;
+let holdersRead = 0;
 
 for (const [id, entry] of REGISTRY) {
   if (ONLY && !ONLY.has(id)) continue;
@@ -98,18 +104,21 @@ for (const [id, entry] of REGISTRY) {
     let clean = {};
     try { clean = JSON.parse(JSON.stringify(base)); } catch { clean = {}; }
 
-    for (const path of arrayPaths(base)) {
-      arraysRead += 1;
+    for (const path of holderPaths(base)) {
+      holdersRead += 1;
       const scribbled = answer(fields);
       const target = reach(scribbled, path);
-      if (!Array.isArray(target)) continue;
+      if (!target || typeof target !== 'object') continue;
       try {
-        target.push(MARKER);
+        if (Array.isArray(target)) target.push(MARKER);
+        else target[MARKER] = true;
       } catch {
         continue; // frozen: it cannot be corrupted, which is the other way to be safe
       }
       const next = reach(answer(fields), path);
-      if (!Array.isArray(next) || !next.includes(MARKER)) continue;
+      if (!next || typeof next !== 'object') continue;
+      const carried = Array.isArray(next) ? next.includes(MARKER) : next[MARKER] === true;
+      if (!carried) continue;
 
       const key = `${id}|${path}`;
       if (JUDGED[key]) {
@@ -128,7 +137,7 @@ for (const row of rows) console.log(`${row.id}\t${row.path}\t${row.shown}`);
 const stale = Object.keys(JUDGED).filter((k) => !judgedSeen.has(k) && (!ONLY || ONLY.has(k.split('|')[0])));
 if (stale.length) {
   console.log(`STALE-LEDGER: ${stale.length} judged row(s) this run no longer reaches: ${stale.join(', ')}.`);
-  console.log('A reason cannot outlive what it describes -- re-read the array and remove the row.');
+  console.log('A reason cannot outlive what it describes -- re-read it and remove the row.');
 }
 
-console.log(`\nprobe-shared-array: ${arraysRead} array(s) across ${toolsRead} calculator(s) read, ${rows.length} handed back live.`);
+console.log(`\nprobe-shared-result: ${holdersRead} array(s) and object(s) across ${toolsRead} calculator(s) read, ${rows.length} handed back live.`);

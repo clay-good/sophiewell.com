@@ -8,6 +8,8 @@ import { bloodCompat } from '../../lib/scoring-v4.js';
 import { avpuToGcs } from '../../lib/clinical-v5.js';
 import { hbvSerology } from '../../lib/hbv-serology-v1400.js';
 import { lithiumLevelCheck } from '../../lib/lithium-level-check-v1631.js';
+import { ridleyJopling } from '../../lib/ridley-jopling-v534.js';
+import { carpenterCoustan } from '../../lib/scoring-v4.js';
 
 test('a list a tool returns cannot reach the next answer', () => {
   const first = bloodCompat({ recipient: 'O-', product: 'prbc' });
@@ -41,4 +43,20 @@ test('a range and a list of readings are copies as well', () => {
   const range = [...li.labelRange];
   li.labelRange.push(9);
   assert.deepEqual(lithiumLevelCheck({ phase: 'acute', level: 0.6, hoursSinceDose: 12 }).labelRange, range);
+});
+
+test('spec-v1850: an object a tool returns is a copy too', () => {
+  // The cutoff table a GDM answer reports is the one the diagnosis was made against.
+  const first = carpenterCoustan({ fasting: 96, oneHour: 181, twoHour: 100, threeHour: 100 });
+  first.cutoffs.fasting = 1;
+  assert.equal(carpenterCoustan({ fasting: 96, oneHour: 181, twoHour: 100, threeHour: 100 }).cutoffs.fasting, 95);
+});
+
+test('spec-v1850: the ROWS of a copied list are copies as well', () => {
+  // ridley-jopling already returned `BACTERIAL_INDEX_SCALE.slice()`: the array was a copy and every row in it
+  // was the live object, which is why a finder that only pushes onto arrays read this as safe.
+  const first = ridleyJopling({ group: 'I' });
+  first.bacterialIndexScale[0].text = 'nonsense';
+  const again = ridleyJopling({ group: 'I' });
+  assert.equal(again.bacterialIndexScale[0].text, 'No bacilli in 100 fields');
 });

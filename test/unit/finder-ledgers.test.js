@@ -431,15 +431,17 @@ const FINDERS = [
     minJudged: 1,
   },
   {
-    // spec-v1849. A library holds its reference data in a module constant and returns it, not a copy: the
-    // caller is handed the data every later answer is built from. blood-compat built its own sentence from
-    // the array it returned, so one push onto an answer changed what the next answer said.
-    probe: 'probe-shared-array.mjs',
+    // spec-v1849, widened in spec-v1850. A library holds its reference data in a module constant and returns
+    // it, not a copy: the caller is handed the data every later answer is built from. blood-compat built its
+    // own sentence from the array it returned, so one push onto an answer changed what the next answer said.
+    // Objects are the same question: `ridley-jopling` copied its list and left every row in it shared.
+    probe: 'probe-shared-result.mjs',
     what: 'an answer that hands back the data every other answer is built from',
-    fix: 'Return a copy -- `[...CONST]` at the return (docs/spec-v1849.md) -- or add it to JUDGED in the '
-      + 'finder with the reason the live array is what the caller is meant to hold',
+    fix: 'Return a copy -- `[...CONST]` or `{ ...CONST }` at the return, and both when the rows of a list are '
+      + 'objects (docs/spec-v1849.md, docs/spec-v1850.md) -- or add it to JUDGED in the finder with the '
+      + 'reason the live copy is what the caller is meant to hold',
     isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
-    informational: ['probe-shared-array:'],
+    informational: ['probe-shared-result:'],
     minJudged: 0,
   },
   {

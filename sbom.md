@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `a3025dae88f7f1e7`
-Generated: 2026-12-08T22:12:39.895Z
+Build ID: `8551384b05dbcb10`
+Generated: 2026-12-08T22:24:51.706Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -504,7 +504,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/estimators-v233.js` | 10366 | `55b139f1ecbbf81d51eb5c78dbbe51750b34ff5b4dc5f962f153322a69216f3b` |
 | `lib/ethanol-proof-v1629.js` | 10551 | `0bbdf201a945db764ef7cb915c30cf4d9fab2d1a6492bfd52b4d7480a8e59446` |
 | `lib/eu-tirads-v796.js` | 7285 | `a40e8eebb11c40a0d156f4569ad29b72da42a8aa221b28e57a90e7ec017010ad` |
-| `lib/ewgsop2-v880.js` | 9479 | `eaa48139c3c116ebab4425115243208e3bfa3077c2e0a28f1d373ce5cc5b732b` |
+| `lib/ewgsop2-v880.js` | 9486 | `78317302a5abcfffe6bcac87a12305fa757b25719871df580a81ae64068079db` |
 | `lib/f100-rutf-amount-v1549.js` | 6497 | `e3c333b582b621f7cb71ca8b15131b52dce6b0d9893eed9678667b479f3e7ad6` |
 | `lib/f75-feed-volume-v1549.js` | 3832 | `4295e6ba7eb04f5c70c793113a8438a00a747b9dd3edbff3f237ee17f45ea6d0` |
 | `lib/fab-v699.js` | 3599 | `b7dc96000d4e9a5756f3dc220d6c4284c35676adad1316c626bc7cd0fe6315a8` |
@@ -702,7 +702,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/idcrit-v99.js` | 23409 | `ddcfcf56e001acd8bd16d74c3f7a88333807137609ea8f00c75265e14bc3730c` |
 | `lib/ideberg-glenoid-v409.js` | 4070 | `b7cde0877f7d560cb68fc68b7e39b1f8867024c9bccdb1a3fedd89300faff0a9` |
 | `lib/ids-accountability-reconcile-v1635.js` | 7926 | `9a6c2aac334b8da4ff403b7ee1b5b3d011b3646cc4b182bfa2edc7b352b045db` |
-| `lib/igcccg-v567.js` | 15893 | `8dadafa8d9af56181d9a992d407678b35b319d4adced3f6a4e1c757b0b45436e` |
+| `lib/igcccg-v567.js` | 15927 | `2a70c9a906f7d03abd9df579ebfd5955923d618cdc97ad90c1b854c2f95c3772` |
 | `lib/igg4-rd-2020-v825.js` | 8138 | `6d863c99dea3b157c84627fbf41e397d515267698b170144c2c02c1845eca158` |
 | `lib/imci-oral-drug-bands-v1546.js` | 8447 | `40e9549e161e2a267390877204e7ef5dfdf721985dce1a877460b2d7f7d45cb8` |
 | `lib/imci-ors-plan-v1546.js` | 10691 | `ad0004c25793ef35b635b333c8b375fc8d3c2659169ee1c2069584d201c4d3cc` |
@@ -1011,7 +1011,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/ni-rads-v373.js` | 4140 | `80126c64912eaf0c7f60e81f5c78b25dc6b415007fda80987dd4c453dd3777cb` |
 | `lib/nice-v335.js` | 4617 | `2228aaf825a831a865f6baa57e505306b9dd51492d04b6ab5f5de14fa67ddc7e` |
 | `lib/nichd-fhr-v912.js` | 14134 | `b5cd62943c3ea4483e287eccd6c729e685706539c8a0b593bd0404a6ef766c64` |
-| `lib/nih-cpsi-v566.js` | 14020 | `58ca072a2f1bd2ea64a389429867ca42f12c3ab9e501efdbdc2db1932a33861f` |
+| `lib/nih-cpsi-v566.js` | 14027 | `85615558dad23c22a9f5c0151ea8d0c4d7f8be0154559b0796ab624966942be5` |
 | `lib/ninja-nephrotoxin-exposure-v1634.js` | 2985 | `25eb03d4de450322c47cf257fcec45ec4c02ca8704280182efbd7157828fc6d1` |
 | `lib/niosh-hazardous-drugs-2024.js` | 14360 | `40ac366550f2b0be1477acdfec4c2660d88a81ec33fd9c88be8f3eef66fc27a9` |
 | `lib/niosh-lifting-v885.js` | 13876 | `3f949de9a04bc52d28bff292d6a8e60ef122570688d76923d783bf81fa14d506` |
@@ -1330,7 +1330,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/rheum-v148.js` | 32634 | `2609abfc218cac6f6880375fc22391d4e19e2f0d68ca1f518b4da50b0757327f` |
 | `lib/rheum-v160.js` | 16683 | `0227c5a00877e9ae2cae1ace0fcdd350ab60ab6b8a3ae0761e8890a61931a83a` |
 | `lib/rheumcrit-v256.js` | 11449 | `6f1a99200459d3eaeba71f4de1d44a36724c14e972999fb3086de689458844c5` |
-| `lib/ridley-jopling-v534.js` | 13454 | `fb4f0363664d9c1bd23f3d5c8ef32b627ed0c4741342457fb3fdbe253a02c3a2` |
+| `lib/ridley-jopling-v534.js` | 13592 | `de51295e7d43c9ee014ee540d6ccb8cd3b150e8075a54d3c3a24752fe54ac210` |
 | `lib/riosord-v1634.js` | 8372 | `4f3d49a701175423895b0cb30f35686642e49e8b699fa2fdbf421f3067459311` |
 | `lib/risk-scores-v215.js` | 18823 | `b80d6ac41f2716ad3ad8524b5f7751cd3a94ffb8dda6319622aa491d413ec8ef` |
 | `lib/risk-v192.js` | 18621 | `9519a33d4954c334bdc800e550ab639d548d7a2fb5f809ff20cbbdbf8ccb68ab` |
@@ -1382,7 +1382,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/schofield-v779.js` | 5313 | `031e3c1296bec6146ec66d944d52ad21ce4b309cbe3be02c34bfd60cc3f0aecd` |
 | `lib/schumock-thornton-preventability-v1634.js` | 4099 | `89efba6862ca09c62a3533d2551033c7b1a7594a22695c2e410c9a798226a3e0` |
 | `lib/schwab-england-v385.js` | 4331 | `caddd0709826db63186ebf0a5f8b60fd9a3e00fa934bddc3e0331977f70c5e4b` |
-| `lib/scoring-v4.js` | 351435 | `28024a25e65766976ae9da55d32fc34b46d23e42ac3b9a6a3b9f16dbfbb5ba91` |
+| `lib/scoring-v4.js` | 351477 | `f98a871b59c14c8bf8913fdbd0d163a1ba6ae8a38be772cb296b93c2c3af1e45` |
 | `lib/scoring-v5.js` | 15672 | `df55fc673b49339df3409eb8ebfe8c67fbd38dedf144c9e8aae02abb8318ee61` |
 | `lib/scoring-v6.js` | 34734 | `d92c1187e267ebb2dd1fc4b823f02c2a924e25e1addf2c9fd7b4e1f1582edef0` |
 | `lib/scorpion-grade-india-v1556.js` | 3410 | `02342eb4a9e058cc856550a576ed20fe1122d1890fc313c2a966e5ed47ec1ad1` |
