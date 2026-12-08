@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The Estimated Post-Transplant Survival (EPTS) score for adult kidney candidates, from OPTN's April 2026 guide and
+  its 2025 mapping table, checked against OPTN's own calculator. It says whether the candidate falls in the 20% or
+  less group that gets priority for the longest-lasting kidneys, and it stops answering once the table is due to
+  be read again.
 - The herd immunity threshold: the share of a population that has to be immune before an infection stops
   spreading, and the coverage a vaccination program must reach when its vaccine is less than perfectly
   efficacious. It says plainly when an efficacy is too low for any coverage to reach the threshold, and it
@@ -80,6 +84,26 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The EPTS score refuses years on dialysis longer than the candidate has been alive. An age of 30 with 40 years on
+  dialysis had scored 18%, inside the priority group.
+- The HIPAA right-of-access letter asks for a reply within 30 days now, and within 15 days for requests from
+  July 19, 2027, when the amended 45 CFR 164.524 applies.
+- The DEA renewal tool cites 21 CFR 1301.36(j) for the 45-day automatic extension from January 1, 2027, when DEA's
+  special registration rule moves that paragraph down one letter.
+- The telemedicine prescribing tool carries the window through DEA's bridge rule to August 15, 2027, and says what
+  applies after it.
+- The Medicare fee-for-service prior authorization check includes CMS's probationary list for newly enrolled
+  DMEPOS suppliers (40 codes, from October 15, 2026). The preventive-services codes add 0421U and 90616.
+- Medicare cost-sharing is priced by year of service, with CMS's 2027 deductibles and coinsurance, and the Extra
+  Help income limits have the 2027 figures.
+- California's safe-surrender age changes to 30 days on January 1, 2027 (the KID Act), and New Jersey's
+  continued-hold window runs to April 30, 2027.
+- The RVU and anesthesia forms start at the year's conversion factor.
+- Every out-of-range refusal now ends by asking the reader to check the value entered.
+- The weekly data refresh keeps running in January before HHS posts the year's poverty guidelines, and waits for
+  CMS's final drug crosswalk instead of reading its preliminary file.
+- Six tools were re-read against the regulations amended in November 2026, and three billing sources against the
+  current Medicare claims manual; their text still holds.
 - The Medicare negotiated price check has CMS's file of November 25, 2026, with the 2028 prices. Xeljanz and
   Xolair, deselected before a price was set, now say so instead of reading as awaiting a price. The weekly
   refresh had stopped reading this file when CMS renamed it and changed how it writes dates.
