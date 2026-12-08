@@ -31,7 +31,7 @@ import { REGISTRY } from '../mcp/catalog.js';
 import { claimsIn, scoreOf } from './probe-band-contradiction.mjs';
 
 // The figure as the READER sees it, which is not always the one in the result object. A tool may band on the
-// unrounded score and print it rounded, or print more decimals at an edge (lib/num.js decimalsBeside), and a
+// unrounded score and print it rounded, or print more decimals at an edge (lib/cut-display.js dpSafe), and a
 // turn has to be placed on what is printed: it is the printed figure a cutoff is read beside. Taken from the
 // prose with the claims blanked out -- so a cutoff is never mistaken for the figure -- as the number nearest
 // the score the tool computed.

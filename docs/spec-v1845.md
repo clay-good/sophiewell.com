@@ -1,7 +1,7 @@
 # spec-v1845 — A figure printed on the wrong side of its own cutoff
 
 > Status: **SHIPPED (2026-12-08)**: three tools printed a figure that contradicted the band printed beside it
-> at the edge. `decimalsBeside` in `lib/num.js` is the one rule that fixes them, and
+> at the edge. `dpSafe` in `lib/cut-display.js` is the one rule that fixes them, and
 > `probe-band-edge` — gated in `test/unit/finder-ledgers.test.js` — is what found them and keeps them fixed.
 
 ## The defect
@@ -25,7 +25,7 @@ instinct and the wrong rule: 1.0000033 rounds onto `1.000` at three decimals too
 
 ## The rule
 
-`decimalsBeside(x, cutoffs, from = 2, max = 6)` answers "enough for what" rather than "how many": the
+`dpSafe(x, cutoffs, from)` answers "enough for what" rather than "how many": the
 smallest precision at which the printed figure falls on the **same side of every cutoff** as the value the
 band was read from. A value exactly on a cutoff prints as that cutoff, at any precision. The caller keeps its
 own house precision as the floor, so nothing moves for a figure that is not at an edge — every worked example

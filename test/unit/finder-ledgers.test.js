@@ -410,11 +410,24 @@ const FINDERS = [
     // an edge. Gated at zero, with no ledger.
     probe: 'probe-band-edge.mjs',
     what: 'a band that turns where its own wording does not say it does, or under one printed figure',
-    fix: 'Print the figure at the precision the cutoff needs with `decimalsBeside` in lib/num.js, move the '
+    fix: 'Print the figure at the precision the cutoff needs with `dpSafe` in lib/cut-display.js, move the '
       + 'cutoff the wording states (docs/spec-v1845.md), or add it to JUDGED in the finder with the reason '
       + 'one figure can carry two readings there (docs/spec-v1846.md)',
     isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
     informational: ['probe-band-edge:'],
+    minJudged: 1,
+  },
+  {
+    // spec-v1848. A figure interpolated into a sentence without being rounded first shows the reader sixteen
+    // digits of a quantity measured to one: "the 0.3999999999999999 units left". The threshold is 12
+    // significant decimals, which no measurement or published coefficient in this catalog reaches.
+    probe: 'probe-raw-float.mjs',
+    what: 'float noise printed into an answer',
+    fix: 'Round the figure where it is computed with `r1`/`r2`/`r3` from lib/num.js, or `dpSafe` when a '
+      + 'cutoff is beside it (docs/spec-v1848.md), or add it to JUDGED in the finder with the reason the '
+      + 'digits are published rather than computed',
+    isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
+    informational: ['probe-raw-float:'],
     minJudged: 1,
   },
   {

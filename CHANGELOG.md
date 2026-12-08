@@ -4,6 +4,14 @@ All notable changes to sophiewell.com are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### Fixed
+
+- Twelve tools printed float noise into their own sentences -- "the 0.3999999999999999 units left on the
+  authorization", "29.950000000000003 mg remain under the ceiling", "3.950000000000003 unfilled of 44.95
+  budgeted positions". Each figure is now rounded where it is computed, and the shared display helper no
+  longer falls back to a raw value when the cutoff beside it does not divide evenly. None of these needed an
+  unusual entry: 44.95 budgeted positions and 89.95 mg given were enough.
+
 ### Added
 
 - Every answer that reports a figure and names the line that figure fell on is now checked against itself, so a
