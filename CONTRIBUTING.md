@@ -289,6 +289,13 @@ the page; a row on a number input is a defect. An ordering rule lives in `lib/nu
 `orderFault` for two values whose order is fixed by definition (a diastolic below the systolic, an HDL below
 the total cholesterol; `docs/spec-v1737.md`).
 
+A refusal for a value out of range ends on the house sentence, "Check the value entered." -- the wording
+`inputFault` and `gradeFault` produce -- or opens by asking for the value. A hand-worded one ("Candidate age
+must be from 18 to 99 years.") reads to the e2e partial-answer sweep as a result shown while an input is
+unset. `test/unit/house-range-refusal.test.js` fails on any message in `lib/` that says a value "must be
+between/from/at least/at most", "is outside a plausible range", "is out of range" or "cannot be negative"
+and does neither.
+
 Two finders ask the opposite question of the same declaration. `scripts/probe-undeclared-cap.mjs` bisects
 each field's enforced edge from its worked example and lists the caps the library enforces with nothing
 declaring them -- an agent reads the schema, sees a plain number, and is refused by a sentence it had no way
