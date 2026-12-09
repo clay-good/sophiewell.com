@@ -51,25 +51,18 @@ test('Copy results carries the receipt that backs the findings', async ({ page, 
   // about, so the blur is settled deliberately rather than clicked through.
   const btn = page.locator('#q-results button.copy-btn', { hasText: 'Copy results' });
 
-  // THE FIRST CLICK ON THIS BUTTON IS LOST, and it is not this test's subject -- docs/spec-v1898.md records
-  // it with its evidence. In short: tag the node, click once, and the tag is gone with the handler never
-  // having fired; click again and it works. The region is otherwise still (a MutationObserver saw 0
-  // childList changes over 2s with no interaction, and the tag survived), so the click itself replaces the
-  // node it landed on. Blurring first and waiting does not help, so the cause is not the native change that
-  // a text input fires on blur.
-  //
-  // So the click is repeated until the handler's own label swap says it ran. That is a bounded wait on the
-  // code's own signal, not a sleep, and it would still fail if the button never worked at all.
-  // The interception is the signal, not the label: the label swap is undone 1.5s later by the button itself
-  // and can also be lost when the node is replaced, while a recorded write cannot be taken back.
-  for (let i = 0; i < 4; i += 1) {
-    await btn.click();
-    await page.waitForTimeout(250);
-    if ((await page.evaluate(() => window.__writes.length)) > 0) break;
-  }
+  // ONE click, deliberately: spec-v1899 fixed a lost first click here, so clicking twice would hide its
+  // return. The assertion is the intercepted write, not the button's own copied-label -- that label undoes itself
+  // 1.5s later and is also lost if the node is replaced, while a recorded write cannot be taken back, and
+  // an empty clipboard cannot tell "copied nothing" from "never clicked".
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => window.__writes.length), {
+    message: 'the copy handler never ran on the first click',
+  }).toBeGreaterThan(0);
+
   const writes = await page.evaluate(() => window.__writes);
-  expect(writes.length, 'the copy handler never ran').toBeGreaterThan(0);
-  const copied = writes[writes.length - 1];
+  expect(writes.length).toBe(1);
+  const copied = writes[0];
   // The findings still travel.
   expect(copied).toMatch(/\$2,445\.00|lines totaling/);
   // And so does what backs them.

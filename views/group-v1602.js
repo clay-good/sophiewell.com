@@ -164,11 +164,29 @@ function itemizedBillCheck(root) {
     if (missing.length) throw new RangeError(`The bill file needs a column for ${missing.map((id) => IBC.BILL_FIELDS.find((x) => x.id === id).label.toLowerCase()).join(' and ')}. Its columns are: ${parsed.headers.join(', ')}.`);
     return parsed.rows.map((r) => Object.fromEntries(IBC.BILL_FIELDS.map((x) => [x.id, mapping[x.id] == null ? '' : r[mapping[x.id]]])));
   };
+  // spec-v1899: a text input fires its native `change` at MOUSEDOWN when focus leaves it -- so clicking a
+  // button inside the results spends that click on a recompute: `clear(results)` below tears the region
+  // down, the button the reader pressed is gone before `mouseup`, and the click is thrown away. Traced as
+  // pointerdown -> mousedown -> change:ibc-plan -> 6x MUTATE q-results -1 -> blur. The second click works,
+  // which is what makes it look intermittent.
+  //
+  // A re-run over inputs that have not changed produces the same answer, so it has nothing to say and no
+  // business replacing the DOM. Signature-guarded rather than event-guarded: it fixes the lost click without
+  // taking a position on which events should recompute.
+  let ranFor = null;
+  const signature = () => JSON.stringify([
+    root.querySelector('#ibc-bill').value, root.querySelector('#ibc-plan').value,
+    setting.value, payment.value,
+    ...[priceFile, billFile, ptpFiles, mueFile].map((n) => [...(n.files || [])].map((f) => `${f.name}:${f.size}:${f.lastModified}`).join(',')),
+  ]);
   const run = async () => {
+    const sig = signature();
+    if (sig === ranFor) return;
+    ranFor = sig;
     if (worker) worker.terminate(); clear(results); last = null; drawLetter();
     const pf = priceFile.files && priceFile.files[0];
     let lines;
-    try { lines = await billLines(); } catch (err) { status.textContent = err.message; return; }
+    try { lines = await billLines(); } catch (err) { ranFor = null; status.textContent = err.message; return; }
     if (!lines.length) { status.textContent = 'Enter the bill lines or choose the bill file.'; return; }
     if (!setting.value || !payment.value) { status.textContent = 'Choose whether the care was inpatient or outpatient, and how the bill is being paid.'; return; }
     if (!pf) { status.textContent = 'Choose the hospital\'s price file.'; return; }

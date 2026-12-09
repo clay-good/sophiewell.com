@@ -9,8 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
-- Known, and written down rather than guessed at: the first click on a button inside a result is
-  sometimes thrown away, and the second one works. The copy still happens; it takes a second press.
+- Fixed: the first click on a button inside the bill check's result is no longer thrown away. Editing a
+  text field and then reaching for a button spent that click on a recompute that rebuilt the result and
+  removed the button mid-press, so it took two presses. An unchanged recompute now leaves the result
+  alone.
 - "Copy all" now carries the receipt. It used to copy the word "Receipt" and leave behind what the
   receipt exists to say -- which data edition produced the number, which build, and the file and
   result checksums -- because a collapsed block is not part of what the page renders. Handing a result

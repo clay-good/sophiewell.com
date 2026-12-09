@@ -1,7 +1,11 @@
 # spec-v1898 — The other copy button, and a click that is thrown away
 
-> Status: **SHIPPED (2026-12-09)**: the sibling of docs/spec-v1897.md is fixed. A second defect found on the
-> way is **reproduced and recorded, not fixed** — the reason is below.
+> Status: **SHIPPED (2026-12-09)**: the sibling of docs/spec-v1897.md is fixed.
+>
+> **CORRECTED BY docs/spec-v1899.md.** The second defect below is now FIXED, and the cause named here was
+> WRONG: the blur-time `change` *is* the trigger. The runs that seemed to rule it out asserted on the
+> `Copied ✓` label, which undoes itself after 1.5s and is lost when the node is replaced — the label was
+> failing, not the copy. The section below is kept as written, since what it got wrong is the point.
 
 ## Fixed: the second copy path could not carry a receipt
 
@@ -36,6 +40,8 @@ announcement. The new getter assumes nothing about what the view passed it and r
 any failure.
 
 ## Recorded, not fixed: the first click on a results button is thrown away
+
+*(Superseded: fixed in spec-v1899. The diagnosis below is wrong where it rules out blur.)*
 
 Measured on `itemized-bill-check`, with the clipboard write intercepted so "copied nothing" cannot be
 confused with "never ran":
