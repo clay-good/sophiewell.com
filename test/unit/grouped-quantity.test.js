@@ -53,3 +53,19 @@ test('the IGCCCG marker thresholds print grouped', () => {
   const said = say('igcccg', { 'igcccg-afp': '20000' });
   assert.match(said, /AFP above 10,000 ng\/mL/);
 });
+
+// spec-v1860: three quantities only a cross-driven finder reaches -- each printed by a sentence the worked
+// example's own branch never chooses.
+
+test('elemental calcium from a 100 g chloride dose carries its separator', () => {
+  const band = JSON.parse(say('calcium-replacement', { 'cap-prod': 'chloride', 'cap-dose': '100' })).band;
+  assert.match(band, /27,300 mg/);
+  assert.doesNotMatch(band, /\b27300\b/);
+});
+
+test('an opioid rotation to a wide equianalgesic dose carries its separators', () => {
+  const band = JSON.parse(say('opioid-conversion', { 'opc-dose': '100000' })).band;
+  assert.match(band, /66,666\.7 mg\/day/);
+  assert.match(band, /start 33,333\.4 mg\/day/);
+  assert.doesNotMatch(band, /\b66666\b/);
+});

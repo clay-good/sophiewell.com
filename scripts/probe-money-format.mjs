@@ -70,17 +70,36 @@ for (const [id, entry] of REGISTRY) {
 
   // The worked example, then each enum value, then each numeric field at the figures that make a separator
   // visible: its declared ceiling, and a few amounts either side of a thousand.
-  const inputs = [{ ...example }];
+  //
+  // spec-v1860: and the wide figures again IN EVERY BRANCH. spec-v1856 widened the values and spec-v1858
+  // widened the branch, but separately: a number was only ever driven inside the worked example's
+  // configuration, so a sentence that only one branch prints was never asked to print a large amount. The
+  // branch drive keeps every value of every enum; the cross drive keeps only the three widest figures, since
+  // what it is looking for is a separator.
+  const branches = [{ ...example }];
   for (const field of entry.fields || []) {
-    if (field.kind === 'enum') {
-      for (const value of field.values || []) inputs.push({ ...example, [field.dom]: value });
-      continue;
+    if (field.kind !== 'enum') continue;
+    for (const value of field.values || []) {
+      if (String(example[field.dom] ?? '') === String(value)) continue;
+      branches.push({ ...example, [field.dom]: value });
     }
+  }
+  const inputs = [...branches];
+  for (const field of entry.fields || []) {
+    if (field.kind === 'enum') continue;
     const ceiling = Number.isFinite(field.max) ? field.max : null;
+    const wide = [10000, 12345.67, ceiling];
     for (const value of [0, 1, 3.333, 1234.567, 10000, 12345.67, 99999, 100000, ceiling,
       ceiling === null ? null : ceiling / 2, ceiling === null ? null : ceiling / 10]) {
       if (value === null || (ceiling !== null && value > ceiling)) continue;
       inputs.push({ ...example, [field.dom]: String(value) });
+    }
+    for (const branch of branches) {
+      if (branch === branches[0]) continue; // the example's own branch is driven above
+      for (const value of wide) {
+        if (value === null || (ceiling !== null && value > ceiling)) continue;
+        inputs.push({ ...branch, [field.dom]: String(value) });
+      }
     }
   }
 

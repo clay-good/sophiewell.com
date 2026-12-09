@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { plural, ordinal } from '../../lib/num.js';
+import { plural, ordinal, unitLabel } from '../../lib/num.js';
 import { META } from '../../lib/meta.js';
 import { REGISTRY } from '../../mcp/catalog.js';
 
@@ -108,4 +108,53 @@ test('the GerontoNet item that scores 0 or 1 keeps the plural of a pair', () => 
 test('the Sandvik scale still prints its own answer options, where 1 is a score and not a count', () => {
   const said = say('sandvik-incontinence', {});
   assert.match(said, /1 drops, 2 small splashes/);
+});
+
+// spec-v1860: the same rule, for the unit words a reader picks from a list. These were only reachable with
+// the figure driven to one INSIDE a branch the worked example does not use -- a different dose unit, a
+// different product, a different agent -- which is what the cross-driven finder now asks.
+
+test('unitLabel() singularizes only the word "units", and only beside a figure of one', () => {
+  assert.equal(unitLabel(1, 'units'), 'unit');
+  assert.equal(unitLabel('1', 'units/mL'), 'unit/mL');
+  assert.equal(unitLabel(2, 'units/mL'), 'units/mL');
+  // Reads the figure as a number, exactly as plural() does, so "1.0" is still a count of one.
+  assert.equal(unitLabel('1.0', 'units'), 'unit');
+  assert.equal(unitLabel(1, 'mg'), 'mg');
+  assert.equal(unitLabel(1, 'mg/m2'), 'mg/m2');
+  assert.equal(unitLabel(0, 'units'), 'units');
+});
+
+test('a cumulative bleomycin total of one reads "1 unit"', () => {
+  const said = say('cumulative-dose-limit', { 'cdl-agent': 'bleomycin', 'cdl-doses': '1' });
+  assert.match(said, /total 1 unit:/);
+  assert.doesNotMatch(said, /total 1 units/);
+});
+
+test('BabyBIG at one year of age reads "1 year"', () => {
+  const said = say('botulism-antitoxin-dose', { 'bad-product': 'babybig', 'bad-age': '1' });
+  assert.match(said, /At 1 year the label/);
+  assert.doesNotMatch(said, /At 1 years/);
+});
+
+test('a taper that ends on one unit reads "1 unit"', () => {
+  const said = say('taper-calendar', { 'tc-unit': 'units', 'tc-smallest': '1' });
+  assert.doesNotMatch(said, /\b1 units\b/);
+});
+
+test('a concentration of one unit per mL reads "1 unit/mL"', () => {
+  for (const id of ['reconstitution-concentration', 'admixture-concentration']) {
+    const entry = REGISTRY.get(id);
+    const unit = (entry.fields.find((f) => (f.values || []).some((v) => String(v) === 'units')) || {}).dom;
+    assert.ok(unit, `${id} has a unit picklist`);
+    const said = say(id, { [unit]: 'units' });
+    assert.doesNotMatch(said, /\b1 units\b/, id);
+  }
+});
+
+test('an appeal window of one day reads "1 day"', () => {
+  // Only a payer whose window the reader enters prints this sentence, which is why it took a branch drive.
+  const said = say('denial-next-step', { 'dn-payer': 'medicaid', 'dn-window': '1' });
+  assert.match(said, /1 day after the remittance/);
+  assert.doesNotMatch(said, /1 days after the remittance/);
 });

@@ -78,3 +78,12 @@ test('a 340B ceiling price keeps its six places and gains its separators', () =>
   assert.match(said, /\$9,999,991\.500000/);
   assert.doesNotMatch(said, /\$\d{5,}/);
 });
+
+// spec-v1860: the figure a cross-driven finder reached -- the published 340B price, in the sentence beside
+// the six-place ceiling price it is rounded from. One sentence, two shapes, until now.
+
+test('the published 340B ceiling price is grouped, like the ceiling price beside it', () => {
+  const said = say('340b-ceiling-price', { 'cp3-cat': 'brand', 'cp3-amp': '10000000', 'cp3-bp': '8700000' });
+  assert.match(said, /published as \$7,690,000\.00/);
+  assert.doesNotMatch(said, /\$7690000/);
+});

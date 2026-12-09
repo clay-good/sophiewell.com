@@ -86,10 +86,28 @@ for (const [id, entry] of REGISTRY) {
   // past its declared ceiling instead reads back the refusal, which quotes the nonsense value: an albumin of
   // 1000000 g/dL is not a quantity this catalog prints, it is a reader being asked to retype. A refusal is
   // dropped below, for the same reason.
-  const inputs = [{ ...example }];
+  // spec-v1860: and the wide figures again IN EVERY BRANCH. spec-v1856 widened the values a field is driven
+  // to and spec-v1858 widened the branch the question is asked in, but separately, so a number was only ever
+  // driven inside the worked example's configuration -- and a sentence only one branch prints was never asked
+  // to print a wide one. The cross drive keeps the ceiling and the two figures just over a separator, which is all this question needs.
+  const branches = [{ ...example }];
   for (const field of entry.fields || []) {
-    if (field.kind === 'enum') for (const v of field.values || []) inputs.push({ ...example, [field.dom]: v });
-    else if (field.kind === 'number' && Number.isFinite(field.max)) {
+    if (field.kind !== 'enum') continue;
+    for (const v of field.values || []) {
+      if (String(example[field.dom] ?? '') === String(v)) continue;
+      branches.push({ ...example, [field.dom]: v });
+    }
+  }
+  const inputs = [...branches];
+  for (const field of entry.fields || []) {
+    if (field.kind === 'enum') continue;
+    if (field.kind === 'number' && Number.isFinite(field.max)) {
+      for (const branch of branches.slice(1)) {
+        for (const value of [field.max, 100000, 10000]) {
+          if (value > field.max) continue;
+          inputs.push({ ...branch, [field.dom]: String(value) });
+        }
+      }
       // spec-v1856: the ceiling alone is one value, and a five-digit quantity is often one the library
       // DERIVES rather than one entered -- a bag count times a strength, a rate times a duration. So the
       // ceiling, then a spread below it, each clamped to the ceiling and never past it (a value past the

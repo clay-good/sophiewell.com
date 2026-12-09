@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `e80f0faf80c089a2`
-Generated: 2026-12-09T01:45:00.265Z
+Build ID: `cc7e4f0165b7cb7f`
+Generated: 2026-12-09T02:33:37.230Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -79,7 +79,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/adherence-v1513.js` | 11605 | `035f197777c528f98a6c6fd9784f0498508ab4fbc2666399c9835fd0250d98c0` |
 | `lib/adiposity-v270.js` | 3769 | `0af211943f78936b7e9e31efdb702c0d1bb0f7915f5dd4e6860d68507a6ac79c` |
 | `lib/adjusted-patient-days-v1636.js` | 5005 | `89e24d76d22230f3ec9438910959ea6cb30c430bf559dee16478a479b1a925aa` |
-| `lib/admixture-concentration-v1630.js` | 8315 | `768b49a4e60c7830c7aec7e68158c23aeed8dbfeaa6379cb3284ea1b6cc94e2e` |
+| `lib/admixture-concentration-v1630.js` | 8744 | `fa2a5a715eec47ebb4e565588b4bad12ceffc46490c454dc3f7e6e9cfd6ad5d3` |
 | `lib/adult-ett-depth-v1412.js` | 4871 | `7998542ba2a1da8b5d01fba8f6093fcee308b08e64fadc998bd78231227d89e7` |
 | `lib/aed-formulation-switch-v1633.js` | 11888 | `e9eedbe4b548692c05e1fce52dc3d5c563c03d90cb1fc272be70faf4540f447a` |
 | `lib/af-stages-2023-v839.js` | 7872 | `9dad7e65b3ccc86ad22937b40e670e055da6855583cd1cc4bd188325e04c2fe7` |
@@ -137,7 +137,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/atrial-enlargement-v787.js` | 7825 | `d0d57f443b54d1bff3c79313fe5319c1b9f6d3e7b36070e034275458fb7b4dfa` |
 | `lib/attributable-proportion-v1659.js` | 4249 | `06ad7c73dc33f312c062f2296e4058db71018c14a59b773599f012e1e51fe085` |
 | `lib/au-rate-saar-v1636.js` | 8031 | `cf4c82d7d4e1c21a55d6ec2a33cd8e63dc51ad4d7d2d3a4ea6e983e129aff2bd` |
-| `lib/auc-trapezoid-v1631.js` | 6760 | `a21c6b67c02373bc3eaedd12632f92e40bf7897bf37b261b7c03b47f193b31af` |
+| `lib/auc-trapezoid-v1631.js` | 6834 | `84a7ad3ed76be4296fe412ac2fc7ba381e4d5d0f67fb2a1127a4296bd780f8a0` |
 | `lib/ausdrisk-v711.js` | 5690 | `2e43a3a5c22fd00991b148f396cc6a672674605818c428e5a19304ff2361d359` |
 | `lib/auth-runout-v1502.js` | 7550 | `47a65a092286f1956fc08cac7c9bb8eb7c681922d65b89d1af7df7381b95a9f6` |
 | `lib/auth-units-request-v1502.js` | 4809 | `bcfc85aae6e431249a31b38e87482e3a6ff4579c2aa2d7916be97cf283348ddc` |
@@ -188,7 +188,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/bolton-ratio-v1492.js` | 4220 | `6b55f444e74c866ce638b344605df0e70856353d6e3ce7bb05f657c95881e329` |
 | `lib/borden-davf-v441.js` | 3109 | `d08c660355725cc46ea8461c2706155f110f269ad2aba82522745e71ecc16e44` |
 | `lib/borrmann-gastric-v394.js` | 3865 | `df918e05475876bcc710c4fc8997aa67ee7d4832f352f1ae062fa1ab3d4678b1` |
-| `lib/botulism-antitoxin-dose-v1636.js` | 8255 | `059a120105337ffa818b03f6721da3133049c3a01a9c36e28505e0aaac1ceff6` |
+| `lib/botulism-antitoxin-dose-v1636.js` | 8280 | `adebc15abf71e161641ea8bdb844968d5a215c95f3c02b9695819e1da2b5337b` |
 | `lib/bounds.js` | 20919 | `b664cabad546f134916768f147ddd9d19d35d4d917a50ca7cae64270f851f6fa` |
 | `lib/boyd-griffin-v458.js` | 3748 | `7f5f81294d8ba43ad3a72d67bc9f47c590ddaf6f4a003c713715d1336927934c` |
 | `lib/bp-categories-v843.js` | 6602 | `5ed7495b5ffb3e7061eb6fb17407ac8b52f5b508cecb60a6d5b3dda1f9ddbd1a` |
@@ -278,7 +278,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/chalder-fatigue-v733.js` | 2855 | `53b98fdcf781ce148e2818c35f5c0f193509de9c34b3ff1b69e69913cd500eb1` |
 | `lib/chatelut-carboplatin-v1635.js` | 5610 | `72445dac9c7ad76ad515893e9b106fbce8e8a0d80dfda44ea47a384973aa792b` |
 | `lib/chelation-dose-v1636.js` | 15078 | `e878fde6a396c64f3cfd5498efe0a80f862c53ef61f166e680eb8190166641a0` |
-| `lib/chemo-dose-verify-v1635.js` | 8462 | `820039aa6533e160058c76daeb02ff62a1881558ad30ce52a0f9650dd2fd656b` |
+| `lib/chemo-dose-verify-v1635.js` | 8582 | `b63471b566670dab515eb421be3edaa49b20d81fccd941e6ae3d6b1b4a81fc5a` |
 | `lib/chemo-organ-label-dose-v1635.js` | 26788 | `c6d829ed3b9be7e593bba39a8067545c7733172df779cfbc8ebe86f620b1f336` |
 | `lib/cheops-v645.js` | 4245 | `3089c79629ad74cc9784257cc07ca41dc8b6c1b6595279bade935fd4d9b2e89c` |
 | `lib/chicago-achalasia-v807.js` | 5132 | `99382f3f3b153291f8ce878e35c62cf16d5e4d01895188360390e2ba9b62d9cb` |
@@ -300,12 +300,12 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/clinical-v4.js` | 23629 | `c76f9894834da7e484b66307a6213ecafa143b8766f8a76628a91824570264fb` |
 | `lib/clinical-v5.js` | 29382 | `06177779af7352e673c9fffbebea26f0df2cc8c76836fc6aae0c19a22a0c128d` |
 | `lib/clinical-v6.js` | 20537 | `205e779ec41e51ce17f581f436655e781f666e6b651aad8e8715d862ee2d912f` |
-| `lib/clinical-v7.js` | 30440 | `b2c04830f050694ad360bd51eeb8e880c015d53bfcd6d2a9e3613fe45de5ab7d` |
+| `lib/clinical-v7.js` | 30646 | `0e589b155e7d738c01e1f4a634e391ec95db472f6beb3f710c85f335f765c0af` |
 | `lib/clinical-v8.js` | 30485 | `fc3ede0e7e408fc3b5911814bb78677e2d1035a373fc4c15a6f89ed20c97bcfc` |
 | `lib/clinical.js` | 32434 | `265e51db58e7a32dd57d96035d8f97ad6c4d86c20075747f185f7d386e018d7e` |
 | `lib/clipboard.js` | 2907 | `951c41df24f58df747734474d383d6f75f52d22d2c4d0a370ef5bfb269a15147` |
 | `lib/cluster-headache-ichd3-v814.js` | 8029 | `828e8ae498fd8a404f55d51dd7ca2bbfcbbb3c33d4e6b6e44573b48819c96f79` |
-| `lib/cmea-sales-limit-v1637.js` | 10467 | `377237521663c6105940de5abef7984940a0fe860181ac92ee5122ae72a6de07` |
+| `lib/cmea-sales-limit-v1637.js` | 10704 | `a20fc1413ec01b117697d2b880183bf79cef441ff847efcd775bf5541a0df638` |
 | `lib/cns-renal-dose-check-v1632.js` | 12331 | `c7a9bbccc91bc0ba9b2e4c12a55d1afafb817a4825b082b8a5e045efa8d99cc1` |
 | `lib/coagscore-v232.js` | 3366 | `f5807d1420fa79ea30ea20bd2104911f0da1e964a7cabf05b9a0aeff33496fce` |
 | `lib/cobb-angle-v694.js` | 3989 | `b68a92523e2f5beb3e2ca03bd58b972ce2dd04a570da6a12151853c036d1e5c2` |
@@ -360,7 +360,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/csv-rows.js` | 861 | `b699e28b0fc719d09535666919b22d778d6e820b2af7a439794e6ab25cb06d49` |
 | `lib/cts6-v773.js` | 3589 | `50ab3a3aa777a4ed12077b73c3a3a3dc707df6ff98e36a7c579aec5451333c8e` |
 | `lib/cuff-leak-v903.js` | 8141 | `49cf3095cccb79dd42b4facac96a9daa10e803ead62c6e8bd55b56880a8046a0` |
-| `lib/cumulative-dose-limit-v1635.js` | 16283 | `3c9030d92dd1768b0abea827fbc7dc9b71947731d4513e0adcfaa47c88c7de7b` |
+| `lib/cumulative-dose-limit-v1635.js` | 16346 | `ea2ec44a48937f4faa85aba402f92759229635363e78b82fe92ecc0dd13bffdc` |
 | `lib/cut-display.js` | 1950 | `f2d9226ac4c97667f0a171f315247faee078dbbac277afbb50a5b3d622a42e7a` |
 | `lib/cutaneous-leishmaniasis-americas-v1563.js` | 6914 | `30903542568e2a85a7c33c91a0d0637b8c6187bce27df75169f4628661b07e0a` |
 | `lib/cvrisk-engines-v202.js` | 4782 | `12626dff544986f780c271593f8d8e5cafe034e4fa1711a26953fc4e220eb594` |
@@ -395,7 +395,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/delbet-femoral-neck-v378.js` | 3870 | `be1d4650275a314e54cacb832804c6b41af08843d296ec4938c2c22ac7db42cc` |
 | `lib/delta-check-v925.js` | 9080 | `01e39091715873846a2745fd62f90d321caeec01262c85e915e57355ca81361d` |
 | `lib/dengue-fluid-plan-v1563.js` | 6496 | `3330e840edb2f9797f0c0ed149fc7b7a341faade78278de3a806fe126266267e` |
-| `lib/denial-next-step-v1516.js` | 13811 | `7741df499ac622351fe2855427b6f30d39e1fd1cbfc315116678c1eee9e0d563` |
+| `lib/denial-next-step-v1516.js` | 13853 | `41a2cf0ac70025b53647a22e26775b69c55aedcbdcb186f9ef03cabe6bf11518` |
 | `lib/denis-sacral-v376.js` | 3688 | `fc489399a839b38692a0f716910e6e31f30ff38407b35cc4e160ef595baad540` |
 | `lib/depot-injection-window-v1639.js` | 14573 | `556470798026f3522f2dd9b730df084060faee6ffe32cd6eab330db4854791d3` |
 | `lib/derivation.js` | 8016 | `a0fcfa34306bef8683031d8e2757bc08f3448235b2f69649ef3354afdba7edec` |
@@ -484,7 +484,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/endoleak-type-v1242.js` | 7013 | `0c7acf6f3309f0acfa12325560daf827daf286376356c511bcc4eb849b7ebb2b` |
 | `lib/enneking-v460.js` | 3397 | `5f0a323b907db13850e71165ddd2b21e7531734f7a26c12086c36710e01c27e3` |
 | `lib/enteric-fever-regimen-v1560.js` | 5854 | `1723bdcbf24cda560e939a3d9f8ce623a984bda3aa5d965e099ed8420ff1e387` |
-| `lib/entity-340b-v1509.js` | 26449 | `c3abe4389c20b8ca1a32e700a865f3d67f53b591029d9cd85564094c2f830327` |
+| `lib/entity-340b-v1509.js` | 26484 | `62e8820cfc6f0f0daeccdfc754f1a977dbb8bae81c17e74efa2b9b1f71c2cd58` |
 | `lib/entsleep-v243.js` | 8321 | `dabca94848df988abb60c2e22a249c646916c20371459c3b17d6e26b92975b95` |
 | `lib/enturopsych-v254.js` | 8848 | `15a3f7adb64f46dbb08a48dedebc867c6e6cfae88bfb507729fb166a9c9e9122` |
 | `lib/enviro-v111.js` | 18637 | `acf1567761b7cbba808c4a4a51b08073438f36672f385bd8f4bd13374986fb4e` |
@@ -900,7 +900,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/medicaid-drug-payment-check-v1638.js` | 5224 | `989a5c48c1d2a5f8601194399e0f6fbc137299957046aa6719435006aec0e53a` |
 | `lib/medicaid-ful-check-v1638.js` | 8312 | `33baa09338f17870eff720496cd1e3faf5f8f0bed2ea1961cb66128354ae1488` |
 | `lib/medicaid-ura-v1510.js` | 3805 | `01ed6b75af6bf09ec48b5cd26eff4cd44282b0175e28bf1a459e4d0a7d7f6318` |
-| `lib/medicaid-work-requirement-v1507.js` | 7622 | `561cb549b10980ceb7c36dea4836af9e3e389a4ae08a428fab12b85dea911979` |
+| `lib/medicaid-work-requirement-v1507.js` | 8036 | `4c175283bdeb7b87972b73640b7b6032be9eabef2499c137f1c9de2539d91f81` |
 | `lib/medicare-enrollment-window-v1507.js` | 7140 | `a8f803861ad2ed79384db7b6bdf81da301c543af15c5adef68998378c9272a97` |
 | `lib/medicare-ffs-pa-required.js` | 20996 | `c374aae2b174b891929f95ae2085d8918a27bd6ddb4fbb0c76d6b3145236caab` |
 | `lib/medicare-penalties-v1507.js` | 13321 | `f65f6b15b51694f964c2d708da23459173845baf2b1ef2685d635206013dbbfe` |
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11793 | `9cffb7e6ed1898a4ad285511addab87600d78d52465edd642e2fcd6e90b37e3d` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 28177 | `4ea721143a02842abbcadc8a56b6a4b27ba164ba6118ece92d17833fa570c0f4` |
+| `lib/num.js` | 29065 | `3920e3b7ef91c2451dd653527d0ead4fbcd466e595296e87079e8cbeb018dc4b` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
@@ -1090,12 +1090,12 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/osi-onychomycosis-v674.js` | 3577 | `cdc4873826dd624fe21fbb25d9cbc2b446af8815030a15e176db5ee08160d8f9` |
 | `lib/oswestry-v643.js` | 5217 | `e5114aeb1e52343886a87a690561074c1d0466ccd39062cdb22eaaa8e21fa1b7` |
 | `lib/otc-child-label-dose-v1639.js` | 17294 | `19092245a62ca5072af36b948783e90cf438ca19fe47db23f3437584e8ec945c` |
-| `lib/otc-daily-max-check-v1639.js` | 17014 | `5759b8c367b637365bc873f35aced87b0d50c283fb53ca5d857bbd0cbc0b2900` |
+| `lib/otc-daily-max-check-v1639.js` | 17070 | `d2adb43071fae3400d179a3f6f94a98b33cbb17c2a8c1902aea192fa552e2fdb` |
 | `lib/otp-admission-clock-v1637.js` | 7975 | `66af295a1fcefecacef06920b1729d842a70a91359a1a95cac4d8c0f769057e7` |
 | `lib/otp-take-home-limit-v1637.js` | 8401 | `61aeec47c5666a6d4592ee371cbab51560e71a5229a27872c789398d1d2e346f` |
 | `lib/ottawa-bowel-prep-v670.js` | 3829 | `230547b220183ed6b5bd4bfc719c2c5119c4b54e96a1c1bafec86dade709d2f8` |
 | `lib/oud-telemedicine-rx-window-v1637.js` | 12385 | `559d2dcd3715fbe7159cda63e05f5483324c3f859326a6dc3c47c33657c8e774` |
-| `lib/out-of-fridge-discard-date-v1639.js` | 18356 | `ea34c8f38b05aa8946287e346d59081dceb21be376865315c955585cc235436a` |
+| `lib/out-of-fridge-discard-date-v1639.js` | 18382 | `ba070014f6b660833c2a63659202ef82dac89509486dcc960110bc76589e4167` |
 | `lib/outbreak-attack-rates-v1655.js` | 6738 | `a717d78e520b45dada064ba0b62721c9c12f10e6fb66c091bbccbc1ef2781f7a` |
 | `lib/outerbridge-v337.js` | 4253 | `ad534eb30540f5c20eba3ed176649fbc040b2772ac9d2de4d81d73db68d68311` |
 | `lib/output-guard.js` | 3563 | `cb43b387537fb4e75d797e47246348263797ef8e33cd08d974ef71c0b66238fb` |
@@ -1275,7 +1275,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/radiation-distance-shielding-v1635.js` | 6381 | `775d2193e2ccf2f70e76ad6aa0a85f2af613be1015a52957244767ec779f254d` |
 | `lib/radioactive-decay-v1635.js` | 11811 | `4f6374ad16b460a196093c99bc747de32d7ed33aa90b7ec7e793a76fc8730ded` |
 | `lib/radiology-v165.js` | 16307 | `2e597e7d4b52cf6df2453a0a1cab54911f51e2e82d0bacdee206e4af82b27c18` |
-| `lib/radiopharm-dispense-volume-v1635.js` | 6843 | `5c0a9325972e8bca6c376bc3b843f41e66212addb570c4c3306989d76ae0dc22` |
+| `lib/radiopharm-dispense-volume-v1635.js` | 6852 | `90d160303f1880841ca7acf250261b53c4c6ef5d836c4f5b8ef3938955bf066a` |
 | `lib/radmeasure-v253.js` | 8671 | `bdd98607fb0d99504091536da703ce3c8d50fd4c71de57bf524d6b7312255049` |
 | `lib/ramsay-sedation-v358.js` | 3651 | `d7ee3190c3179b4290c1b77a3bf187cd447b9632442f0005478e3b627bcea8bf` |
 | `lib/ranawat-myelopathy-v495.js` | 2972 | `d59f866e53d94e91c1f344de59f31431f17b5511a10a356c0e26cee40aefee3c` |
@@ -1291,7 +1291,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/receipt-worker.js` | 2036 | `e4ac4b8745b7c0c0d8679ffacdfd538b65ce41606fc4a1fc228a65d18880e8b8` |
 | `lib/receipt.js` | 4248 | `5688f42f59839c2ac86100eaa210dd3600a93078e82b215eb00f729d34a00a13` |
 | `lib/recessive-couple-risk-v1660.js` | 1637 | `d0a079e90576026229e8859a9ef79a2a4851139740a5adb0745ee352463795ae` |
-| `lib/reconstitution-concentration-v1630.js` | 7879 | `008758cc2c9ec0482f4a8d68dd210451b1658c024c5177fd1bf775baaf8ecb03` |
+| `lib/reconstitution-concentration-v1630.js` | 8356 | `391c8dab2c772bbefad852513e6d39e1d45c1902db3d17aed94c932592f8599c` |
 | `lib/record-apple.js` | 2260 | `cd4ff2a3e54ab72da7f83bdaeedbff693cc5c389c22651984333c87e56ababc4` |
 | `lib/record-ccda.js` | 3347 | `50b792fd4e206ed5290c7d57d0d5bfb61859bc56560515dd812e62d24cd6dd12` |
 | `lib/record-fhir.js` | 2272 | `c8719c5ca4085d6ae5fb2bf6fc5a2f95934750aebb2b2c70042f874739290501` |
@@ -1327,7 +1327,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/rheum-ob-v156.js` | 18178 | `5d9915579ddd79551e3ef52ff463168081910ee6c1ac1344e47f64e4ae8a9176` |
 | `lib/rheum-periop-v89.js` | 22552 | `7751e955ed4c30ba65f86da709b8af85fa2ed7f401dd2be6791bbb2f3f39b441` |
 | `lib/rheum-v147.js` | 28920 | `317a33b600d784565e58f322e70c382a5d9bc7ccbfde11764004ee85ef70f596` |
-| `lib/rheum-v148.js` | 32897 | `4c98417654e832122beff18a8da53c738cad63aefb716959dc815576a457f4ad` |
+| `lib/rheum-v148.js` | 32933 | `d350d89841ec8d5ad277da5a36b2c466ffbaeb7a4e05552d9a3581c95fb9d5fc` |
 | `lib/rheum-v160.js` | 16683 | `0227c5a00877e9ae2cae1ace0fcdd350ab60ab6b8a3ae0761e8890a61931a83a` |
 | `lib/rheumcrit-v256.js` | 11449 | `6f1a99200459d3eaeba71f4de1d44a36724c14e972999fb3086de689458844c5` |
 | `lib/ridley-jopling-v534.js` | 13592 | `de51295e7d43c9ee014ee540d6ccb8cd3b150e8075a54d3c3a24752fe54ac210` |
@@ -1479,7 +1479,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/taco-trali-v906.js` | 8467 | `61d4684d02f080f6956e63ae326a8837d0dcba1e2b48ebb7a09e598ae587416d` |
 | `lib/takayasu-v638.js` | 4946 | `e6f6fd9a75612cbb13ba144972a674f3098d201c326e4c3125cf6a1f42f7b137` |
 | `lib/tanner-staging-v361.js` | 4925 | `e2484223339faaac7f4272ed90ce8834fc835f51b70498bb064bc25cf77c9ec5` |
-| `lib/taper-calendar-v1633.js` | 21199 | `39717a3ffba332723ba1966ed198f3e7467375bc10d364a79813a380d73bca6d` |
+| `lib/taper-calendar-v1633.js` | 21391 | `96fa807f8097fa46babf3cb4047f732af78a1ef7fe8eae866b17c53fce484cb2` |
 | `lib/tb-4-month-eligibility-v1553.js` | 8780 | `4a311c4e6756e06d5b3792bb5a45f5d041666f5934a2abb56d69c9e9831b8b1b` |
 | `lib/tb-testing.js` | 1776 | `e9e3e3b34e3f4416e9572f37eae05118db6dd2f1bcf30bae56ba0e3faa24c152` |
 | `lib/tbi-stroke-v206.js` | 14267 | `d15f515dab477ab87884eee5c6a27c78892a9c88bf87702db7950cca0dc9623e` |

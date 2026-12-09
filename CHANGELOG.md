@@ -6,6 +6,13 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The four finders that read how a figure is printed drove their numbers only inside the worked example's own
+  configuration, so a sentence only one branch prints was never asked to print a wide figure or a count of
+  one. Driving both at once found 14 figures in 13 libraries: ungrouped doses in an opioid rotation, in
+  elemental calcium, in a sales total, in a vial volume, in a published 340B price and in a monthly income,
+  and "1 units", "1 hours", "1 years" and "1 days" where a reader picks the unit from a list.
+- A new rule, `unitLabel`, gives the unit word that agrees with the figure printed beside it, for the dose
+  units that come from a picklist rather than from the sentence.
 - Two worked examples still quoted the ungrouped figure after their sentences were grouped, which turned the
   main branch red in the browser sweep while every local gate passed: the round-trip read the whole answer,
   where a wide quantity is also held as a number in a structured key. The example gate now reads the prose on

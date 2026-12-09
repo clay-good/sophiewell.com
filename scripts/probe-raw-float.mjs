@@ -113,10 +113,22 @@ for (const [id, e] of REGISTRY) {
     }
   };
 
-  look({ ...ex }, 'worked example');
+  // spec-v1860: and every numeric field again IN EACH BRANCH. A figure is printed by the sentence a branch
+  // chooses, so a division that lands on a third of a milligram in one branch is invisible from another.
+  const branches = [['worked example', { ...ex }]];
   for (const f of e.fields) {
-    if (f.kind === 'number') for (const v of values(Number(ex[f.dom]))) look({ ...ex, [f.dom]: String(v) }, `${f.dom}=${v}`);
-    else if (f.kind === 'enum' && Array.isArray(f.values)) for (const v of f.values) look({ ...ex, [f.dom]: String(v) }, `${f.dom}=${v}`);
+    if (f.kind !== 'enum' || !Array.isArray(f.values)) continue;
+    for (const v of f.values) {
+      if (String(ex[f.dom] ?? '') === String(v)) continue;
+      branches.push([`${f.dom}=${v}`, { ...ex, [f.dom]: String(v) }]);
+    }
+  }
+  for (const [where, cfg] of branches) {
+    look(cfg, where);
+    for (const f of e.fields) {
+      if (f.kind !== 'number') continue;
+      for (const v of values(Number(cfg[f.dom]))) look({ ...cfg, [f.dom]: String(v) }, `${where}, ${f.dom}=${v}`);
+    }
   }
 }
 

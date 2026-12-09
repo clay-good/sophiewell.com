@@ -100,13 +100,25 @@ for (const [id, entry] of REGISTRY) {
 
   // The worked example, then each enum value, then each numeric field at the counts a sentence can disagree
   // about: one, and the values either side of it.
-  const inputs = [{ ...example }];
+  // spec-v1860: and the count of one again IN EVERY BRANCH. spec-v1856 widened the values a field is driven
+  // to and spec-v1858 widened the branch the question is asked in, but separately, so a number was only ever
+  // driven inside the worked example's configuration -- and a sentence only one branch prints was never asked
+  // to print a count of one. The cross drive keeps the counts a sentence disagrees about most -- one, and two to read it against, which is all this question needs.
+  const branches = [{ ...example }];
   for (const field of entry.fields || []) {
-    if (field.kind === 'enum') {
-      for (const value of field.values || []) inputs.push({ ...example, [field.dom]: value });
-      continue;
+    if (field.kind !== 'enum') continue;
+    for (const value of field.values || []) {
+      if (String(example[field.dom] ?? '') === String(value)) continue;
+      branches.push({ ...example, [field.dom]: value });
     }
+  }
+  const inputs = [...branches];
+  for (const field of entry.fields || []) {
+    if (field.kind === 'enum') continue;
     for (const value of DRIVE) inputs.push({ ...example, [field.dom]: String(value) });
+    for (const branch of branches.slice(1)) {
+      for (const value of [1, 2]) inputs.push({ ...branch, [field.dom]: String(value) });
+    }
   }
 
   for (const input of inputs) {
