@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Pinned the last four of those sentences: which ventilator settings pair was not entered, a MASLD
+  criterion left unassessed rather than assessed and not met (said in two places, one of which had
+  been missed), and whether splitting billed units across lines will help or is futile. Every
+  conditional sentence in the catalog is now rendered by a test.
 - Pinned four sentences a reader only sees in the awkward case: a Morse fall score of exactly 45 or 50,
   where facilities disagree about the cutoff; an unmeasured weight gain that leaves a VOD/SOS case
   undecided rather than negative; an unanswered illness rating; and a single abnormal glucose that

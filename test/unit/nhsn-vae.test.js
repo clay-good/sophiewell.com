@@ -115,3 +115,29 @@ test('spec-v1098: an uncomputable rise names the setting that is missing', () =>
   // Ruling IN is untouched.
   assert.equal(v({ ...stable, ...flat, eventFio2: 60 }).tier, 'vac');
 });
+
+// spec-v1887: "no ventilator-associated event" is a surveillance denominator -- a number that gets
+// reported -- and oxygenation qualifies on the FiO2 route OR the PEEP route. So an unentered pair can only
+// ever ADD an event, never remove one, and the reader has to be told which measurement was missing rather
+// than that "the rise is unknown" (docs/spec-v1098.md). No test had rendered that clause
+// (scripts/probe-clause-no-test-renders.mjs); these drive all three of its forms, since the plural is
+// computed from how many are absent.
+test('an unentered settings pair is named, so the reader knows the other route could still qualify', () => {
+  const base = { stabilityPeriod: true, baselineFio2: 40, eventFio2: 50 };  // a 10-point rise: under 20
+
+  // Both PEEP values absent: plural, and the FiO2 route is reported as computed-but-short.
+  const both = v(base);
+  assert.equal(both.tier, 'none');
+  assert.equal(both.fio2Rise, 10);
+  assert.equal(both.peepRise, null);
+  assert.match(both.missingNote, /the baseline daily minimum PEEP, the event daily minimum PEEP were not entered, so either route can still qualify/);
+
+  // One absent: singular.
+  const one = v({ ...base, baselinePeep: 5 });
+  assert.match(one.missingNote, /the event daily minimum PEEP was not entered, so either route can still qualify/);
+
+  // Both entered: nothing is outstanding, so the clause goes and both rises are stated.
+  const neither = v({ ...base, baselinePeep: 5, eventPeep: 6 });
+  assert.ok(!neither.missingNote.includes('not entered'), neither.missingNote);
+  assert.match(neither.missingNote, /10 points of FiO2 and 1 cmH2O of PEEP/);
+});

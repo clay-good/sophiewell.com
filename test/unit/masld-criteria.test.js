@@ -158,3 +158,41 @@ test('masld: empty, invalid and out-of-range input', () => {
   assert.match(masld({ hepaticSteatosis: true, hdl: 45 }).message, /sex/);
   assert.doesNotMatch(JSON.stringify(masld({ sex: 'female', hepaticSteatosis: true, bmi: 31 })), /NaN|Infinity/);
 });
+
+// spec-v1887: cryptogenic SLD means steatosis with NONE of the five cardiometabolic criteria, so a criterion
+// left unassessed is not the same as one assessed and not met -- a criterion count can only RISE, and any
+// one of the five would move the answer to MASLD. The tool refuses rather than label, and names which
+// criteria are outstanding. No test had rendered that message
+// (scripts/probe-clause-no-test-renders.mjs); these drive both of its forms.
+test('an unassessed criterion refuses a cryptogenic SLD label and names what is outstanding', () => {
+  const measured = { hepaticSteatosis: true, sex: 'female', bmi: 22, waistCm: 70, fastingGlucose: 85, systolic: 110, diastolic: 70 };
+
+  // One outstanding: singular.
+  const one = masld({ ...measured, triglycerides: 90 });
+  assert.equal(one.valid, false);
+  assert.equal(one.incomplete, true);
+  assert.match(one.message, /^Enter an HDL cholesterol: /);
+  assert.match(one.message, /1 of them has not been assessed\. Any one of them would make this MASLD\.$/);
+
+  // Two outstanding: plural, and both are named.
+  const two = masld(measured);
+  assert.match(two.message, /^Enter a triglyceride level, an HDL cholesterol: /);
+  assert.match(two.message, /2 of them have not been assessed\./);
+
+  // THE SIBLING (spec-v1888): where a specific other cause IS recorded the tool does not refuse, because
+  // something has been ruled in -- so the same fact has to be said in the band instead. One function, two
+  // clauses, and pinning only the refusal would have left this one unrendered.
+  const other = masld({ ...measured, otherCause: true });
+  assert.equal(other.valid, true);
+  assert.equal(other.category, 'SLD of specific etiology');
+  // \u2014 is the em-dash the band uses; scripts/grep-check.mjs forbids the literal character in source.
+  assert.match(other.band, /Not assessed: a triglyceride level, an HDL cholesterol \u2014 any one of them would also make this MASLD\.$/);
+
+  const otherComplete = masld({ ...measured, otherCause: true, triglycerides: 90, hdl: 70 });
+  assert.ok(!otherComplete.band.includes('Not assessed'), otherComplete.band);
+
+  // All five assessed and none met: now the label is earned.
+  const all = masld({ ...measured, triglycerides: 90, hdl: 70 });
+  assert.equal(all.valid, true);
+  assert.equal(all.category, 'Cryptogenic SLD');
+});

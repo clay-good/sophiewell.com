@@ -297,11 +297,10 @@ const FINDERS = [
       + 'correct-but-unasserted branches; or add it to JUDGED in the finder with what driving it found',
     isFinding: (l) => l.startsWith('  ') && l.includes('\t'),
     informational: ['appended clauses', 'whose wording', 'PINNED', 'OPEN:', 'unjudged:'],
-    // spec-v1887: 3. Seven rows were driven. FOUR LEFT THE LEDGER THE RIGHT WAY -- pinned by unit tests
-    // this spec added, so the finder stops reporting them. The three left are OPEN, which says this finder
-    // has not reached the clause, NOT that the clause is unreachable: each needs a combination of inputs,
-    // and two are not on `band` at all. A row is judged by DRIVING it, never by reading it.
-    minJudged: 3,
+    // spec-v1888: 0, and deliberately. All seven rows this finder reported were driven, none was wrong, and
+    // all seven are now PINNED by unit tests -- so the finder reports nothing and the ledger vouches for
+    // nothing. A ledger that empties because its rows were FIXED is the end state (docs/spec-v1794.md).
+    minJudged: 0,
   },
   {
     probe: 'probe-declared-cap-configs.mjs',

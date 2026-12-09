@@ -176,3 +176,24 @@ test('modifier-order: rejects empty and >4; flags an unrecognized modifier', () 
   assert.deepEqual(r.unrecognized, ['ZZ']);
   assert.equal(r.sequence[0], '50'); // pricing still leads
 });
+
+// spec-v1887: splitting units across lines is the REMEDY for an MAI 1 claim-line edit and FUTILE against an
+// MAI 2 per-day ceiling, so the one action a biller might take means opposite things depending on the
+// indicator. When they say the units are already split, MAI 1 has something more to tell them. No test had
+// rendered that clause (scripts/probe-clause-no-test-renders.mjs).
+test('already-split units get the per-line reading on MAI 1, and MAI 2 says splitting will not help', () => {
+  const over = { unitsBilled: 5, mueValue: 3 };
+
+  const notSplit = mueCheck({ ...over, mai: 1 });
+  assert.ok(!notSplit.verdict.includes('already split'), notSplit.verdict);
+  assert.match(notSplit.verdict, /Report the medically necessary excess on a SEPARATE line/);
+
+  const split = mueCheck({ ...over, mai: 1, splitAcrossLines: true });
+  assert.match(split.verdict, /You indicated the units are already split across lines -- each line is adjudicated against the MUE separately\.$/);
+  assert.equal(split.rescuable, true);
+
+  // MAI 2 is a per-day ceiling, so the same action is futile and the tool says so either way.
+  const absolute = mueCheck({ ...over, mai: 2, splitAcrossLines: true });
+  assert.match(absolute.verdict, /Splitting lines will not rescue them\.$/);
+  assert.equal(absolute.rescuable, false);
+});
