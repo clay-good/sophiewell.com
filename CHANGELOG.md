@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- "Copy all" now carries the receipt. It used to copy the word "Receipt" and leave behind what the
+  receipt exists to say -- which data edition produced the number, which build, and the file and
+  result checksums -- because a collapsed block is not part of what the page renders. Handing a result
+  to someone else is the receipt's stated purpose, and copying is how that happens.
 - Picking the EMS or Biller/Coder chip does show fewer results -- about 60% of what the same search
   returns with no chip -- but it can never hide a tool from someone who types that tool's own name,
   and never empties a search the catalog can answer. Both are now checked on every push.

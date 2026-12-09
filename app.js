@@ -5401,7 +5401,19 @@ function renderMetaBlock(util) {
   const copyLive = el('span', { class: 'copy-live visually-hidden', 'aria-live': 'polite', role: 'status' });
   const copyAllBtn = copyButton(() => {
     const res = document.getElementById('q-results') || document.getElementById('tool-body');
-    return res ? (res.innerText || res.textContent || '') : '';
+    if (!res) return '';
+    let text = res.innerText || res.textContent || '';
+    // spec-v1897: innerText is what is RENDERED, and a closed <details> renders only its summary -- so the
+    // receipt copied as the bare word "Receipt", with the dataset edition, the build and the result hash
+    // left behind. views/receipt.js says the receipt is there "so it can be shown to someone else and
+    // checked", and Copy all is how it gets shown to someone else. Other collapsed blocks are reference
+    // tables ("The values plotted", "The 28 codes and their default strengths") and are left collapsed;
+    // this is about provenance travelling with the number it vouches for.
+    for (const det of res.querySelectorAll('details.receipt:not([open])')) {
+      const body = [...det.children].filter((c) => c.tagName !== 'SUMMARY').map((c) => c.textContent.trim()).filter(Boolean);
+      if (body.length) text += `\n${body.join('\n')}`;
+    }
+    return text;
   }, { label: 'Copy all', live: copyLive });
   const copyLinkBtn = copyButton(() => location.href, { label: 'Copy link', live: copyLive });
   block.appendChild(el('p', { class: 'copy-row' }, [copyAllBtn, copyLinkBtn, copyLive]));

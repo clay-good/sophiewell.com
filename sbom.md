@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `10b64d430154ea53`
-Generated: 2026-12-09T15:35:44.421Z
+Build ID: `b8d128e929b37cf7`
+Generated: 2026-12-09T17:29:06.737Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -27,7 +27,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 |---|---:|---|
 | `index.html` | 156752 | `a60a776b3644c5d5d19a19f32fe2687cda84f4d89deda9725f96622a9b611db1` |
 | `styles.css` | 87914 | `1f9a3673b22924aeca160cdf0260f0e81f3387d1f3364153ffe55ae966c3ad1a` |
-| `app.js` | 652318 | `863b1f21a6dcd25ad9eadc566e25b9f776ab83fa4ec0e5dca6e71b9ed9906174` |
+| `app.js` | 653217 | `70044cfd27448ea8727c30a26940288bb3fc0eb947408ea0bc0fd544cf7a860c` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3132 | `6910af0b4c65869c6a3d24d17842bb2cc88c7d23f8fb32506fcdbfeec70ce979` |
