@@ -289,6 +289,21 @@ const FINDERS = [
     minJudged: 0,
   },
   {
+    probe: 'probe-clause-no-test-renders.mjs',
+    what: 'an appended conditional clause -- the sentence that says what the figures do not cover, or which '
+      + 'cutoff is disputed -- whose wording no unit test renders. A worked example is clean by construction, '
+      + 'so the published example never shows one and every example gate is blind to it (docs/spec-v1871.md)',
+    fix: 'Drive the condition in a unit test and assert the clause, the way docs/spec-v1876.md pinned four '
+      + 'correct-but-unasserted branches; or add it to JUDGED in the finder with what driving it found',
+    isFinding: (l) => l.startsWith('  ') && l.includes('\t'),
+    informational: ['appended clauses', 'whose wording', 'PINNED', 'OPEN:', 'unjudged:'],
+    // spec-v1887: 3. Seven rows were driven. FOUR LEFT THE LEDGER THE RIGHT WAY -- pinned by unit tests
+    // this spec added, so the finder stops reporting them. The three left are OPEN, which says this finder
+    // has not reached the clause, NOT that the clause is unreachable: each needs a combination of inputs,
+    // and two are not on `band` at all. A row is judged by DRIVING it, never by reading it.
+    minJudged: 3,
+  },
+  {
     probe: 'probe-declared-cap-configs.mjs',
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '

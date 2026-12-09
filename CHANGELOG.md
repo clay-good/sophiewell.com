@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Pinned four sentences a reader only sees in the awkward case: a Morse fall score of exactly 45 or 50,
+  where facilities disagree about the cutoff; an unmeasured weight gain that leaves a VOD/SOS case
+  undecided rather than negative; an unanswered illness rating; and a single abnormal glucose that
+  meets a diabetes threshold without confirming it. All four were already correct, and none of them
+  appeared in any test.
 - The CSV from the two CMS measures now counts, on each member's own row, a fill of theirs that was
   dated outside the measurement year and rightly left out of the rate. A plan exporting its gap list
   had been getting "no statin fill, on gap list" without the one fact that explains it.

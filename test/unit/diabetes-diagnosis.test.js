@@ -98,3 +98,20 @@ test('diabetes-diagnosis: the tests nobody ran are named', () => {
   assert.equal(all.verdict, 'Diabetes');
   assert.doesNotMatch(all.band, /not entered/);
 });
+
+// spec-v1887: one abnormal result is a threshold met, not a diagnosis -- the Standards ask for a second.
+// The band says which tests were not entered and what a second result would settle, and no test had ever
+// rendered that sentence (scripts/probe-clause-no-test-renders.mjs). The distinction it carries is the whole
+// verdict: "Diabetes" against "Meets a diabetes threshold, not yet confirmed".
+test('a single abnormal result names the tests not entered and what a second would settle', () => {
+  const one = dx({ fastingGlucose: 140 });
+  assert.equal(one.bandLabel, 'Meets a diabetes threshold, not yet confirmed');
+  assert.match(one.band, /a single abnormal result/);
+  assert.match(one.band, /an A1C, a 2-hour glucose and a random glucose were not entered, and the second result the Standards ask for/);
+
+  // With the second result in hand the clause goes, because nothing is outstanding.
+  const two = dx({ fastingGlucose: 140, a1c: 7.2 });
+  assert.equal(two.bandLabel, 'Diabetes');
+  assert.ok(!two.band.includes('were not entered'), two.band);
+  assert.ok(!two.band.includes('single abnormal result'), two.band);
+});

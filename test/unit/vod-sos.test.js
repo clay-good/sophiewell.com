@@ -151,3 +151,23 @@ test('spec-v1746: an out-of-range day count is told its range, a blank is still 
   assert.match(vodSos({ daysSinceTransplant: '-999999' }).message, /days since the transplant must be at least 0/);
   assert.match(vodSos({ daysSinceTransplant: '' }).message, /^Enter the number of days since the transplant/);
 });
+
+// spec-v1887: "weight gain: none" and "weight gain: not measured" are different claims, and the difference
+// decides the verdict. With the field omitted the tool holds the case open; with none it closes it. No test
+// had rendered the open branch's sentence (scripts/probe-clause-no-test-renders.mjs), although spec-v1192
+// had already put the blank first in the select for this very reason.
+test('an unmeasured weight gain leaves the case undecided; none closes it', () => {
+  const base = { daysSinceTransplant: 12, hepatomegalyOrRuqPain: true };
+
+  const unmeasured = vodSos({ ...base });
+  assert.equal(unmeasured.bandLabel, 'Not yet decidable');
+  assert.equal(unmeasured.weightGainStated, false);
+  assert.match(unmeasured.band, /The weight gain from baseline was not entered, and it is the item that decides Modified Seattle/);
+  assert.deepEqual(unmeasured.openOnWeightGain, ['Modified Seattle']);
+
+  const none = vodSos({ ...base, weightGain: 'none' });
+  assert.equal(none.weightGainStated, true);
+  assert.equal(none.openOnWeightGain.length, 0);
+  assert.ok(!none.band.includes('was not entered'), none.band);
+  assert.equal(none.bandLabel, 'No definition met'); // the verdict the omission was holding open
+});
