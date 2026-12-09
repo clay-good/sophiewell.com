@@ -33,13 +33,18 @@ const VIEWS = join(ROOT, 'views');
 const OWN_DROP_HANDLING = new Set(['intake.js']);
 
 const files = (await readdir(VIEWS)).filter((f) => f.endsWith('.js')).sort();
+// spec-v1895: app.js builds reader-facing markup too -- the hero search result, the audience chips, the
+// browse lists -- and these four rules are about exactly that, so it belongs in scope. It was outside only
+// because the gate reads a directory and app.js sits at the repo root, which docs/spec-v1894.md found the
+// hard way when a sweep of lib/views/mcp/css/scripts/test/public missed the largest source file in the tree.
+// It passes all four today; this keeps it passing.
+const paths = [...files.map((name) => ({ name, path: join(VIEWS, name) })), { name: 'app.js', path: join(ROOT, 'app.js') }];
 const failures = [];
 let fileInputs = 0;
 let statusChips = 0;
 let optInChips = 0;
 
-for (const name of files) {
-  const path = join(VIEWS, name);
+for (const { name, path } of paths) {
   const src = await readFile(path, 'utf8');
   const lines = src.split('\n');
   const at = (i) => `${relative(ROOT, path)}:${i + 1}`;
@@ -91,6 +96,6 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`check-design-system: clean (${files.length} views, ${fileInputs} file inputs all on the dropzone card, `
+console.log(`check-design-system: clean (${files.length} views + app.js, ${fileInputs} file inputs all on the dropzone card, `
   + `${statusChips + optInChips} status chips all built with a label (${statusChips} direct, ${optInChips} authored on a band), `
   + 'no inline presentation).');

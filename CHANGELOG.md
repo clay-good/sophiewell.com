@@ -6,6 +6,8 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The design-system check now also reads app.js, the file that builds the search result and the chips.
+  It already followed every rule; nothing was holding it there.
 - Correction to the previous entry: the audience does change what the page ranks, on every audience
   tested. The earlier claim came from measuring the agent-facing catalog, which does not carry the
   field, and reading that as the whole system. The reader-facing table carries it on 2,392 of 2,394
