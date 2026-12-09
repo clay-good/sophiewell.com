@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `96236a56594a6549`
-Generated: 2026-12-09T15:15:32.912Z
+Build ID: `10b64d430154ea53`
+Generated: 2026-12-09T15:35:44.421Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1101,7 +1101,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/output-guard.js` | 3563 | `cb43b387537fb4e75d797e47246348263797ef8e33cd08d974ef71c0b66238fb` |
 | `lib/overtime-agency-share-v1657.js` | 3005 | `6278f5b40edccf4f3cfce797118949e176c8e41e8ac320aa1a4430916b2ae01d` |
 | `lib/own-notice.js` | 3235 | `b9deb8bca5666b98b2eb345a783097f1c4a3289c57f21b8a60f93c159e032ece` |
-| `lib/pa-criteria-v1502.js` | 8253 | `d197d7e62aea30532f14eb1ab170531bdfada5f0f8c00448d262a6dc5600fb0d` |
+| `lib/pa-criteria-v1502.js` | 8394 | `51fa11bfec12090ad049e308d2e513184c2d7e4cfe5ac2412418764b479cb17d` |
 | `lib/pa-metrics-compare.js` | 12492 | `0d19a338ca0d7eb292c15aa31ee46d1350009239a287fedf6296dfe702d9c0a7` |
 | `lib/pa-metrics-market.js` | 6085 | `23b4c4bf7e529bcdbeb5fc818c227b759e00233d42a710c2a4f8f0fb9ea9f209` |
 | `lib/pa/classify.js` | 3432 | `a7958e40890ad63ebf68ce5a0107fe7ab5a5b0c9e877e2669e8f44ecfb7f34ca` |

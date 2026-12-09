@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The criteria checklist's "no numbered items were found" message listed fewer numbering styles than
+  it actually reads, so a reader with a policy numbered "1)" was told to renumber one it would have
+  accepted. It now names every form that works.
 - A prior-authorization criterion written "2 Trial of a biologic [not documented]" or "(2) ..." was
   dropped without a word, and the checklist then answered that the criteria WERE satisfied. A line
   with a status marker is now always treated as a criterion, and the answer says when one could not
