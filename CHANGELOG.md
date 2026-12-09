@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Three specs that were finished still said BUILT or IMPLEMENTED, and now say SHIPPED. Four others keep
+  BUILT deliberately, because each names a branch it did not build; a new check holds that line, so a
+  lesser status always has something to point at.
 - Seven specs recorded their state in a sentence nothing could read ("DONE", "HALF REOPENED AND
   SHIPPED", "Part B COMPLETE + Part C shipped"). Each now opens with a keyword and keeps its detail,
   so the folder answers "what is left?" in one table.

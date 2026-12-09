@@ -1,6 +1,6 @@
 # spec-v293.md — v14 synonym batch: second cross-domain gap sweep
 
-> Status: **BUILT (2026-07-13).** Follow-on to [spec-v291](spec-v291.md), re-running its
+> Status: **SHIPPED (2026-07-13).** Follow-on to [spec-v291](spec-v291.md), re-running its
 > golden-set sweep methodology over the domains that sweep did not cover. One data file
 > (`data/synonyms.json`, v13 → v14) + six golden-set probes. No code, no catalog change.
 

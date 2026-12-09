@@ -1,6 +1,6 @@
 # spec-v70.md — Make `sas-riker` honor its own printed goal band: SAS 3 reads as in-goal, not "deeper than goal"
 
-> Status: **IMPLEMENTED (2026-06-11). Catalog unchanged at 337.**
+> Status: **SHIPPED (2026-06-11). Catalog unchanged at 337.**
 > A correctness completion, not a new tile. The `sas-riker` (Riker
 > Sedation-Agitation Scale) interpreter
 > ([`lib/scoring-v4.js`](../lib/scoring-v4.js) `sasRiker()`) prints a

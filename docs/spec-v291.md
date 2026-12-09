@@ -1,6 +1,6 @@
 # spec-v291.md — v13 synonym batch: cross-domain gap sweep
 
-> Status: **BUILT (2026-07-10).** Follow-on to the [spec-v285](spec-v285.md)–[v290](spec-v290.md)
+> Status: **SHIPPED (2026-07-10).** Follow-on to the [spec-v285](spec-v285.md)–[v290](spec-v290.md)
 > ranker program, using its golden-set methodology to find and fix routing gaps. One data file
 > (`data/synonyms.json`, v12 → v13) + five golden-set probes. No code, no catalog change.
 

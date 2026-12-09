@@ -21,22 +21,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGISTRY } from '../mcp/catalog.js';
+import * as SPEC_IDS from './lib/spec-ids.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'docs');
 
 // Backticked kebab tokens that are not tool ids.
-const NOT_A_TOOL = new RegExp('^(?:'
-  + 'internal-medicine|emergency-medicine|critical-care|primary-care|family-medicine|hospital-medicine'
-  + '|nursing-[a-z]+|physical-medicine-rehabilitation|physical-therapy|occupational-therapy'
-  + '|respiratory-therapy|speech-language-pathology|social-work|sports-medicine|pain-medicine'
-  + '|trauma-surgery|cardiac-surgery|vascular-surgery|burn-surgery|transplant-medicine'
-  + '|interventional-radiology|medical-physics|clinical-epidemiology|movement-disorders'
-  + '|neurocritical-care|sleep-medicine|dialysis-nursing|maternal-fetal-medicine|infectious-disease'
-  + '|pediatric-[a-z-]+|heart-failure|wound-care|long-term-care|palliative-care'
-  + '|example-correctness|mobile-no-hscroll|mobile-touch-targets|tool-interactions|no-network|grep-check'
-  + '|all-tools|group-v\\d+|[a-z-]+-v\\d+'
-  + ')$');
 
 // A working name in a spec, and the id it shipped under.
 const SHIPPED_AS = {
@@ -59,6 +49,8 @@ const SHIPPED_AS = {
 
 // The specs that are still open, and what is left in each. Read at spec-v1852; a reason here is a statement
 // about the catalog, so it is checked: the ids must still be absent, or this gate says the row is stale.
+const { ID, NOT_A_TOOL } = SPEC_IDS;
+
 const OPEN = {
   'spec-v100': 'mayo-adhesive, of the 76 the parity program names; the other 75 shipped, abc-mtp as abc-transfusion-score (spec-v1862).',
   'spec-v150': 'crib-ii and gail-bcrat. The program charter itself ships no tile.',
@@ -79,7 +71,6 @@ const OPEN = {
 };
 
 const STATUS = /^>?\s*Status:\s*\*\*([A-Z][A-Z ]*)/m;
-const ID = /`([a-z][a-z0-9]*(?:-[a-z0-9]+){1,6})`/g;
 
 const stale = [];
 const unledgered = [];
