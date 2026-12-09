@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `d5247264ca8320be`
-Generated: 2026-12-09T10:58:09.833Z
+Build ID: `ca9031e3b33720e5`
+Generated: 2026-12-09T11:12:09.034Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -841,7 +841,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/long-note.js` | 29057 | `f6189019c3f7fdde44de7e009a2d827301c732c65fa483207aceec27dda692d7` |
 | `lib/lown-ectopy-v493.js` | 3439 | `01a09f6591bd9b5920fbbde72749e59fa8f2d9d0b158f0f1e25f5a8c0fefefb4` |
 | `lib/ltbi-regimen-dosing-v1400.js` | 9990 | `4dba6faf187b6a15311c1f68999e2d5f69ff13408a7651859a1f1c71ea050e52` |
-| `lib/ltc-mrr-tracker-v1638.js` | 8636 | `57b54b088c3c1195e68c654f8b24724f97f08be68979cb826184bf437ff54227` |
+| `lib/ltc-mrr-tracker-v1638.js` | 9389 | `4cbbe183532f9ed5c09ef67aa1d1cadc83738279139b4c9eec57e98bcc37dc3f` |
 | `lib/ltc-short-cycle-check-v1638.js` | 5782 | `7f0c977a04169be2e27556541517375cd5d690b38936a6e0e9a95dc814c2443b` |
 | `lib/ltcga-v173.js` | 8751 | `ccfa88577d21bee98dd73f65f49af5f7dcd68c45a8c0dbc08e2e35de6e2f8c63` |
 | `lib/ltcga-v174.js` | 14382 | `6e634584422770963d6b44b35106c7648c7c4e22cc0687b2d58a318294815403` |

@@ -39,3 +39,32 @@ test('refusals: the as-of date is required', () => {
   assert.match(t('').message, /^Enter the residents/);
   assert.match(t('x').message, /^Enter at least one resident row/);
 });
+
+// spec-v1879: found by scripts/probe-blank-list-field.mjs. A resident whose admission date had not pasted
+// has always been listed in the notes as a row that could not be read -- but the band and its label did not
+// say so, and they are what a reader sees first. With one of two admission dates blank, the headline read
+// "Every resident reviewed this month" and "0 residents with a missed month" over a resident nobody had
+// assessed. The band now carries the exclusion, the way the claims reader's does (spec-v1872).
+test('a row that could not be read is named in the band, not only the notes', () => {
+  const whole = t('A, 2026-06-01, 2026-08-20\nB, 2026-06-01, 2026-10-02');
+  assert.equal(whole.band, '1 resident with a missed month; 0 open irregularity reports.');
+  assert.equal(whole.bandLabel, 'Longest gap 53 days');
+
+  // A's admission date did not paste. B alone is assessable, and B is up to date.
+  const partial = t('A, , 2026-08-20\nB, 2026-06-01, 2026-10-02');
+  assert.equal(partial.valid, true);
+  assert.equal(partial.residents, 1, 'only the readable resident is counted');
+  assert.deepEqual(partial.missed, []);
+  assert.match(partial.band, /1 row could not be read, so that resident is not counted here\.$/);
+  assert.equal(partial.bandLabel, '1 of 2 residents reviewed this month',
+    'and the label does not say every resident was reviewed');
+  assert.equal(partial.unread.length, 1, 'the note that always existed is still there');
+
+  // Plural, and still the same shape.
+  const two = t('A, , 2026-08-20\nB, 2026-06-01, 2026-10-02\nC, , 2026-10-02');
+  assert.match(two.band, /2 rows could not be read, so those residents are not counted here\.$/);
+  assert.equal(two.bandLabel, '1 of 3 residents reviewed this month');
+
+  // Nothing readable at all is still a refusal, not a band.
+  assert.equal(t('A, , 2026-08-20\nB, , 2026-10-02').valid, false);
+});

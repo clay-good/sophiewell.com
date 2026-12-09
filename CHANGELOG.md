@@ -6,6 +6,8 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The medication regimen review tracker said "Every resident reviewed this month" over a resident whose
+  admission date had not pasted. The row was always listed in the notes; now the headline says so too.
 - A blank field was read as the figure zero in three tools that handle money: an appeal worklist totalled a
   claim whose amount had not pasted as $0, a MAGI household read a blank income as earning nothing and a
   blank age as a newborn, and a pharmacy's blank ingredient cost made its achieved discount look better
