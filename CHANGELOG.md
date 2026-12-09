@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The numerical engine four tools publish confidence limits out of -- exact Poisson limits on an SMR, the
+  SIR interval, exact IC limits, gamma-posterior limits -- had no test. It is correct, and now nine
+  chi-square quantiles, two closed forms and a round-trip say so.
 - The same bound written the HL7 way -- a C-CDA result with a low or high element instead of a figure --
   was not read, not counted and not mentioned at all. It now reaches the reader in the lab's own words,
   as its FHIR equivalent does.
