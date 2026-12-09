@@ -323,3 +323,48 @@ test('a C-CDA result bounded with IVL_PQ reaches the picker as a bound', () => {
   assert.equal(creat(nf).length, 0);
   assert.equal(nf.unreadable, 0, 'the file said there was no value, and that is not a value it could not read');
 });
+
+// spec-v1885: every observation a reader took out of a file is either chosen or listed with a reason it was
+// not. The arithmetic of that is the only thing standing between a reader and the defect this week kept
+// finding elsewhere -- a row that goes in and is never heard of again (docs/spec-v1884.md). It has been
+// broken here before: docs/spec-v1867.md and docs/spec-v1868.md found six shapes of a file reaching the
+// reader as TypeError text, and docs/spec-v1872.md found cancelled claims counted in a total.
+//
+// The denominator is the part worth getting right, and the first version of this test got it wrong twice.
+// `values` holds more than the file put there: `age` and `sex` come from the patient's birth date and
+// gender, and `bmi` and `egfr` are COMPUTED from other values. Counting those made 15 observations balance
+// to 17. So the concepts an observation could have filled are derived here from the concept map's own codes,
+// and nothing is hardcoded: a concept is counted only if some observation in the file carries a code for it.
+//
+// Measured across both readers and all three fixtures: 15 observations, 10 chosen, 5 listed, every time.
+test('every observation a reader read is either chosen or listed as not chosen', () => {
+  const key = (system, code) => `${String(system).toUpperCase()}|${code}`;
+  const conceptOfCode = new Map();
+  for (const c of CONCEPTS) for (const cc of (c.codes || [])) conceptOfCode.set(key(cc.system, cc.code), c.id);
+
+  const cases = [
+    ['fhir-labs.json', readFhir(JSON.parse(read('records/fhir-labs.json')))],
+    ['fhir-unreadable-value.json', readFhir(JSON.parse(read('records/fhir-unreadable-value.json')))],
+    ['ccd-labs.xml', readCcda(read('records/ccd-labs.xml'))],
+  ];
+  for (const [name, record] of cases) {
+    const got = pick(record, CONCEPTS, NOW);
+    const codes = record.observations.map((o) => conceptOfCode.get(key(o.system, o.code)));
+    const backed = new Set(codes.filter(Boolean));
+    const chosen = Object.keys(got.values).filter((k) => backed.has(k)).length;
+    const unmapped = codes.filter((c) => !c).length;
+
+    assert.equal(chosen + got.notChosen.length + unmapped, record.observations.length,
+      `${name}: ${record.observations.length} observation(s) read, ${chosen} chosen, `
+      + `${got.notChosen.length} listed, ${unmapped} matching no concept`);
+    assert.equal(unmapped, 0, `${name}: every observation in a fixture matches a concept`);
+
+    // A reason that is there but empty accounts for nothing.
+    for (const n of got.notChosen) {
+      assert.ok(typeof n.reason === 'string' && n.reason.trim().length > 10, `${name}: ${n.concept} has no reason`);
+      assert.match(n.reason, /\.$/, `${name}: ${n.concept}'s reason is not a sentence`);
+    }
+    // An unreadable value is its own count, never folded into the observations (docs/spec-v1868.md).
+    assert.equal(typeof record.unreadable, 'number');
+  }
+});

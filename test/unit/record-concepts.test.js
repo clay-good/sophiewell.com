@@ -113,3 +113,27 @@ test('toField converts through query-fill only for units a concept does not list
   assert.equal(toField(bare, 1, 'lb').toFixed(9), (1 / 0.45359237).toFixed(9));
   assert.equal(toField({ id: 'bare2', unit: 'mg/dL' }, 1, 'mmol/L'), null);
 });
+
+// spec-v1885: `toField` passes the concept's value STRAIGHT THROUGH when the field declares no unit
+// (`if (!fieldUnit) return value;`). That is right for a dimensionless concept and silently wrong for any
+// other: a field wanting mg/dL, tagged with a concept held in mmol/L and declaring no unit, would be
+// prefilled with the mmol/L figure and no conversion, no refusal and nothing on screen.
+//
+// Measured today: 58 tagged non-derived fields, 57 declaring a unit, and the one that does not is MELD-Na's
+// INR -- a ratio, canonical unit "1", with nothing to convert. So this is not a defect report; it is the
+// invariant that keeps it from becoming one when the 59th tagged field is added.
+test('a tagged field declares its unit, unless its concept is dimensionless', () => {
+  const offenders = [];
+  for (const t of tagged) {
+    if (DERIVED.has(t.concept)) continue;
+    const concept = BY_ID.get(t.concept);
+    if (t.unit) continue;
+    if (concept && unitKey(concept.unit) === unitKey('1')) continue;  // a ratio: nothing to convert
+    offenders.push(`${t.id} ${t.dom} (concept ${t.concept}, held in ${concept && concept.unit})`);
+  }
+  assert.deepEqual(offenders, [], 'a tagged field with no unit takes the concept\'s own unit unconverted');
+
+  // And the one that legitimately has none is still there, so the exemption cannot quietly widen.
+  const bare = tagged.filter((t) => !DERIVED.has(t.concept) && !t.unit).map((t) => `${t.id} ${t.dom}`);
+  assert.deepEqual(bare, ['meld-na meldna-inr']);
+});

@@ -6,6 +6,8 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Checked that the record readers account for every observation they read, and that no field tagged
+  for prefill can be filled in the wrong unit. Both were already right; both are now pinned.
 - Years of potential life lost showed its arithmetic for seven of the eight age groups pasted and
   nothing for the eighth -- 15,277 deaths at age 65 and over, correctly worth no years, but silent.
   That group now gets a line of its own.
