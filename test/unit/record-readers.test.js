@@ -113,3 +113,36 @@ test('plan: ready tools, tools with yes/no questions, and tools one value short'
   // Nothing is filled into a yes/no field.
   for (const r of [...p.ready, ...p.oneShort]) for (const d of Object.keys(r.fills)) assert.notEqual(index[r.id].find((x) => x.d === d).k, 'bool');
 });
+
+// spec-v1864: a file whose list is not a list refuses in words, not in a stack trace. `(x.entry || []).map`
+// guards against the field being ABSENT and not at all against it being present with the wrong shape, which
+// is what a hand-edited export or a converter that unwraps single elements produces.
+test('a FHIR bundle whose entry, coding or component is a single object is refused in words', () => {
+  const panel = {
+    resourceType: 'Observation', status: 'final',
+    code: { coding: [{ system: 'http://loinc.org', code: '85354-9' }] },
+    effectiveDateTime: '2026-01-02T10:00:00Z',
+    component: [{ code: { coding: [{ system: 'http://loinc.org', code: '8480-6' }] }, valueQuantity: { value: 128 } }],
+  };
+  const bundle = { resourceType: 'Bundle', entry: [{ resource: panel }] };
+
+  const broken = [
+    ['entry', (b) => { b.entry = { resource: panel }; }],
+    // the component's own coding, which is the one this panel's reader reaches
+    ['coding', (b) => { b.entry[0].resource.component[0].code.coding = { system: 'http://loinc.org', code: '8480-6' }; }],
+    ['component', (b) => { b.entry[0].resource.component = { valueQuantity: { value: 128 } }; }],
+    ['entry', (b) => { b.entry = 'Observation/1'; }],
+  ];
+  for (const [field, mutate] of broken) {
+    const b = JSON.parse(JSON.stringify(bundle));
+    mutate(b);
+    assert.throws(() => readFhir(JSON.stringify(b)), (err) => {
+      assert.match(err.message, new RegExp(`This file's ${field} is (a single object|a string), not a list`));
+      assert.doesNotMatch(err.message, /is not a function|not iterable|Cannot read propert/);
+      return true;
+    }, `${field} of the wrong shape`);
+  }
+  // and the file that is right still reads
+  const ok = readFhir(JSON.stringify(bundle));
+  assert.ok(ok.observations.length >= 1, 'the well-formed bundle still reads');
+});

@@ -101,3 +101,39 @@ test('a run over two files is one set of claims, with a receipt and a CSV proven
   assert.deepEqual(out.receipts.receipt.options, { coinsurancePct: null });
   assert.match(out.csv.trimEnd().split(/\r?\n/).at(-1), /^# Made by sophiewell\.com carin-eob-reader, build [^,]+, result [0-9a-f]{64}\./);
 });
+
+// spec-v1864: the same question of a CARIN EOB file. Each shape below is what a hand-edited export or a
+// converter that unwraps single elements produces, and each one used to reach the reader as its own
+// TypeError message: "(eob.item || []).map is not a function".
+test('an EOB whose list is a single object, a string or a number is refused in words', () => {
+  const good = {
+    resourceType: 'Bundle',
+    entry: [{
+      resource: {
+        resourceType: 'ExplanationOfBenefit', id: 'e1', status: 'active',
+        type: { coding: [{ code: 'professional' }] }, billablePeriod: { start: '2026-01-01' },
+        item: [{
+          productOrService: { coding: [{ code: '99213' }] }, servicedDate: '2026-01-02',
+          adjudication: [{ category: { coding: [{ code: 'benefit' }] }, amount: { value: 100 } }],
+        }],
+        contained: [{ resourceType: 'Coverage', id: 'c1' }],
+      },
+    }],
+  };
+  const broken = [
+    ['entry', 'a single object', (b) => { b.entry = { resource: {} }; }],
+    ['item', 'a single object', (b) => { b.entry[0].resource.item = { productOrService: {} }; }],
+    ['adjudication', 'a number', (b) => { b.entry[0].resource.item[0].adjudication = 3; }],
+    ['contained', 'a string', (b) => { b.entry[0].resource.contained = 'Coverage/c1'; }],
+    ['coding', 'a single object', (b) => { b.entry[0].resource.type.coding = { code: 'professional' }; }],
+  ];
+  for (const [field, kind, mutate] of broken) {
+    const b = JSON.parse(JSON.stringify(good));
+    mutate(b);
+    const r = readEob(JSON.stringify(b));
+    assert.equal(r.valid, false, `${field} of the wrong shape is refused`);
+    assert.match(r.message, new RegExp(`This file's ${field} is ${kind}, not a list`));
+    assert.doesNotMatch(r.message, /is not a function|not iterable|Cannot read propert/);
+  }
+  assert.notEqual(readEob(JSON.stringify(good)).valid, false, 'the well-formed bundle still reads');
+});

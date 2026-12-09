@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A file whose list held a single object instead of a list of one reached the reader as a TypeError message:
+  "(eob.item || []).map is not a function". The guard those readers wrote is a guard against a field being
+  absent, not against it being present with the wrong shape, and in one case a string where a list belonged
+  was ignored and the file read anyway. There is now one rule, in words, for every list a reader's own file
+  supplies in the EOB, FHIR and transparency-file readers.
 - The search's edit-distance fallback threw a TypeError on a synonym table of the shape the file on disk
   actually has, where the pass that reads the same argument first treats anything but an array as empty. Only
   a query that misses both the synonym table and the token ranker reaches it, and the app passes an array, so

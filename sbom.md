@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `d05ecbd6b32fe67e`
-Generated: 2026-12-09T04:23:10.310Z
+Build ID: `0064055ce68316aa`
+Generated: 2026-12-09T04:41:19.186Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -255,7 +255,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cardiology-risk-v209.js` | 9664 | `2ca37f760108ed2774c27cf4ec09e6561e94a9d2f875f8816f06273fce9f028f` |
 | `lib/cardiology-risk-v214.js` | 15776 | `fcd0083c28478e9bd2f22fc89ff95951d5e806db9fa12c5cbe19ff486cc6b5bd` |
 | `lib/cardiometab-v251.js` | 8708 | `5daa26c34dcc3ced1132f9ffe1926ceff7473dd0f6b0914d3a5f1e03fb52a820` |
-| `lib/carin-eob-reader.js` | 13663 | `99e06411531aa64a4db567c5b2f3b48f699593d2394ae86044679c9c3e36aa30` |
+| `lib/carin-eob-reader.js` | 13833 | `b1c5054052e2d8fd075943146e014a6f93be15346a349c318e648f96717510f5` |
 | `lib/carin-run.js` | 2020 | `0408c27d858832fbba8a3f6c3c12dbd47f143f682b95781ebba341602a2f67c4` |
 | `lib/carin-worker.js` | 649 | `c62a24ab9b0b327eea57a22ff92d346185ef5ec8c3e352c0a097a5106cd5cc5d` |
 | `lib/carpentier-mr-v398.js` | 4463 | `b7d6dbb82a991dc9aa696fed03d7987e822d863a0ddba58babd7ea1f9524eb99` |
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11793 | `9cffb7e6ed1898a4ad285511addab87600d78d52465edd642e2fcd6e90b37e3d` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 29065 | `3920e3b7ef91c2451dd653527d0ead4fbcd466e595296e87079e8cbeb018dc4b` |
+| `lib/num.js` | 30443 | `8efe2302d025233290aa79298f5ada8953fd94ec0df87f5db381544f2d461fc7` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
@@ -1294,7 +1294,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/reconstitution-concentration-v1630.js` | 8356 | `391c8dab2c772bbefad852513e6d39e1d45c1902db3d17aed94c932592f8599c` |
 | `lib/record-apple.js` | 2260 | `cd4ff2a3e54ab72da7f83bdaeedbff693cc5c389c22651984333c87e56ababc4` |
 | `lib/record-ccda.js` | 3347 | `50b792fd4e206ed5290c7d57d0d5bfb61859bc56560515dd812e62d24cd6dd12` |
-| `lib/record-fhir.js` | 2272 | `c8719c5ca4085d6ae5fb2bf6fc5a2f95934750aebb2b2c70042f874739290501` |
+| `lib/record-fhir.js` | 2340 | `4e8537277d045540df32d98265d83bb6acb61e072b2e63366c727d038b20e100` |
 | `lib/record-pick.js` | 5674 | `1543600a1a6cab74bbf65cd32e86d24d851c7dfadca94f294185bb1c5eb71ab4` |
 | `lib/record-plan.js` | 3082 | `e8e3dc2beee3e3a73c40fcbe834bb391bc72b5906abd6410c01b05601c6cb9b9` |
 | `lib/record-read.js` | 1618 | `d88e2727d07488ff16e0fd59ffc725a3d5c0943965b975e0c9be50c836259b83` |
@@ -1495,7 +1495,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/thrombolytic-dose-v1636.js` | 11031 | `65f2b7ec2c6e0c6802f7557860c4bac2be04f8771793762ecb586f72bd7c3ae7` |
 | `lib/thwaites-v529.js` | 9004 | `11927f9c5d35a3086c8b8ed2d6deb46fe3cc766aa3b561c7d089c42476be549a` |
 | `lib/tic-file-check.js` | 13858 | `d8461f01d8f1abfdaf363cc5eb9feee09751ad542291848c001bb9c68d73352c` |
-| `lib/tic-rate-lookup.js` | 11106 | `a63a2ad4aab1374615b134ecbc1250c52c0a0932eb14fb0e4b849c2135259f22` |
+| `lib/tic-rate-lookup.js` | 11269 | `ee5ddd6dd6a7377852385c060666d07f3f5f7b89221ac7266a49d2090908c8bf` |
 | `lib/tic-rate-run.js` | 2449 | `9a99abaeab7c4bab443e2334b6a6299c7c3eff4376829ffdaff1fc214e3c2eb5` |
 | `lib/tic-rate-worker.js` | 1294 | `841dc95b20f6ba2fdb39ccb7bca6c588fe62aab0bb3509399aeba99a01cf9ecb` |
 | `lib/tic-run.js` | 1382 | `d6a95c2f9c1f55340f4740f73e6f0fd7223429a73e7d2bd1c0cd1138bab733a5` |
