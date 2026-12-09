@@ -48,16 +48,18 @@ function findNumberNear(haystack, fact) {
   return found.some((n) => n >= lo && n <= hi);
 }
 
-// Parse the backtick-wrapped ids under the "## Exposed" heading of the ledger.
-function parseLedgerExposed(text) {
+// Parse the backtick-wrapped ids under a "## <heading>" section of the ledger.
+function parseLedgerSection(text, heading) {
   const ids = new Set();
-  const start = text.indexOf('## Exposed');
-  if (start === -1) throw new Error('mcp-catalog: "## Exposed" heading not found in docs/mcp-coverage.md');
+  const start = text.indexOf(`## ${heading}`);
+  if (start === -1) throw new Error(`mcp-catalog: "## ${heading}" heading not found in docs/mcp-coverage.md`);
   const end = text.indexOf('\n## ', start + 1);
   const section = text.slice(start, end === -1 ? undefined : end);
   for (const m of section.matchAll(/^-\s+`([a-z0-9_-]+)`/gm)) ids.add(m[1]);
   return ids;
 }
+
+const parseLedgerExposed = (text) => parseLedgerSection(text, 'Exposed');
 
 // Static no-DOM scan: a pure compute module must not touch a browser global.
 function scansForDomGlobal(libText) {
@@ -86,6 +88,22 @@ async function main() {
   const live = new Set(entries.map((e) => e.id));
   for (const id of live) if (!ledger.has(id)) errors.push(`ledger missing exposed id: ${id}`);
   for (const id of ledger) if (!live.has(id)) errors.push(`ledger lists ${id} but it is not in the live adapter set`);
+
+  // spec-v1910: the other side of the same ledger, held to the same standard.
+  //
+  // Only the Exposed list was ever checked against the live registry. The unexposed tiles were recorded in
+  // prose, as and when someone remembered: the file called itself the honest coverage record while naming 12
+  // of the 44, and every NOT_EXPOSED refusal points an agent here. An asymmetric gate is how a record drifts
+  // on the side nobody measures -- the same shape as spec-v1908's invented working name.
+  const unexposedLedger = parseLedgerSection(ledgerText, 'Not exposed');
+  const UNEXPOSED = catalog.UNEXPOSED;
+  const unexposedLive = new Set(UNEXPOSED instanceof Map ? [...UNEXPOSED.keys()] : [...UNEXPOSED]);
+  for (const id of unexposedLive) {
+    if (!unexposedLedger.has(id)) errors.push(`ledger missing unexposed tile: ${id} (add it under "## Not exposed")`);
+  }
+  for (const id of unexposedLedger) {
+    if (!unexposedLive.has(id)) errors.push(`ledger lists ${id} as not exposed, but it is not an unexposed tile`);
+  }
 
   // spec-v637 §2: id-aliases accountability. Each alias must map a RETIRED id
   // (not a live one) to a LIVE canonical successor, so an agent's hardcoded old

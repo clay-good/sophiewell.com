@@ -12591,3 +12591,68 @@ contract. The Group A/B billing and coding tiles (`clinical: false`) are
 out of scope for the first wave (spec-v183 §7) and are eligible only in a later
 wave. No proprietary/licensed instrument is ever exposed (it is not in the
 catalog to begin with; spec-v100 §8 exclusions are inherited).
+
+## Not exposed
+
+Every tile the site ships that this server does not carry. Exposure is opt-in by the existence of an
+adapter in `mcp/catalog.js`, so a tile with none is reachable in a browser and not callable here. An
+agent that names one of these in full is told exactly that by `find_calculator`, and is given the
+tool’s own page rather than an unrelated calculator (`test/mcp/mcp-not-exposed.test.js`).
+
+The gate parses this list and asserts it equals the unexposed set exactly (spec-v1910). This file called
+itself the honest coverage record while naming 12 of these 44; the other 32 were absent, because only the
+**Exposed** side was ever held to the live registry.
+
+### Group B
+- `modifier-x-selector` — Modifier 59 vs XE/XS/XP/XU Selector (`/tools/modifier-x-selector/`)
+- `mppr` — Multiple-Procedure Payment Reduction (MPPR) (`/tools/mppr/`)
+### Group C
+- `appeal-letter` — Appeal Letter Generator (`/tools/appeal-letter/`)
+- `carin-eob-reader` — Read My Health Insurance Claims File (`/tools/carin-eob-reader/`)
+- `hipaa-roa` — HIPAA Right of Access Request Generator (`/tools/hipaa-roa/`)
+- `itemized-bill-check` — Check My Hospital Bill Against Its Posted Prices (`/tools/itemized-bill-check/`)
+### Group E
+- `vcf-qc-summary` — VCF Summary: Variant Counts, Ti/Tv and Zygosity (`/tools/vcf-qc-summary/`)
+- `vcf-variant-lookup` — Genotype at a Position in My VCF (`/tools/vcf-variant-lookup/`)
+### Group H
+- `code-blue-clock` — Code-blue documentation timer (AHA 2020) (`/tools/code-blue-clock/`)
+- `device-day-counter` — Foley / central-line device-day counter (CDC) (`/tools/device-day-counter/`)
+- `discharge-instr` — Discharge Instruction Template (`/tools/discharge-instr/`)
+- `ews-escalation` — NEWS2 / MEWS escalation + re-assessment timer (`/tools/ews-escalation/`)
+- `hipaa-auth` — HIPAA Authorization Form Generator (`/tools/hipaa-auth/`)
+- `prep` — Appointment Prep Question Generator (`/tools/prep/`)
+- `prior-auth` — Prior Authorization Checklist Generator (`/tools/prior-auth/`)
+- `roi` — ROI Request Generator (`/tools/roi/`)
+- `sbar-template` — SBAR Handoff Template Generator (`/tools/sbar-template/`)
+- `sepsis-bundle-clock` — Surviving Sepsis bundle timer + lactate clearance (`/tools/sepsis-bundle-clock/`)
+- `specialty-visit` — Specialty-Visit Question Generator (`/tools/specialty-visit/`)
+- `wallet-card` — Medication Wallet Card Generator (`/tools/wallet-card/`)
+### Group I
+- `co-cn-antidote` — CO / Cyanide / Smoke-Inhalation Antidotes (`/tools/co-cn-antidote/`)
+- `ems-doc` — EMS Documentation Helper (`/tools/ems-doc/`)
+### Group J
+- `bbp-exposure` — Bloodborne Pathogen Exposure Decision Tree (`/tools/bbp-exposure/`)
+- `rabies-pep` — Rabies PEP Decision Tree (CDC, US) (`/tools/rabies-pep/`)
+- `sti-screening` — STI Screening Interval Reference (CDC) (`/tools/sti-screening/`)
+- `tetanus` — Tetanus Prophylaxis Decision Tree (`/tools/tetanus/`)
+### Group N
+- `unit-converter-v4` — Universal Unit Converter (lab + vitals + basics) (`/tools/unit-converter-v4/`)
+### Group P
+- `denial-pattern-report` — Denial Pattern Report (`/tools/denial-pattern-report/`)
+- `hpt-file-check` — Hospital Price Transparency File Check (`/tools/hpt-file-check/`)
+- `hpt-price-compare` — Compare One Service Across Hospital Price Files (`/tools/hpt-price-compare/`)
+- `pa-lint` — Prior-Auth Packet Linter (`/tools/pa-lint/`)
+- `pas-bundle-check` — Prior Authorization FHIR Bundle Check (Da Vinci) (`/tools/pas-bundle-check/`)
+- `tic-file-check` — Insurer Price File (Transparency in Coverage) Check (`/tools/tic-file-check/`)
+- `tic-rate-lookup` — Find Negotiated Rates in an Insurer Price File (`/tools/tic-rate-lookup/`)
+- `underpayment-check` — Paid Below Contract Check (`/tools/underpayment-check/`)
+- `x12-271-reader` — X12 271 Eligibility Response Reader (`/tools/x12-271-reader/`)
+- `x12-277-reader` — X12 277 Claim Status Reader (`/tools/x12-277-reader/`)
+- `x12-278-reader` — X12 278 Prior Authorization Response Reader (`/tools/x12-278-reader/`)
+- `x12-835-reader` — X12 835 Remittance Reader (`/tools/x12-835-reader/`)
+- `x12-837-check` — X12 837 Claim File Check (`/tools/x12-837-check/`)
+- `x12-999-reader` — X12 999 Acknowledgment Reader (`/tools/x12-999-reader/`)
+### Group Q
+- `340b-rx-match` — 340B Prescription-to-Encounter Match (`/tools/340b-rx-match/`)
+- `mfp-refund-reconcile` — Negotiated-Price Refund Reconciliation (Pharmacy, 835 Files) (`/tools/mfp-refund-reconcile/`)
+- `substitution-check` — Can This Product Be Substituted? (Orange Book and Purple Book) (`/tools/substitution-check/`)

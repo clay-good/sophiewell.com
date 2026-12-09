@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- The page that records which tools software agents can call listed the ones they can in full, but only
+  a quarter of the ones they cannot -- while the server kept directing them to that page. All of them
+  are now listed with a link to each tool, and a check keeps both halves of the list honest.
 - The two checks added earlier this week had the same wrong-list problem as the one just fixed, which
   made them quietly skip a plan instead of reading it. One more finished plan was still marked
   unfinished; it now reads correctly.
