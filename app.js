@@ -6962,6 +6962,53 @@ function registerServiceWorker() {
 
 // ----- Boot ----------------------------------------------------------------
 
+// ----- spec-v1900: don't spend a reader's click on a recompute ---------------
+
+// A text input fires its native `change` when focus LEAVES it, and that happens at MOUSEDOWN -- before
+// `mouseup`, and so before the `click` the reader is making. Views bind `run` to that `change` (938 of them)
+// and `run` clears the result region, so pressing a button inside the result removes that button from the
+// document before its own click is dispatched: the click is thrown away and nothing happens. Press again and
+// it works, which is why it reads as flaky rather than broken.
+//
+// Measured across a sample of 36 tools: of the 10 that have both a copy button and a text field, 10 lost the
+// first click. Untouched, every one of them copied on the first press -- so it is the editing that breaks it,
+// which is the most ordinary order there is: fill the form in, then copy the answer.
+//
+// The recompute is REDUNDANT, which is what makes this safe to defer: 935 views bind `input` to `run` as
+// well, so typing has already recomputed on every keystroke and what is on screen is current. The `change`
+// at mousedown would rebuild identical output.
+//
+// So while a press is in progress on a button inside the result, this keeps the `change` from reaching the
+// view -- a capture listener on the document runs before the field's own -- and re-dispatches it once the
+// click has been delivered, so a view that recomputes only on `change` still gets its event. Nothing is
+// suppressed outside that window.
+function deferRecomputeDuringResultPress() {
+  let pressed = null;
+  let held = null;
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target;
+    if (!t || typeof t.closest !== 'function') return;
+    const btn = t.closest('button');
+    pressed = btn && btn.closest('#q-results, #tool-body .copy-row') ? btn : null;
+  }, true);
+  document.addEventListener('change', (e) => {
+    if (!pressed) return;
+    const f = e.target;
+    if (!f || !/^(INPUT|TEXTAREA)$/.test(f.tagName || '')) return;
+    if (/^(file|checkbox|radio)$/.test(f.type || '')) return;
+    e.stopPropagation();
+    held = f;
+  }, true);
+  const release = () => {
+    const f = held;
+    pressed = null; held = null;
+    // After the click has been delivered, so the button's own handler has already run.
+    if (f) window.setTimeout(() => { f.dispatchEvent(new Event('change', { bubbles: true })); }, 0);
+  };
+  document.addEventListener('pointerup', release, true);
+  document.addEventListener('pointercancel', release, true);
+}
+
 function boot() {
   captureHomeSnapshot();
   // spec-v29 §5.3: a deep-linked #a=<audience> overrides the nurse-first
@@ -7001,6 +7048,7 @@ function boot() {
   window.addEventListener('hashchange', route);
   // spec-v1542: a typed decimal comma reaches every number field as a point, never dropped (375 for 37,5).
   installDecimalComma(document);
+  deferRecomputeDuringResultPress();
   route();
   registerServiceWorker();
 }

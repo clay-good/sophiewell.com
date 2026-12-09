@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Fixed everywhere: typing in a field and then pressing a button beside the answer no longer costs you
+  that press. Across a sample of 36 tools, all 10 that have both a copy button and a text field lost the
+  first click; all 10 now copy on it. The press was being spent on a recompute that rebuilt the answer
+  and removed the button mid-click.
 - Fixed: the first click on a button inside the bill check's result is no longer thrown away. Editing a
   text field and then reaching for a button spent that click on a recompute that rebuilt the result and
   removed the button mid-press, so it took two presses. An unchanged recompute now leaves the result
