@@ -69,17 +69,14 @@ const OPEN = {
   'spec-v100': 'mayo-adhesive, of the 76 the parity program names; the other 75 shipped, abc-mtp as abc-transfusion-score (spec-v1862).',
   'spec-v150': 'crib-ii and gail-bcrat. The program charter itself ships no tile.',
   'spec-v162': 'The charter parks six by name as "implementable but low-frequency, parked pending a request": crib-ii, esas-r, gail-bcrat, poisoning-severity-score, qt-dispersion, toe-pressure-index.',
-  'spec-v1654': 'Nothing. spec-v1862: the spec\'s own second correction DROPPED its last two tools as duplicates -- screen-ppv-from-prior of fagan-post-test, total-error-vs-clia of sigma-metric and biological-variation-goals -- and the other five programs shipped in spec-v1655 to spec-v1662.',
   'spec-v166': 'lithium-maintenance, held on a source reading and not on effort (spec-v1862): the Cooper 1973 nomogram table is on no page that can be read, and its only readable replication (Kuruvilla and Shaji, Indian J Psychiatry 1989;31(1):70-72, PMC2990873) reports that 57% of 35 patients dosed by it failed to reach therapeutic levels. An owner decision. The other eight shipped.',
   'spec-v172': 'Ten of 69, every one of them held at §4 licensing review or on a proprietary item set: bates-jensen, clinical-frailty-scale, crib-ii, gail-bcrat, iqcode-short, mds-cps, medication-regimen-complexity, mitchell-mri, schonberg-index, suemoto-index.',
   'spec-v202': 'advance-cvd, seattle-hf and ukpds-risk, the three published risk engines of the wave; qrisk3 and maggic shipped.',
   'spec-v203': 'clinical-frailty-scale (licensing review) and garvan-fracture.',
-  'spec-v204': 'Nothing to build. spec-v1863: estimated-blood-volume and transfusion-volume are CROSS-LINK names inside section 2.3, not tools this spec proposes, and this gate reads every backticked id as a tool. The quantities they name are printed by tools that shipped: ebv-mabl returns ebv (5,250 mL in its own worked example) beside mabl, and peds-transfusion-volume returns a transfusion volume. No spec proposes an adult transfusion-volume tool.',
   'spec-v207': 'cahp-score and crash2-mortality, both held on coefficients that have to be read from papers behind a bot check (academic.oup.com answers 403); and spec-v1862 found the spec\'s own CAHP band percentages disagreeing with a secondary source, so they have to be re-read too. abc-mtp shipped as abc-transfusion-score (spec-v1862).',
   'spec-v208': 'pg-sga, which is a licensed instrument.',
   'spec-v209': 'arvc-risk and seattle-hf.',
   'spec-v212': 'balad-2, held on a source contradiction and not on effort (spec-v1907): the coefficients are transcribed from the open-access original (PMC3992496), but its text and signs make a sicker patient score HIGHER while its cut-points and Table 2 make the highest band the BEST prognosis -- both cannot hold, and building either reading risks calling the sickest patient low-risk. BALAD-2d appears in exactly one open-access paper, the original; Berhane 2016 (doi 10.1016/j.cgh.2015.12.042) has no PMC copy. Owner decision.',
-  'spec-v96': 'All six: HAM-D, HAM-A, MADRS, MDQ, Y-BOCS and PCL-5. The catalog ships the unrestricted screeners and the clinician scales whose wording may be restated; these are named in prose, not as ids, so nothing here is checked against the catalog.',
 };
 
 const STATUS = /^>?\s*Status:\s*\*\*([A-Z][A-Z ]*)/m;

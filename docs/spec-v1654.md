@@ -1,6 +1,13 @@
 # spec-v1654 — Seven expansion programs, proposed as OpenSpec changes
 
-> Status: **PROPOSED (2026-10-19).** Specs only. Nothing here is built, and no catalog count moves.
+> Status: **SHIPPED (2026-10-19; corrected 2026-12-09).** Specs only — no catalog count moves here — and
+> every program it proposed has landed.
+>
+> **Status corrected (spec-v1913):** nothing is outstanding. Five of its programs shipped as
+> [spec-v1655](spec-v1655.md) to [spec-v1662](spec-v1662.md), and this spec's own second correction
+> withdrew its last two tools as duplicates — `screen-ppv-from-prior` of `fagan-post-test`, and
+> `total-error-vs-clia` of `sigma-metric` with `biological-variation-goals`. Those two are the only
+> names here the catalog does not carry, and they were dropped, not left to build.
 >
 > Correction, the same day: infection-prevention-metrics tool 4 duplicated the live `au-rate-saar`, which a
 > name search for "days of therapy" missed. It was dropped at build; [spec-v1655](spec-v1655.md) records the build.

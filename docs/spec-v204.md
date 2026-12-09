@@ -1,6 +1,16 @@
 # spec-v204.md — Nephrology, fluids & renal-tubular quantitation: the calcium/creatinine clearance ratio, urinary-calcium (hypercalciuria) assessment, maximum allowable blood loss, electrolyte-free water clearance, and the renal phosphate threshold TmP/GFR (+5 tiles)
 
-> Status: **PROPOSED (2026-07-02).** First feature spec of the **Frontline & Bedside
+> Status: **SHIPPED (2026-07-02; corrected 2026-12-09).** Every tile this spec proposes is live.
+>
+> **Status corrected (spec-v1913):** there is nothing to build. Three names here are absent from the
+> catalog and all three are **cross-link references, not proposed tiles** — `estimated-blood-volume`
+> and `transfusion-volume` in §2.3, and `calcium-correction` in the "Cross-links" line of §2.1. The
+> quantities they name are printed by tiles that shipped: `ebv-mabl` returns an estimated blood volume
+> beside the maximum allowable loss, `peds-transfusion-volume` returns a transfusion volume, and
+> `corrected-calcium` — named in that same cross-link line — is live. No spec proposes an adult
+> `transfusion-volume` tile.
+>
+> First feature spec of the **Frontline & Bedside
 > Decision Instruments** program (umbrella below, §1.1), advancing the long-horizon
 > [scope-mdcalc-parity.md](scope-mdcalc-parity.md) commitment to carry every clinically
 > actionable calculator. Adds **5** deterministic nephrology, fluid-balance, and
