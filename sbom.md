@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `1ead1249137bca6e`
-Generated: 2026-12-09T02:57:20.071Z
+Build ID: `d05ecbd6b32fe67e`
+Generated: 2026-12-09T04:23:10.310Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1240,7 +1240,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/print.js` | 4948 | `b94c3f3322dbee349c43f11ee513bf80e2b7d63ee8508423bfc64ca8111e3df4` |
 | `lib/private-fields.js` | 1173 | `36470d2558faf3d9493c0f110536c9b14928725e0e755aa90495a433b92493f0` |
 | `lib/prognostic-v231.js` | 8441 | `fffe02c94e1580e0416d9675d803a987ae2798fe3e0d3507930dec70d054f31a` |
-| `lib/prompt.js` | 28339 | `875f9fe2b8283aaf38a5d3f7c2c732be2764a634dc284f439ca59f5daca2173e` |
+| `lib/prompt.js` | 28877 | `f00fe0bbc917b3fb60b731bea1246cbd098bae3e3bc95bf682b5b07f6b6b9306` |
 | `lib/propkd-v564.js` | 12567 | `98039446978776aa219cd8483dd0099ac756537845c2e662e9416aefe7f37f0b` |
 | `lib/prostate-health-index-v714.js` | 4612 | `656ed07be8b727715d4d0f74443d8b189c9d65e0dd53ad1e742d392d1195281e` |
 | `lib/proteins-v274.js` | 4480 | `be2d7dea1acb4cb4b7bbd507cfc1b21e50f4bf8833394d5d45737282df9a14bc` |

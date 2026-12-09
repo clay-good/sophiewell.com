@@ -124,3 +124,18 @@ test('matchSynonym tier-2: the tighter (shorter) containing phrase still wins', 
   const r = matchSynonym('hospital bill', entries, 'patients');
   assert.equal(r && r.tile, 'short');
 });
+
+// spec-v1863: matchSynonym treats a non-array table as empty, and the edit-distance fallback inside
+// lib/prompt.js now reads the same argument the same way. It did not: given the shape data/synonyms.json has
+// on disk -- an object with `entries` -- it threw a TypeError, and only on the queries that get past the
+// synonym table and the token ranker to reach it.
+test('a synonym table of the wrong shape is read as empty by every pass, not thrown on', async () => {
+  const { resolvePromptRanked, resolvePrompt } = await import('../../lib/prompt.js');
+  const tiles = [{ id: 'bmi', name: 'BMI', audiences: [], desc: 'body mass index' }];
+  const onDisk = { version: 1, note: 'the file, not its entries', entries: [] };
+  for (const table of [onDisk, null, undefined, 'entries', 42]) {
+    assert.deepEqual(matchSynonym('how much blood to transfuse', table, 'all'), null);
+    assert.doesNotThrow(() => resolvePromptRanked('how much blood to transfuse', tiles, table, 'all', 3));
+    assert.doesNotThrow(() => resolvePrompt('how much blood to transfuse', tiles, table, 'all'));
+  }
+});

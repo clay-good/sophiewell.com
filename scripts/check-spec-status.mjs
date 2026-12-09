@@ -68,7 +68,7 @@ const OPEN = {
   'spec-v172': 'Ten of 69, every one of them held at §4 licensing review or on a proprietary item set: bates-jensen, clinical-frailty-scale, crib-ii, gail-bcrat, iqcode-short, mds-cps, medication-regimen-complexity, mitchell-mri, schonberg-index, suemoto-index.',
   'spec-v202': 'advance-cvd, seattle-hf and ukpds-risk, the three published risk engines of the wave; qrisk3 and maggic shipped.',
   'spec-v203': 'clinical-frailty-scale (licensing review) and garvan-fracture.',
-  'spec-v204': 'estimated-blood-volume and transfusion-volume; both quantities are already computed and printed inside max-allowable-blood-loss and peds-transfusion-volume.',
+  'spec-v204': 'Nothing to build. spec-v1863: estimated-blood-volume and transfusion-volume are CROSS-LINK names inside section 2.3, not tools this spec proposes, and this gate reads every backticked id as a tool. The quantities they name are printed by tools that shipped: ebv-mabl returns ebv (5,250 mL in its own worked example) beside mabl, and peds-transfusion-volume returns a transfusion volume. No spec proposes an adult transfusion-volume tool.',
   'spec-v207': 'cahp-score and crash2-mortality, both held on coefficients that have to be read from papers behind a bot check (academic.oup.com answers 403); and spec-v1862 found the spec\'s own CAHP band percentages disagreeing with a secondary source, so they have to be re-read too. abc-mtp shipped as abc-transfusion-score (spec-v1862).',
   'spec-v208': 'pg-sga, which is a licensed instrument.',
   'spec-v209': 'arvc-risk and seattle-hf.',

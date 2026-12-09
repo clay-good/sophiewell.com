@@ -6,6 +6,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The search's edit-distance fallback threw a TypeError on a synonym table of the shape the file on disk
+  actually has, where the pass that reads the same argument first treats anything but an array as empty. Only
+  a query that misses both the synonym table and the token ranker reaches it, and the app passes an array, so
+  no reader had hit it.
+- A third ledger row pointed at nothing to build: the two tools it named are cross-links inside another
+  tool's own section, and the quantities they name are printed by tools that shipped.
 - Two rows of the open-spec ledger said work was left where there was none to do: one spec had dropped its
   last two tools as duplicates in its own correction, and the other is held on a source reading rather than
   on effort -- the only readable replication of the 1973 lithium nomogram it specifies reports most patients
