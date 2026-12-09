@@ -57,6 +57,25 @@ test('gammaP against the closed forms it has', () => {
   close(gammaP(a, a + 1 - 1e-9), gammaP(a, a + 1 + 1e-9), 1e-9, 'the two branches meet');
 });
 
+// nhsn-sir-v1655 and sample-size-v1769 do not take a quantile from this file at all. Each reaches gammaP
+// through its half-integer branch for a standard normal CDF, written the same way in both:
+//   normalCdf(z) = 0.5 * (1 + Math.sign(z) * gammaP(0.5, (z * z) / 2))
+// A chi-square table cannot check that branch, so it is asserted here, at the z values a two-sided 95%
+// interval uses. (The line itself is written out twice, once in each module; both copies agree.)
+test('the normal CDF two tools build out of gammaP', () => {
+  const normalCdf = (z) => 0.5 * (1 + Math.sign(z) * gammaP(0.5, (z * z) / 2));
+  for (const [z, want] of [
+    [0, 0.5],
+    [1, 0.841345],
+    [1.959964, 0.975],
+    [-1.959964, 0.025],
+    [2.575829, 0.995],
+    [-3, 0.001349898],
+  ]) close(normalCdf(z), want, 1e-5, `Phi(${z})`);
+  // Symmetric about zero, which is the property the two-sided interval leans on.
+  for (const z of [0.25, 1, 2.5]) close(normalCdf(z) + normalCdf(-z), 1, 1e-12, `Phi(${z}) + Phi(-${z})`);
+});
+
 test('gammaP is a distribution function', () => {
   assert.equal(gammaP(3, 0), 0, 'no mass at or below zero');
   assert.equal(gammaP(3, -1), 0);
