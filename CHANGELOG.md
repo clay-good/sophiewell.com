@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A lab result the laboratory did not measure exactly -- a TSH "<0.01", a viral load "<20", a ferritin
+  ">2000" -- was read as that figure exactly and offered to every tool that takes it, as if measured.
+  Such a result is now set aside with the lab's own wording, because a bound is not a value.
 - A claim the payer marked cancelled, entered in error, or still a draft was counted in the claims total
   and its dollars summed into the year's figures and the CSV, like any other claim. All three are now
   left out, and the answer says how many and which status they carried. A file of nothing but voided

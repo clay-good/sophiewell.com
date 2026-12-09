@@ -249,3 +249,34 @@ test('readFhir reads a date, a basic-form date, or no date at all', () => {
     assert.equal(readFhir(obs(bad)).observations[0].at, null, `${JSON.stringify(bad)} is no date`);
   }
 });
+
+// spec-v1873: FHIR Quantity.comparator is how a lab reports a result it did not measure exactly -- a TSH
+// "<0.01", a viral load "<20", a ferritin ">2000". It was dropped, so "<0.2 mg/dL" was read as a creatinine
+// of exactly 0.2 and offered to every tool that takes one, with its date, as if measured.
+test('a result the lab bounded is not read as a measurement', () => {
+  const obs = (vq) => JSON.stringify({
+    resourceType: 'Observation', status: 'final',
+    code: { coding: [{ system: 'http://loinc.org', code: '2160-0' }] },
+    effectiveDateTime: '2026-12-01', valueQuantity: vq,
+  });
+  const now = new Date('2026-12-09T00:00:00Z');
+
+  const exact = readFhir(obs({ value: 1.1, unit: 'mg/dL' }));
+  assert.equal(exact.observations[0].comparator, undefined, 'a measured result carries no comparator');
+  assert.equal(pick(exact, CONCEPTS, now).values.creatinine.value, 1.1);
+
+  for (const [cmp, said] of [['<', 'less than'], ['<=', 'at most'], ['>=', 'at least'], ['>', 'more than']]) {
+    const r = readFhir(obs({ value: 0.2, comparator: cmp, unit: 'mg/dL' }));
+    assert.equal(r.observations[0].comparator, cmp, `${cmp} reaches the picker`);
+    assert.equal(r.unreadable, 0, 'a bounded result is readable; it is just not a value');
+    const p = pick(r, CONCEPTS, now);
+    assert.equal(p.values.creatinine, undefined, `${cmp} does not fill a tool`);
+    assert.ok(p.notChosen.some((n) => n.reason === `The lab reported it as ${said} 0.2 mg/dL, which is a bound, not a value.`),
+      `${cmp} is explained in the reader's own terms`);
+  }
+
+  // a comparator FHIR does not define is not one: the value is read as measured
+  const odd = readFhir(obs({ value: 1.1, comparator: 'ad', unit: 'mg/dL' }));
+  assert.equal(odd.observations[0].comparator, undefined);
+  assert.equal(pick(odd, CONCEPTS, now).values.creatinine.value, 1.1);
+});

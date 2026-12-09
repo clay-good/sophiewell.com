@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `ccf08c0a3856f89e`
-Generated: 2026-12-09T08:22:23.254Z
+Build ID: `fdd59ad865b0880a`
+Generated: 2026-12-09T08:53:54.188Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1294,8 +1294,8 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/reconstitution-concentration-v1630.js` | 8356 | `391c8dab2c772bbefad852513e6d39e1d45c1902db3d17aed94c932592f8599c` |
 | `lib/record-apple.js` | 2903 | `96b46ba85585c9e3f9738d95f787a7ddac32c903a3bc3f179b7c4897dbd272ac` |
 | `lib/record-ccda.js` | 3481 | `c0da3734f3e385811f6f3959071533bb9d9dc71757cd4fb96003cbdc4d56afa6` |
-| `lib/record-fhir.js` | 4028 | `1928b2dae4a7a901705839188eb6a168bae4f023c221b64f79f425fd91a3c6b9` |
-| `lib/record-pick.js` | 6233 | `9238ea69d3f524ded00d7c82f510cee8e1d16c25d503447444acab14c5c635af` |
+| `lib/record-fhir.js` | 4594 | `581302c97e43e27476ba1190f35a2735ec36963c22befa80f5fcb8f36c9798db` |
+| `lib/record-pick.js` | 6748 | `d33582125a169e43a8e18f246e94d011bb961337811bb3ec016064290b6b05c8` |
 | `lib/record-plan.js` | 3082 | `e8e3dc2beee3e3a73c40fcbe834bb391bc72b5906abd6410c01b05601c6cb9b9` |
 | `lib/record-read.js` | 1807 | `d442a163b7924c3015e59a60219e1a10eef18a1236c1031df63002a2b94fc6da` |
 | `lib/record-units.js` | 2473 | `bd699a1746114310d8a5e980fde1660fc627d86dae8ac3f431ad3240597d7d64` |
