@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The audience carried in the page's URL has never changed an answer: neither the tile ranker's nor the
+  search table's audience scoring can fire, because no tool declares an audience and each search
+  phrase belongs to exactly one. Recorded and pinned rather than guessed at, since which audiences
+  should exist is not a question code can answer.
 - Three specs that were finished still said BUILT or IMPLEMENTED, and now say SHIPPED. Four others keep
   BUILT deliberately, because each names a branch it did not build; a new check holds that line, so a
   lesser status always has something to point at.
