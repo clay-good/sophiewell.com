@@ -76,6 +76,12 @@ nomogram** that predicts a maintenance dose from a test-dose level.
   the target trough framing. Class A. Maps the level to exactly one band; values are
   re-verified to ≥2 sources at implementation. Cross-linked to `lithium-extrip`
   (dialysis-decision tile).
+- **Held, 2026-12-08 ([spec-v1862](spec-v1862.md)):** not built, and not pending effort. The nomogram's own
+  table is on no page that can be read (the AJP 1973 abstract does not carry it; `ajp.psychiatryonline.org`
+  answers 403), and the one replication that can be read reports the method missing: Kuruvilla K, Shaji KS,
+  Indian J Psychiatry 1989;31(1):70-72 (PMC2990873) found 57% of 35 patients dosed by the nomogram failed to
+  reach therapeutic lithium levels, and "this finding casts serious doubts on the usefulness of the claim".
+  Whether the catalog prints a dose from it is an owner decision.
 
 ## 3. Per-tile robustness
 

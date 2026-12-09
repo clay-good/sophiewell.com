@@ -62,8 +62,8 @@ const OPEN = {
   'spec-v100': 'abc-mtp and mayo-adhesive, of the 76 the parity program names; the other 74 shipped.',
   'spec-v150': 'crib-ii and gail-bcrat. The program charter itself ships no tile.',
   'spec-v162': 'The charter parks six by name as "implementable but low-frequency, parked pending a request": crib-ii, esas-r, gail-bcrat, poisoning-severity-score, qt-dispersion, toe-pressure-index.',
-  'spec-v1654': 'screen-ppv-from-prior and total-error-vs-clia, of the seven programs it proposes; the rest shipped in spec-v1655 to spec-v1662.',
-  'spec-v166': 'lithium-maintenance; the other eight shipped.',
+  'spec-v1654': 'Nothing. spec-v1862: the spec\'s own second correction DROPPED its last two tools as duplicates -- screen-ppv-from-prior of fagan-post-test, total-error-vs-clia of sigma-metric and biological-variation-goals -- and the other five programs shipped in spec-v1655 to spec-v1662.',
+  'spec-v166': 'lithium-maintenance, held on a source reading and not on effort (spec-v1862): the Cooper 1973 nomogram table is on no page that can be read, and its only readable replication (Kuruvilla and Shaji, Indian J Psychiatry 1989;31(1):70-72, PMC2990873) reports that 57% of 35 patients dosed by it failed to reach therapeutic levels. An owner decision. The other eight shipped.',
   'spec-v172': 'Ten of 69, every one of them held at §4 licensing review or on a proprietary item set: bates-jensen, clinical-frailty-scale, crib-ii, gail-bcrat, iqcode-short, mds-cps, medication-regimen-complexity, mitchell-mri, schonberg-index, suemoto-index.',
   'spec-v202': 'advance-cvd, seattle-hf and ukpds-risk, the three published risk engines of the wave; qrisk3 and maggic shipped.',
   'spec-v203': 'clinical-frailty-scale (licensing review) and garvan-fracture.',
@@ -83,6 +83,8 @@ const ID = /`([a-z][a-z0-9]*(?:-[a-z0-9]+){1,6})`/g;
 const stale = [];
 const unledgered = [];
 const staleLedger = [];
+const deadLedger = [];
+const used = new Set();
 let open = 0;
 let read = 0;
 
@@ -110,10 +112,25 @@ for (const file of readdirSync(DOCS).filter((n) => /^spec-v\d+\.md$/.test(n)).so
     continue;
   }
   open += 1;
+  used.add(spec);
   if (!OPEN[spec]) unledgered.push(`${spec}: marked ${word} with ${missing.length} tool(s) absent (${missing.sort().join(', ')}) and no row in OPEN`);
 }
 
-const faults = [...stale, ...unledgered, ...staleLedger];
+// spec-v1862: a row this gate never consults is a record nobody will maintain. It happens when the spec it
+// names has since been marked shipped, or names no tool at all, and then the row goes on saying work is left
+// where nothing reads it.
+// The one row this gate cannot reach, and why. spec-v96 proposes six clinician-rated psychiatry scales that
+// were never built and so never got an id: it names them in prose (HAM-D, HAM-A, MADRS, MDQ, Y-BOCS, PCL-5),
+// and every backticked token in it is either a screener that shipped or a CI gate's name. The row is true and
+// worth keeping for a reader; there is simply no id for this gate to look up.
+const UNREACHABLE = new Set(['spec-v96']);
+
+for (const spec of Object.keys(OPEN)) {
+  if (UNREACHABLE.has(spec)) continue;
+  if (!used.has(spec)) deadLedger.push(`${spec}: has a row in OPEN, but this gate never reads it (the spec is marked shipped, or names no tool)`);
+}
+
+const faults = [...stale, ...unledgered, ...staleLedger, ...deadLedger];
 if (faults.length) {
   console.error('check-spec-status: FAIL');
   for (const f of faults) console.error(`  ${f}`);

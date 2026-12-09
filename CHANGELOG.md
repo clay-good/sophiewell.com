@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Two rows of the open-spec ledger said work was left where there was none to do: one spec had dropped its
+  last two tools as duplicates in its own correction, and the other is held on a source reading rather than
+  on effort -- the only readable replication of the 1973 lithium nomogram it specifies reports most patients
+  dosed by it missing the therapeutic range, which is an owner decision. The gate also now fails on a ledger
+  row it never consults, and names the one documented exception.
 - The band-sentence finder swept its numbers inside the worked example's configuration only. Sweeping them in
   every branch widened it from 695 comparisons to 1,098 and turned up two sentences worth rewriting: the PAED
   band now says which side of 12 the score is on, and the Injectafer course opens with the weight the reader
