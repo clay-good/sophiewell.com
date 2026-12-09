@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The claims reader's receipt stated the plan coinsurance rate a reader had typed even when the read had
+  dropped it for being outside 0 to 100 -- so a rate of 150 produced a receipt claiming 150% over a read
+  that checked no line against anything, and nothing said so. The rate is now read once, the band says
+  when a figure was not used, and the receipt records only what was applied.
 - A unit a record states can be one the tool converts happily on the way out and drops on the way in. No
   concept has that gap today, and a sweep over all 27 now holds it at zero, so a new one cannot quietly
   drop a reader's weight.

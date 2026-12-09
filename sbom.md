@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `80fa54372bd9793a`
-Generated: 2026-12-09T09:20:14.245Z
+Build ID: `55c51c716a30dc70`
+Generated: 2026-12-09T10:34:55.041Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -255,8 +255,8 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cardiology-risk-v209.js` | 9664 | `2ca37f760108ed2774c27cf4ec09e6561e94a9d2f875f8816f06273fce9f028f` |
 | `lib/cardiology-risk-v214.js` | 15776 | `fcd0083c28478e9bd2f22fc89ff95951d5e806db9fa12c5cbe19ff486cc6b5bd` |
 | `lib/cardiometab-v251.js` | 8708 | `5daa26c34dcc3ced1132f9ffe1926ceff7473dd0f6b0914d3a5f1e03fb52a820` |
-| `lib/carin-eob-reader.js` | 16073 | `828ae828965727a6c52e23e6cb0cc843153de53979af33b88b968b6dc4f12aa1` |
-| `lib/carin-run.js` | 2400 | `4f5c910abfe7c29dd8a5f3822d5b3864c92c5f6aa01c209023b5eacbdbc5cdec` |
+| `lib/carin-eob-reader.js` | 17555 | `2336ca5526121c1b3834c0d38fe7175077a3c1aeb47bc18382fea7acdb2b6481` |
+| `lib/carin-run.js` | 2401 | `861b80ef0951f28161ef480a3edc27d48a1054acf4ff0b960e19714a4031430b` |
 | `lib/carin-worker.js` | 649 | `c62a24ab9b0b327eea57a22ff92d346185ef5ec8c3e352c0a097a5106cd5cc5d` |
 | `lib/carpentier-mr-v398.js` | 4463 | `b7d6dbb82a991dc9aa696fed03d7987e822d863a0ddba58babd7ea1f9524eb99` |
 | `lib/cas-ted-v364.js` | 3590 | `bc27df1bb7be048ce48d3b44bd2ff39db1d3dcaff9c061856e48b397531435f5` |

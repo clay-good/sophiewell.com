@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { readEob, resources } from '../../lib/carin-eob-reader.js';
+import { readEob, resources, coinsuranceRate } from '../../lib/carin-eob-reader.js';
 import { run } from '../../lib/carin-run.js';
 
 const DIR = join(process.cwd(), 'test', 'fixtures', 'carin-bb-2.2.0');
@@ -215,4 +215,40 @@ test('a claim the payer voided is left out of the totals, and the reader is told
   const noStatus = readEob(nd(eobs.map((e, i) => { if (i) return e; const c = { ...e }; delete c.status; return c; })));
   assert.equal(noStatus.claims.length, eobs.length);
   assert.deepEqual(noStatus.voided, []);
+});
+
+// spec-v1877: the plan's coinsurance rate was parsed with one rule for the read and another for the receipt.
+// lib/carin-run.js dropped anything outside 0-100 before calling readEob, and then recorded in the receipt
+// anything merely finite -- so a reader who typed 150 got a receipt stating a coinsurance of 150% over a read
+// that had checked no line against anything, and was told nothing. The rule now lives in the reader, which
+// reports the figure it used.
+test('a coinsurance rate outside 0-100 is said, not silently dropped', () => {
+  for (const raw of ['', null, undefined]) {
+    assert.deepEqual(coinsuranceRate(raw), { pct: null, fault: null }, `${JSON.stringify(raw)} is simply not entered`);
+  }
+  for (const [raw, pct] of [['20', 20], ['0', 0], ['100', 100], ['20.5', 20.5], [20, 20]]) {
+    assert.deepEqual(coinsuranceRate(raw), { pct, fault: null }, `${raw} is a percentage`);
+  }
+  for (const raw of ['150', '-5', 'abc', '1e9', {}, true]) {
+    const { pct, fault } = coinsuranceRate(raw);
+    assert.equal(pct, null, `${JSON.stringify(raw)} is not used`);
+    assert.match(fault || '', /is not a percentage from 0 to 100, so no line was checked against it\.$/,
+      `${JSON.stringify(raw)} is explained`);
+  }
+
+  // Through the whole read: the band says it, and the receipt records only what was applied.
+  const files = [{ name: 'claims.json', buffer: new TextEncoder().encode(bundle).buffer }];
+  const used = run(files, { coinsurancePct: '20' });
+  assert.equal(used.result.coinsurancePct, 20);
+  assert.equal(used.receipts.receipt.options.coinsurancePct, 20, 'the receipt states the rate that was used');
+  assert.ok(!/coinsurance was entered/.test(used.result.band), 'and says nothing about a rate it applied');
+
+  const unusable = run(files, { coinsurancePct: '150' });
+  assert.equal(unusable.result.valid, true, 'the file is still read: the rate is an extra, not the file');
+  assert.equal(unusable.result.coinsurancePct, null);
+  assert.equal(unusable.receipts.receipt.options.coinsurancePct, null,
+    'the receipt no longer states a percentage the read did not apply');
+  assert.match(unusable.result.band, /Your plan's coinsurance was entered as 150, which is not a percentage from 0 to 100, so no line was checked against it\./);
+  assert.equal(unusable.result.claims.length, run(files, {}).result.claims.length,
+    'and every claim is read either way');
 });
