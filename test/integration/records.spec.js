@@ -64,3 +64,22 @@ test('opening a ready tool fills it from memory, marks each field, and keeps the
   await page.locator('#age').fill('58');
   await expect(page.locator('#q-results')).toContainText(answer);
 });
+
+// spec-v1871: the sentence spec-v1867 added to the panel, on the page. The lib counts a value it could not
+// read; this is the only test that the reader is ever told. The fixture is fhir-labs.json plus one
+// hemoglobin whose valueQuantity.value is an object instead of a number -- what a converter that wraps a
+// quantity produces -- so the other fifteen values still read and the panel still fills its tools.
+test('a value the reader could not read is reported on the panel, naming the file', async ({ page }) => {
+  await drop(page, [file('fhir-unreadable-value.json')]);
+  await expect(page).toHaveURL(/#\/records$/);
+  await expect(page.locator('.record-panel')).toContainText(
+    '1 value in fhir-unreadable-value.json was written in a shape this tab could not read',
+  );
+  // the rest of the record still reads
+  await expect(page.locator('.record-ready li[data-tool="egfr"]')).toContainText('58');
+});
+
+test('a record with nothing unreadable says nothing about unreadable values', async ({ page }) => {
+  await drop(page, [file('fhir-labs.json')]);
+  await expect(page.locator('.record-panel')).not.toContainText('could not read');
+});

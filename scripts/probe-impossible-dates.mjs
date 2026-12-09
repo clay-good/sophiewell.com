@@ -8,6 +8,13 @@
 // 'not a date'), and lists the tools that still answer. spec-v1750 found 16 of 714 date probes answering (twelve
 // copies of one parser with no year window, a rabies schedule, an iMID start date read as missing).
 //
+// Measured and NOT added, spec-v1871: crossing this with the branch axis (every non-example enum value, the
+// way spec-v1858 widened the other finders) drives 5,964 probes and 231 answer -- and all 231 are the same
+// answer the branch gives with its own valid date, byte for byte. In those branches the field is never read,
+// and a date is refused exactly when it is read, which is the behaviour to keep. Nor does a date field set
+// to a single space find anything: 82 of 238 answer, every one of them optional, every one identical to the
+// same field left blank. Two clean negatives; no need to run either again.
+//
 // Asserts nothing; prints a report.
 //
 //   node scripts/probe-impossible-dates.mjs

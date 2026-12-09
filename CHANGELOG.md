@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The record panel's new line about values it could not read is now tested on the page, against a record
+  that has one. Until now only the count behind it was tested, and the fixtures the tests drop have
+  nothing unreadable in them, so the line itself had never been rendered anywhere.
 - The healthcare-personnel exposure clock now says which days it read. A first exposure entered as
   01/02/2026 is January 2 here and 1 February in most of the world, and the answer gave an exclusion
   window with nothing in it to check that reading against; its sibling tool had said so from the start.
