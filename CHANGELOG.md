@@ -9,6 +9,8 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Made yesterday's click fix independent of the order two lines happen to run in, so it cannot quietly
+  stop working once you move from one tool to another. A test now walks that route.
 - The receipt you can download to share leaves your file names out, because a file name can identify a
   patient. A check now makes sure that stays true: if it ever lapsed, the screen would still show the
   safe placeholders and only the downloaded file would carry the names.

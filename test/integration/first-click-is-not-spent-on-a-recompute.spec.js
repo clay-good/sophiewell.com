@@ -101,3 +101,37 @@ test('a view that recomputes only on change is left alone', async ({ page }) => 
   const writes = await page.evaluate(() => (window.__writes || []).length);
   expect(writes).toBe(0);
 });
+
+// spec-v1904: the same promise after routing from one tool to another.
+//
+// Every other test here loads its page fresh, which is the one path that cannot catch a watcher bound to a
+// node that routing replaces. `#tool-body` IS replaced on a hash change, so this walks the reader's actual
+// route -- open one tool, go to another without a page load, then type and press once.
+test('the first press still lands after routing to another tool', async ({ page }) => {
+  await page.goto('/#recist', { waitUntil: 'load' });
+  await page.evaluate(() => { document.getElementById('tool-body').dataset.probe = 'first'; });
+
+  await page.evaluate(() => { window.location.hash = '#midas'; });
+  await page.waitForTimeout(400);
+  // Confirm the premise: this is a different element, not the one the first render left behind.
+  const replaced = await page.evaluate(() => {
+    const b = document.getElementById('tool-body');
+    return b ? b.dataset.probe !== 'first' : 'no tool-body';
+  });
+  expect(replaced, 'the premise no longer holds: tool-body survived routing').toBe(true);
+
+  const field = page.locator('#tool-body input[type="text"], #tool-body input[type="number"], #tool-body textarea').first();
+  await expect(field).toBeVisible();
+  await field.focus();
+  await field.press('End');
+  await field.type('1');
+  await page.evaluate(() => { window.__writes.length = 0; });
+  await page.waitForTimeout(150);
+
+  const btn = page.locator('#q-results button.copy-btn').first();
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => window.__writes.length), {
+    message: 'the first press was lost on a tool reached by routing',
+  }).toBe(1);
+});

@@ -6998,13 +6998,17 @@ function deferRecomputeDuringResultPress() {
   let lastInput = { field: null, at: -1 };
   let lastRebuild = -1;
   const now = () => (window.performance && window.performance.now ? window.performance.now() : Date.now());
-  const watchRebuilds = () => {
-    const region = document.getElementById('tool-body') || document.body;
-    if (!region) return;
-    new window.MutationObserver(() => { lastRebuild = now(); })
-      .observe(region, { childList: true, subtree: true });
-  };
-  watchRebuilds();
+  // spec-v1904: watch the DOCUMENT, not `#tool-body`.
+  //
+  // This read `getElementById('tool-body') || document.body`, and took the fallback every time: the element
+  // is not in index.html, and boot() calls this before route() renders it. So it worked -- by call order.
+  // Had it ever bound to `#tool-body` itself, routing from one tool to another REPLACES that element (probed:
+  // the node is gone after a hash change), the observer would be left watching a detached node, `lastRebuild`
+  // would freeze, and the deferral would quietly stop applying from the second tool onwards. It fails closed,
+  // so nothing would break loudly -- the lost first click would simply come back, and every test here loads
+  // its page fresh, so none of them would have noticed.
+  new window.MutationObserver(() => { lastRebuild = now(); })
+    .observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('input', (e) => { lastInput = { field: e.target, at: now() }; }, true);
   const screenIsCurrent = (field) => lastInput.field === field && lastRebuild > lastInput.at;
   document.addEventListener('pointerdown', (e) => {
