@@ -6985,6 +6985,28 @@ function registerServiceWorker() {
 function deferRecomputeDuringResultPress() {
   let pressed = null;
   let held = null;
+
+  // spec-v1902: the safety argument above holds only where the view recomputes on `input` too, and THREE of
+  // the 938 do not -- `carin-eob-reader`'s coinsurance box among them. On those, what is on screen after an
+  // edit is STALE until the `change` lands, so deferring that recompute would hand the reader a copy of the
+  // previous answer. A wrong number quietly copied is far worse than a press that has to be repeated.
+  //
+  // So the condition is measured instead of assumed: typing is watched, and the deferral applies only when
+  // the result actually rebuilt in response to it -- which is the proof that the view recomputes live and
+  // that the pending `change` has nothing new to say. Where it did not rebuild, the recompute goes through
+  // untouched and the press is lost as before, which is the correct trade.
+  let lastInput = { field: null, at: -1 };
+  let lastRebuild = -1;
+  const now = () => (window.performance && window.performance.now ? window.performance.now() : Date.now());
+  const watchRebuilds = () => {
+    const region = document.getElementById('tool-body') || document.body;
+    if (!region) return;
+    new window.MutationObserver(() => { lastRebuild = now(); })
+      .observe(region, { childList: true, subtree: true });
+  };
+  watchRebuilds();
+  document.addEventListener('input', (e) => { lastInput = { field: e.target, at: now() }; }, true);
+  const screenIsCurrent = (field) => lastInput.field === field && lastRebuild > lastInput.at;
   document.addEventListener('pointerdown', (e) => {
     const t = e.target;
     if (!t || typeof t.closest !== 'function') return;
@@ -6996,6 +7018,7 @@ function deferRecomputeDuringResultPress() {
     const f = e.target;
     if (!f || !/^(INPUT|TEXTAREA)$/.test(f.tagName || '')) return;
     if (/^(file|checkbox|radio)$/.test(f.type || '')) return;
+    if (!screenIsCurrent(f)) return;   // the recompute has something to say: let it through
     e.stopPropagation();
     held = f;
   }, true);

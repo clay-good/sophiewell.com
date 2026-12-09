@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Tightened yesterday's copy fix so it cannot hand you an out-of-date number. On three tools the answer
+  is only recalculated once you leave the box, and there the recalculation now goes ahead as it used to
+  rather than waiting behind your click.
 - Two planning documents said work was still outstanding that had already shipped, one of them eight
   days after the fact. Both are corrected, and a check now fails if a document contradicts itself that
   way again. No change to any tool.

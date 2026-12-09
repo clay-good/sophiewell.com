@@ -62,3 +62,42 @@ for (const id of TOOLS) {
     }).toBeGreaterThan(0);
   });
 }
+
+// spec-v1902: the other arm, and the reason the deferral is conditional.
+//
+// `carin-eob-reader`'s coinsurance box is one of three fields in the catalog whose view recomputes on
+// `change` ONLY. After an edit there, what is on screen is STALE until the change lands -- so deferring that
+// recompute past a press would hand the reader a copy of the previous answer. A wrong number quietly copied
+// is far worse than a press that has to be repeated, so here the recompute goes through and the press is
+// lost, exactly as it did before spec-v1900.
+//
+// This test is what keeps that distinction honest: it fails if the deferral is ever widened to apply where
+// the screen is not already current.
+test('a view that recomputes only on change is left alone', async ({ page }) => {
+  await page.goto('/#carin-eob-reader', { waitUntil: 'load' });
+  await page.locator('#cer-file, input[type=file]').first()
+    .setInputFiles('test/fixtures/file-kinds/carin-eob.json');
+  await expect(page.locator('#q-results details.receipt').first()).toBeVisible({ timeout: 15000 });
+
+  const coins = page.locator('#cer-coins');
+  await coins.focus();
+  await coins.fill('37');
+  await page.waitForTimeout(150);
+
+  await page.evaluate(() => {
+    window.__rebuilds = 0;
+    new MutationObserver(() => { window.__rebuilds += 1; })
+      .observe(document.getElementById('tool-body'), { childList: true, subtree: true });
+  });
+
+  await page.locator('#q-results button.copy-btn').first().click();
+
+  // The recompute the edit earned must still happen on this press, not be held back behind it.
+  await expect.poll(() => page.evaluate(() => window.__rebuilds), {
+    message: 'the real recompute was deferred, so a stale answer was on screen to be copied',
+  }).toBeGreaterThan(0);
+
+  // And nothing may have been copied off the stale screen before it.
+  const writes = await page.evaluate(() => (window.__writes || []).length);
+  expect(writes).toBe(0);
+});
