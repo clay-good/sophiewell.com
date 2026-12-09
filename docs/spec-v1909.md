@@ -38,8 +38,13 @@ Four times this week a sweep reported clean while unable to see part of what it 
 
 Each pass found what the previous one had called settled. The common shape is not a bug in a regex or a
 wrong constant — it is that **"clean" is a claim about reach, and a sweep never reports its own blind
-spot.** The fix that generalizes is to measure the reach itself: both gates assert a floor on how many
-specs they judge, which is why the drop from 5 to 4 would now be visible.
+spot.**
+
+**Correction to my own claim, same day.** I first wrote here that the gates' reach floors would have made
+this visible. They would not. Both assert `judged >= 4`, and the count is back to 4 now that spec-v77 is
+SHIPPED and so no longer a lesser-status spec — correcting an offender *shrinks* this set, so the floor
+cannot be pinned tight enough to catch a one-step loss of reach. It catches a collapse, not a drift. Nothing
+automatic would have caught any of these four; each came from doubting a sweep that said clean.
 
 ## Verification
 
