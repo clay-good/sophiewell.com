@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `cc7e4f0165b7cb7f`
-Generated: 2026-12-09T02:33:37.230Z
+Build ID: `1ead1249137bca6e`
+Generated: 2026-12-09T02:57:20.071Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -751,7 +751,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/itemized-bill-check.js` | 15335 | `b95981bacef7852e1975cd3c7e85134e02fb98edc1673668afc23476e3298980` |
 | `lib/itemized-bill-worker.js` | 2862 | `83f3f27fbedfeb66380732de78dd066259e8c1aeda2dc912e38f3faf9b0d3dfb` |
 | `lib/iv-antithrombotic-renal-check-v1632.js` | 11380 | `d3c04ee9d306528f5a8a70b170df5271730783e9bb3f42d44e77bcf83da3d2ff` |
-| `lib/iv-iron-course-v1633.js` | 17549 | `e0a5c89bfd00a8cc86e438db049e00a84bf47acce889a06c25c71eaca707fc15` |
+| `lib/iv-iron-course-v1633.js` | 17573 | `47d9a23da7e81257f40de7afb07d6e1f4ddaffe6ac4e9d393842e9fded79e1d9` |
 | `lib/iv-label-rate-check-v1630.js` | 15288 | `830d2cb34c17162caa00464276b7cf25273e1f8f75b6e59ee4cc70124f467c01` |
 | `lib/iv-phosphate-order-check-v1630.js` | 13346 | `dc0b1c7fe308b868ba4032b4178fce8f10df135e8908fa9518c1a4dd4eb6413a` |
 | `lib/jemt-papilla-v1487.js` | 3382 | `ed174c99d577b1548f2308be50cfdcbc2384001e6cae8343203e81f0ee5f6b07` |
@@ -1118,7 +1118,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/rules.js` | 1568416 | `250288eadd4ceaf4a29f4e37aa21358697f34dda3f05fc4acab2923a19b9052b` |
 | `lib/pa/staleness-ledger.js` | 76507 | `c675b34556b1e4b310a37bd87f6b985d066f649ef13beab0eaf9d9aa275e7bac` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
-| `lib/paed-delirium-v1499.js` | 3969 | `c8836be1003c2235bb05d8ce78a07baf922b3039ac798b4bf4a3ae8bb20aca20` |
+| `lib/paed-delirium-v1499.js` | 3958 | `f64bfb9cc0dc8502dae22fdc0b1608b453276db1b08caec23e659d906aab8b30` |
 | `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
 | `lib/pai-periapical-v1486.js` | 3234 | `9122c544dd57bbf45d7cc005c6c226f33ca37153d47064c42acde4baa30cdc38` |
 | `lib/painscore-v235.js` | 7883 | `988dc540dbfa23d698a431caf83480cfea91af6198ae8759a1bbb584ed05e663` |

@@ -218,6 +218,17 @@ function subjectFor(r, sentence, claim) {
   // mm deep"); either way the figure it is about is printed in that unit.
   const unit = UNIT_IN_CLAIM.exec(claim.said) || UNIT_IN_CLAIM.exec(sentence.slice(at + claim.said.length, at + claim.said.length + 10));
   if (unit && !new RegExp(`^\\W*${unit[0]}\\b`, 'i').test(last.tail)) return null;
+  // spec-v1861: and a fourth draft. When the number written before the line is the line's OWN threshold, it
+  // is the cutoff restated in the clause before, not the subject: "the single-dose alternative is for adults
+  // weighing 50 kg or more. Under 50 kg its course is 15 mg/kg" says 50 twice and reports no weight of its
+  // own, so there is nothing here to hold the line against. Reached by the branch drive, which answers in
+  // sentences the worked example never prints.
+  const quoted = new RegExp(`(?<![\\d.,])${claim.a}(?![\\d.,])[^.;]{0,14}?\\bor (?:more|less|above|below|over|under)\\b`);
+  if (sameFigure(last.printed, claim.a) && quoted.test(sentence.slice(0, at))) return null;
+  // spec-v1861: and a new subject between the figure and the line takes the line with it. "one 400 mg
+  // injection, with oral aripiprazole 10 to 20 mg" quotes the label's ORAL dose, a quantity this tool never
+  // computes, and the 400 before it is the injection. A preposition and a noun phrase is the tell.
+  if (/\b(?:with|plus|against|versus|alongside)\b[^,;:]*$/i.test(sentence.slice(last.at, at))) return null;
   const shown = figures.find((v) => sameFigure(v, last.printed));
   return shown === undefined ? null : { at: last.at, v: shown, printed: last.printed };
 }
@@ -322,10 +333,23 @@ for (const [id, e] of REGISTRY) {
     return cuts;
   };
 
-  const cuts = look({ ...ex }, 'worked example');
+  // spec-v1861: a band sentence is chosen by a branch, so the sweep is run again with each enum field moved
+  // to each of its values. spec-v1860 crossed these two axes for the finders that read how a figure is
+  // printed and found 14 figures in 13 libraries; this is the same cross for the sentence's own arithmetic.
+  const branches = [['worked example', { ...ex }]];
   for (const f of e.fields) {
-    if (f.kind !== 'number') continue;
-    for (const v of sweepValues(Number(ex[f.dom]), cuts)) look({ ...ex, [f.dom]: String(v) }, `${f.dom}=${v}`);
+    if (f.kind !== 'enum' || !Array.isArray(f.values)) continue;
+    for (const v of f.values) {
+      if (String(ex[f.dom] ?? '') === String(v)) continue;
+      branches.push([`${f.dom}=${v}`, { ...ex, [f.dom]: String(v) }]);
+    }
+  }
+  for (const [where, cfg] of branches) {
+    const cuts = look(cfg, where);
+    for (const f of e.fields) {
+      if (f.kind !== 'number') continue;
+      for (const v of sweepValues(Number(cfg[f.dom]), cuts)) look({ ...cfg, [f.dom]: String(v) }, `${where}, ${f.dom}=${v}`);
+    }
   }
 }
 

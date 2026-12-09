@@ -138,3 +138,31 @@ test('a negative cutoff written with a true minus sign keeps its sign', () => {
   assert.ok(satisfied(c, -11.63));
   assert.ok(!satisfied(c, -2));
 });
+
+// spec-v1861: two more drafts of "which figure is this line about", both found by sweeping every branch
+// rather than the worked example alone.
+
+test('a threshold restated in the clause before is not the subject of the line', () => {
+  const s = 'At 17.5 kg the Injectafer label does not give the single-dose alternative, which is for adults '
+    + 'weighing 50 kg or more. Under 50 kg its course is 15 mg/kg in two doses.';
+  const c = claimsIn(s).claims.find((x) => /50/.test(x.said));
+  assert.ok(c, 'the 50 kg line is read');
+  assert.equal(subjectFor({ cutoff: 50, each: 50 }, s, c), null, 'the 50 before it is the same cutoff, said twice');
+});
+
+test('a new subject between the figure and the line takes the line with it', () => {
+  const s = 'The Abilify Maintena label, 14-day initiation: one 400 mg injection, with oral aripiprazole '
+    + '10 to 20 mg (or the current oral antipsychotic) continued for 14 consecutive days.';
+  const c = claimsIn(s).claims.find((x) => x.said.includes('10 to 20'));
+  assert.ok(c, 'the oral dose range is read as a line');
+  assert.equal(subjectFor({ dose: 400 }, s, c), null, 'the oral dose is not the 400 mg injection');
+});
+
+test('a figure that sits exactly on its own cutoff is still read', () => {
+  const s = 'PAED 12: emergence delirium by the cutoff of 12 or more.';
+  const c = claimsIn(s).claims.find((x) => /12/.test(x.said));
+  assert.ok(c, 'the cutoff is read');
+  const subject = subjectFor({ total: 12 }, s, c);
+  assert.ok(subject, 'the boundary case keeps its subject: this is where an off-by-one lives');
+  assert.ok(satisfied(c, subject.v));
+});

@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The band-sentence finder swept its numbers inside the worked example's configuration only. Sweeping them in
+  every branch widened it from 695 comparisons to 1,098 and turned up two sentences worth rewriting: the PAED
+  band now says which side of 12 the score is on, and the Injectafer course opens with the weight the reader
+  entered instead of describing a rule for them to place themselves in.
 - The four finders that read how a figure is printed drove their numbers only inside the worked example's own
   configuration, so a sentence only one branch prints was never asked to print a wide figure or a count of
   one. Driving both at once found 14 figures in 13 libraries: ungrouped doses in an opioid rotation, in
