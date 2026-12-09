@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `ffb8f752b812afdc`
-Generated: 2026-12-08T23:47:44.990Z
+Build ID: `5be3e6f5008ef7ba`
+Generated: 2026-12-09T00:00:34.224Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -173,10 +173,10 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/bigliani-acromion-v488.js` | 2861 | `52b33e049e6db1a656f37ce906fe5035a3ad1a32ba42b68e817b919813f211ae` |
 | `lib/billing-v78.js` | 14332 | `128e4f622e252608546dd8e8106c3610275d0440f4c4d1532b617f5c1bd1afab` |
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
-| `lib/billing-v80.js` | 26989 | `2f506665cc514e639c76c8da868068e7d9b5b6d370b2f77949114b77597f3a99` |
+| `lib/billing-v80.js` | 26984 | `4833feb08a2dce03837242b3922f9b339cac6b15fffa54917a17157c916ee86a` |
 | `lib/billing-v81.js` | 16760 | `a6fab93c9220fdd227e21f3dd6c5f624f246ce3ea0741e6dab46a906ae759c05` |
 | `lib/billing-v82.js` | 28657 | `1cd29be00c154a376e4bee0e7caf2f27cae58f031685ea7aa486ba41f2c8b62c` |
-| `lib/billing-v83.js` | 21528 | `284251bb90c87242d8982a29c6f05c452e320fc79af24f2a918fd5a2f635b863` |
+| `lib/billing-v83.js` | 21469 | `370d95913345d5a0b0112cf1a0615d24a6c80b8ad98e41f812f310fa4823eef1` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
 | `lib/biological-variation-goals-v923.js` | 8513 | `bc3a936df6486d59cb2ba906d5bb5b4b9d2c8ed536754fce98960ce2bc33da74` |
 | `lib/bismuth-corlette-v399.js` | 4794 | `f7884e0732444c307302a8a7b6e14c583a70106ec23f27066fda87049d196a26` |
@@ -484,7 +484,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/endoleak-type-v1242.js` | 7013 | `0c7acf6f3309f0acfa12325560daf827daf286376356c511bcc4eb849b7ebb2b` |
 | `lib/enneking-v460.js` | 3397 | `5f0a323b907db13850e71165ddd2b21e7531734f7a26c12086c36710e01c27e3` |
 | `lib/enteric-fever-regimen-v1560.js` | 5854 | `1723bdcbf24cda560e939a3d9f8ce623a984bda3aa5d965e099ed8420ff1e387` |
-| `lib/entity-340b-v1509.js` | 26329 | `33f82f87aeed31063698418bdb38ee6fff6fe6ae48d5902a341e085fb04ce773` |
+| `lib/entity-340b-v1509.js` | 26437 | `74bb1fcb7f1d599bf90a89eab6ae13f7aa83e35336b0c214f5f9bc5933f940b5` |
 | `lib/entsleep-v243.js` | 8321 | `dabca94848df988abb60c2e22a249c646916c20371459c3b17d6e26b92975b95` |
 | `lib/enturopsych-v254.js` | 8848 | `15a3f7adb64f46dbb08a48dedebc867c6e6cfae88bfb507729fb166a9c9e9122` |
 | `lib/enviro-v111.js` | 18637 | `acf1567761b7cbba808c4a4a51b08073438f36672f385bd8f4bd13374986fb4e` |
@@ -899,7 +899,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/medicaid-appeal-clock-v1503.js` | 6652 | `5419e759edc8bc6f78e674546ae2bb98fe53b4bad81db6bfc936a06f9af4a60a` |
 | `lib/medicaid-drug-payment-check-v1638.js` | 5224 | `989a5c48c1d2a5f8601194399e0f6fbc137299957046aa6719435006aec0e53a` |
 | `lib/medicaid-ful-check-v1638.js` | 8312 | `33baa09338f17870eff720496cd1e3faf5f8f0bed2ea1961cb66128354ae1488` |
-| `lib/medicaid-ura-v1510.js` | 3708 | `62d3f17aa5e10e9af55f427f16069d947d6db6ea8cc898eca37a2300b2d96200` |
+| `lib/medicaid-ura-v1510.js` | 3805 | `01ed6b75af6bf09ec48b5cd26eff4cd44282b0175e28bf1a459e4d0a7d7f6318` |
 | `lib/medicaid-work-requirement-v1507.js` | 7622 | `561cb549b10980ceb7c36dea4836af9e3e389a4ae08a428fab12b85dea911979` |
 | `lib/medicare-enrollment-window-v1507.js` | 7140 | `a8f803861ad2ed79384db7b6bdf81da301c543af15c5adef68998378c9272a97` |
 | `lib/medicare-ffs-pa-required.js` | 20996 | `c374aae2b174b891929f95ae2085d8918a27bd6ddb4fbb0c76d6b3145236caab` |
@@ -915,7 +915,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3091089 | `b5575aa8769b41849afebf6669c51cc77515cc7f90a2a54407f0dd449a0aa213` |
+| `lib/meta.js` | 3091091 | `69a0016c6e04a5c5c2a5c5227da6238c469ca0b8dbaf8779f6fb123298f31944` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11793 | `9cffb7e6ed1898a4ad285511addab87600d78d52465edd642e2fcd6e90b37e3d` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 27184 | `0ed1131cfd52300aab2c91c1f94299c570467251b3ed3d4bcf4bd30c56e39b2c` |
+| `lib/num.js` | 28177 | `4ea721143a02842abbcadc8a56b6a4b27ba164ba6118ece92d17833fa570c0f4` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |

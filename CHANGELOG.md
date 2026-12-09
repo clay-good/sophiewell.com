@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Four libraries printed money without the separators the other 46 give it: `drg-payment` said
+  "wage-adjusted base $6500.00 = $21664.50", `apc-payment` "$120000000.00", `medicaid-ura`
+  "$19999988.000000", and `anesthesia-units` named its figures "1000000.00 dollars" instead of signing
+  them. These are the amounts a hospital checks against a remittance and a manufacturer against a rebate
+  invoice. `money` in `lib/num.js` is the one rule, and a build gate keeps it.
 - 87 answers across 81 calculators printed a count of exactly one with the plural noun beside it: "Fever 1
   days + 4/5 principal features", "aPTT 1 seconds", "Expected bladder capacity 90 mL for age 1 years". One
   built its ordinals by appending "th" and said "the 1th of 1 times". 309 libraries already wrote this

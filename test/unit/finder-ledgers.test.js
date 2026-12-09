@@ -470,6 +470,18 @@ const FINDERS = [
     minJudged: 2,
   },
   {
+    // spec-v1854. Money printed in a shape the catalog does not use: a dollar amount of five or more digits
+    // with no separator in it, or a figure named "N dollars" instead of signed. 46 libraries declare a local
+    // `money` and every one of them groups; four printed "$6500.00 = $21664.50" and "$19999988.000000".
+    probe: 'probe-money-format.mjs',
+    what: 'a money figure printed without the separators every other calculator gives it',
+    fix: 'Print it with `money` from lib/num.js, to the places the figure is quoted to '
+      + '(docs/spec-v1854.md), or add it to JUDGED in the finder with the reason this figure is written bare',
+    isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
+    informational: ['probe-money-format:'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-unit-equivalent.mjs',
     what: 'an answer that moves when the same quantity is entered in another unit',
     fix: 'Fix the conversion (docs/spec-v1771.md), or add it to JUDGED in the finder with the reason the difference is right',
