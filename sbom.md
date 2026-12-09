@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `f48499ec26f48f8f`
-Generated: 2026-12-09T00:10:33.891Z
+Build ID: `cc1332afe8817f58`
+Generated: 2026-12-09T00:22:11.687Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -175,7 +175,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
 | `lib/billing-v80.js` | 26984 | `4833feb08a2dce03837242b3922f9b339cac6b15fffa54917a17157c916ee86a` |
 | `lib/billing-v81.js` | 16792 | `1cee32f0237cd100c57cdca1864d185ba9ff5d6b4081bbb1ac88107c628b13f0` |
-| `lib/billing-v82.js` | 28657 | `1cd29be00c154a376e4bee0e7caf2f27cae58f031685ea7aa486ba41f2c8b62c` |
+| `lib/billing-v82.js` | 28616 | `2e87b5d91072de384afc42b7b79b69c3a2661eedb5ce85a06553e4d3bed021bf` |
 | `lib/billing-v83.js` | 21469 | `370d95913345d5a0b0112cf1a0615d24a6c80b8ad98e41f812f310fa4823eef1` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
 | `lib/biological-variation-goals-v923.js` | 8513 | `bc3a936df6486d59cb2ba906d5bb5b4b9d2c8ed536754fce98960ce2bc33da74` |
@@ -484,7 +484,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/endoleak-type-v1242.js` | 7013 | `0c7acf6f3309f0acfa12325560daf827daf286376356c511bcc4eb849b7ebb2b` |
 | `lib/enneking-v460.js` | 3397 | `5f0a323b907db13850e71165ddd2b21e7531734f7a26c12086c36710e01c27e3` |
 | `lib/enteric-fever-regimen-v1560.js` | 5854 | `1723bdcbf24cda560e939a3d9f8ce623a984bda3aa5d965e099ed8420ff1e387` |
-| `lib/entity-340b-v1509.js` | 26437 | `74bb1fcb7f1d599bf90a89eab6ae13f7aa83e35336b0c214f5f9bc5933f940b5` |
+| `lib/entity-340b-v1509.js` | 26449 | `c3abe4389c20b8ca1a32e700a865f3d67f53b591029d9cd85564094c2f830327` |
 | `lib/entsleep-v243.js` | 8321 | `dabca94848df988abb60c2e22a249c646916c20371459c3b17d6e26b92975b95` |
 | `lib/enturopsych-v254.js` | 8848 | `15a3f7adb64f46dbb08a48dedebc867c6e6cfae88bfb507729fb166a9c9e9122` |
 | `lib/enviro-v111.js` | 18637 | `acf1567761b7cbba808c4a4a51b08073438f36672f385bd8f4bd13374986fb4e` |
@@ -903,7 +903,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/medicaid-work-requirement-v1507.js` | 7622 | `561cb549b10980ceb7c36dea4836af9e3e389a4ae08a428fab12b85dea911979` |
 | `lib/medicare-enrollment-window-v1507.js` | 7140 | `a8f803861ad2ed79384db7b6bdf81da301c543af15c5adef68998378c9272a97` |
 | `lib/medicare-ffs-pa-required.js` | 20996 | `c374aae2b174b891929f95ae2085d8918a27bd6ddb4fbb0c76d6b3145236caab` |
-| `lib/medicare-penalties-v1507.js` | 13116 | `262ae2aa5dc8c139fe07326d39561a5eb2aba7d97ed2e3bc4535a1b031a0ad2b` |
+| `lib/medicare-penalties-v1507.js` | 13321 | `f65f6b15b51694f964c2d708da23459173845baf2b1ef2685d635206013dbbfe` |
 | `lib/medicare-reprice.js` | 5486 | `cc45eddf3a4d8121cc87cc3661f5179750663e0249c30b3a90c5bce56b744d34` |
 | `lib/medication-v4.js` | 19883 | `ec1a5b03c1a214b577e1e939df47e290b9302aed73cdf5e8fc2df359674dad5e` |
 | `lib/medication-v5.js` | 26691 | `41639d9cf6c008439cb0f6a518a314ebea1e42539851320f9f6b3da267a5fe3d` |
@@ -929,7 +929,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meyers-mckeever-v408.js` | 3443 | `2e1194940bf147d4cb84ef46856ec0dbf67dbabaf76aeea1b45fa1b53d8df1b7` |
 | `lib/mfp-prices-v1506.js` | 8406 | `a7aeb0b6b340ec141cb88e80cf3df7dc6ea8fb9953c7dffc4415bf1fa6997f02` |
 | `lib/mfp-refund-reconcile.js` | 10697 | `6263b675d1940fda12a7df3950408712f1bfc484aebe6da1ed6832728786bc1b` |
-| `lib/mfp-refund-v1510.js` | 5426 | `98f73545ea18517f061db1bcbebf8b655175625e295efe2df1b16ae054ffb401` |
+| `lib/mfp-refund-v1510.js` | 5650 | `17be276e3e38e3c561e62b47a600fe700bf89f99a1156bdbdb38e3f2dd7c73b7` |
 | `lib/mgso4-im-regimen-v1558.js` | 7427 | `a827696c7c0041cc7a12e6a8c49e41d7fc3d39e427e09a442bd6da22a965807b` |
 | `lib/mh-grading-scale-v860.js` | 10650 | `12d4c73d2cc090e044efa0e5a6df2f19c4759b3686146b060798f9ad53efc4f7` |
 | `lib/migraine-ichd3-v815.js` | 10657 | `97e53b98bade73fe50d6e0a823580c9bf082d2c2f42afc8f6935b7b47b0a007c` |

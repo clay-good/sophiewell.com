@@ -89,7 +89,17 @@ for (const [id, entry] of REGISTRY) {
   const inputs = [{ ...example }];
   for (const field of entry.fields || []) {
     if (field.kind === 'enum') for (const v of field.values || []) inputs.push({ ...example, [field.dom]: v });
-    else if (field.kind === 'number' && Number.isFinite(field.max)) inputs.push({ ...example, [field.dom]: String(field.max) });
+    else if (field.kind === 'number' && Number.isFinite(field.max)) {
+      // spec-v1856: the ceiling alone is one value, and a five-digit quantity is often one the library
+      // DERIVES rather than one entered -- a bag count times a strength, a rate times a duration. So the
+      // ceiling, then a spread below it, each clamped to the ceiling and never past it (a value past the
+      // declared ceiling reads back the refusal, which quotes the nonsense figure; see the header).
+      for (const value of [field.max, field.max / 2, field.max / 10, field.max / 100, 100000, 50000, 10000,
+        5000, 1000, 500, 100, 10]) {
+        if (value > field.max) continue;
+        inputs.push({ ...example, [field.dom]: String(value) });
+      }
+    }
   }
 
   let counted = false;

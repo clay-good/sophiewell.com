@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The money finder had the same blind spot, and widening its drive the same way found 19 more figures in six
+  more tools: `$11745.67 above the allowed`, `$10000.00 premium`, `Per package of 10000: $76900.00`. One
+  library's own money helper turned out to be the single local copy that did not group.
 - The finder for the entry below had stopped at the counts a reader types, so four more sentences sat behind
   it: a gestational age of "7 weeks 1 days", a dose that uses "1 of 1 units", a "half-life 1 hours". The
   count in a sentence is often one the library derives, not one entered, so the finder now drives 24 values

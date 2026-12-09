@@ -77,8 +77,9 @@ for (const [id, entry] of REGISTRY) {
       continue;
     }
     const ceiling = Number.isFinite(field.max) ? field.max : null;
-    for (const value of [0, 1, 3.333, 1234.567, ceiling]) {
-      if (value === null) continue;
+    for (const value of [0, 1, 3.333, 1234.567, 10000, 12345.67, 99999, 100000, ceiling,
+      ceiling === null ? null : ceiling / 2, ceiling === null ? null : ceiling / 10]) {
+      if (value === null || (ceiling !== null && value > ceiling)) continue;
       inputs.push({ ...example, [field.dom]: String(value) });
     }
   }
