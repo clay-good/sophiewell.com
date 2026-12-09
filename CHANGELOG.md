@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Correction to the previous entry: the audience does change what the page ranks, on every audience
+  tested. The earlier claim came from measuring the agent-facing catalog, which does not carry the
+  field, and reading that as the whole system. The reader-facing table carries it on 2,392 of 2,394
+  rows, and the chip mapping that keeps the default from hiding results is doing real work.
 - The audience carried in the page's URL has never changed an answer: neither the tile ranker's nor the
   search table's audience scoring can fire, because no tool declares an audience and each search
   phrase belongs to exactly one. Recorded and pinned rather than guessed at, since which audiences
