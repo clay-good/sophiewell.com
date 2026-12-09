@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `55c51c716a30dc70`
-Generated: 2026-12-09T10:34:55.041Z
+Build ID: `d5247264ca8320be`
+Generated: 2026-12-09T10:58:09.833Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -395,7 +395,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/delbet-femoral-neck-v378.js` | 3870 | `be1d4650275a314e54cacb832804c6b41af08843d296ec4938c2c22ac7db42cc` |
 | `lib/delta-check-v925.js` | 9080 | `01e39091715873846a2745fd62f90d321caeec01262c85e915e57355ca81361d` |
 | `lib/dengue-fluid-plan-v1563.js` | 6496 | `3330e840edb2f9797f0c0ed149fc7b7a341faade78278de3a806fe126266267e` |
-| `lib/denial-next-step-v1516.js` | 13853 | `41a2cf0ac70025b53647a22e26775b69c55aedcbdcb186f9ef03cabe6bf11518` |
+| `lib/denial-next-step-v1516.js` | 14686 | `4ece0f4c58d35dbd8ffb885fd9e2f2f1a5f0d90710b128fd072e650f590d0b22` |
 | `lib/denis-sacral-v376.js` | 3688 | `fc489399a839b38692a0f716910e6e31f30ff38407b35cc4e160ef595baad540` |
 | `lib/depot-injection-window-v1639.js` | 14573 | `556470798026f3522f2dd9b730df084060faee6ffe32cd6eab330db4854791d3` |
 | `lib/derivation.js` | 8016 | `a0fcfa34306bef8683031d8e2757bc08f3448235b2f69649ef3354afdba7edec` |
@@ -862,7 +862,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/lymphoma-v135.js` | 18283 | `9be959c19fc402ee4ee75b1bb5cdfb2d3f8821b505110a245d206ee54af57053` |
 | `lib/ma-appeals-v1503.js` | 10378 | `2801e078dacb206fc6696c83be036a4e704f26da96dcabf5aa9b76ad9e3781ec` |
 | `lib/ma-criteria-check.js` | 11380 | `2e209b92e612f7b9039d07d2275656f621c1993ed3a4625273abd6fb34dee9d4` |
-| `lib/magi-household-v1507.js` | 9601 | `c0d79e3e092dc83d68271ea893a72052f5b2868eedc61337a9b84df7dbe76733` |
+| `lib/magi-household-v1507.js` | 10452 | `032718cf5009756933237532a0abb82b3b43b156a365154c6588daa432654cec` |
 | `lib/magic-gvhd-v577.js` | 13948 | `4f0f5faf3eec31a3583b39da9ee9bb3a0def76922d85620152784ab61aa13c58` |
 | `lib/mai-score-v1634.js` | 4150 | `98690e593d3b3de3df6ae7d31e2093f60dd9dc13e3da52eb2e9e397fc30f751a` |
 | `lib/malaria-pregnancy-treatment-v1551.js` | 6849 | `10d3b404eca9074687443d6f20e37b26fac6ba1a8d8e95f12fb3f7c89160be67` |
@@ -1191,7 +1191,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pgx-label-dose-limit-v1640.js` | 23927 | `7990480f4859aec6e5464804b87dc56c17282833d543af393bcfdc4a49f59447` |
 | `lib/pgx-panel-review-v1640.js` | 6832 | `6a5cea7b7cb358d668183972b4b43f05c7d5533eb63595727368fe6295e4b04d` |
 | `lib/ph-hemodynamics-2022-v826.js` | 8423 | `e20e14eb8016d5fa144611a4b3227b54aab332884d0a5ecab8a863689d4078d6` |
-| `lib/pharmacy-effective-rate-v1638.js` | 12885 | `fc90ab20282657b2b7374c00d6cdafde49283bbb68d02c37aeac28beb2ea08e3` |
+| `lib/pharmacy-effective-rate-v1638.js` | 13579 | `80069e3a43528d7fa89015e433988edeab9227b43491e2a220fe42c4421d8ced` |
 | `lib/pharmacy-spread-check.js` | 9449 | `319cb17086ec0eeecadcd2494d69dbb8039242ee7cddaaad434f493a9525e3eb` |
 | `lib/phenytoin-mm-dose-v1631.js` | 10431 | `438ce80260b881f740cf3216aa1475a323e0ed453fa93b02dbbb679bb228f503` |
 | `lib/phq15-v734.js` | 2898 | `7b7affd6a2e2f0c972afe4414d12842b9bba4b1d5fba515e994b15a4a5357e1f` |

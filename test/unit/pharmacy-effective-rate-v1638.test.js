@@ -47,3 +47,39 @@ test('claims list: each type against its guarantee, the generic dispensing rate,
   assert.match(pharmacyEffectiveRate({ claims: 'Type,AWP\ngeneric,10' }).message, /names the ingredient cost paid column/);
   assert.match(pharmacyEffectiveRate({ claims: 'Type,AWP,Ingredient cost paid\ngeneric,10,2' }).notes.join(' '), /no patient pay column/);
 });
+
+// spec-v1878: a blank ingredient-cost cell was summed as $0, so the achieved discount came out better than
+// the claims earned -- and the direction matters, because this figure is what a pharmacy takes to its PBM.
+// On three claims at AWP $100 each, two paid $20 and one blank, against an 85% guarantee:
+//   before   3 claims, 86.67% achieved, trueUpExposure -5  (the pharmacy beat its guarantee, nothing owed)
+//   now      2 claims, 80.00% achieved, trueUpExposure +10 (a true-up is owed), and the row is reported
+// A blank in an ADD-ON column is still nothing added: skipping a good claim over an unstated fee would be
+// worse than reading the fee as zero, which is what a blank there means.
+test('a blank ingredient cost leaves the claim out instead of reading it as $0', () => {
+  const claims = (rows) => ['type,AWP,ingredient cost paid,dispensing fee', ...rows].join('\n');
+  const rate = (rows, guaranteedGenericPercent = 85) => pharmacyEffectiveRate({
+    mode: 'claims', claims: claims(rows), guaranteedGenericPercent,
+  });
+
+  const blank = rate(['generic,100,20,1', 'generic,100,,1', 'generic,100,20,1']);
+  assert.equal(blank.valid, true);
+  assert.equal(blank.generic.claims, 2, 'the claim with no ingredient cost is not counted');
+  assert.equal(blank.generic.achievedDiscountPercent, 80, 'and the discount is what the other two earned');
+  assert.equal(blank.generic.trueUpExposure, 10, 'which owes a true-up, where the old reading owed none');
+  assert.ok(blank.notes.some((n) => /1 row was left out/.test(n)), 'and the reader is told a row was left out');
+
+  // The same figures stated in full, for the contrast.
+  const full = rate(['generic,100,20,1', 'generic,100,20,1']);
+  assert.equal(full.generic.achievedDiscountPercent, 80);
+  assert.ok(!full.notes.some((n) => /left out/.test(n)));
+
+  // A real zero is a figure the file stated, and is still read.
+  const zero = rate(['generic,100,0,1', 'generic,100,20,1']);
+  assert.equal(zero.generic.claims, 2);
+  assert.equal(zero.generic.achievedDiscountPercent, 90);
+
+  // A blank add-on column is nothing added, not a reason to drop the claim.
+  const noFee = rate(['generic,100,20,1', 'generic,100,20,', 'generic,100,20,1']);
+  assert.equal(noFee.generic.claims, 3, 'every claim is still counted');
+  assert.ok(!noFee.notes.some((n) => /left out/.test(n)));
+});
