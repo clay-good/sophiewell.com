@@ -20,8 +20,23 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REGISTRY } from '../mcp/catalog.js';
+import { REGISTRY, UNEXPOSED } from '../mcp/catalog.js';
 import * as SPEC_IDS from './lib/spec-ids.mjs';
+
+// spec-v1908: every tile, not only the MCP-exposed ones.
+//
+// REGISTRY holds the tools exposed over MCP -- 2,348 of the site's 2,392 tiles. The other 44 are reachable
+// pages with a deliberate exposure waiver, and a spec that names one of them was read here as naming a tool
+// that DOES NOT EXIST. `co-cn-antidote` is one: live at app.js:1399, rendered in views/group-i.js, and
+// reported missing by this gate for months. Someone closed that false gap by giving it a working name,
+// `cyanide-antidote-dose` -- which is not a tile at all but the LIB FILE behind it
+// (lib/cyanide-antidote-dose-v1636.js). A spec is a claim about what the SITE ships, so that is what to
+// measure against.
+const TILES = new Set([
+  ...(REGISTRY instanceof Map ? REGISTRY.keys() : REGISTRY),
+  ...(UNEXPOSED instanceof Map ? UNEXPOSED.keys() : UNEXPOSED),
+]);
+
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'docs');
@@ -33,7 +48,6 @@ const SHIPPED_AS = {
   'abc-mtp': 'abc-transfusion-score',
   'calcium-correction': 'corrected-calcium',
   'chads-vasc': 'chads',
-  'co-cn-antidote': 'cyanide-antidote-dose',
   'corrected-retic': 'retic-index',
   'edmonton-frail': 'edmonton-frail-scale',
   'finnegan-nas': 'finnegan',
@@ -65,8 +79,6 @@ const OPEN = {
   'spec-v208': 'pg-sga, which is a licensed instrument.',
   'spec-v209': 'arvc-risk and seattle-hf.',
   'spec-v212': 'balad-2, held on a source contradiction and not on effort (spec-v1907): the coefficients are transcribed from the open-access original (PMC3992496), but its text and signs make a sicker patient score HIGHER while its cut-points and Table 2 make the highest band the BEST prognosis -- both cannot hold, and building either reading risks calling the sickest patient low-risk. BALAD-2d appears in exactly one open-access paper, the original; Berhane 2016 (doi 10.1016/j.cgh.2015.12.042) has no PMC copy. Owner decision.',
-  'spec-v85': 'co-cn-antidote of 83; it shipped as cyanide-antidote-dose, and 82 others shipped under their own names.',
-  'spec-v86': 'co-cn-antidote, which shipped as cyanide-antidote-dose.',
   'spec-v96': 'All six: HAM-D, HAM-A, MADRS, MDQ, Y-BOCS and PCL-5. The catalog ships the unrestricted screeners and the clinician scales whose wording may be restated; these are named in prose, not as ids, so nothing here is checked against the catalog.',
 };
 
@@ -94,7 +106,7 @@ for (const file of readdirSync(DOCS).filter((n) => /^spec-v\d+\.md$/.test(n)).so
     if (/\.(?:js|mjs|md|json)$/.test(id) || id.startsWith('spec-') || NOT_A_TOOL.test(id)) continue;
     named.add(id);
   }
-  const missing = [...named].filter((id) => !REGISTRY.has(id) && !(SHIPPED_AS[id] && REGISTRY.has(SHIPPED_AS[id])));
+  const missing = [...named].filter((id) => !TILES.has(id) && !(SHIPPED_AS[id] && TILES.has(SHIPPED_AS[id])));
   const spec = file.replace('.md', '');
 
   if (!named.size) continue; // doctrine or program text, no tool to check
@@ -132,3 +144,12 @@ if (faults.length) {
 }
 
 console.log(`check-spec-status: clean (${read} spec(s) not marked shipped, ${open} open with a ledger row, ${Object.keys(OPEN).length} ledger rows).`);
+
+// A working name must name a real tile. If it does not, the mapping is either wrong or outlived a rename,
+// and either way it is silently excusing a gap instead of explaining one.
+for (const [from, to] of Object.entries(SHIPPED_AS)) {
+  if (!TILES.has(to)) {
+    console.error(`check-spec-status: SHIPPED_AS maps ${from} -> ${to}, which is not a tile.`);
+    process.exitCode = 1;
+  }
+}

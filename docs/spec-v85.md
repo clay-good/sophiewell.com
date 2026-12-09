@@ -1,6 +1,11 @@
 # spec-v85.md — Advanced Clinical Calculators: program charter, the deepening doctrine, and the CI/CD maintenance contract
 
-> Status: **PROPOSED (2026-06-16).** Charter spec — **zero tiles of its own.**
+> Status: **SHIPPED (2026-06-16; corrected 2026-12-09).** Charter spec — **zero tiles of its own.**
+> Every tile this charter scopes is live.
+>
+> **Status corrected (spec-v1908):** this read PROPOSED because `scripts/check-spec-status.mjs` measured
+> its tools against the MCP-exposed registry rather than the site's full tile table, so `co-cn-antidote`
+> — a reachable tile with an exposure waiver — counted as missing.
 > v85 is the umbrella for a **fourteen-spec program** ([spec-v86](spec-v86.md)
 > through [spec-v99](spec-v99.md)) that deepens the bedside/critical-care surface of
 > the catalog into the **advanced clinical** computations a physician reaches for in

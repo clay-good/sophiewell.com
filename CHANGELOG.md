@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- A check that tracks which plans are finished was looking at the wrong list, so a page about
+  carbon-monoxide and cyanide antidotes -- live on the site for months -- was counted as never built.
+  Someone had quietly written down a name it supposedly shipped under instead; that name belonged to
+  no page at all. The check now reads the full list, and will refuse a name like that in future.
 - Looked into adding a liver-cancer prognosis score that has been on the plan for months. Its published
   paper contradicts itself about which direction of the score is worse, and no second source settles
   it, so it stays off the site rather than risk telling the sickest patient they are doing best. The

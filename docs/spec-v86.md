@@ -1,6 +1,13 @@
 # spec-v86.md — Toxicology decision rules: serotonin toxicity, salicylate poisoning, and the toxic-alcohol osmolar gap (+3 tiles)
 
-> Status: **PROPOSED (2026-06-16).** First feature spec of the
+> Status: **SHIPPED (2026-06-16; corrected 2026-12-09).** All seven tiles are live, `co-cn-antidote`
+> included.
+>
+> **Status corrected (spec-v1908):** this read PROPOSED because the status gate measured against the
+> MCP-exposed registry, not the site's full tile table, so the one tile here that carries an exposure
+> waiver counted as missing. The deferral in §209 is about other antidotes, out of scope here.
+>
+> First feature spec of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program. Adds **3**
 > deterministic toxicology decision rules that fill confirmed gaps in the catalog's
 > high-acuity surface: the bedside diagnostic rule for serotonin toxicity, the
