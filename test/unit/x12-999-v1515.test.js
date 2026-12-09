@@ -38,3 +38,27 @@ test('999: a group-only acknowledgment (no AK2) still reports the group code; br
   assert.throws(() => read999(ack(['AK1*HC*17*005010X222A1', 'AK9*A*1*1*1']).replace('IEA*1*', 'IEA*2*')), /IEA01 does not match/);
   assert.throws(() => read999('hello'), /ISA interchange header/);
 });
+
+// spec-v1876: an IK4 element error with no IK3 segment error before it. The standard nests them, so the
+// reader keeps a pointer to the last IK3 and pushes the element error into it; this is the `else`, which
+// branch coverage said no fixture had ever taken. It is correct, and the reason is worth asserting: the
+// element error is real data and is kept, while the segment row around it names nothing and is dropped from
+// the segment column by `rowsFor`'s `filter((e) => e.segment)` rather than printed as a bare "@".
+test('999: an element error the file did not attach to a segment', () => {
+  const body = ['AK1*HC*17*005010X222A1', 'AK2*837*0001*005010X222A1'];
+  const tail = ['IK5*R*5', 'AK9*R*1*1*0'];
+
+  const nested = read999(ack([...body, 'IK3*NM1*12*2010BA*8', 'IK4*9*67*7*123', ...tail]));
+  assert.equal(nested.acks[0].errors.length, 1);
+  assert.equal(nested.acks[0].errors[0].segment, 'NM1');
+  assert.equal(nested.acks[0].errors[0].elements.length, 1);
+
+  const orphan = read999(ack([...body, 'IK4*9*67*7*123', ...tail]));
+  assert.equal(orphan.acks[0].errors.length, 1, 'the element error is not thrown away');
+  const row = orphan.acks[0].errors[0];
+  assert.deepEqual([row.segment, row.position, row.loop, row.code], ['', '', '', ''],
+    'the segment row around it names nothing, because the file named nothing');
+  assert.deepEqual(row.elements, [{ element: '9', component: '', reference: '67', code: '7', badValue: '123', segmentPosition: 6 }],
+    'and the element error itself is read in full');
+  assert.equal(orphan.acks[0].outcome, 'rejected', 'the set is still rejected, from its IK5');
+});

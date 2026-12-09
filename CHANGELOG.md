@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Four conditions in the X12 readers that no test had ever made true -- a transaction set with no group
+  header, an element error with no segment error, a coverage date with no benefit, and the free text a
+  payer attaches to one -- are all correct, and are now asserted so they stay that way.
 - The numerical engine four tools publish confidence limits out of -- exact Poisson limits on an SMR, the
   SIR interval, exact IC limits, gamma-posterior limits -- had no test. It is correct, and now nine
   chi-square quantiles, two closed forms and a round-trip say so.
