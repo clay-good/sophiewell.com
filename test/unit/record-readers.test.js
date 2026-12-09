@@ -209,3 +209,43 @@ test('an Apple Health record with no value, or a blank one, states no measuremen
   assert.deepEqual(unreadable.observations, [], 'a figure that is not a number is not read');
   assert.equal(unreadable.unreadable, 1, 'and it is counted, so the panel can say so');
 });
+
+// spec-v1869: a date this repo cannot read was treated as the most recent date there is. ageDays is NaN for
+// one, NaN passes both `> MAX_AGE_DAYS` and `< -1`, and the sort compares strings -- so '[object Ob' and
+// 'not record' sort above every date that begins with a digit, and a creatinine dated with an object beat a
+// real result from eight days ago and filled the tool with 9.9 mg/dL.
+test('a date the reader cannot read is not the most recent date there is', () => {
+  const two = (badAt) => ({
+    observations: [
+      { system: 'LOINC', code: '2160-0', value: 1.1, unit: 'mg/dL', at: '2026-12-01' },
+      { system: 'LOINC', code: '2160-0', value: 9.9, unit: 'mg/dL', at: badAt },
+    ],
+  });
+  const now = new Date('2026-12-09T00:00:00Z');
+  for (const bad of ['[object Ob', 'not record', '2026-13-45', '20260102', '1823-04-01']) {
+    const p = pick(two(bad), CONCEPTS, now);
+    const chosen = p.values.creatinine;
+    assert.ok(chosen, `${bad}: a value is still chosen`);
+    assert.equal(chosen.value, 1.1, `${bad} does not beat a real date`);
+    assert.equal(chosen.at, '2026-12-01');
+    assert.ok(p.notChosen.some((n) => n.at === bad && /date could not be read/.test(n.reason)),
+      `${bad} is explained, not silently dropped`);
+  }
+  // a real date still wins on recency
+  const recent = pick(two('2026-12-05'), CONCEPTS, now);
+  assert.equal(recent.values.creatinine.value, 9.9);
+});
+
+// And the FHIR reader gives record-pick a date or nothing, instead of ten characters of whatever was there.
+test('readFhir reads a date, a basic-form date, or no date at all', () => {
+  const obs = (when) => JSON.stringify({
+    resourceType: 'Observation', status: 'final',
+    code: { coding: [{ system: 'http://loinc.org', code: '2160-0' }] },
+    valueQuantity: { value: 1.1, unit: 'mg/dL' }, effectiveDateTime: when,
+  });
+  assert.equal(readFhir(obs('2026-01-02T10:00:00Z')).observations[0].at, '2026-01-02');
+  assert.equal(readFhir(obs('20260102')).observations[0].at, '2026-01-02', 'a basic-form date is unambiguous');
+  for (const bad of [{ start: '2026-01-02' }, 'not recorded', '2026-13-45', '1823-04-01']) {
+    assert.equal(readFhir(obs(bad)).observations[0].at, null, `${JSON.stringify(bad)} is no date`);
+  }
+});

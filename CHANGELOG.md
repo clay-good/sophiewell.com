@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A lab result whose date the reader could not read was treated as the most recent result there is, and
+  filled a tool over a real result from eight days earlier: an unreadable date made the age NaN, which
+  passed both the too-old and the not-yet checks, and then sorted above every date beginning with a
+  digit. Such a result is now set aside with the reason shown, and a date written in the basic form
+  20260102 is read as the day it means.
 - An Apple Health export with a record that stated no value was read as a body weight of 0 lb, because
   Number of nothing is zero and zero is a finite number. The C-CDA reader guarded that trap with a
   comment naming it; this one did not. A figure the file did not state is now absent in both, and the
