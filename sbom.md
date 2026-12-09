@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `d82b8de4e91c735e`
-Generated: 2026-12-09T13:25:35.543Z
+Build ID: `96236a56594a6549`
+Generated: 2026-12-09T15:15:32.912Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -290,7 +290,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cholecystitis-v311.js` | 4816 | `d8e48338dd1d8961b5b227af4dfaba7c74602773b6314bfe605009ea637729a4` |
 | `lib/cholera-rehydration-v1560.js` | 20535 | `9ee2c809774e6e82f07aefde6c9ee0e77eb9a2ed3f3a39a796a2d708913c8346` |
 | `lib/clabsi-lcbi-v874.js` | 10412 | `511a3fe00f80da28010098040841170e1c99e52ae528f0709a64caf4dca1bc8e` |
-| `lib/claims-pct-medicare.js` | 10784 | `0484db0c6d76d14d99fc660dd18a128bf0ec9ebce81603285035facbbbd9148d` |
+| `lib/claims-pct-medicare.js` | 11278 | `961574e0fbaae1859691dbd4257fb6a8ed45896258083d873fcc411477263643` |
 | `lib/clark-level-v340.js` | 3939 | `def67d057403850cbdc41455c286e22795e0c276c0f4e365d5e76c0e6b553599` |
 | `lib/clavien-dindo-v320.js` | 5404 | `ae140f525e3d1f6103581f1d1e2eeed46813f69ada14d9c764ed867d51bda76b` |
 | `lib/cleanroom-class-check-v1630.js` | 7226 | `0397d4644e3850719a9de6d5f9acb9a9083ec80c903fe80f9eb2ab34efd52eab` |
@@ -1101,7 +1101,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/output-guard.js` | 3563 | `cb43b387537fb4e75d797e47246348263797ef8e33cd08d974ef71c0b66238fb` |
 | `lib/overtime-agency-share-v1657.js` | 3005 | `6278f5b40edccf4f3cfce797118949e176c8e41e8ac320aa1a4430916b2ae01d` |
 | `lib/own-notice.js` | 3235 | `b9deb8bca5666b98b2eb345a783097f1c4a3289c57f21b8a60f93c159e032ece` |
-| `lib/pa-criteria-v1502.js` | 6063 | `7478c54061433847351d3b497907feb2c9d07c5bc1182c63b9416664db726299` |
+| `lib/pa-criteria-v1502.js` | 8253 | `d197d7e62aea30532f14eb1ab170531bdfada5f0f8c00448d262a6dc5600fb0d` |
 | `lib/pa-metrics-compare.js` | 12492 | `0d19a338ca0d7eb292c15aa31ee46d1350009239a287fedf6296dfe702d9c0a7` |
 | `lib/pa-metrics-market.js` | 6085 | `23b4c4bf7e529bcdbeb5fc818c227b759e00233d42a710c2a4f8f0fb9ea9f209` |
 | `lib/pa/classify.js` | 3432 | `a7958e40890ad63ebf68ce5a0107fe7ab5a5b0c9e877e2669e8f44ecfb7f34ca` |
@@ -3294,7 +3294,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v1601.js` | 9488 | `b5fc09413d7a4658a477d2ed5d8a5dd88f332597d9198f4a1622f4d32047b439` |
 | `views/group-v1602.js` | 17570 | `10c544c4a0792efd791d3b74f6c38487ab977e68091404072154293ea554d8c0` |
 | `views/group-v1603.js` | 7098 | `f74b3fd9569ae95a0df44972a0a68738c120179b054d9a76016c4881011d2cd9` |
-| `views/group-v1604.js` | 29637 | `fcb190794c43257d403597cc799ff63e9f5c081aec642d8f2c5c7021db3c3ffa` |
+| `views/group-v1604.js` | 29735 | `56fa541a10422f4d70d061c23648e72f37330440bec98f3a44527f529a01e433` |
 | `views/group-v161.js` | 8025 | `01187902dc8b2523d595b9ff8b8a211db519fb0f1cc00228725b977474c9f4f1` |
 | `views/group-v1629.js` | 31522 | `8b64c52451264c9cf2fe016d94a3f3fd9d00b38a1722de5ac23c81af2f67dbb6` |
 | `views/group-v163.js` | 8177 | `93cf746da5a94aed6dc35a1ee12ffb1c93270d13345dfb6947f20301107f5fcc` |

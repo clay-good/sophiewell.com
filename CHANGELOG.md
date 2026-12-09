@@ -6,6 +6,13 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A prior-authorization criterion written "2 Trial of a biologic [not documented]" or "(2) ..." was
+  dropped without a word, and the checklist then answered that the criteria WERE satisfied. A line
+  with a status marker is now always treated as a criterion, and the answer says when one could not
+  be placed. The same numbering gap had been understating policy comparisons by a whole removed
+  criterion.
+- The claims-versus-Medicare table now names which lines were left out of the ratio, not just how
+  many; the column was already headed "Lines".
 - Pinned the last four of those sentences: which ventilator settings pair was not entered, a MASLD
   criterion left unassessed rather than assessed and not met (said in two places, one of which had
   been missed), and whether splitting billed units across lines will help or is futile. Every

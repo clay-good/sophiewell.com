@@ -65,3 +65,18 @@ test('refusals: a version with no numbered criteria is asked for', () => {
   assert.equal(d({}).valid, false);
   assert.equal(d({ before: A, after: 'just prose, no numbering' }).valid, false);
 });
+
+// spec-v1889: this tool shares parseCriteria with the checklist, so it shared the numbering gap -- a
+// criterion numbered "(5)" was read as prose, and a criterion REMOVED between two policy versions went
+// unreported, understating the diff by a whole change.
+test('a criterion numbered with parentheses is diffed, not read as prose', () => {
+  const before = 'All of the following:\n1. Diagnosis of rheumatoid arthritis\n2. Step through 2 prior drugs';
+  const after = 'All of the following:\n1. Diagnosis of rheumatoid arthritis';
+
+  const numbered = d({ before: `${before}\n3. Must be enrolled in a registry`, after });
+  const paren = d({ before: `${before}\n(3) Must be enrolled in a registry`, after });
+
+  // The two spellings of the same policy must give the same count of changes.
+  assert.equal(paren.band, numbered.band);
+  assert.match(paren.band, /removed/);
+});

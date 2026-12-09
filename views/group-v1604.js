@@ -342,7 +342,8 @@ export const renderers = {
         r.byProvider.slice(0, 50).map((p) => [p.key, p.lines, p.lines ? CPM.money(p.allowed) : '', p.lines ? CPM.money(p.medicare) : '', p.pct == null ? '' : `${p.pct}%`, p.leftOut]));
       table(o, 'By service category', ['Category', 'Lines', 'Allowed', 'Medicare', 'Percent of Medicare'],
         r.byCategory.map((c) => [c.key, c.lines, CPM.money(c.allowed), CPM.money(c.medicare), `${c.pct}%`]));
-      table(o, 'Lines left out of the ratio', ['Why', 'Lines'], r.leftOutReasons.map((x) => [x.reason, x.count]));
+      // spec-v1889: the column has always been called Lines; it used to hold a count.
+      table(o, 'Lines left out of the ratio', ['Why', 'Lines'], r.leftOutReasons.map((x) => [x.reason, x.lines.join(', ')]));
       list(o, r.notes);
       if (stamp) note(o, stamp);
     });

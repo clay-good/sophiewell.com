@@ -36,7 +36,8 @@ test('sums by provider and category are the row sums to the cent; an unrepriceab
   assert.deepEqual([alpha.lines, alpha.allowed, alpha.medicare], [2, 27000, fee(1.92, 1.5, 0.13) + fee(1.92, 0.8, 0.13)]);
   const beta = r.byProvider.find((p) => p.key === 'Beta');
   assert.deepEqual([beta.lines, beta.allowed, beta.leftOut], [1, 200000, 1]);
-  assert.deepEqual(r.leftOutReasons, [{ reason: 'modifier 80 changes the Medicare amount in a way not modeled here', count: 1 }]);
+  // spec-v1889 added `lines`: a reason without a line is only findable in a short paste.
+  assert.deepEqual(r.leftOutReasons, [{ reason: 'modifier 80 changes the Medicare amount in a way not modeled here', count: 1, lines: [3] }]);
   assert.equal(r.byCategory.reduce((n, c) => n + c.allowed, 0), r.totals.allowed);
   assert.deepEqual(r.byCategory.map((c) => c.key).sort(), ['Evaluation and management', 'Surgery']);
 });
@@ -99,4 +100,26 @@ test('with the reader\'s Addendum B, outpatient S, T and V lines price at the na
   // Without it, the outpatient line asks for the file instead of being priced.
   const none = claimsPctMedicare({ claimRows: rows, locality: 'TX-18', mpfs });
   assert.match(none.rows?.[0]?.reason ?? '', /add your copy of the CMS Addendum B/);
+});
+
+// spec-v1889: the band says how many lines were left out of the ratio, and the reader's next question is
+// which. Every sibling that drops a pasted row names it -- ca-apot-calculator says "line 2 (zzz): a time is
+// missing", chair-day-planner says "first: line 2", antimicrobial-day-counter says "Administration row 2" --
+// and this one grouped by reason and threw the line away, while the view's column has always been called
+// Lines. Two reasons, two different lines, so the grouping has to keep both.
+test('a line left out of the ratio is named, and two reasons keep their own lines', () => {
+  const r = claimsPctMedicare({
+    claims: '2026-03-02, Alpha, 99214, 11, 180, 1\nzzz\n2026-03-05, City Hospital, DRG 470, 21, 25000, 1',
+    locality: 'TX 18',
+    mpfs,
+  });
+  assert.equal(r.valid, true);
+  assert.equal(r.totals.leftOut, 2);
+  const byLine = new Map(r.leftOutReasons.map((x) => [x.lines.join(','), x]));
+  assert.deepEqual(byLine.get('2').lines, [2]);
+  assert.match(byLine.get('2').reason, /no billing code/);
+  assert.deepEqual(byLine.get('3').lines, [3]);
+  assert.match(byLine.get('3').reason, /inpatient or revenue-code-only facility line/);
+  // count stays beside lines, because the view and the band both still use it.
+  for (const x of r.leftOutReasons) assert.equal(x.count, x.lines.length);
 });

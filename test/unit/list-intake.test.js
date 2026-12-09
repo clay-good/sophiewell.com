@@ -58,3 +58,69 @@ test('partd-concurrent-use-measures: a fill outside the measurement year is name
   const outside = run('A, 2024-01-01, 30, oxycodone, opioid\nA, 2025-02-01, 30, oxycodone, opioid');
   assert.match(outside.band, /1 fill dated outside 2025 is not in these tallies\.$/);
 });
+
+// spec-v1889: docs/spec-v1882.md through docs/spec-v1884.md made the headline SAY that rows were left out.
+// They never checked the next thing a reader needs, which is WHY -- a verdict stated over part of the input,
+// with the exclusion counted and never explained, is a dead end: nothing tells them which row to fix.
+//
+// Driven over every tool whose worked example holds a pasted list, with one unreadable row inserted. All ten
+// disclose it. What they do NOT share is a phrasing: the disclosure arrives as a band clause, a notes line,
+// an `excluded` array naming the line, or a `leftOutReasons` table. So this gate asserts the PROPERTY --
+// something a reader can see refers to the row that did not make it -- and never a wording.
+//
+// Three predicates were wrong before this one, and each was wrong in the same direction, reporting tools
+// that were doing it right:
+//   - a string-only walk skips `leftOutReasons`, which is an array of OBJECTS;
+//   - requiring the count and the reason in ONE string fails a reason that names only the cause ("no
+//     billing code"), because the count beside it already says what it is counting;
+//   - requiring a count-and-noun sentence ("2 claim lines left out") fails `excluded`, whose entries read
+//     "line 2 (zzz): a time is missing" and carry no count at all.
+// A gate that cries wolf about a correct tool is worse than no gate, so the bar here is deliberately the
+// weakest claim that still has teeth: the injected row's own text, or its line number, is named somewhere.
+const everyString = (v, depth = 0) => {
+  if (depth > 4) return [];
+  if (typeof v === 'string') return [v];
+  if (Array.isArray(v)) return v.flatMap((x) => everyString(x, depth + 1));
+  if (v && typeof v === 'object') return Object.values(v).flatMap((x) => everyString(x, depth + 1));
+  return [];
+};
+
+test('a tool that silently drops an unreadable pasted row names it somewhere a reader can see', async () => {
+  const { allCalculators } = await import('../../mcp/catalog.js');
+  const { computeCalculator } = await import('../../mcp/tools.js');
+  const MARK = 'zqxjv';   // not a word any tool could mistake for data
+
+  let driven = 0;
+  const silent = [];
+  for (const t of allCalculators()) {
+    if (!t.example?.fields) continue;
+    for (const [key, value] of Object.entries(t.example.fields)) {
+      if (typeof value !== 'string' || !value.includes('\n')) continue;
+      const lines = value.split('\n');
+      // Only DELIMITED row intake. A tool that reads pasted policy PROSE -- pa-criteria-checklist,
+      // payer-policy-diff -- is right to ignore a line it cannot parse, because most of a pasted policy is
+      // prose: headers, references, instructions. Holding those two to this gate reported them for doing
+      // the correct thing. Their contract is a different one, and docs/spec-v1889.md fixes it on its own
+      // terms: there, a line carrying a STATUS MARKER is a criterion whatever its numbering.
+      if (!lines.every((l) => /[,\t]/.test(l))) continue;
+      const broken = [lines[0], MARK, ...lines.slice(1)].join('\n');
+      let r;
+      try { r = computeCalculator({ id: t.id, inputs: { ...t.example.fields, [key]: broken } }); } catch { break; }
+      // A refusal is its own disclosure, and names the line itself.
+      if (r?.valid !== true) break;
+      driven += 1;
+      const said = everyString(r.result);
+      // Either the tool answered the row (it was data after all), or something says the row did not count.
+      const named = said.some((s) => s.includes(MARK))
+        || said.some((s) => /\b(line|row)\s*2\b/i.test(s))
+        || said.some((s) => /(left out|not counted|could not be (read|counted)|excluded|skipped|not in th)/i.test(s));
+      if (!named) silent.push(`${t.id} (${key}): ${String(r.result.band || r.result.verdict || '').slice(0, 90)}`);
+      break;
+    }
+  }
+
+  assert.deepEqual(silent, [], 'an unreadable pasted row that nothing in the answer refers to');
+  // Seven delimited-row tools accept an unreadable row and carry on; the rest refuse, which names the line
+  // itself. If this number falls, the sweep has lost reach and the zero above stops meaning anything.
+  assert.ok(driven >= 7, `only ${driven} delimited-row tools accepted an unreadable row; the sweep has lost its reach`);
+});
