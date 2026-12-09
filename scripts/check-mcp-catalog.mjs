@@ -204,6 +204,26 @@ async function main() {
     const serialized = JSON.stringify(r.result);
     const missing = numericFacts(ex.expected).filter((f) => !findNumberNear(serialized, f)).map((f) => f.raw);
     if (missing.length) errors.push(`${e.id}: example expected numbers not in result: ${missing.join(', ')}`);
+
+    // spec-v1859: and written the way the answer writes it. The check above reads the whole serialized
+    // answer, where a wide figure is also held as a NUMBER in a structured key, so `nac-dosing`'s expected
+    // "bag 1 15000 mg" went on matching `bags[0].mg` after spec-v1851 grouped the sentence to "15,000 mg".
+    // The browser sweep compares the expected text with the PAGE, caught it, and took 17 minutes to say so.
+    // A five-figure quantity is written one way or the other; both cannot be current.
+    const prose = [r.result.band, r.result.bandLabel, r.result.note, r.result.detail,
+      ...(Array.isArray(r.result.notes) ? r.result.notes : [])].filter((x) => typeof x === 'string').join('\n');
+    for (const m of String(ex.expected).matchAll(/(?<![\d.,])(\d{5,})(?![\d.,])/g)) {
+      const grouped = Number(m[1]).toLocaleString('en-US');
+      if (prose.includes(m[1])) continue;                 // written bare in both: current
+      if (!prose.includes(grouped)) continue;             // not in the prose at all: section 4's business
+      errors.push(`${e.id}: example expected "${m[1]}" but the answer writes "${grouped}"`);
+    }
+    for (const m of String(ex.expected).matchAll(/(?<![\d.])(\d{1,3}(?:,\d{3})+)(?![\d,])/g)) {
+      const bare = m[1].replace(/,/g, '');
+      if (prose.includes(m[1])) continue;
+      if (!prose.includes(bare)) continue;
+      errors.push(`${e.id}: example expected "${m[1]}" but the answer writes "${bare}"`);
+    }
   }
 
   // 7. The one number mcp/README.md states about the code rather than about

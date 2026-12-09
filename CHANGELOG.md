@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Two worked examples still quoted the ungrouped figure after their sentences were grouped, which turned the
+  main branch red in the browser sweep while every local gate passed: the round-trip read the whole answer,
+  where a wide quantity is also held as a number in a structured key. The example gate now reads the prose on
+  its own, and a five-figure quantity has to be written there the way the example quotes it.
 - The last three finders that drove a calculator from its worked example alone now ask their question in
   every branch it has. One field came back and is read and judged: the Ghent nosology diagnoses Marfan
   syndrome under a rule that needs no aortic measurement, so a negative Z score and a blank one give the
