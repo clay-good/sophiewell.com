@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `6dd693c379df6336`
-Generated: 2026-12-09T05:00:00.134Z
+Build ID: `e40dec924f98422d`
+Generated: 2026-12-09T05:09:32.056Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1294,10 +1294,10 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/reconstitution-concentration-v1630.js` | 8356 | `391c8dab2c772bbefad852513e6d39e1d45c1902db3d17aed94c932592f8599c` |
 | `lib/record-apple.js` | 2260 | `cd4ff2a3e54ab72da7f83bdaeedbff693cc5c389c22651984333c87e56ababc4` |
 | `lib/record-ccda.js` | 3347 | `50b792fd4e206ed5290c7d57d0d5bfb61859bc56560515dd812e62d24cd6dd12` |
-| `lib/record-fhir.js` | 2340 | `4e8537277d045540df32d98265d83bb6acb61e072b2e63366c727d038b20e100` |
+| `lib/record-fhir.js` | 3282 | `00f839dc508081d0b2c4b43b01d9be6312f1807eacbe301e8e2f13bf4b39943d` |
 | `lib/record-pick.js` | 5674 | `1543600a1a6cab74bbf65cd32e86d24d851c7dfadca94f294185bb1c5eb71ab4` |
 | `lib/record-plan.js` | 3082 | `e8e3dc2beee3e3a73c40fcbe834bb391bc72b5906abd6410c01b05601c6cb9b9` |
-| `lib/record-read.js` | 1618 | `d88e2727d07488ff16e0fd59ffc725a3d5c0943965b975e0c9be50c836259b83` |
+| `lib/record-read.js` | 1807 | `d442a163b7924c3015e59a60219e1a10eef18a1236c1031df63002a2b94fc6da` |
 | `lib/record-units.js` | 2473 | `bd699a1746114310d8a5e980fde1660fc627d86dae8ac3f431ad3240597d7d64` |
 | `lib/rectal-artesunate-prereferral-v1551.js` | 7373 | `859e096d9738b24e7758a17828b95cd3b88ba7d8b44ceb63e102468eb1589dbe` |
 | `lib/reference-change-value-v920.js` | 10569 | `de2304845e943baf8aa2d41d5398f59b4f2562dba27f3025af6fb34df6abc5b7` |
@@ -4050,7 +4050,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/intake.js` | 10140 | `3e1d253776543ccf4733ad0a80a984f460a53ed4298ed847f84a050817edfdf4` |
 | `views/pa-lint.js` | 28221 | `7cce097a8b83ab2ec2b5bd54a5118b654e8486450fca08fb21fb05c2f7a11d97` |
 | `views/receipt.js` | 2588 | `d6720c0745b06259c7cbf82b0e602d3c7dd7de6962e32f9e671be3158ee49d47` |
-| `views/record-panel.js` | 4950 | `eb826237e65f3fdc8b189b3698174dfe87e9940e6c5cdd3a321d9d9659539c18` |
+| `views/record-panel.js` | 5718 | `d92bf35df7252a2691c297db5d274462887b37835f65bf35e73739e4c2036620` |
 | `views/rx-match-workbench.js` | 9383 | `1c84a52a65efadf3ba3b208ee28c818e7114baabd7f8f0702ca4f1486a072f22` |
 | `views/upload-workbench.js` | 8570 | `428752bc0d9b26cd90b5b943a2858a21fc6666c2313db702a85ba8add45a020f` |
 

@@ -5,6 +5,7 @@
 
 import { el, clear } from '../lib/dom.js';
 import { longDate } from '../lib/record-pick.js';
+import { plural } from '../lib/num.js';
 
 const SEX = { F: 'Female', M: 'Male' };
 
@@ -23,6 +24,17 @@ export function renderRecordPanel(main, { record, picked, plan, conceptsById, to
   const content = el('section', { class: 'content record-panel', 'aria-label': 'Your record' });
   content.appendChild(el('h1', { text: 'Your record can fill these tools' }));
   content.appendChild(el('p', { class: 'notice', text: `Read in this tab from ${record.files.map((f) => f.name).join(', ')}. Not uploaded, not kept, and never put in a link.` }));
+  // spec-v1867: a value the record stated in a shape this tab could not read is not a value the record never
+  // stated. Showing one row fewer and saying nothing would be answering from a reading that lost something.
+  if (record.unreadable > 0) {
+    const files = record.files.filter((f) => f.unreadable > 0).map((f) => f.name).join(', ');
+    content.appendChild(el('p', {
+      class: 'notice',
+      text: `${record.unreadable} ${plural(record.unreadable, 'value')} in ${files} ${plural(record.unreadable, 'was', 'were')} `
+        + 'written in a shape this tab could not read -- a measurement that is not a number -- so '
+        + `${plural(record.unreadable, 'it is', 'they are')} not in what follows.`,
+    }));
+  }
   const label = (c) => (conceptsById.get(c) || { label: c.replace(/-/g, ' ') }).label;
   const used = (r) => r.used.map((u) => valueText(label(u.concept), picked.values[u.concept])).join(' · ');
   const openButton = (id) => {

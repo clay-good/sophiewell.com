@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A health record's measurement written as true, or as a list holding one number, was read as the
+  measurement 1 (and 1.2). Those shapes are now counted as unreadable, as an object or "N/A" always
+  was, and the record panel says how many values it could not read and which file they were in,
+  instead of showing one row fewer without a word.
 - A claims file that quoted a money figure as text answered with that figure missing and the rest of the
   claim printed, because the reader treated a figure it could not read as one the file never stated. A
   quoted number is now read as the number, as the record reader had always read one, and a figure in a

@@ -146,3 +146,41 @@ test('a FHIR bundle whose entry, coding or component is a single object is refus
   const ok = readFhir(JSON.stringify(bundle));
   assert.ok(ok.observations.length >= 1, 'the well-formed bundle still reads');
 });
+
+// spec-v1867: a value the record states in a shape the reader cannot read is not a value the record never
+// stated. It used to leave one row fewer and no word about it; now readFhir counts it, so the panel can say.
+test('a value written in a shape the reader cannot read is counted, not quietly dropped', () => {
+  const obs = (v) => ({
+    resourceType: 'Observation', status: 'final',
+    code: { coding: [{ system: 'http://loinc.org', code: '2160-0' }] },
+    effectiveDateTime: '2026-01-02T10:00:00Z', valueQuantity: { value: v, unit: 'mg/dL' },
+  });
+  const bundle = (...rs) => JSON.stringify({ resourceType: 'Bundle', entry: rs.map((r) => ({ resource: r })) });
+
+  const clean = readFhir(bundle(obs(1.1), obs('1.2')));
+  assert.equal(clean.observations.length, 2, 'a quoted number is still read');
+  assert.equal(clean.unreadable, 0);
+
+  for (const bad of [{ v: 1.2 }, 'N/A', true, [1.2]]) {
+    const r = readFhir(bundle(obs(1.1), obs(bad)));
+    assert.equal(r.observations.length, 1, `${JSON.stringify(bad)} is not read as a value`);
+    assert.equal(r.unreadable, 1, `${JSON.stringify(bad)} is counted`);
+  }
+
+  // a resource that states no quantity at all states no quantity: nothing to report
+  const noQuantity = readFhir(bundle(obs(1.1), {
+    resourceType: 'Observation', status: 'final',
+    code: { coding: [{ system: 'http://loinc.org', code: '2160-0' }] }, valueString: 'see note',
+  }));
+  assert.equal(noQuantity.observations.length, 1);
+  assert.equal(noQuantity.unreadable, 0, 'absent is not unreadable');
+
+  // and a panel component counts the same way
+  const comp = readFhir(bundle({
+    resourceType: 'Observation', status: 'final',
+    code: { coding: [{ system: 'http://loinc.org', code: '85354-9' }] }, effectiveDateTime: '2026-01-02',
+    component: [{ code: { coding: [{ system: 'http://loinc.org', code: '8480-6' }] }, valueQuantity: { value: {} } }],
+  }));
+  assert.equal(comp.observations.length, 0);
+  assert.equal(comp.unreadable, 1);
+});
