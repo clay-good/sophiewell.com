@@ -1,13 +1,18 @@
 # spec-v170.md — Transplant allocation: KDPI (via KDRI) and EPTS (+2 tiles)
 
-> Status: **PARTIALLY SHIPPED** (2026-11-07) — half reopened and shipped, half still deferred.** The OPTN guides became
+> Status: **SHIPPED (2026-12-09)** — both tiles; the status line below outlived the work. The OPTN guides became
 > fetchable, and `kdri-kdpi` shipped from OPTN's April 2026 guide and its 2025 mapping table in
 > [spec-v1717](spec-v1717.md) (catalog 2,387) — the eight donor factors, without race or hepatitis C,
 > with unknown hypertension or diabetes entering at the share OPTN uses. **`epts-score` then shipped in
 > [spec-v1843](spec-v1843.md) (2026-12-01, catalog 2,391)**: the `epts_mapping_table.pdf` that gated it was
 > fetched through the in-app browser's own engine, which loads the OPTN pages a scripted client gets 403 from,
 > and the formula and table were validated against the live OPTN calculator. The gate below is the reason both
-> waited, and it held — each was built from a verbatim table, not an approximation. Deferral of 2026-06-29 below.
+> waited, and it held — each was built from a verbatim table, not an approximation.
+>
+> **Corrected 2026-12-09 (spec-v1901):** this line still read "half still deferred" after both halves
+> shipped. The two tiles section 2 adds ARE that pair, and both are in the catalog: `kdri-kdpi`
+> (spec-v1717) and `epts-score` (spec-v1843). Nothing here is outstanding. The deferral of 2026-06-29 is
+> kept below as the record of why they waited.
 >
 > Status: **DEFERRED (2026-06-29) — sourcing gate failed.** The entire
 > `optn.transplant.hrsa.gov` domain returned HTTP 403 in the build environment,

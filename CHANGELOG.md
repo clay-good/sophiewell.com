@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Two planning documents said work was still outstanding that had already shipped, one of them eight
+  days after the fact. Both are corrected, and a check now fails if a document contradicts itself that
+  way again. No change to any tool.
 - Fixed everywhere: typing in a field and then pressing a button beside the answer no longer costs you
   that press. Across a sample of 36 tools, all 10 that have both a copy button and a text field lost the
   first click; all 10 now copy on it. The press was being spent on a recompute that rebuilt the answer

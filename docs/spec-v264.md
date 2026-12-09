@@ -1,12 +1,18 @@
 # spec-v264.md — Deceased-donor kidney allocation: the Kidney Donor Risk Index, the Kidney Donor Profile Index, and the Estimated Post-Transplant Survival score (+3 tiles)
 
-> Status: **PARTIALLY SHIPPED** (2026-11-07) — two of three; the third still deferred.** The OPTN guides became
+> Status: **SHIPPED (2026-12-09)** — all three; the status line below outlived the work. The OPTN guides became
 > fetchable, and the donor-side KDRI/KDPI pair shipped as `kdri-kdpi` in [spec-v1717](spec-v1717.md) from
 > OPTN's April 2026 guide and its 2025 mapping table — the eight donor factors, without race or hepatitis C.
 > The recipient-side **EPTS then shipped as `epts-score` in [spec-v1843](spec-v1843.md)** (2026-12-01): the
 > `epts_mapping_table.pdf` that gated it was fetched through the in-app browser's own engine, which loads the
 > OPTN pages a scripted client gets 403 from, and validated against the live OPTN calculator. See also
-> [spec-v170](spec-v170.md), which parked the same pair on the same gate in June. Deferral of 2026-07-09 below.
+> [spec-v170](spec-v170.md), which parked the same pair on the same gate in June.
+>
+> **Corrected 2026-12-09 (spec-v1901):** this line still read "two of three; the third still deferred"
+> eight days after the third shipped. The body above was updated when `epts-score` landed and the status
+> line was not, so the document contradicted itself. All three instruments — KDRI and KDPI via
+> `kdri-kdpi`, EPTS via `epts-score` — are in the catalog. The deferral of 2026-07-09 is kept below as
+> the record of why they waited.
 >
 > Status: **DEFERRED (2026-07-09) — not reproducible from open sources in-session.**
 > First feature spec of the **Advanced Sub-specialty Prognostic Instruments** program
