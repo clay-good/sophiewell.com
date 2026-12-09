@@ -62,20 +62,35 @@ for (const [id, e] of REGISTRY) {
   if (onlyId && id !== onlyId) continue;
   const ex = META[id] && META[id].example && META[id].example.fields;
   if (!ex) continue;
-  const base = said(e, ex);
+  // spec-v1858: the worked example is one branch, and a refusal written inside a branch cannot be seen from
+  // another, so the question is asked again with each enum field moved to each of its values.
+  const configs = [{ ...ex }];
+  for (const g of e.fields || []) {
+    if (g.kind !== 'enum' || !Array.isArray(g.values)) continue;
+    for (const v of g.values) {
+      if (String(ex[g.dom] ?? '') === String(v)) continue;
+      configs.push({ ...ex, [g.dom]: v });
+    }
+  }
+  const seenHere = new Set();
+  for (const cfg of configs) {
+  const base = said(e, cfg);
   if (!base || !base.ok) continue;
   for (const f of e.fields || []) {
     if (f.kind !== 'number' || Array.isArray(f.values)) continue;
-    if (!Object.prototype.hasOwnProperty.call(ex, f.dom)) continue;
+    if (!Object.prototype.hasOwnProperty.call(cfg, f.dom)) continue;
+    if (seenHere.has(f.dom)) continue;  // one row a field, whichever configuration reached it
     fields += 1;
-    const blank = said(e, { ...ex, [f.dom]: '' });
+    const blank = said(e, { ...cfg, [f.dom]: '' });
     for (const bad of IMPOSSIBLE) {
-      const r = said(e, { ...ex, [f.dom]: bad });
+      const r = said(e, { ...cfg, [f.dom]: bad });
       if (!r || r.ok || !asks(r.text)) continue;
       const sameAsBlank = blank && !blank.ok && blank.text === r.text;
+      seenHere.add(f.dom);
       rows.push({ id, dom: f.dom, bad, text: r.text, sameAsBlank });
       break;
     }
+  }
   }
 }
 

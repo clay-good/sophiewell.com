@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The last three finders that drove a calculator from its worked example alone now ask their question in
+  every branch it has. One field came back and is read and judged: the Ghent nosology diagnoses Marfan
+  syndrome under a rule that needs no aortic measurement, so a negative Z score and a blank one give the
+  same answer, and it names only the rule it used.
 - `nnt-arr` printed two full stops in a row when the control event rate was 0%.
 - Three more finders were re-asked in every branch a calculator has, not only the one its worked example
   takes. Two fields came back where a blank reads exactly as an entered zero; both were read and judged --

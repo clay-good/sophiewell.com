@@ -79,26 +79,43 @@ for (const [id, e] of REGISTRY) {
   if (onlyId && id !== onlyId) continue;
   const ex = META[id] && META[id].example && META[id].example.fields;
   if (!ex) continue;
-  const base = run(e, ex);
+  // spec-v1857 widened three finders this way; spec-v1858 does the rest. The worked example is ONE branch,
+  // and a guard written inside a branch cannot be seen from another, so the question is asked again with
+  // each enum field moved to each of its values.
+  const configs = [{ ...ex }];
+  for (const g of e.fields || []) {
+    if (g.kind !== 'enum' || !Array.isArray(g.values)) continue;
+    for (const v of g.values) {
+      if (String(ex[g.dom] ?? '') === String(v)) continue;
+      configs.push({ ...ex, [g.dom]: v });
+    }
+  }
+  const seenHere = new Set();
+  let counted = false;
+  for (const cfg of configs) {
+  const base = run(e, cfg);
   if (base === null) continue;
-  tiles += 1;
+  if (!counted) { tiles += 1; counted = true; }
   for (const f of e.fields || []) {
     if (f.kind !== 'number' || Array.isArray(f.values)) continue;
-    if (!Object.prototype.hasOwnProperty.call(ex, f.dom)) continue;
-    const exVal = String(ex[f.dom]).trim();
+    if (!Object.prototype.hasOwnProperty.call(cfg, f.dom)) continue;
+    if (seenHere.has(f.dom)) continue;               // one row a field, whichever configuration reached it
+    const exVal = String(cfg[f.dom]).trim();
     if (exVal === '' || Number(exVal) === 0) continue;
-    const zero = run(e, { ...ex, [f.dom]: '0' });
+    const zero = run(e, { ...cfg, [f.dom]: '0' });
     if (zero === null || zero === base) continue;   // 0 refused, or 0 changes nothing: no signal
     fields += 1;
     for (const bad of IMPOSSIBLE) {
-      const r = run(e, { ...ex, [f.dom]: bad });
+      const r = run(e, { ...cfg, [f.dom]: bad });
       if (r === null) continue;                      // refused: correct
       if (r !== zero) continue;                      // used it, or did something else
+      seenHere.add(f.dom);
       const row = { id, dom: f.dom, label: f.label, bad, required: !!f.required, fencedForAgents: Number.isFinite(f.max) || Number.isFinite(f.min) };
       if (JUDGED[`${id}:${f.dom}`]) { judgedSeen.add(`${id}:${f.dom}`); if (ALL) judgedRows.push(row); continue; }
       rows.push(row);
       break;
     }
+  }
   }
 }
 
