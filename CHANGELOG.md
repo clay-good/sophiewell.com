@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- All twenty-one of those defect-hunting checks now record how much they looked at. Yesterday's note said
+  twelve of them were not counting at all; in fact eleven were, in wording the search missed, and only
+  one was not.
 - Nine of the automated checks that hunt for defects across the site now also record how much they
   looked at, so a check that quietly stopped searching can no longer pass for one that found nothing.
   They were already counting it and throwing the number away.

@@ -117,6 +117,8 @@ const FINDERS = [
   // tab-separated columns with no indent at all.
   {
     probe: 'probe-impossible-changes-nothing.mjs',
+    reach: /\(reach: \d+ tiles with a computable worked example, (\d+) free numeric fields/,
+    minReach: 2500, // 3690 today
     what: 'a field whose impossible value changed nothing in the reading',
     fix: 'Refuse the impossible value or make it move the answer (docs/spec-v1783.md)',
     isFinding: (l) => l.startsWith('  '),
@@ -147,6 +149,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-impossible-reads-as-absent.mjs',
+    reach: /Reach: \d+ tiles, (\d+) numeric fields whose omission/,
+    minReach: 350, // 519 today
     what: 'an impossible value that reads as "not entered" while the reading does not say so',
     fix: 'Refuse it rather than reading it as absent (docs/spec-v1726.md)',
     isFinding: (l) => l.startsWith('  '),
@@ -155,6 +159,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-message-promises.mjs',
+    reach: /Reach: (\d+) tiles refuse an empty call/,
+    minReach: 1400, // 2056 today
     what: 'a field a tile NAMES in its own refusal message and then answers without',
     fix: 'Require it, or stop naming it in the message (rule 23, docs/spec-v1181.md)',
     isFinding: (l) => l.startsWith('  '),
@@ -163,6 +169,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-missing-list-reach.mjs',
+    reach: /Reach: (\d+) tile\(s\) with a worked example and 3\+ filled fields/,
+    minReach: 1200, // measured below today
     what: 'a tile that refuses with a list of inputs and has OTHER inputs that move the verdict unnamed',
     fix: 'Name them in the list, or own the gap in the reading (docs/spec-v1091.md)',
     isFinding: (l) => l.startsWith('  '),
@@ -171,6 +179,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-envelope-unbounded.mjs',
+    reach: /Reach: (\d+) field\(s\) map to one of/,
+    minReach: 700, // 1055 today
     what: 'a value an order of magnitude past a ceiling lib/bounds.js already declares, still answered',
     fix: 'Apply the envelope where the value is read (docs/spec-v1404.md, docs/spec-v1741.md)',
     isFinding: (l) => l.startsWith('  '),
@@ -213,6 +223,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-entered-asked-for.mjs',
+    reach: /Reach: (\d+) numeric fields with a worked example/,
+    minReach: 7000, // 10891 today
     what: 'a field that answers a value the reader ENTERED with the sentence an empty box gets, naming no '
       + 'range at all -- the strong half of the report, where retyping the value produces the same words',
     fix: 'State the range in the refusal, taking the number from what the tool already enforces -- a reader\'s '
@@ -247,6 +259,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-zero-in-a-pasted-line.mjs',
+    reach: /(\d+) quantity\(s\) over 1 driven/,
+    minReach: 170, // 245 today
     what: 'a quantity inside a pasted line whose ZERO reaches the verdict the real value reaches, where 1 -- '
       + 'between the two -- does not, so the smallest reading is treated as the strongest (docs/spec-v1881.md)',
     fix: 'Say in the band that the verdict was reached over part of what was pasted and name what it left '
@@ -282,6 +296,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-row-that-vanished.mjs',
+    reach: /(\d+) row\(s\) duplicated/,
+    minReach: 120, // 179 today
     what: 'a row pasted a second time that the answer neither used nor accounted for, which is the one '
       + 'question docs/spec-v1882.md and docs/spec-v1883.md cannot ask: they need the module to have WRITTEN '
       + 'a note, and a row dropped in silence has none (docs/spec-v1884.md)',
@@ -294,6 +310,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-clause-no-test-renders.mjs',
+    reach: /appended clauses with prose a test could match: (\d+)/,
+    minReach: 8, // 16 today
     what: 'an appended conditional clause -- the sentence that says what the figures do not cover, or which '
       + 'cutoff is disputed -- whose wording no unit test renders. A worked example is clean by construction, '
       + 'so the published example never shows one and every example gate is blind to it (docs/spec-v1871.md)',
@@ -332,6 +350,8 @@ const FINDERS = [
     // spec-v1805: already at zero when the sweep reached it, and gated so it stays there. Its exclusions
     // are measured and printed in its reach line, so it needs no ledger.
     probe: 'probe-refusal-unrendered.mjs',
+    reach: /Reach: (\d+) renderers read/,
+    minReach: 1400, // 2098 today
     what: 'a refusal the library can return that the page would not show, so a reader sees nothing where an agent is told why',
     fix: 'Render the refusal the library returns (docs/spec-v1046.md), or make the state unreachable from either surface',
     informational: ['actionable tile(s).', 'Excluded:', 'Reach:', 'Wrong-key and reachable'],
@@ -343,6 +363,8 @@ const FINDERS = [
     // exempts a dropped-field reading is earning that exemption on text the tool added for the purpose, or
     // on words that happened to be there already.
     probe: 'probe-static-exemption.mjs',
+    reach: /Reach: (\d+) calculators have a worked example/,
+    minReach: 2000, // 2348 today
     what: 'a dropped-field reading exempted only by text that was already there, about a gap that did not exist when it was written',
     fix: 'Say what the missing field would change (docs/spec-v1778.md), or let the row be reported',
     informational: ['row(s) across', 'Reach:', '(Verdict-moving rows only', 'about a gap that'],
@@ -353,6 +375,8 @@ const FINDERS = [
     // spec-v1804: all 58 of its rows across 19 tools are fixed, and it has no ledger: a refusal that names
     // a camelCase argument is never the right answer, because no control anywhere shows that word.
     probe: 'probe-identifier-in-refusal.mjs',
+    reach: /Reach: (\d+) tool\(s\) with a computable worked/,
+    minReach: 900, // 1377 today
     what: 'a refusal that names an input by the developer\'s name for it, in a tool whose promise is plain language',
     fix: 'Print the item table\'s own prose (docs/spec-v1790.md, docs/spec-v1804.md) -- add a `text` beside '
       + 'the key where the table has none, as lib/thwaites-v529.js has always had',

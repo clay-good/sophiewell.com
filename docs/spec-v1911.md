@@ -64,7 +64,7 @@ are indistinguishable — but the finder is alive, and saying otherwise would ha
 
 ## What is left
 
-**12 of the 21 print no denominator** — `probe-missing-list-reach`, `probe-impossible-changes-nothing`,
+**Corrected by [spec-v1912](spec-v1912.md): only ONE of the 21 printed no denominator.** I wrote here that 12 did — `probe-missing-list-reach`, `probe-impossible-changes-nothing`,
 `probe-message-promises`, `probe-envelope-unbounded`, `probe-entered-asked-for`,
 `probe-zero-in-a-pasted-line`, `probe-row-that-vanished`, `probe-clause-no-test-renders`,
 `probe-refusal-unrendered`, `probe-static-exemption`, `probe-identifier-in-refusal`,

@@ -11,15 +11,22 @@ import { META } from '../lib/meta.js';
 import { computeCalculator } from '../mcp/tools.js';
 
 const rows = [];
+// spec-v1912: this probe reported only how many tiles it FAULTED, never how many it looked at, so a
+// clean run could not be told from a run that examined nothing. It is the only one of the gated
+// finders that printed no denominator at all.
+let examined = 0;
+let refusing = 0;
 for (const tool of allCalculators()) {
   const ex = META[tool.id]?.example?.fields;
   if (!ex) continue;
   const fields = (tool.fields || []).filter((f) => ex[f.dom] !== undefined && String(ex[f.dom]).trim() !== '');
   if (fields.length < 3) continue;
+  examined += 1;
   // Does the tile refuse on an empty call, and does that refusal name things?
   const empty = computeCalculator({ id: tool.id, inputs: {} });
   const said = String(empty?.result?.band || empty?.result?.message || '');
   if (!/missing|enter |state |grade |choose |say what/i.test(said)) continue;
+  refusing += 1;
   // Which of its own fields does the refusal NOT mention, by label word?
   const unnamed = fields.filter((f) => {
     const label = String(f.label || '').toLowerCase().replace(/\(.*?\)/g, '').trim();
@@ -53,6 +60,8 @@ for (const tool of allCalculators()) {
   }
   if (movers.length) rows.push({ id: tool.id, said: said.slice(0, 90), movers });
 }
+console.error(`Reach: ${examined} tile(s) with a worked example and 3+ filled fields, `
+  + `${refusing} of them refuse an empty call by naming inputs.`);
 console.log(`${rows.length} tile(s) refuse with a list that names some inputs, and have OTHER inputs`);
 console.log('that change the verdict when dropped without being named.\n');
 for (const r of rows.slice(0, 20)) {
