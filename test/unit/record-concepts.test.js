@@ -69,3 +69,47 @@ test('RECORD_TOOLS is exactly the set of tools with a tagged field', async () =>
   const { RECORD_TOOLS } = await import('../../lib/record-plan.js');
   assert.deepEqual([...RECORD_TOOLS].sort(), [...new Set(tagged.map((t) => t.id))].sort());
 });
+
+// spec-v1877: the two directions of one conversion are not written the same way. toConcept, reading a value
+// OUT of a record, accepts only the units the concept lists: anything else is null, and the value is dropped.
+// toField, writing one INTO a form field, falls back to query-fill's convertUnit when the concept does not
+// list the field's unit. So a concept in kg that forgot to list lb would reject a record's pounds on the way
+// in while still writing pounds out -- the value silently absent from the panel, in a unit the tool can
+// plainly convert. No concept has that gap today, and this holds it at zero, which is the only reason the
+// asymmetry is safe. (The fallback itself is: convertUnit knows mass, length and temperature only, where the
+// factor does not depend on what is being measured. It has no molar pairs, so it can never turn a creatinine
+// in mg/dL into umol/L with a glucose's factor.)
+test('every unit a concept could convert from is one it accepts', () => {
+  const PAIRS = [['lb', 'kg'], ['kg', 'lb'], ['in', 'cm'], ['cm', 'in'], ['ft', 'cm'], ['cm', 'm'],
+    ['in', 'm'], ['ft', 'm'], ['m', 'in'], ['m', 'cm'], ['F', 'C'], ['C', 'F']];
+  const gaps = [];
+  for (const c of CONCEPTS) {
+    if (!c.unit) continue;
+    const accepts = new Set((c.acceptUnits || []).map((x) => unitKey(x.unit)));
+    for (const [from, to] of PAIRS) {
+      if (unitKey(c.unit) !== unitKey(to) || accepts.has(unitKey(from))) continue;
+      gaps.push(`${c.id} is in ${c.unit} and does not accept ${from}, but toField writes ${from} `
+        + `(${toField(c, 10, from)}) while toConcept reads it as ${toConcept(c, 10, from)}`);
+    }
+  }
+  assert.deepEqual(gaps, [], `a record value would be dropped on the way in:\n${gaps.join('\n')}`);
+});
+
+// spec-v1877: toField's convertUnit fallback, which no fixture had reached. body-weight lists lb, so it
+// takes the listed factor; nothing in the map today needs the fallback, and these assert what it would do.
+test('toField converts through query-fill only for units a concept does not list', () => {
+  const weight = BY_ID.get('body-weight');
+  assert.equal(weight.unit, 'kg');
+  assert.ok(weight.acceptUnits.some((u) => u.unit === 'lb'), 'lb is listed, so the listed factor is used');
+  assert.equal(toField(weight, 45.359237, 'lb').toFixed(6), (100).toFixed(6));
+
+  // A unit no concept lists and convertUnit cannot reach: the field is not filled, rather than filled wrong.
+  assert.equal(toField(weight, 70, 'stone'), null);
+  assert.equal(toConcept(weight, 11, 'stone'), null, 'and the same unit is refused on the way in');
+
+  // The fallback itself, on a concept with no acceptUnits at all: an exact physical pair converts,
+  // and a molar one does not, because convertUnit holds no molar factors.
+  const bare = { id: 'bare', unit: 'kg' };
+  assert.equal(toField(bare, 1, 'lb').toFixed(9), (1 / 0.45359237).toFixed(9));
+  assert.equal(toField({ id: 'bare2', unit: 'mg/dL' }, 1, 'mmol/L'), null);
+});

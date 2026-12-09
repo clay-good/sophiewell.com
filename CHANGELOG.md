@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A unit a record states can be one the tool converts happily on the way out and drops on the way in. No
+  concept has that gap today, and a sweep over all 27 now holds it at zero, so a new one cannot quietly
+  drop a reader's weight.
 - Four conditions in the X12 readers that no test had ever made true -- a transaction set with no group
   header, an element error with no segment error, a coverage date with no benefit, and the free text a
   payer attaches to one -- are all correct, and are now asserted so they stay that way.
