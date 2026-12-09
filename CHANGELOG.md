@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The CSV from the two CMS measures now counts, on each member's own row, a fill of theirs that was
+  dated outside the measurement year and rightly left out of the rate. A plan exporting its gap list
+  had been getting "no statin fill, on gap list" without the one fact that explains it.
 - Checked that the record readers account for every observation they read, and that no field tagged
   for prefill can be filled in the wrong unit. Both were already right; both are now pinned.
 - Years of potential life lost showed its arithmetic for seven of the eight age groups pasted and

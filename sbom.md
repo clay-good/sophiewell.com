@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `9359dbe579c25be3`
-Generated: 2026-12-09T12:54:51.797Z
+Build ID: `d82b8de4e91c735e`
+Generated: 2026-12-09T13:25:35.543Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1134,7 +1134,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/part-b-or-d.js` | 11017 | `20ae807ade60c91e9cfc71cf5d7370a9bad1c48cd220c94d1cead2239050b121` |
 | `lib/partb-supply-dispensing-fee-v1638.js` | 5914 | `1641aeceaaa7a8dd9334b713882fe1bd1bba6907610ec12cb55b0b58dbd51b93` |
 | `lib/partd-appeals-v1503.js` | 12908 | `d33b11db1e2bdc022d65249dedffe24deae443865aeb33ace96eddf4d4f1d800` |
-| `lib/partd-concurrent-use-measures-v1638.js` | 13412 | `54074d2c8192eab40f0ef8d64f0e9bf4de32ca256bc9dc3ccb94f30ecc014d13` |
+| `lib/partd-concurrent-use-measures-v1638.js` | 13592 | `b0ba45e9972e6929319f56b7538ba576d945f503e3b8a3dc43929b31922be1c9` |
 | `lib/partd-costs-v1506.js` | 8541 | `6d3b2ad77e78845caecb14691d0fa02cd21ee2a35339276193173019a7d0703e` |
 | `lib/partd-daily-cost-share-v1638.js` | 6200 | `73fcc7d6a2d70afd62b1b4234dfeac3af9b957c6430b14094c6b13b974c84766` |
 | `lib/partd-dmp-criteria-check-v1638.js` | 7255 | `a4d287c8e1d58fe94add08a8c20c88406b6c8ce26962be6746e9d5e80170f509` |
@@ -1465,7 +1465,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/sun-ac-flare-v422.js` | 3437 | `c372e87d2726c6e87123b9971c50eed8b5d23a434bd99dc6dad494e10005b30c` |
 | `lib/sunct-suna-ichd3-v820.js` | 8494 | `81612752c1c7f117f21248d962596095ed04fd2b9f84ea04f948af6de02a75af` |
 | `lib/sunnybrook-facial-v509.js` | 6479 | `44a4dccd9400ffcde761ed885ef5cc3588b42ed8e7a0822e8653a1261fd1b8b5` |
-| `lib/supd-measure-v1638.js` | 9803 | `b1c55f007b952ce4581e49fa02a301e4480c6f055cc5cde571725c4c5889d8b3` |
+| `lib/supd-measure-v1638.js` | 10182 | `280d3210c2c2eb076f641fcbe7a0390254a72edd265b774fc82fa75720bee752` |
 | `lib/suppository-displacement-v1629.js` | 7284 | `4a858afdbbfc0bb0b7d7e7fbc246477bea7c80d2e0a4a2032007142327d734c8` |
 | `lib/surg-v142.js` | 17346 | `ba81e7219f6f69c45426efeb79f10ac5f219265376c3b25d333e45961ee89343` |
 | `lib/surgical-prophylaxis-redose-v1636.js` | 10157 | `342a3b24c88c4bb5c0b9264de387a80fdf53951c56f9644db6ae027e9021af4a` |
