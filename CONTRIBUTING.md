@@ -490,6 +490,26 @@ two minutes, against the same assertion CI uses. Prefer spaces and
 commas to slash-joined or underscore-joined tokens, and keep any string
 that renders as its own line short.
 
+### If you changed how a figure is printed, run `npm run test:examples`
+
+Every tool's worked example carries an `expected` string in `lib/meta.js`,
+and the sweep compares it with the **page**. The gates compare it with the
+serialized answer, where a wide quantity is held twice — in the sentence and
+as a number in a structured key — so `nac-dosing`'s expected "bag 1 15000 mg"
+went on matching `bags[0].mg` for hours after spec-v1851 grouped the sentence
+to "15,000 mg". Main went red in the sweep (spec-v1859).
+
+```bash
+npm run test:examples
+```
+
+That runs the four example shards in about nine minutes. `check-mcp-catalog`
+now also reads the answer's prose on its own and fails when a five-figure
+quantity is spelled one way in the example and the other way in the sentence,
+which catches the grouping case in 20 seconds — but a change of **wording**
+is still only visible on the page. After an edit to how any answer reads,
+grep `lib/meta.js` for the old spelling before you push.
+
 ### Before you pick up a build-gated tool
 
 A tool that `docs/unbuilt-tools.md` lists is waiting on a source, and the reason

@@ -48,3 +48,11 @@ It found `cdi-severity` straight away, which the browser sweep had not reported.
   exact failure in about 20 seconds.
 - The whole browser suite was run locally for this change: `npx playwright test --project=chromium` reports
   **462 passed**, including all four shards of the example sweep.
+
+## And a one-command way to ask the page
+
+`npm run test:examples` builds `dist/` and runs the four example shards on chromium in about nine minutes,
+the same shape as `npm run test:mobile`. `release:check` still does not run a browser, which CONTRIBUTING
+already says; this gives the sweep that matters most after a wording change a name you can type. The gate
+above catches a figure whose **grouping** drifted in 20 seconds, but a change of **wording** is still only
+visible on the page.
