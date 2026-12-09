@@ -58,3 +58,21 @@ test('a denominator under 31 is flagged: CMS shows "Not enough data available"',
   assert.deepEqual([enough.denominator, enough.belowCmsMinimum], [31, false]);
   assert.doesNotMatch(enough.notes.join(' '), /Not enough data/);
 });
+
+// spec-v1882: the completion rate is CMS's, computed over the enrollees its measure counts, and it is right.
+// The band did not say WHOM it was computed over: two enrollees with one excluded read "completion 1 of 1
+// (100%)", and a plan reading 100% could not see that half its list had been left out of the denominator.
+test('enrollees left out of the rate are named in the band, beside the rate', () => {
+  const both = run('A, 2026-03-01, no, , , 2026-03-10, , 70, no, yes\nB, 2026-01-01, yes, 2025-08-15, 2026-02-10, 2026-02-01;2026-05-01, , 70, no, yes');
+  assert.match(both.band, /completion 1 of 2 \(50%\)\.$/);
+  assert.ok(!/left out of the rate/.test(both.band));
+
+  // A is under 18 at the start of the year, whom CMS's measure excludes from the denominator.
+  const one = run('A, 2026-03-01, no, , , 2026-03-10, , 0, no, yes\nB, 2026-01-01, yes, 2025-08-15, 2026-02-10, 2026-02-01;2026-05-01, , 70, no, yes');
+  assert.match(one.band, /completion 1 of 1 \(100%\)\. 1 enrollee left out of the rate\.$/);
+  assert.ok(one.notes.some((n) => /Left out of the rate/.test(n)), 'the note is still there');
+
+  // Both excluded: there is no denominator at all, and the band says that and the count.
+  const none = run('A, 2026-03-01, no, , , 2026-03-10, , 0, no, yes\nB, 2026-01-01, yes, 2025-08-15, 2026-02-10, 2026-02-01;2026-05-01, , 0, no, yes');
+  assert.match(none.band, /2 enrollees left out of the rate\.$/);
+});

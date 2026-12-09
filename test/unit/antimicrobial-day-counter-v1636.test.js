@@ -66,3 +66,22 @@ test('nothing entered, or nothing countable, is a refusal', () => {
   assert.equal(antimicrobialDayCounter(null).valid, false);
   assert.equal(antimicrobialDayCounter({ administrations: 12 }).valid, false);
 });
+
+// spec-v1882: a stay the reader pasted and this tool could not read is a stay missing from a figure that
+// goes to NHSN. The note has always counted those rows; the band, which IS the figure, did not, so a day
+// count built from three of four stays looked like the whole ward.
+test('a row that could not be counted is named in the band, not only the notes', () => {
+  const good = 'A, Vancomycin, IV, 2026-03-01 08:00, MICU\nB, Vancomycin, IV, 2026-03-02 08:00, MICU';
+  const whole = antimicrobialDayCounter({ administrations: good });
+  assert.ok(!/could not be counted/.test(whole.band), 'nothing to say when every row reads');
+
+  // The second row's timestamp did not paste.
+  const partial = antimicrobialDayCounter({ administrations: 'A, Vancomycin, IV, 2026-03-01 08:00, MICU\nB, Vancomycin, IV, , MICU' });
+  assert.equal(partial.valid, true);
+  assert.match(partial.band, /1 row could not be counted and is not in these figures\.$/);
+  assert.ok(partial.notes.some((n) => /could not be counted/.test(n)), 'the note is still there');
+  assert.equal(partial.facilityAntimicrobialDays, 1, 'and the figure is over the row it could read');
+
+  const two = antimicrobialDayCounter({ administrations: 'A, Vancomycin, IV, 2026-03-01 08:00, MICU\nB, Vancomycin, IV, , MICU\nC, Vancomycin, IV, , MICU' });
+  assert.match(two.band, /2 rows could not be counted and are not in these figures\.$/);
+});

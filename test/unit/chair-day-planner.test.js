@@ -40,3 +40,24 @@ test('mapped file rows compute as typed lines; blanks are asked for, never zero'
   assert.match(p({ ...day, open: '12:00', close: '08:00', appointments: 'A, 1, 0, 0' }).message, /closing must be after opening/);
   assert.match(p(day).message, /^Enter the appointments/);
 });
+
+// spec-v1882: this band already said so for ONE kind of exclusion -- "2 do not fit" when a chair has no room
+// -- and said nothing for the other, a line it could not read. The sibling test inside one module: with the
+// chair-minutes blanked, the band read "2 of 3 appointments scheduled ... 50% of chair time booked" and
+// nothing more, and 50% looks like a quiet morning rather than a line nobody scheduled.
+test('a line that could not be read is named in the band, as a line that does not fit already was', () => {
+  const whole = p({ ...day, appointments: 'A, 120, 15, 15, 08:00\nB, 60, 0, 30, 08:00\nC, 60, 0, 0, 09:00' });
+  assert.match(whole.band, /^3 of 3 appointments scheduled/);
+  assert.ok(!/could not be read/.test(whole.band));
+
+  // C's chair minutes did not paste.
+  const unread = p({ ...day, appointments: 'A, 120, 15, 15, 08:00\nB, 60, 0, 30, 08:00\nC, , 0, 0, 09:00' });
+  assert.match(unread.band, /^2 of 3 appointments scheduled/);
+  assert.match(unread.band, /1 line could not be read\.$/);
+
+  // Two of them, and the existing capacity clause still reads the way it did.
+  const two = p({ ...day, appointments: 'A, 120, 15, 15, 08:00\nB, , 0, 30, 08:00\nC, , 0, 0, 09:00' });
+  assert.match(two.band, /2 lines could not be read\.$/);
+  const tight = p({ chairs: '1', open: '08:00', close: '09:00', appointments: 'A, 60, 0, 0, 08:00\nB, 60, 0, 0, 08:00' });
+  assert.match(tight.band, /1 does not fit\.$/);
+});

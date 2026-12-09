@@ -97,3 +97,23 @@ test('viridans streptococci and penicillin show percent intermediate; S. pneumon
   assert.match(r.notes.join(' '), /meningitis and nonmeningitis breakpoints/);
   assert.doesNotMatch(antibiogramBuilder({ isolates: [H, 'P1,Klebsiella pneumoniae,2026-01-02,S,S'].join('\n') }).notes.join(' '), /breakpoints/);
 });
+
+// spec-v1882: the band named the duplicates it removed on purpose and not the rows it could not use at all,
+// so an antibiogram built from fewer isolates than the laboratory pasted looked complete. CLSI M39 asks for
+// 30 isolates of an organism before a percent susceptible is reported, which makes the size of the
+// denominator the reader's first question.
+test('rows left out are named in the band, beside the duplicates removed on purpose', () => {
+  const whole = antibiogramBuilder({ isolates: [HEAD, ...ecoli(30)].join('\n') });
+  assert.match(whole.band, /Antibiogram of 30 first isolates across 1 organism; 0 duplicates removed\.$/);
+
+  // One isolate's date did not paste: it cannot be placed in the period, so it is not in the antibiogram.
+  const rows = [HEAD, ...ecoli(30)];
+  rows[5] = rows[5].replace(/,2026-03-\d\d,/, ',,');
+  const partial = antibiogramBuilder({ isolates: rows.join('\n') });
+  assert.match(partial.band, /Antibiogram of 29 first isolates across 1 organism; 0 duplicates removed\. 1 row left out\.$/);
+  assert.ok(partial.notes.some((n) => /Rows left out/.test(n)), 'the note is still there');
+
+  // A duplicate is still reported on its own: it was removed by the rule, not lost.
+  const dup = antibiogramBuilder({ isolates: [HEAD, ...ecoli(30), 'P1,Escherichia coli,2026-03-15,final,diagnostic,S,S'].join('\n') });
+  assert.match(dup.band, /1 duplicate removed\.$/);
+});

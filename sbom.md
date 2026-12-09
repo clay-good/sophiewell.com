@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `6a7871a07935de01`
-Generated: 2026-12-09T11:55:03.620Z
+Build ID: `39e61f06751f624b`
+Generated: 2026-12-09T12:13:43.061Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -101,11 +101,11 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/angle-malocclusion-v720.js` | 3749 | `550bb570288e3b855208fcb6d653617ff5a407a361fd819c19a64567397420f2` |
 | `lib/anthro-v238.js` | 8887 | `839992272ef8a5995cd1fe397d9a6a0a64a266f8508ffa66e647e3725e07a87d` |
 | `lib/anthro-v272.js` | 3348 | `e3c7419342dd80c7034ae09801c66c05b3c5ce6e1aa2fdaf1d88e5f07b079485` |
-| `lib/antibiogram-builder-v1636.js` | 14088 | `43c8b89f20c5e867d03860eb57409c763ea1bb74ade15ce0b3eb145dfe1cb201` |
+| `lib/antibiogram-builder-v1636.js` | 14823 | `f54eef7c446802d22917592a863e177b370ded1e772bdedf00cd7d755dcecd0f` |
 | `lib/anticholinergic-list-score-v1634.js` | 13014 | `09c48050ae3d14ac41fcb017b845e47518cf83d05640023d190ee091c08c6036` |
 | `lib/anticoag-switch-clock-v1633.js` | 20782 | `32939c29f01e79ef88baff2774c52827d2e3701a49304132df3b3beefa820f1a` |
 | `lib/antidepressant-fluoxetine-equivalent-v1633.js` | 3961 | `59471d4605068c4921c11c8abe36e86f4e3e23d5ec65fe8f07f3d9fe5403479f` |
-| `lib/antimicrobial-day-counter-v1636.js` | 11634 | `7a26020efc602fc181d4f9eb4b6a01392364b684c245af26bb519ea91e31969b` |
+| `lib/antimicrobial-day-counter-v1636.js` | 12020 | `9799920d8917a3f88a25569cb18d8d7853783d97b2f6176a58c8956e842b16e1` |
 | `lib/antivenom-repeat-v1555.js` | 12064 | `2ec11c8beb25ebccefef6c18cc88a00d2fe4f0cb3959da1bbc1070c40f6cea69` |
 | `lib/antiviral-renal-dose-v1632.js` | 13048 | `8f47f3b5b6c7b5a04bcf34dd5965a013fdb4bf3fcbaba9af67bb67d397c765c2` |
 | `lib/ao-spine-neuro-v1241.js` | 3036 | `47d07dfcece6ac8e96d140cffe8260fd562f2dbbf2725fe34673e66ae0d395af` |
@@ -274,7 +274,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cgm-time-in-range-v1472.js` | 6827 | `769e08ae4241127ac2daedabad2a897ba377c7c0a5e1cf1e9852710671d1748b` |
 | `lib/cgvhd-severity-v911.js` | 7831 | `28c59f4251fb69ac15bf2e672700f5573e51db8ab6f131c6ee05ce7708e93974` |
 | `lib/chagas-stage-treatment-v1563.js` | 8803 | `9c19dd773f07ce9411ba4585def849a8dd3af2fa559a71e3ea913a49e7474285` |
-| `lib/chair-day-planner.js` | 7632 | `898f5ddc730de517d7ccf5d56497704ec5f2aa5c6b60812dcd12400cb67fbc40` |
+| `lib/chair-day-planner.js` | 7735 | `1489c9830a395e40a5b5e4a4185dc33672131219c9c0d81ca225a39f4543e861` |
 | `lib/chalder-fatigue-v733.js` | 2855 | `53b98fdcf781ce148e2818c35f5c0f193509de9c34b3ff1b69e69913cd500eb1` |
 | `lib/chatelut-carboplatin-v1635.js` | 5610 | `72445dac9c7ad76ad515893e9b106fbce8e8a0d80dfda44ea47a384973aa792b` |
 | `lib/chelation-dose-v1636.js` | 15078 | `e878fde6a396c64f3cfd5498efe0a80f862c53ef61f166e680eb8190166641a0` |
@@ -958,7 +958,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/msu-disc-herniation-v1468.js` | 6130 | `d5bb56edf551383c2fc2a94a8f98a8c91afda9fa88f9aa24bd19cbffca913383` |
 | `lib/mswat-v557.js` | 12726 | `42864d2132d5a9190cb5e39258683442aa5f4f0bf48f1436a0e2e84ebab34b42` |
 | `lib/mtm-eligibility-check-v1638.js` | 7133 | `acbacd19205b803bc9b5614416f5570efbb78f2180e15a6ac8feb68d1247983d` |
-| `lib/mtm-service-clock-v1638.js` | 11961 | `64a9f2dd9d91d53f99f0971b5a767a02ce3a858de065066776ed7890344df1a3` |
+| `lib/mtm-service-clock-v1638.js` | 12470 | `ddb4b5d9e83cec1fbc421b75069de185dca9be8e965c113f0d1a121685edb89f` |
 | `lib/mue-load.js` | 1396 | `b041386112a0e4aeaff46956efb6985c62d0ca6596340e27a9b5dbad2c22249f` |
 | `lib/mue-reference.js` | 3288 | `a4b1d7bc4344607062853a729bc2b954060aaa44d9e03bf3114937b7445a0474` |
 | `lib/myeloid-prognosis-v199.js` | 12247 | `ea544ecd683fc34a4233cfb6cf8ed05a5c16f822bc9bac44061caaf03a9e63ce` |

@@ -253,6 +253,17 @@ const FINDERS = [
     minJudged: 0,
   },
   {
+    probe: 'probe-note-excludes-band-silent.mjs',
+    what: "an answer whose NOTES say a row was left out where the BAND, the line a reader reads first, "
+      + 'speaks for the whole input (docs/spec-v1882.md)',
+    fix: 'Carry the exclusion in the band, in the house wording the finder lists -- that something was left '
+      + 'out AND that the figures do not include it (docs/spec-v1882.md) -- or add it to JUDGED in the '
+      + 'finder with the reason the band is right to leave it out',
+    isFinding: (l) => l.startsWith('  ') && l.includes('|'),
+    informational: ['Reach:', 'speaks for the whole input'],
+    minJudged: 6,
+  },
+  {
     probe: 'probe-declared-cap-configs.mjs',
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '

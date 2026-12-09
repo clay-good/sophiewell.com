@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Four more headlines that spoke for the whole input: a chair day with a line it could not read, a
+  day count missing a stay, an antibiogram missing an isolate, and an MTM completion rate of 100%
+  over a denominator that had dropped one of two enrollees. Each now says what it left out.
 - A calibration level assigned 0, whose recovery cannot be computed, was counted as a level within the
   limit: four levels read "All 4 levels within ±3% recovery" when three had been checked.
 - An outbreak exposure with no risk ratio -- a food every case ate, where no one unexposed fell ill --
