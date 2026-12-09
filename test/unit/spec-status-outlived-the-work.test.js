@@ -21,7 +21,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { allCalculators } from '../../mcp/catalog.js';
+import { REGISTRY, UNEXPOSED } from '../../mcp/catalog.js';
 import * as SPEC_IDS from '../../scripts/lib/spec-ids.mjs';
 
 const { namedTools } = SPEC_IDS;
@@ -32,8 +32,18 @@ const JUDGED = new Map();
 
 const LESSER = /^(PROPOSED|PARTIALLY SHIPPED|IN PROGRESS|DEFERRED|BUILT|IMPLEMENTED|ACCEPTED|SHIPPED PARTIAL)\b/;
 
+// spec-v1909: every tile, not only the MCP-exposed ones. allCalculators() returns the 2,348 tools exposed
+// over MCP; the site ships 2,392, the other 44 being reachable pages with an exposure waiver. Measuring
+// against the smaller set made a spec naming one of those 44 look like it named a missing tool, so this
+// sweep SKIPPED it -- and a skipped spec can hold a lesser status forever. That is the same defect
+// spec-v1908 found in scripts/check-spec-status.mjs, in my own gate; it hid spec-v77.
+const TILE_IDS = () => [
+  ...REGISTRY.keys(),
+  ...(UNEXPOSED instanceof Map ? UNEXPOSED.keys() : UNEXPOSED),
+];
+
 test('a lesser status is not contradicted by its own body', async () => {
-  const ids = allCalculators().map((t) => t.id);
+  const ids = TILE_IDS();
   const have = new Set(ids);
   // A spec writes shorthand: `four-ts` shipped as `four-ts-hit`, so match on a hyphen boundary either way.
   const present = (n) => have.has(n) || ids.some((s) => s.startsWith(`${n}-`) || n.startsWith(`${s}-`));
@@ -82,7 +92,7 @@ const UNJUDGEABLE = new Map([
 ]);
 
 test('no spec quietly joins the set that nothing can judge', async () => {
-  const have = new Set(allCalculators().map((t) => t.id));
+  const have = new Set(TILE_IDS());
   const files = (await readdir('docs')).filter((n) => /^spec-v\d+[a-z]?\.md$/.test(n));
   const bare = [];
 

@@ -19,18 +19,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { allCalculators } from '../../mcp/catalog.js';
+import { REGISTRY, UNEXPOSED } from '../../mcp/catalog.js';
 // Shared, not copied: these two decide which backticked tokens are tool ids at all, and a second copy of
 // that judgement would drift away from the gate's. They live in their own module because the gate itself
 // calls process.exit(1) on failure, which would take this test process down with it.
 import { namedTools } from '../../scripts/lib/spec-ids.mjs';
+
+// spec-v1909: every tile, not only the MCP-exposed ones. allCalculators() returns the 2,348 tools exposed
+// over MCP; the site ships 2,392, the other 44 being reachable pages with an exposure waiver. Measuring
+// against the smaller set made a spec naming one of those 44 look like it named a missing tool, so this
+// sweep SKIPPED it -- and a skipped spec can hold a lesser status forever. That is the same defect
+// spec-v1908 found in scripts/check-spec-status.mjs, in my own gate; it hid spec-v77.
+const TILE_IDS = () => [
+  ...REGISTRY.keys(),
+  ...(UNEXPOSED instanceof Map ? UNEXPOSED.keys() : UNEXPOSED),
+];
 
 const LESSER = ['BUILT', 'IMPLEMENTED', 'ACCEPTED'];
 // The words a spec uses when it is holding something back, per spec-v97's "parked, not approximated".
 const OUTSTANDING = /\b(deferred|parked|not built|unbuilt|a later slice|still out)\b/i;
 
 test('a spec that keeps a lesser status has something outstanding to point at', () => {
-  const ids = new Set(allCalculators().map((t) => t.id));
+  const ids = new Set(TILE_IDS());
   const offenders = [];
   let judged = 0;
 

@@ -1,6 +1,15 @@
 # spec-v77.md — Billing & Coding Suite: program charter, design doctrine, and the new "Billing & Reimbursement" group
 
-> Status: **ACCEPTED (2026-06-13).** Charter realized: [spec-v78](spec-v78.md)
+> Status: **SHIPPED (2026-06-13; corrected 2026-12-09).** All 34 tiles this charter scopes are live,
+> `modifier-x-selector` (`app.js:1053`) included.
+>
+> **Status corrected (spec-v1909):** this read ACCEPTED, a status the repo treats as not yet done and
+> which must point at something outstanding. Nothing is -- its own line says the charter was realized.
+> It went unjudged because the sweep measured its tools against the MCP-exposed registry rather than
+> the site's full tile table, so the one tile here carrying an exposure waiver read as missing and the
+> whole spec was skipped.
+>
+> Charter realized: [spec-v78](spec-v78.md)
 > shipped the first feature spec, creating Group B "Billing & Reimbursement"
 > (`views/group-b.js`, `lib/billing-v78.js`) and taking the catalog 337 -> 342.
 > The doctrine in §2 is the cited contract for the remaining feature specs.

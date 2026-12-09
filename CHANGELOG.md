@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- The two checks added earlier this week had the same wrong-list problem as the one just fixed, which
+  made them quietly skip a plan instead of reading it. One more finished plan was still marked
+  unfinished; it now reads correctly.
 - A check that tracks which plans are finished was looking at the wrong list, so a page about
   carbon-monoxide and cyanide antidotes -- live on the site for months -- was counted as never built.
   Someone had quietly written down a name it supposedly shipped under instead; that name belonged to
