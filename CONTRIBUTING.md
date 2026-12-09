@@ -148,6 +148,7 @@ When one fails it names itself; this is where to look it up.
 | `build-data-sources-doc.mjs --check` | an edition or record count in `docs/data-sources.md` that no longer matches the dataset's manifest |
 | `build-field-index.mjs --check` | a committed `data/fields/` bucket that no longer matches the adapters (only `npm run build` rewrites them) |
 | `check-spec-status.mjs` | a spec still marked PROPOSED after every tool it names has shipped, or an open one with nothing in its ledger saying what is left |
+| `check-intake-lists.mjs` | a module that reads a reader's own file writing `x.y || []`, which guards against the field being absent and not against it being there with the wrong shape |
 | `check-gates-documented.mjs` | a gate joining this chain without a row in this table |
 | `build-report-catalog.mjs --check` | the report Worker's id/name map out of date with the catalog |
 

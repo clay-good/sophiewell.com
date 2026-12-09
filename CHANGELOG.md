@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A gate now keeps that rule: in the fourteen modules that read a reader's own file, a list is read with
+  the shared rule or carries a judged row saying whose structure it is. Writing it found a fourth site
+  the hand pass had missed, in the claims-file runner.
 - A file whose list held a single object instead of a list of one reached the reader as a TypeError message:
   "(eob.item || []).map is not a function". The guard those readers wrote is a guard against a field being
   absent, not against it being present with the wrong shape, and in one case a string where a list belonged
