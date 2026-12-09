@@ -93,3 +93,34 @@ test('a half-step minimum count is refused', () => {
   assert.match(r.message, /whole number/);
   assert.equal(lj({ results: '10\n10.2\n9.8\n10.1\n9.9\n10.3', minimumCount: 10 }).valid, true);
 });
+
+// spec-v1881: found by scripts/probe-zero-in-a-pasted-line.mjs. 42 CFR 493.1255(b)(2)(ii) asks for a
+// minimal OR ZERO level, so a level assigned 0 belongs here -- and its recovery is m/0, which the notes have
+// always declined to compute and said so of. The BAND counted it as a level within the limit: four levels
+// with the first assigned 0 read "All 4 levels within +/-3% recovery" and "Within the limit" when three had
+// been checked. The count is over the checked levels now, and the band names the rest.
+test('calibration-verification: a level assigned 0 is not counted as a level within the limit', () => {
+  const lim = { limitPct: 3 };
+
+  // No zero level: the count is every level, and the band gains nothing.
+  const plain = cal({ levels: '10, 10.2\n100, 98\n250, 254\n500, 512', ...lim });
+  assert.equal(plain.pass, true);
+  assert.equal(plain.band, 'All 4 levels within ±3% recovery.');
+
+  // The first level assigned 0. Three were checked, and the band says which was not.
+  const zeroed = cal({ levels: '0, 10.2\n100, 98\n250, 254\n500, 512', ...lim });
+  assert.equal(zeroed.pass, true, 'a zero level is expected by the regulation, not a failure');
+  assert.match(zeroed.band, /^All 3 levels within ±3% recovery\./);
+  assert.match(zeroed.band, /A level assigned 0 has no defined recovery and is not counted here\.$/);
+  assert.ok(zeroed.notes.some((n) => /recovery is not defined at zero/.test(n)), 'the note is still there');
+
+  // And the failing branch counts the same way.
+  const failed = cal({ levels: '0, 10.2\n100, 80\n250, 254\n500, 512', ...lim });
+  assert.equal(failed.pass, false);
+  assert.match(failed.band, /^1 of 3 levels outside ±3% recovery \(assigned 100\)\./);
+  assert.match(failed.band, /not counted here\.$/);
+
+  // Two zero levels: plural, and still only the checked ones counted.
+  const two = cal({ levels: '0, 0.1\n0, 0.2\n100, 98\n250, 254', ...lim });
+  assert.match(two.band, /^All 2 levels within ±3% recovery\. 2 levels assigned 0 have no defined recovery and are not counted here\.$/);
+});

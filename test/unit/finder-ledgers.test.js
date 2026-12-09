@@ -242,6 +242,17 @@ const FINDERS = [
     minJudged: 3,
   },
   {
+    probe: 'probe-zero-in-a-pasted-line.mjs',
+    what: 'a quantity inside a pasted line whose ZERO reaches the verdict the real value reaches, where 1 -- '
+      + 'between the two -- does not, so the smallest reading is treated as the strongest (docs/spec-v1881.md)',
+    fix: 'Say in the band that the verdict was reached over part of what was pasted and name what it left '
+      + 'out (docs/spec-v1881.md), refuse the zero where the quantity cannot BE zero, or add it to JUDGED in '
+      + 'the finder with the reason zero belongs on that side of the boundary',
+    isFinding: (l) => l.startsWith('  ') && l.includes('|'),
+    informational: ['Reach:', 'boundary:', 'the two'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-declared-cap-configs.mjs',
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '

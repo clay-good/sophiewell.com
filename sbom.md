@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `91eb29c59f1f2771`
-Generated: 2026-12-09T11:27:57.751Z
+Build ID: `6a7871a07935de01`
+Generated: 2026-12-09T11:55:03.620Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -174,7 +174,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/billing-v78.js` | 14332 | `128e4f622e252608546dd8e8106c3610275d0440f4c4d1532b617f5c1bd1afab` |
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
 | `lib/billing-v80.js` | 26984 | `4833feb08a2dce03837242b3922f9b339cac6b15fffa54917a17157c916ee86a` |
-| `lib/billing-v81.js` | 17354 | `fb87fd95bd52f4931085a4450c410964012c9619c0b72364d31ba0aa02dcb239` |
+| `lib/billing-v81.js` | 18013 | `b74350b7df4403234ec75895fbf00f9d84795d689fcf323a5c383a7f3dcf56f6` |
 | `lib/billing-v82.js` | 28616 | `2e87b5d91072de384afc42b7b79b69c3a2661eedb5ce85a06553e4d3bed021bf` |
 | `lib/billing-v83.js` | 21469 | `370d95913345d5a0b0112cf1a0615d24a6c80b8ad98e41f812f310fa4823eef1` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
@@ -235,7 +235,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cage-aid-v738.js` | 2742 | `d2298d4fd1f1f52135e991f742ae4e51fe7b3b5b35e7517521b193f3b52b4df6` |
 | `lib/caine-wernicke-v799.js` | 3543 | `2a4a2b6e390e9ce1f1f2f3042bb652451b3527d73715d0fbb3b7b221c625587f` |
 | `lib/cairo-recession-v1482.js` | 2530 | `85ddedea8152671ceed4747f69d4da88112521fde429f85d292f0439a941c24e` |
-| `lib/calibration-verification-v1658.js` | 4350 | `da740cba09437e4b304261382777bb6d82e4a020adfdeaf65217490aa616237b` |
+| `lib/calibration-verification-v1658.js` | 5265 | `e620e5b8894d246bf845de5ca35fc0dd35cdd9cc4d1169bcde824efea0d00dff` |
 | `lib/calosha-indoor-heat-v1398.js` | 4519 | `262f4017d6c78f2209c7d84460de1b6abaeca093ff4f16afb37eada3b6cadcd2` |
 | `lib/calosha-outdoor-heat-v1398.js` | 5187 | `9d48a2cdfd1eba8079f45d4ce841932e2652d918dc047cd6d079808719a919cb` |
 | `lib/calosha-wildfire-smoke-v1398.js` | 5151 | `82f88afb9044b8300c1a1f9731a14cae0ce7d3234d17692afe0da888570dacdc` |
@@ -1096,7 +1096,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/ottawa-bowel-prep-v670.js` | 3829 | `230547b220183ed6b5bd4bfc719c2c5119c4b54e96a1c1bafec86dade709d2f8` |
 | `lib/oud-telemedicine-rx-window-v1637.js` | 12385 | `559d2dcd3715fbe7159cda63e05f5483324c3f859326a6dc3c47c33657c8e774` |
 | `lib/out-of-fridge-discard-date-v1639.js` | 18382 | `ba070014f6b660833c2a63659202ef82dac89509486dcc960110bc76589e4167` |
-| `lib/outbreak-attack-rates-v1655.js` | 6738 | `a717d78e520b45dada064ba0b62721c9c12f10e6fb66c091bbccbc1ef2781f7a` |
+| `lib/outbreak-attack-rates-v1655.js` | 7930 | `9985d497f04dfd8652656c32ec58bf34a67587358b018a9ef30605a9d6300636` |
 | `lib/outerbridge-v337.js` | 4253 | `ad534eb30540f5c20eba3ed176649fbc040b2772ac9d2de4d81d73db68d68311` |
 | `lib/output-guard.js` | 3563 | `cb43b387537fb4e75d797e47246348263797ef8e33cd08d974ef71c0b66238fb` |
 | `lib/overtime-agency-share-v1657.js` | 3005 | `6278f5b40edccf4f3cfce797118949e176c8e41e8ac320aa1a4430916b2ae01d` |

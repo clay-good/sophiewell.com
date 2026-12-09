@@ -6,6 +6,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A calibration level assigned 0, whose recovery cannot be computed, was counted as a level within the
+  limit: four levels read "All 4 levels within ±3% recovery" when three had been checked.
+- An outbreak exposure with no risk ratio -- a food every case ate, where no one unexposed fell ill --
+  was ranked last and left out of the headline, which presented a weaker exposure as the lead.
+- An infusion entered as 0 minutes was still given an infusion code, though 1 to 15 minutes is
+  reported as an IV push.
 - An APC line whose relative weight had not pasted was priced at $0, so the claim's total understated
   what Medicare pays. It is refused by line now, while a weight stated as 0 is still read.
 - An infusion line with no duration was still given an infusion code, though 1 to 15 minutes is

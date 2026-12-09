@@ -178,3 +178,32 @@ test('hcp-exposure-clock says which days it read', () => {
   // the citation is still last
   assert.match(two.notes[two.notes.length - 1], /^CDC, Infection Control in Healthcare Personnel/);
 });
+
+// spec-v1881: found by scripts/probe-zero-in-a-pasted-line.mjs. The sort reads a MISSING risk ratio as -1,
+// which puts it below every real one. A missing ratio is not a low one, and the worst case is a food where
+// EVERY case ate it and no non-eater fell ill -- the strongest association such a table can hold, and the
+// one the module declines to put a number on (m/0). It was ranked last and left out of the band, with a
+// weaker exposure presented as the investigation's lead. The band now says the lead came from part of the
+// table and names what it left out.
+test('outbreak-attack-rates: an exposure with no risk ratio is named in the band, not just ranked last', () => {
+  // Both ranked: the band is the leading exposure's line and nothing more.
+  const both = oar({ rows: 'Potato salad, 30, 99, 5, 100\nHam, 10, 50, 10, 50' });
+  assert.match(both.band, /^Potato salad: /);
+  assert.ok(!/not ranked here/.test(both.band));
+
+  // Ham: 10 of 50 exposed ill, 0 of 50 unexposed ill. No ratio, so not ranked -- and said so.
+  const strong = oar({ rows: 'Potato salad, 30, 99, 5, 100\nHam, 10, 50, 0, 50' });
+  assert.equal(strong.exposures[0].name, 'Potato salad');
+  assert.equal(strong.exposures[1].riskRatio, null);
+  assert.match(strong.band, /^Potato salad: /);
+  assert.match(strong.band, /One exposure has no risk ratio, so it is not ranked here: Ham\.$/);
+
+  // The other two ways a ratio goes missing count the same way, and plural reads.
+  const missing = oar({ rows: 'Potato salad, 30, 99, 5, 100\nHam, 10, 50\nEggs, 4, 20' });
+  assert.match(missing.band, /2 exposures have no risk ratio, so they are not ranked here: Ham, Eggs\.$/);
+
+  // Every exposure unranked: the band IS one of their lines, which already says why, so nothing is appended.
+  const none = oar({ rows: 'Ham, 10, 50, 0, 50\nEggs, 4, 20, 0, 20' });
+  assert.ok(!/not ranked here/.test(none.band));
+  assert.match(none.band, /no ill person in one of the groups, so no risk ratio\.$/);
+});

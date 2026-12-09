@@ -149,3 +149,33 @@ test('infusion-hierarchy: an infusion with no duration is refused, a push withou
   assert.equal(short.lines[1].mode, 'push');
   assert.ok(INFUSION_PUSH_FLOOR_MIN > 10);
 });
+
+// spec-v1881: the sequel docs/spec-v1880.md named. An absent duration is now refused for an infusion, but a
+// duration ENTERED as 0 is the same nonsense one step along, and the `minutes > 0` guard in the
+// reclassification let it through: a 0-minute infusion kept the infusion code while 1 to 15 minutes was
+// reported as an IV push -- the shorter administration treated as the weaker claim. There is no infusion of
+// no duration; that is what a push is.
+test('infusion-hierarchy: an infusion of 0 minutes is refused, in every infusion kind', () => {
+  const run = (administrations) => infusionHierarchy({ administrations });
+  const first = { type: 'chemo-infusion', minutes: 90 };
+
+  for (const type of ['chemo-infusion', 'therapeutic-infusion', 'hydration']) {
+    assert.throws(() => run([first, { type, minutes: 0 }]),
+      (e) => e instanceof RangeError && e.message.includes(`administration 2 (${type})`)
+        && /more than 0 minutes/.test(e.message) && /IV push/.test(e.message),
+      `${type} at 0 minutes is refused, by line and by the kind entered`);
+  }
+
+  // A push over no time is what a push IS, whether the duration is 0 or absent.
+  for (const minutes of [0, undefined]) {
+    const pushed = run([first, { type: 'therapeutic-push', minutes }]);
+    assert.equal(pushed.lines[1].minutes, 0);
+    assert.equal(pushed.lines[1].code, '96375');
+  }
+
+  // The shortest infusion that is still an infusion, and the longest that is reported as a push: the
+  // boundary this refusal sits below, unmoved.
+  assert.equal(run([first, { type: 'therapeutic-infusion', minutes: INFUSION_PUSH_FLOOR_MIN }]).lines[1].mode, 'infusion');
+  assert.equal(run([first, { type: 'therapeutic-infusion', minutes: INFUSION_PUSH_FLOOR_MIN - 1 }]).lines[1].mode, 'push');
+  assert.equal(run([first, { type: 'therapeutic-infusion', minutes: 1 }]).lines[1].mode, 'push');
+});
