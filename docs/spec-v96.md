@@ -1,6 +1,15 @@
 # spec-v96.md — Psychiatry rating scales: HAM-D, HAM-A, MADRS, MDQ, Y-BOCS, and PCL-5 (+6 tiles)
 
-> Status: **PROPOSED (2026-06-16).** Wave 2 feature spec of the
+> Status: **SHIPPED (2026-06-16).** All six tiles are live: `hamd`, `hama`, `madrs`, `mdq`, `ybocs`,
+> `pcl5`, landed by this spec's own commit `f55a0e9d9`.
+>
+> **Status corrected 2026-12-09 (spec-v1905):** this read PROPOSED for six months after the work
+> shipped. None of the six ids has a hyphen, so every sweep over spec statuses read this spec as naming
+> no tool and skipped it -- and a reader, or a tally of what is left to build, took PROPOSED at its
+> word. The licensing note below is about instruments deliberately EXCLUDED (MoCA, SLUMS, BDI-II) and
+> about PANSS/YMRS/CAPS-5, which this spec assigns to a future spec; neither is outstanding work here.
+>
+> Wave 2 feature spec of the
 > [spec-v85](spec-v85.md) Advanced Clinical Calculators program. Adds **6**
 > deterministic psychiatry rating scales — the clinician-rated severity scales and
 > the bipolar/PTSD screens used to **measure** depression, anxiety, OCD, and PTSD

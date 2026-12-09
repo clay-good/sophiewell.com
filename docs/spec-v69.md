@@ -1,6 +1,11 @@
 # spec-v69.md — Make the `digoxin` subtherapeutic ("below target") threshold indication-aware (rate-control floor 0.8, not the HF 0.5)
 
-> Status: **IMPLEMENTED (2026-06-11). Catalog unchanged at 337.**
+> Status: **SHIPPED (2026-06-11). Catalog unchanged at 337.**
+>
+> **Status corrected 2026-12-09 (spec-v1905):** this read IMPLEMENTED, a status the repo's own
+> sweep treats as not yet done and which must therefore point at something outstanding. This spec
+> has nothing outstanding -- it landed in `4bbc1e6b0` and the tool it changes is live. It was never
+> judged because its only tool id has no hyphen, so the sweep read it as naming no tool at all.
 > A correctness completion, not a new tile. The `digoxin` calculator
 > ([`lib/medication-v5.js`](../lib/medication-v5.js) `digoxin()`) interprets a
 > measured level against an **indication-specific** target — `0.5-0.9 ng/mL` for

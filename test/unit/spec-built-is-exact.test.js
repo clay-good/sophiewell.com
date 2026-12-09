@@ -23,7 +23,7 @@ import { allCalculators } from '../../mcp/catalog.js';
 // Shared, not copied: these two decide which backticked tokens are tool ids at all, and a second copy of
 // that judgement would drift away from the gate's. They live in their own module because the gate itself
 // calls process.exit(1) on failure, which would take this test process down with it.
-import { ID, NOT_A_TOOL } from '../../scripts/lib/spec-ids.mjs';
+import { namedTools } from '../../scripts/lib/spec-ids.mjs';
 
 const LESSER = ['BUILT', 'IMPLEMENTED', 'ACCEPTED'];
 // The words a spec uses when it is holding something back, per spec-v97's "parked, not approximated".
@@ -41,8 +41,11 @@ test('a spec that keeps a lesser status has something outstanding to point at', 
     const word = m[1].trim();
     if (!LESSER.includes(word)) continue;
 
-    const named = [...new Set([...src.matchAll(ID)].map((x) => x[1]))]
-      .filter((id) => !/\.(?:js|mjs|md|json)$/.test(id) && !id.startsWith('spec-') && !NOT_A_TOOL.test(id));
+    // spec-v1905: by catalog membership as well as by shape. ID requires a hyphen, and 414 of the catalog's
+    // ids have none, so a spec naming only `ttkg` or `hamd` read as naming NOTHING and was skipped here in
+    // silence -- which is how three specs kept IMPLEMENTED with every tool live and nothing outstanding.
+    const named = [...namedTools(src, ids)]
+      .filter((id) => !/\.(?:js|mjs|md|json)$/.test(id) && !id.startsWith('spec-'));
     const present = named.filter((id) => ids.has(id));
     // Only judge a spec whose every named id resolves to a tool. Anything else is an extractor that cannot
     // tell a tool from a CSS property, and judging it would be reporting correct documents.

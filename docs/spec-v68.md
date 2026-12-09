@@ -1,6 +1,11 @@
 # spec-v68.md — Align the `ttkg` hypokalemia interpretation threshold to its own spec (Ethier 1990: TTKG >3 = renal K wasting)
 
-> Status: **IMPLEMENTED (2026-06-11). Catalog unchanged at 337.**
+> Status: **SHIPPED (2026-06-11). Catalog unchanged at 337.**
+>
+> **Status corrected 2026-12-09 (spec-v1905):** this read IMPLEMENTED, a status the repo's own
+> sweep treats as not yet done and which must therefore point at something outstanding. This spec
+> has nothing outstanding -- it landed in `13963e48c` and the tool it changes is live. It was never
+> judged because its only tool id has no hyphen, so the sweep read it as naming no tool at all.
 > A correctness completion, not a new tile. The `ttkg` (transtubular potassium
 > gradient) interpreter ([`lib/clinical-v6.js`](../lib/clinical-v6.js) `ttkg()`)
 > split its **hypokalemia** band at a TTKG of **2** with an awkward "TTKG >2-4"

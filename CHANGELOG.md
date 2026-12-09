@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Four planning documents said work was still to come that had shipped months ago, one of them a set of
+  six psychiatry rating scales that have been live since June. The checks that should have caught this
+  could not see the names of tools that have no hyphen in them, and now can.
 - Made yesterday's click fix independent of the order two lines happen to run in, so it cannot quietly
   stop working once you move from one tool to another. A test now walks that route.
 - The receipt you can download to share leaves your file names out, because a file name can identify a

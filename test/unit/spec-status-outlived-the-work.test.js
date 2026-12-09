@@ -24,7 +24,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { allCalculators } from '../../mcp/catalog.js';
 import * as SPEC_IDS from '../../scripts/lib/spec-ids.mjs';
 
-const { ID, NOT_A_TOOL } = SPEC_IDS;
+const { namedTools } = SPEC_IDS;
 
 // Specs whose lesser status is correct despite naming only tools that exist, with the reason. Empty: the two
 // that were wrong are corrected, and nothing else claims to have shipped while saying it has not.
@@ -47,11 +47,9 @@ test('a lesser status is not contradicted by its own body', async () => {
     const m = /^> ?Status: \*\*([A-Z][A-Z ]*)/m.exec(src);
     if (!m || !LESSER.test(m[1].trim())) continue;
 
-    const named = new Set();
-    for (const x of src.matchAll(ID)) {
-      const id = x[1];
-      if (!NOT_A_TOOL.test(id)) named.add(id);
-    }
+    // spec-v1905: resolved by catalog membership as well as by shape, because 414 tool ids have no hyphen
+    // and a spec naming only those used to read as naming nothing -- and be skipped.
+    const named = namedTools(src, have);
     if (named.size === 0) continue;
     if ([...named].some((n) => !present(n))) continue;
 

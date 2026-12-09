@@ -1,6 +1,11 @@
 # spec-v71.md — Make the `psi` Risk Class I reachable (Fine 1997 Step 1: age ≤50 with no points beyond age)
 
-> Status: **IMPLEMENTED (2026-06-12). Catalog unchanged at 337.**
+> Status: **SHIPPED (2026-06-12). Catalog unchanged at 337.**
+>
+> **Status corrected 2026-12-09 (spec-v1905):** this read IMPLEMENTED, a status the repo's own
+> sweep treats as not yet done and which must therefore point at something outstanding. This spec
+> has nothing outstanding -- it landed in `b3335a51d` and the tool it changes is live. It was never
+> judged because its only tool id has no hyphen, so the sweep read it as naming no tool at all.
 > A correctness completion, not a new tile. The `psi` (Pneumonia Severity
 > Index / PORT) calculator ([`lib/scoring-v4.js`](../lib/scoring-v4.js) `psi()`)
 > assigned **Risk Class I** with the guard `age <= 50 && pts === 0` — but the
