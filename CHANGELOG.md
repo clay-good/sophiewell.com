@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A claim the payer marked cancelled, entered in error, or still a draft was counted in the claims total
+  and its dollars summed into the year's figures and the CSV, like any other claim. All three are now
+  left out, and the answer says how many and which status they carried. A file of nothing but voided
+  claims used to say it held no claims at all, which was not true.
 - The record panel's new line about values it could not read is now tested on the page, against a record
   that has one. Until now only the count behind it was tested, and the fixtures the tests drop have
   nothing unreadable in them, so the line itself had never been rendered anywhere.

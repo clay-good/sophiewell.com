@@ -170,3 +170,49 @@ test('an amount the file states in a shape this reader cannot read is refused, n
   assert.equal(absent.valid, true);
   assert.equal(absent.claims[0].amounts.planPaid, null);
 });
+
+// spec-v1872: a claim the payer marked cancelled, entered in error, or still a draft is not a claim. All
+// three were counted in the total and their dollars summed with the rest, so a voided claim's billed amount
+// sat in the year's total and in the CSV. record-fhir has skipped 'entered-in-error' and 'cancelled'
+// observations since it was written; this reader, reading the same kind of file for the same person, did not.
+test('a claim the payer voided is left out of the totals, and the reader is told', () => {
+  const eobs = all.filter((j) => j.resourceType === 'ExplanationOfBenefit');
+  assert.ok(eobs.length >= 3, 'enough fixture claims to void one');
+  assert.ok(eobs.every((e) => e.status === 'active'), 'the fixtures are all active as published');
+  const nd = (rs) => rs.map((r) => JSON.stringify(r)).join('\n');
+  const billedIn = (r, year) => (r.years.find((y) => y.year === year) || {}).billed;
+
+  const asPublished = readEob(nd(eobs));
+  assert.equal(asPublished.claims.length, eobs.length);
+  assert.deepEqual(asPublished.voided, []);
+  assert.doesNotMatch(asPublished.band, /Left out/);
+  const year = asPublished.years.find((y) => y.claims > 1).year;
+  const before = billedIn(asPublished, year);
+
+  for (const [status, said] of [['cancelled', 'the payer marked cancelled'],
+    ['entered-in-error', 'the payer marked entered in error'],
+    ['draft', 'the payer left as a draft']]) {
+    const voidedClaim = eobs.find((e) => String(e.billablePeriod?.start || '').startsWith(year));
+    const r = readEob(nd(eobs.map((e) => (e === voidedClaim ? { ...e, status } : e))));
+    assert.equal(r.valid, true);
+    assert.equal(r.claims.length, eobs.length - 1, `${status} is not a claim`);
+    assert.deepEqual(r.voided, [{ why: said, count: 1 }]);
+    assert.match(r.band, new RegExp(`Left out: 1 claim ${said}\\.$`));
+    assert.ok(billedIn(r, year) < before, `${status} dollars leave the year's total`);
+    // Three fixture claims share one identifier, so count the rows carrying it rather than look for its absence.
+    const marker = voidedClaim.identifier?.[0]?.value || voidedClaim.id;
+    const rowsWith = (x) => x.claims.filter((c) => c.id === marker).length;
+    assert.equal(rowsWith(r), rowsWith(asPublished) - 1, 'and one fewer row is in what the CSV is built from');
+  }
+
+  // a file of nothing but voided claims holds claims, so it must not say it holds none
+  const none = readEob(nd(eobs.map((e) => ({ ...e, status: 'cancelled' }))));
+  assert.equal(none.valid, false);
+  assert.match(none.message, /^Every claim in the file was left out: \d+ claims the payer marked cancelled\./);
+
+  // a claim with no status at all is read: FHIR requires one, so the file is non-conformant and the claim is
+  // presumably real and one the reader expects to see
+  const noStatus = readEob(nd(eobs.map((e, i) => { if (i) return e; const c = { ...e }; delete c.status; return c; })));
+  assert.equal(noStatus.claims.length, eobs.length);
+  assert.deepEqual(noStatus.voided, []);
+});
