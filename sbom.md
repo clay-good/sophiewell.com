@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `ca9031e3b33720e5`
-Generated: 2026-12-09T11:12:09.034Z
+Build ID: `91eb29c59f1f2771`
+Generated: 2026-12-09T11:27:57.751Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -174,7 +174,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/billing-v78.js` | 14332 | `128e4f622e252608546dd8e8106c3610275d0440f4c4d1532b617f5c1bd1afab` |
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
 | `lib/billing-v80.js` | 26984 | `4833feb08a2dce03837242b3922f9b339cac6b15fffa54917a17157c916ee86a` |
-| `lib/billing-v81.js` | 16792 | `1cee32f0237cd100c57cdca1864d185ba9ff5d6b4081bbb1ac88107c628b13f0` |
+| `lib/billing-v81.js` | 17354 | `fb87fd95bd52f4931085a4450c410964012c9619c0b72364d31ba0aa02dcb239` |
 | `lib/billing-v82.js` | 28616 | `2e87b5d91072de384afc42b7b79b69c3a2661eedb5ce85a06553e4d3bed021bf` |
 | `lib/billing-v83.js` | 21469 | `370d95913345d5a0b0112cf1a0615d24a6c80b8ad98e41f812f310fa4823eef1` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
@@ -1774,9 +1774,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/billing-v78.js` | 4864 | `a90c6ec2897ee1abfebb3ba028418429f94763d8c8b800e5cd614cebdb41d015` |
 | `mcp/adapters/billing-v79.js` | 4083 | `b9e2b6d30732d37281f43d6a41149b9dba2a6beee9abf5460a3a9a02437f497b` |
 | `mcp/adapters/billing-v80.js` | 5617 | `3effb3f380cddf6bebb5ebc46afbd09c69b39a865eabc7fbaf08b5e61315e505` |
-| `mcp/adapters/billing-v81.js` | 5117 | `775deac55c581a985d50672e9a183cab3abd7b7d563454b32de5c776973390e1` |
+| `mcp/adapters/billing-v81.js` | 5333 | `efb0440ea32fb525c328749c79eb125f76df7c8a5272049f199b7f15bbc9046c` |
 | `mcp/adapters/billing-v82.js` | 5290 | `2af64032a2340b1ba08b29809ed668ff22e954627d12f2e431ee4cd0db614636` |
-| `mcp/adapters/billing-v83.js` | 6219 | `bd3978f5dc5e1c6541da825a2afe81b7bf5607629ad35db8b93d4997e2290868` |
+| `mcp/adapters/billing-v83.js` | 6640 | `f472c0aa9a419a70c4aba8b5c291403883bdd2b194724aa095fe301c9fb5ce31` |
 | `mcp/adapters/bilsky-escc-v604.js` | 4923 | `6fbc81158f881ba1faf75315a4e11d687980024727881f433a4e25096f919ed7` |
 | `mcp/adapters/biological-variation-goals-v923.js` | 1935 | `bdfd9f2447fcf0be7ee50ff18d9dd21ffb2b714431fbccd0cd18699ab287f58a` |
 | `mcp/adapters/bismuth-corlette-v399.js` | 1553 | `6e9dd07b4258729b6cd436312cc6e30f7ba5f254c2665b9917c809d1e4863491` |
@@ -3105,7 +3105,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `vendored/tesseract/tesseract.min.js` | 66695 | `a8e29918d098b2b06e1012bdaeffb4aec0445c5d5654709023e0bd1f442a80e8` |
 | `vendored/tesseract/worker.min.js` | 123724 | `aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc` |
 | `views/group-a.js` | 577 | `eed37c656d1fa00c097a07f07db4b1b6ac7a0a74bafc210978265a1d90856bd7` |
-| `views/group-b.js` | 75523 | `d81ddcaddbf9e9500005532ee824a3dc3e0a6caef2b77283c17fac38783080ee` |
+| `views/group-b.js` | 75953 | `d784b3c1ba67a9654ba509c8b24dbefde9fdeb67f2919698a34edb4da580870c` |
 | `views/group-c.js` | 27116 | `4aa04b15dd3953857e02057f9f448efc57c99f7b6e39b5dff6a61fc0121f5a76` |
 | `views/group-e.js` | 58963 | `ed98a9f437842de90efccd8faf5d6056455dbcbc23e006b79191c5ddfcdd7770` |
 | `views/group-f.js` | 58552 | `b7a8e2cfa129a413c218a9b735f739f792a5ff434826fd8a6d12e1ae43ac5c35` |

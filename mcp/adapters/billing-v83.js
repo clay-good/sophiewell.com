@@ -78,7 +78,11 @@ export default [
     // The lib takes a parsed lines array + cents; replicate the view's parse.
     toArgs: (i) => {
       const lines = String(i['apc-list'] == null ? '' : i['apc-list']).split('\n').map((s) => s.trim()).filter(Boolean)
-        .map((line) => { const p = line.split(',').map((s) => s.trim()); return { weight: Number(p[0]), statusIndicator: p[1] || 'N' }; });
+        // spec-v1880: `Number('')` is 0, and an APC weight of 0 pays nothing -- so a line whose weight had
+        // not pasted was priced at $0 and the claim's total understated what Medicare pays, in silence.
+        // apcPayment already refuses a weight that is not a number ("line 1 weight must be a number."), so
+        // the blank is passed on to it rather than turned into a figure here.
+        .map((line) => { const p = line.split(',').map((s) => s.trim()); return { weight: p[0] === '' ? null : Number(p[0]), statusIndicator: p[1] || 'N' }; });
       const args = { lines, conversionFactorCents: Math.round((Number(i['apc-cf']) || 0) * 100) };
       if (i['apc-wage'] !== undefined && i['apc-wage'] !== '') args.wageIndex = Number(i['apc-wage']);
       if (i['apc-disc'] !== undefined && i['apc-disc'] !== '') args.discountPct = Number(i['apc-disc']);

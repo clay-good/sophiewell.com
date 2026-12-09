@@ -119,3 +119,33 @@ test('infusion-hierarchy: empty / non-array / bad-type guards throw', () => {
   assert.throws(() => infusionHierarchy({ administrations: 1 }), TypeError);
   assert.throws(() => infusionHierarchy({ administrations: [{ type: 'iv-drip', minutes: 30 }] }), TypeError);
 });
+
+// spec-v1880: found by scripts/probe-blank-list-field.mjs. An absent duration read as 0 is right for an IV
+// PUSH, which has no infusion time -- that is why the line said `== null ? 0`. It is wrong for an INFUSION:
+// the code and its per-hour add-ons are chosen from the minutes, and this function reclassifies an infusion
+// of 1 to 15 minutes as a push, so a line with NO duration was the one case with the least evidence of being
+// an infusion and the only one that kept the infusion code.
+test('infusion-hierarchy: an infusion with no duration is refused, a push without one is not', () => {
+  const run = (administrations) => infusionHierarchy({ administrations });
+
+  const whole = run([{ type: 'chemo-infusion', minutes: 90 }, { type: 'therapeutic-infusion', minutes: 60 }]);
+  assert.equal(whole.lines[1].code, '96367');
+
+  for (const type of ['chemo-infusion', 'therapeutic-infusion', 'hydration']) {
+    assert.throws(() => run([{ type: 'chemo-infusion', minutes: 90 }, { type }]),
+      /administration 2 minutes must be a number/, `${type} with no duration is refused`);
+  }
+
+  // A push has no infusion time: an absent duration is 0 there, and the code is the push code.
+  for (const type of ['chemo-push', 'therapeutic-push']) {
+    const pushed = run([{ type: 'chemo-infusion', minutes: 90 }, { type }]);
+    assert.equal(pushed.lines[1].minutes, 0, `${type} takes 0 minutes`);
+    assert.equal(pushed.lines[1].mode, 'push');
+  }
+
+  // And the reclassification this rests on is unchanged: a short infusion is reported as a push.
+  const short = run([{ type: 'chemo-infusion', minutes: 90 }, { type: 'therapeutic-infusion', minutes: 10 }]);
+  assert.equal(short.lines[1].reclassified, true);
+  assert.equal(short.lines[1].mode, 'push');
+  assert.ok(INFUSION_PUSH_FLOOR_MIN > 10);
+});

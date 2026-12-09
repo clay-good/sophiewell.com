@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- An APC line whose relative weight had not pasted was priced at $0, so the claim's total understated
+  what Medicare pays. It is refused by line now, while a weight stated as 0 is still read.
+- An infusion line with no duration was still given an infusion code, though 1 to 15 minutes is
+  reported as an IV push. It is refused; a push, which has no infusion time, is unaffected.
 - The medication regimen review tracker said "Every resident reviewed this month" over a resident whose
   admission date had not pasted. The row was always listed in the notes; now the headline says so too.
 - A blank field was read as the figure zero in three tools that handle money: an appeal worklist totalled a

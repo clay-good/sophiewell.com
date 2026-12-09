@@ -152,3 +152,28 @@ test('drg-payment: an unstated capital base is named in the reading', () => {
   assert.equal(zeroed.capitalStated, true);
   assert.equal(zeroed.baseDrgCents, 900000);
 });
+
+// spec-v1880: found by scripts/probe-blank-list-field.mjs. apcPayment has always refused a weight that is
+// not a number, but both parses of the pasted list -- mcp/adapters/billing-v83.js and views/group-b.js --
+// turned a blank into `Number('')`, which is 0. An APC weight of 0 pays nothing, so a line whose weight had
+// not pasted was priced at $0 and the claim's total understated what Medicare pays, in silence.
+test('apc-payment: a weight that is absent is refused, where a stated 0 is read', () => {
+  const cf = { conversionFactorCents: 8700, wageIndex: 1, discountPct: 50 };
+  const whole = apcPayment({ ...cf, lines: [{ weight: 10, statusIndicator: 'T' }, { weight: 4, statusIndicator: 'T' }] });
+  assert.equal(whole.totalCents, 87000 + Math.round(4 * 8700 * 0.5));
+
+  for (const absent of [undefined, null]) {
+    assert.throws(() => apcPayment({ ...cf, lines: [{ weight: absent, statusIndicator: 'T' }] }),
+      /line 1 weight must be a number/, `a weight of ${absent} is refused by line`);
+  }
+
+  // A weight the file states as 0 is a figure, and is still read: the line simply pays nothing.
+  const zero = apcPayment({ ...cf, lines: [{ weight: 0, statusIndicator: 'T' }, { weight: 4, statusIndicator: 'T' }] });
+  assert.equal(zero.lines[0].payCents, 0);
+  assert.equal(zero.totalCents, 4 * 8700, 'and the other line is no longer discounted against it');
+
+  // A packaged line pays nothing whatever its weight, which is why the refusal is on the weight and not here.
+  const packaged = apcPayment({ ...cf, lines: [{ weight: 10, statusIndicator: 'T' }, { weight: 2, statusIndicator: 'N' }] });
+  assert.equal(packaged.lines[1].payCents, 0);
+  assert.equal(packaged.lines[1].packaged, true);
+});

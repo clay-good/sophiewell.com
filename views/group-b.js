@@ -860,7 +860,9 @@ export const renderers = {
         const parts = line.split(',').map((s) => s.trim());
         return {
           type: parts[0],
-          minutes: parts[1] != null && parts[1] !== '' ? Number(parts[1]) : 0,
+          // spec-v1880: a blank duration is absent, not 0. The lib reads absent as 0 for a push, which has
+          // no infusion time, and refuses it for an infusion; see mcp/adapters/billing-v81.js.
+          minutes: parts[1] != null && parts[1] !== '""' ? Number(parts[1]) : null,
           concurrent: parts.slice(2).some((p) => p.toLowerCase() === 'concurrent'),
         };
       });
@@ -1048,7 +1050,9 @@ export const renderers = {
       if (!(numv('apc-cf') > 0)) { o.appendChild(el('p', { class: 'muted', text: 'Enter the OPPS conversion factor.' })); return; }
       const lines = raw.map((line) => {
         const parts = line.split(',').map((s) => s.trim());
-        return { weight: Number(parts[0]), statusIndicator: parts[1] || 'N' };
+        // spec-v1880: a blank weight is not a weight of 0, which would price the line at $0. The lib
+        // refuses it in words; see mcp/adapters/billing-v83.js, which parses this same list.
+        return { weight: parts[0] === '' ? null : Number(parts[0]), statusIndicator: parts[1] || 'N' };
       });
       const r = Integ.apcPayment({
         lines,

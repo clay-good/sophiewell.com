@@ -231,6 +231,17 @@ const FINDERS = [
     minJudged: 41,
   },
   {
+    probe: 'probe-blank-list-field.mjs',
+    what: 'a quantity INSIDE a pasted line whose blank is read as a figure, where a per-field sweep can only '
+      + 'blank the whole list and every such tool refuses that (docs/spec-v1879.md)',
+    fix: 'Pass the blank on as absent and let the library refuse it by name (docs/spec-v1880.md), or add it '
+      + 'to JUDGED in the finder with the reason the blank is a real reading -- a preference nobody stated, '
+      + 'or a date whose absence is already read the safe way',
+    isFinding: (l) => l.startsWith('  ') && l.includes('|'),
+    informational: ['Reach:'],
+    minJudged: 3,
+  },
+  {
     probe: 'probe-declared-cap-configs.mjs',
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '

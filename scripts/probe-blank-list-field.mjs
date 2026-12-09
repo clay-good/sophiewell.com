@@ -42,6 +42,9 @@ const JUDGED = {
   // reassure a home about a resident nobody has assessed.
   'ltc-mrr-tracker|mrr-residents|line 1, value 3': 'no last review is read as never reviewed: the safe direction',
   'ltc-mrr-tracker|mrr-residents|line 2, value 3': 'no last review is read as never reviewed: the safe direction',
+  // The fifth value is a PREFERRED earliest start, and a blank is no preference. The schedule is identical
+  // either way; what changes is a note about a preference that is no longer there to miss.
+  'chair-day-planner|cdp-appts|line 3, value 5': 'a blank preferred start is no preference: the schedule is unchanged',
 };
 
 // The answer owns the gap when it says so in the asking language every tool shares, or when it names the

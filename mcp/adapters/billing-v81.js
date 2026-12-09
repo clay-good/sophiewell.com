@@ -72,7 +72,9 @@ export default [
           const parts = line.split(',').map((s) => s.trim());
           return {
             type: parts[0],
-            minutes: parts[1] != null && parts[1] !== '' ? Number(parts[1]) : 0,
+            // spec-v1880: a blank duration is passed on as absent, not as 0. infusionHierarchy reads an
+            // absent duration as 0 for a push, which has no infusion time, and refuses it for an infusion.
+            minutes: parts[1] != null && parts[1] !== '' ? Number(parts[1]) : null,
             concurrent: parts.slice(2).some((p) => p.toLowerCase() === 'concurrent'),
           };
         }),
