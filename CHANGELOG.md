@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Looked into adding a liver-cancer prognosis score that has been on the plan for months. Its published
+  paper contradicts itself about which direction of the score is worse, and no second source settles
+  it, so it stays off the site rather than risk telling the sickest patient they are doing best. The
+  numbers and the reason are now written down where the checks will keep surfacing them.
 - Two more planning documents said work was still to come that was long finished -- a keyboard
   shortcut for skipping to the page content, and the set of files kept for offline use. Neither names
   anything in the catalog, so the checks had nothing to go on; the handful in that shape is now

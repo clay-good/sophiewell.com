@@ -1,6 +1,12 @@
 # spec-v212.md — Hepatology, fibrosis & portal-hypertension prognosis: the Baveno VII CSPH / varices rule-out, BALAD-2, the King's Score, the HEPAmet Fibrosis Score, and Hong Kong Liver Cancer staging (+5 tiles)
 
-> Status: **PROPOSED (2026-07-02).** Closing feature spec of the **Advanced Prognostic &
+> Status: **PROPOSED (2026-07-02).** `balad-2` is held with its coefficients transcribed and its
+> reason recorded in §2.2 ([spec-v1907](spec-v1907.md)); every other tile here is live. The status
+> stays PROPOSED deliberately: `scripts/check-spec-status.mjs` reads only PROPOSED and IN PROGRESS
+> specs, so marking this one shipped in any form would hide the held tile from the gate that
+> tracks it.
+>
+> Closing feature spec of the **Advanced Prognostic &
 > Risk-Equation Instruments** program ([spec-v209](spec-v209.md) §1.1). Adds **5**
 > deterministic hepatology fibrosis, portal-hypertension, and hepatocellular-carcinoma
 > instruments. **Each tile was verified absent by a direct scan of `app.js`** (zero id /
@@ -62,6 +68,31 @@
   (DCP / PIVKA-II) — entered as continuous values *(the continuous-model coefficients and
   the four prognostic-group boundaries are transcribed verbatim at implementation,
   [spec-v97](spec-v97.md))*.
+- **Held, 2026-12-09 ([spec-v1907](spec-v1907.md)):** not built. The coefficients are now **transcribed**
+  from the primary source (PMC3992496, open access), and they are not the obstacle:
+
+  ```
+  xb = 0.02*(AFP_c - 2.57) + 0.012*(AFP-L3 - 14.19) + 0.19*(ln(DCP) - 1.93)
+       + 0.17*(sqrt(bilirubin umol/l) - 4.50) - 0.09*(albumin g/l - 35.11)
+  ```
+
+  AFP is capped at 50,000 units; AFP and DCP are modelled per 1,000 units. The four Cox cut-points are
+  given as `xb > 0.24` (class 1), `0.24` to `> -0.91` (2), `-0.91` to `> -1.74` (3), `<= -1.74` (4).
+
+  **The obstacle is that the paper's two halves disagree about which direction is worse.** Its text states
+  that every marker except albumin raises risk, and the coefficients agree -- bilirubin, AFP, AFP-L3 and DCP
+  all carry positive signs, albumin a negative one -- so a sicker patient scores a **higher** `xb`. But the
+  cut-points label the **highest** band, `xb > 0.24`, as class 1, and the paper's own Table 2 shows class 1
+  has the **best** median survival (7.1 years in Japan, against 0.8 for class 4). Both cannot hold.
+  Group sizes (172 / 483 / 425 / 191 of 1,271) fit the stated 15th/50th/85th-percentile split from either
+  end, so they do not break the tie.
+
+  Building it either way is a coin flip on whether the tile calls the sickest patient low-risk, so under
+  [spec-v97](spec-v97.md) it stays **parked, not approximated**. No second open source can settle it:
+  `BALAD-2d` appears in exactly one open-access paper, the original, and the model's main later application
+  (Berhane 2016, *Clin Gastroenterol Hepatol* 14:875-886.e6, doi 10.1016/j.cgh.2015.12.042) has no PMC copy.
+  Resolving it needs either that paper or the authors -- an owner decision, not pending effort.
+
 - **Output:** the **BALAD-2 prognostic group (1–4)** and the associated **median survival
   band**, naming the group and the markers driving it. Framed as an entirely
   biomarker-based, imaging-independent HCC prognostic model that complements anatomic
