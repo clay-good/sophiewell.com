@@ -40,6 +40,7 @@ const NOT_A_TOOL = new RegExp('^(?:'
 
 // A working name in a spec, and the id it shipped under.
 const SHIPPED_AS = {
+  'abc-mtp': 'abc-transfusion-score',
   'calcium-correction': 'corrected-calcium',
   'chads-vasc': 'chads',
   'co-cn-antidote': 'cyanide-antidote-dose',
@@ -59,7 +60,7 @@ const SHIPPED_AS = {
 // The specs that are still open, and what is left in each. Read at spec-v1852; a reason here is a statement
 // about the catalog, so it is checked: the ids must still be absent, or this gate says the row is stale.
 const OPEN = {
-  'spec-v100': 'abc-mtp and mayo-adhesive, of the 76 the parity program names; the other 74 shipped.',
+  'spec-v100': 'mayo-adhesive, of the 76 the parity program names; the other 75 shipped, abc-mtp as abc-transfusion-score (spec-v1862).',
   'spec-v150': 'crib-ii and gail-bcrat. The program charter itself ships no tile.',
   'spec-v162': 'The charter parks six by name as "implementable but low-frequency, parked pending a request": crib-ii, esas-r, gail-bcrat, poisoning-severity-score, qt-dispersion, toe-pressure-index.',
   'spec-v1654': 'Nothing. spec-v1862: the spec\'s own second correction DROPPED its last two tools as duplicates -- screen-ppv-from-prior of fagan-post-test, total-error-vs-clia of sigma-metric and biological-variation-goals -- and the other five programs shipped in spec-v1655 to spec-v1662.',
@@ -68,7 +69,7 @@ const OPEN = {
   'spec-v202': 'advance-cvd, seattle-hf and ukpds-risk, the three published risk engines of the wave; qrisk3 and maggic shipped.',
   'spec-v203': 'clinical-frailty-scale (licensing review) and garvan-fracture.',
   'spec-v204': 'estimated-blood-volume and transfusion-volume; both quantities are already computed and printed inside max-allowable-blood-loss and peds-transfusion-volume.',
-  'spec-v207': 'abc-mtp, cahp-score and crash2-mortality.',
+  'spec-v207': 'cahp-score and crash2-mortality, both held on coefficients that have to be read from papers behind a bot check (academic.oup.com answers 403); and spec-v1862 found the spec\'s own CAHP band percentages disagreeing with a secondary source, so they have to be re-read too. abc-mtp shipped as abc-transfusion-score (spec-v1862).',
   'spec-v208': 'pg-sga, which is a licensed instrument.',
   'spec-v209': 'arvc-risk and seattle-hf.',
   'spec-v212': 'balad-2.',

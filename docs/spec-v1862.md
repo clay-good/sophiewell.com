@@ -49,6 +49,25 @@ unread.
 `check-spec-status.mjs` now fails on any row it never consults, because a record nobody reads is a record
 nobody maintains, and names `spec-v96` as the one documented exception, with that reason beside it.
 
+## What the other fourteen rows are waiting for
+
+Each remaining name was looked up in the catalog, in case it had shipped under another id as fourteen did in
+spec-v1852. One had: **`abc-mtp` is `abc-transfusion-score`**, the same four items (penetrating mechanism,
+systolic BP at or below 90, heart rate at or above 120, positive FAST) and the same cutoff of 2, citing Nunez
+and colleagues. `spec-v100` and `spec-v207` both named it; both rows now say so, and `SHIPPED_AS` carries the
+mapping so no future reader builds it twice.
+
+Nothing else had: `cahp-score`, `crash2-mortality`, `seattle-hf`, `ukpds-risk`, `advance-cvd`, `garvan-fracture`,
+`balad-2`, `arvc-risk`, `mayo-adhesive`, `crib-ii`, `gail-bcrat` are all absent, and `arvc-tfc` is the Task
+Force **diagnostic** criteria, a different instrument from the ARVC risk model.
+
+`cahp-score` was then tried, because its spec specifies it fully. Its per-variable nomogram points have to be
+transcribed from Eur Heart J 2016;37(42):3222-3228, and `academic.oup.com` answers **403** to a browser. A
+search for a reprint that reproduces the points table found none — and it did turn up a disagreement worth
+recording: secondary sources give the three bands as about **39%, 81% and 100%** poor neurological outcome,
+where `spec-v207` writes **"~30%, ~86%, ~99%"**. Neither figure has been read on its page here, so the row now
+says the percentages must be re-read at implementation along with the coefficients.
+
 ## Verification
 
 - `node scripts/check-spec-status.mjs` is clean: 16 open specs, each with a ledger row.
