@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `e40dec924f98422d`
-Generated: 2026-12-09T05:09:32.056Z
+Build ID: `81eb2418c8f7f745`
+Generated: 2026-12-09T05:21:42.739Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11793 | `9cffb7e6ed1898a4ad285511addab87600d78d52465edd642e2fcd6e90b37e3d` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 32024 | `72e42ce2d1c9297e58dbf002a9970753569f94692d3c667cdc5b3bb27e09cf25` |
+| `lib/num.js` | 32257 | `052dbd6e77e4b4f6d0302f3f130c5e60d8034611c47f745904f9797a81539e8a` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
@@ -1292,8 +1292,8 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/receipt.js` | 4248 | `5688f42f59839c2ac86100eaa210dd3600a93078e82b215eb00f729d34a00a13` |
 | `lib/recessive-couple-risk-v1660.js` | 1637 | `d0a079e90576026229e8859a9ef79a2a4851139740a5adb0745ee352463795ae` |
 | `lib/reconstitution-concentration-v1630.js` | 8356 | `391c8dab2c772bbefad852513e6d39e1d45c1902db3d17aed94c932592f8599c` |
-| `lib/record-apple.js` | 2260 | `cd4ff2a3e54ab72da7f83bdaeedbff693cc5c389c22651984333c87e56ababc4` |
-| `lib/record-ccda.js` | 3347 | `50b792fd4e206ed5290c7d57d0d5bfb61859bc56560515dd812e62d24cd6dd12` |
+| `lib/record-apple.js` | 2903 | `96b46ba85585c9e3f9738d95f787a7ddac32c903a3bc3f179b7c4897dbd272ac` |
+| `lib/record-ccda.js` | 3481 | `c0da3734f3e385811f6f3959071533bb9d9dc71757cd4fb96003cbdc4d56afa6` |
 | `lib/record-fhir.js` | 3282 | `00f839dc508081d0b2c4b43b01d9be6312f1807eacbe301e8e2f13bf4b39943d` |
 | `lib/record-pick.js` | 5674 | `1543600a1a6cab74bbf65cd32e86d24d851c7dfadca94f294185bb1c5eb71ab4` |
 | `lib/record-plan.js` | 3082 | `e8e3dc2beee3e3a73c40fcbe834bb391bc72b5906abd6410c01b05601c6cb9b9` |

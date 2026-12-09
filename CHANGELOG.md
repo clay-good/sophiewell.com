@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- An Apple Health export with a record that stated no value was read as a body weight of 0 lb, because
+  Number of nothing is zero and zero is a finite number. The C-CDA reader guarded that trap with a
+  comment naming it; this one did not. A figure the file did not state is now absent in both, and the
+  record panel prefills tools from these values, so the zero would have reached a BMI or a dose.
 - A health record's measurement written as true, or as a list holding one number, was read as the
   measurement 1 (and 1.2). Those shapes are now counted as unreadable, as an object or "N/A" always
   was, and the record panel says how many values it could not read and which file they were in,

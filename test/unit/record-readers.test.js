@@ -184,3 +184,28 @@ test('a value written in a shape the reader cannot read is counted, not quietly 
   assert.equal(comp.observations.length, 0);
   assert.equal(comp.unreadable, 1);
 });
+
+// spec-v1868: Number(null) and Number('') are both 0, and Number.isFinite accepts 0 -- so an Apple Health
+// Record with no value attribute, or a blank one, was read as a body weight of 0 lb and offered to every
+// tool that takes a weight. record-ccda guarded the same trap with a comment naming it; this reader did not.
+test('an Apple Health record with no value, or a blank one, states no measurement', async () => {
+  const one = (valueAttr) => `<HealthData><Record type="HKQuantityTypeIdentifierBodyMass" ${valueAttr} `
+    + 'unit="lb" startDate="2026-01-02 10:00:00 -0500"/></HealthData>';
+
+  const read = await readApple(one('value="180"'));
+  assert.deepEqual(read.observations.map((o) => o.value), [180], 'a stated weight is read');
+  assert.equal(read.unreadable, 0);
+
+  for (const missing of ['value=""', '', 'value=" "']) {
+    const r = await readApple(one(missing));
+    assert.deepEqual(r.observations, [], `${missing || 'no value attribute'} is not a measurement of zero`);
+    assert.equal(r.unreadable, 0, 'a figure the file did not state is absent, not unreadable');
+  }
+
+  const padded = await readApple(one('value="  12 "'));
+  assert.deepEqual(padded.observations.map((o) => o.value), [12], 'spaces around a figure are still that figure');
+
+  const unreadable = await readApple(one('value="N/A"'));
+  assert.deepEqual(unreadable.observations, [], 'a figure that is not a number is not read');
+  assert.equal(unreadable.unreadable, 1, 'and it is counted, so the panel can say so');
+});
