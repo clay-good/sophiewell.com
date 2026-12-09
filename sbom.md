@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `9f683162e7875ca3`
-Generated: 2026-12-09T12:34:11.572Z
+Build ID: `9359dbe579c25be3`
+Generated: 2026-12-09T12:54:51.797Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1658,7 +1658,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/yerdel-pvt-v472.js` | 3428 | `ce8f770be445a23840693ea3f37b9c4662513b342aa4e385e5ec22c18f6f1278` |
 | `lib/ymrs-v514.js` | 4492 | `822eefe30510c038f0795e27545f27dab0f45108ee308604f0748ac94f3c8aef` |
 | `lib/young-burgess-v380.js` | 5591 | `f25b02022a4a7efc3a56fdd970428ef04c1923c36174d8c909a092261eb6a794` |
-| `lib/ypll-v1659.js` | 4081 | `40063317e232761365aec61734d6b8d8793f115dde47dd5f9855614b6dae40b1` |
+| `lib/ypll-v1659.js` | 4913 | `b422c97c9f5d2ebe7a605b8e07012ba7d631a1f10771cdb25d607e1e31fce437` |
 | `lib/zabramski-v442.js` | 3415 | `e6d4e34b1ef199e4f8478df095ead5462aaf5f6382f28d5d60afcd3191204860` |
 | `lib/zargar-caustic-v401.js` | 4163 | `74e90fca997b2ddaf575bb6cb161b293783c29d440199ee6f646892904b144d0` |
 | `lib/zika-case-def-v1563.js` | 3197 | `91fe251ab2fba96bd4650f6a522b186261a069581ab0b8ad20c9876bce2bcb3f` |

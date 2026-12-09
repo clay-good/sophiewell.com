@@ -277,6 +277,18 @@ const FINDERS = [
     minJudged: 4,
   },
   {
+    probe: 'probe-row-that-vanished.mjs',
+    what: 'a row pasted a second time that the answer neither used nor accounted for, which is the one '
+      + 'question docs/spec-v1882.md and docs/spec-v1883.md cannot ask: they need the module to have WRITTEN '
+      + 'a note, and a row dropped in silence has none (docs/spec-v1884.md)',
+    fix: 'Give the dropped row a line of its own, the way the rows beside it get one (docs/spec-v1884.md), '
+      + 'or add it to JUDGED in the finder with the reason a repeat is right not to move the answer -- a '
+      + 'dedupe rule, a keyed row, a figure that is not a count',
+    isFinding: (l) => l.startsWith('  ') && l.includes('|'),
+    informational: ['Reach:', 'the tool answered'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-declared-cap-configs.mjs',
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '

@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Years of potential life lost showed its arithmetic for seven of the eight age groups pasted and
+  nothing for the eighth -- 15,277 deaths at age 65 and over, correctly worth no years, but silent.
+  That group now gets a line of its own.
 - Six more headlines that did not say what they were computed over: a statin-use rate of 0% beside a
   statin fill dated the year before, Part D tallies of "0 of 0", a STOPP list two criteria long where
   one went unchecked for want of an eGFR, a 48-hour sale allowance net of a sale it had dropped, an

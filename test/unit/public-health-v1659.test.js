@@ -115,3 +115,29 @@ test('direct standardization: the 2000 standard sums to 274,633,642; CDC Table 3
   assert.equal(das({ standard: 'own', strata: 'young, 10, 1000, 600\nold, 50, 1000, 400' }).adjusted, 2600);
   assert.equal(das({ strata: 'a, 1, 1, 1\nb, 1, 1, 1' }).valid, false);
 });
+
+// spec-v1884: found by scripts/probe-row-that-vanished.mjs, which duplicates each row of a worked example
+// and reports a row the answer neither used nor accounted for. A group at or after the end point contributes
+// no years -- that is what YPLL means, and the closing note has always said so -- but every OTHER group got a
+// line of its own arithmetic and this one got nothing. A life table pasted with its 65-120 row, 15,277 deaths
+// and the largest group on the page, produced seven lines and no eighth, so the reader could not tell a group
+// the end point excluded from a row that had not parsed.
+test('ypll: a group at or after the end point gets its own line, like every group before it', () => {
+  const table = '0, 4, 125\n5, 14, 316\n15, 24, 472\n25, 34, 471\n35, 44, 767\n45, 54, 1459\n55, 64, 2611\n65, 120, 15277';
+  const r = ypll({ endPoint: '65', deaths: table, population: '252755000', multiplier: '1000' });
+
+  assert.equal(Math.round(r.ypll), 117033, 'the figure is unchanged: this is a line, not arithmetic');
+  assert.ok(r.notes.some((n) => /^65-120: 15,277 deaths at or after age 65, not counted toward YPLL\.$/.test(n)),
+    'the excluded group is named, with its deaths');
+  assert.equal(r.notes.filter((n) => /^\d+-\d+:/.test(n)).length, 8, 'eight groups pasted, eight lines');
+
+  // No group past the end point: nothing to say, and the lines are the groups counted.
+  const under = ypll({ endPoint: '65', deaths: '0, 4, 125\n5, 14, 316' });
+  assert.equal(under.notes.filter((n) => /^\d+-\d+:/.test(n)).length, 2);
+  assert.ok(!under.notes.some((n) => /not counted toward YPLL/.test(n)));
+
+  // Two past it, each named.
+  const two = ypll({ endPoint: '65', deaths: `${table}\n65, 74, 900` });
+  assert.equal(two.notes.filter((n) => /not counted toward YPLL/.test(n)).length, 2);
+  assert.equal(Math.round(two.ypll), 117033, 'and neither adds a year');
+});
