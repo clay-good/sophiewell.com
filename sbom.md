@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `3455e63c7275a9c8`
-Generated: 2026-12-09T06:20:01.222Z
+Build ID: `97b4f484dc47a9e6`
+Generated: 2026-12-09T06:44:44.807Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -626,7 +626,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/hazardous-drug-list-check-v1630.js` | 7644 | `fd5b6f4288a5ec170d4ebf6471b0781299250b93340805cc09e1b69bbecb796b` |
 | `lib/hbv-serology-v1400.js` | 10327 | `4ccdd00fa9a38be2c34a788fdd6285a193ce3f3d192118e08de45d4bd04903c0` |
 | `lib/hcc-surveillance-v281.js` | 8850 | `20baa4cf26947a8f9da43045b74dbcd9f82df1e1c868c70da3920eb5c9bf82eb` |
-| `lib/hcp-exposure-clock-v1655.js` | 9844 | `712735878a5b74e56093386909200388685645ded5f5f8d3a4094f490e008d4b` |
+| `lib/hcp-exposure-clock-v1655.js` | 10428 | `1b5480baccf3b6cebd0ccc2e6844b6f1fce9fbc54dba0f8baa65976ab5819d43` |
 | `lib/hcp-illness-return-date-v1655.js` | 9169 | `3f92c252a496fea0630d74c97bcffea9a8edaf5b8160948eff0da84208f53fd2` |
 | `lib/hcv-test-sequence-v1400.js` | 6441 | `9f3b1514d5b8bcda6dbe5a65918ef3f76a7ae2a8f27790aa38b9516d47057298` |
 | `lib/hdmtx-leucovorin-rescue-v1635.js` | 14655 | `3f33b302bf57655a412b2581fbbd05f2d08c3035798fb6a77338bfbecbf79204` |

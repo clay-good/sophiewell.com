@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3455e63c-7275-59c8-85ea-1789292072ee",
+  "serialNumber": "urn:uuid:97b4f484-dc47-59e6-84fd-730ee53e7141",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-09T06:20:01.222Z",
+    "timestamp": "2026-12-09T06:44:44.807Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -12473,7 +12473,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "712735878a5b74e56093386909200388685645ded5f5f8d3a4094f490e008d4b"
+          "content": "1b5480baccf3b6cebd0ccc2e6844b6f1fce9fbc54dba0f8baa65976ab5819d43"
         }
       ],
       "properties": [
@@ -12483,7 +12483,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "9844"
+          "value": "10428"
         }
       ]
     },
@@ -104001,7 +104001,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "3455e63c7275a9c8"
+      "value": "97b4f484dc47a9e6"
     },
     {
       "name": "sophiewell:runtimeAssetCount",

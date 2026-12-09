@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The healthcare-personnel exposure clock now says which days it read. A first exposure entered as
+  01/02/2026 is January 2 here and 1 February in most of the world, and the answer gave an exclusion
+  window with nothing in it to check that reading against; its sibling tool had said so from the start.
 - A lab result whose date the reader could not read was treated as the most recent result there is, and
   filled a tool over a real result from eight days earlier: an unreadable date made the age NaN, which
   passed both the too-old and the not-yet checks, and then sorted above every date beginning with a

@@ -157,3 +157,24 @@ test('nhsnMidPLimits returns null past 1,000,000 and answers at it', () => {
   assert.equal(nhsnMidPLimits(1e9), null);
   assert.ok(nhsnMidPLimits(1000000).upper > 1000000);
 });
+
+// spec-v1870: lib/pa/date.js accepts M/D/YYYY and reads it month-first, the American way, so a first
+// exposure entered as 01/02/2026 is January 2 -- and a reader who meant 1 February was given a window
+// starting a month early with nothing in the answer to check it against. The sibling tool
+// hcp-illness-return-date has always said "(day 0 is January 2, 2026)"; this one said nothing.
+test('hcp-exposure-clock says which days it read', () => {
+  const two = exp({ pathogen: 'measles', firstExposure: '2026-03-01', lastExposure: '2026-03-03', immunity: 'not-immune' });
+  assert.equal(two.valid, true);
+  assert.equal(two.notes[0], 'Read from a first exposure on March 1, 2026 and a last on March 3, 2026.');
+
+  const one = exp({ pathogen: 'measles', firstExposure: '2026-03-01', immunity: 'not-immune' });
+  assert.equal(one.notes[0], 'Read from a single exposure on March 1, 2026.');
+
+  // the American reading of an ambiguous date is now visible to the reader who entered it
+  const slashes = exp({ pathogen: 'measles', firstExposure: '01/02/2026', immunity: 'not-immune' });
+  assert.equal(slashes.valid, true);
+  assert.equal(slashes.notes[0], 'Read from a single exposure on January 2, 2026.');
+
+  // the citation is still last
+  assert.match(two.notes[two.notes.length - 1], /^CDC, Infection Control in Healthcare Personnel/);
+});

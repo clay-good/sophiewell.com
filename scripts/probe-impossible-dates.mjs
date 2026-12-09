@@ -4,7 +4,8 @@
 // lib/num.js keeps the house date rule (`ymdFault`: the shape, the 1900-2100 window, the calendar) and the
 // wall-clock parser (`wallClockUtc`). This sets every date and date-time field in the worked examples to 30
 // February, month 13, and the year 1850 (keeping any time part), and every HH:MM field to 25:00, 12:75 and
-// 24:30, and lists the tools that still answer. spec-v1750 found 16 of 714 date probes answering (twelve
+// 24:30, and -- spec-v1870 -- to a date in another shape altogether ('2026/01/02', '20260102',
+// 'not a date'), and lists the tools that still answer. spec-v1750 found 16 of 714 date probes answering (twelve
 // copies of one parser with no year window, a rabies schedule, an iMID start date read as missing).
 //
 // Asserts nothing; prints a report.
@@ -27,7 +28,19 @@ for (const t of allCalculators()) {
   for (const f of (t.fields || [])) {
     const v = String(ex[f.dom] ?? '');
     let bads = [];
-    if (DATE.test(v)) bads = ['2026-02-30', '2026-13-01', '1850-06-01'].map((d) => d + v.slice(10));
+    // spec-v1870 widened this from "a day that does not exist" to "not a date of ours at all": a date field
+    // reached from an agent or a prefilled link takes whatever string is sent, and `.slice(0, 10)` of a
+    // string that is not a date is what made a record's date read as '[object Ob' (docs/spec-v1869.md).
+    // NOT here, deliberately: '01/02/2026' and '2026-1-2', which lib/pa/date.js accepts on purpose and reads
+    // month-first, the American way. 44 modules take dates from US notices and statutes written that way.
+    // Nor '2026-01-02-T09:00': erisa-claim-clock slices a date field to ten characters, so it reads that as
+    // January 2, which is the only day it could mean. And a field is not a file: record-fhir reads a
+    // basic-form 20260102 from an export that writes it that way (docs/spec-v1869.md), while a field whose
+    // shape is stated as YYYY-MM-DD, and which a browser fills from a date picker, refuses it.
+    if (DATE.test(v)) {
+      bads = ['2026-02-30', '2026-13-01', '1850-06-01', '2026/01/02', '20260102', 'not a date']
+        .map((d) => d + v.slice(10));
+    }
     else if (TIME.test(v)) bads = ['25:00', '12:75', '24:30'];
     for (const bad of bads) {
       probes++;
