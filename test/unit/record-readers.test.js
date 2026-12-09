@@ -280,3 +280,46 @@ test('a result the lab bounded is not read as a measurement', () => {
   assert.equal(odd.observations[0].comparator, undefined);
   assert.equal(pick(odd, CONCEPTS, now).values.creatinine.value, 1.1);
 });
+
+// spec-v1874: HL7 writes a bounded result as an IVL_PQ with low or high elements, where FHIR writes a
+// comparator (spec-v1873). This reader looked only for xsi:type="PQ", so a bounded result was not read, not
+// counted and not mentioned: it left the record on the way in.
+test('a C-CDA result bounded with IVL_PQ reaches the picker as a bound', () => {
+  const src = read('records/ccd-labs.xml');
+  const pq = '<value xsi:type="PQ" value="97" unit="umol/L"/>';
+  assert.ok(src.includes(pq), 'the fixture states the creatinine as a PQ');
+  const creat = (r) => r.observations.filter((o) => o.code === '2160-0');
+  const withValue = (v) => readCcda(src.replace(pq, v));
+
+  const published = readCcda(src);
+  assert.equal(creat(published).length, 1);
+  assert.equal(creat(published)[0].comparator, undefined);
+
+  for (const [label, xml, value, cmp, said] of [
+    ['high only', '<value xsi:type="IVL_PQ"><high value="18" unit="umol/L"/></value>', 18, '<=', 'at most 18 umol/L'],
+    ['low only', '<value xsi:type="IVL_PQ"><low value="200" unit="umol/L"/></value>', 200, '>=', 'at least 200 umol/L'],
+  ]) {
+    const r = withValue(xml);
+    assert.equal(r.unreadable, 0, `${label}: a bound is readable, it is just not a value`);
+    assert.deepEqual(creat(r).map((o) => [o.value, o.unit, o.comparator]), [[value, 'umol/L', cmp]], label);
+    const p = pick(r, CONCEPTS, NOW);
+    assert.equal(p.values.creatinine, undefined, `${label} fills no tool`);
+    assert.ok(p.notChosen.some((n) => n.reason === `The lab reported it as ${said}, which is a bound, not a value.`),
+      `${label} is explained in the lab's own terms`);
+  }
+
+  // Both edges, or neither, states no single result: a value the file meant to give and did not.
+  for (const [label, xml] of [
+    ['low and high', '<value xsi:type="IVL_PQ"><low value="0" unit="umol/L"/><high value="18" unit="umol/L"/></value>'],
+    ['no edge at all', '<value xsi:type="IVL_PQ"></value>'],
+  ]) {
+    const r = withValue(xml);
+    assert.equal(creat(r).length, 0, `${label} is not a measurement`);
+    assert.equal(r.unreadable, 1, `${label} is counted, so the panel says so`);
+  }
+
+  // A nullFlavored interval says there is no value: absent, and nothing to report.
+  const nf = withValue('<value xsi:type="IVL_PQ" nullFlavor="NI"></value>');
+  assert.equal(creat(nf).length, 0);
+  assert.equal(nf.unreadable, 0, 'the file said there was no value, and that is not a value it could not read');
+});

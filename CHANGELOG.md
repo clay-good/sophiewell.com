@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The same bound written the HL7 way -- a C-CDA result with a low or high element instead of a figure --
+  was not read, not counted and not mentioned at all. It now reaches the reader in the lab's own words,
+  as its FHIR equivalent does.
 - A lab result the laboratory did not measure exactly -- a TSH "<0.01", a viral load "<20", a ferritin
   ">2000" -- was read as that figure exactly and offered to every tool that takes it, as if measured.
   Such a result is now set aside with the lab's own wording, because a bound is not a value.
