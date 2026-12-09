@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- The receipt you can download to share leaves your file names out, because a file name can identify a
+  patient. A check now makes sure that stays true: if it ever lapsed, the screen would still show the
+  safe placeholders and only the downloaded file would carry the names.
 - Tightened yesterday's copy fix so it cannot hand you an out-of-date number. On three tools the answer
   is only recalculated once you leave the box, and there the recalculation now goes ahead as it used to
   rather than waiting behind your click.
