@@ -63,3 +63,46 @@ test('a lesser status is not contradicted by its own body', async () => {
   assert.ok(judged >= 4, `expected to judge at least 4 specs, judged ${judged}`);
   assert.deepEqual(stale, [], `a status line has outlived its work:\n${stale.join('\n')}`);
 });
+
+// spec-v1906: the specs no sweep can judge at all, kept countable.
+//
+// Both gates over spec statuses measure a spec by whether the tools it names exist. A spec that names NO
+// tool -- a skip link, an offline precache, a ranker tie-break -- gives them nothing to measure, so it is
+// skipped in silence and can keep a lesser status indefinitely. spec-v74 and spec-v84 did exactly that,
+// sitting at IMPLEMENTED with the work long done; they were found by hand, because nothing could find them.
+//
+// There is no honest automatic test for whether such a spec is finished: the only evidence is its own prose,
+// and reading prose for that is what makes a finder cry wolf (spec-v96 says "deferred" about work it hands
+// to a FUTURE spec, and a prose check clears it). So this does the one thing that is honest -- it keeps the
+// unjudgeable set small and known. A third one appearing is a prompt to verify it by hand and record it
+// here, not a defect in itself.
+const UNJUDGEABLE = new Map([
+  ['spec-v289.md', 'BUILT, gated by the spec-v285 golden set -- read 2026-12-09'],
+  ['spec-v290.md', 'BUILT, the full BM25 slice still deferred pending probe evidence -- read 2026-12-09'],
+]);
+
+test('no spec quietly joins the set that nothing can judge', async () => {
+  const have = new Set(allCalculators().map((t) => t.id));
+  const files = (await readdir('docs')).filter((n) => /^spec-v\d+[a-z]?\.md$/.test(n));
+  const bare = [];
+
+  for (const f of files) {
+    const src = await readFile(`docs/${f}`, 'utf8');
+    const m = /^> ?Status: \*\*([A-Z][A-Z ]*)/m.exec(src);
+    if (!m || !LESSER.test(m[1].trim())) continue;
+    const named = [...namedTools(src, have)].filter((n) => !n.startsWith('spec-'));
+    if (named.length === 0) bare.push(`${f} (${m[1].trim()})`);
+  }
+
+  const unexpected = bare.filter((x) => !UNJUDGEABLE.has(x.split(' ')[0]));
+  assert.deepEqual(
+    unexpected,
+    [],
+    'a spec keeps a lesser status while naming no tool, so neither status sweep can judge it. '
+    + 'Verify it by hand and either mark it SHIPPED or add it to UNJUDGEABLE with what is outstanding:\n'
+    + unexpected.join('\n'),
+  );
+  // And the ledger must not keep entries that no longer need it.
+  const stale = [...UNJUDGEABLE.keys()].filter((k) => !bare.some((x) => x.startsWith(k)));
+  assert.deepEqual(stale, [], `UNJUDGEABLE lists specs that are now judgeable or SHIPPED: ${stale.join(' ')}`);
+});

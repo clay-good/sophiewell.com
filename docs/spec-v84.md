@@ -1,6 +1,12 @@
 # spec-v84.md — Complete the offline shell precache (favicons, web manifest, topbar logo)
 
-> Status: **IMPLEMENTED (2026-06-16). Catalog unchanged at 366.**
+> Status: **SHIPPED (2026-06-16). Catalog unchanged at 366.**
+>
+> **Status corrected 2026-12-09 (spec-v1906):** this read IMPLEMENTED, which the repo's sweep
+> treats as not yet done and which must therefore point at something outstanding. Nothing is: it
+> landed in `400d70f5e`, and the precache list in `scripts/build-precache.mjs` carries all three -- the favicons, `site.webmanifest`
+> and `logo.png`. It was never judged because this spec names no tool at all,
+> so a sweep that measures a spec by whether its tools exist has nothing to measure.
 > Housekeeping with a correctness angle, not a new tile — and a direct
 > completion of [spec-v75](spec-v75.md). v75 set out to precache "the full
 > application shell — every file `index.html` loads," but only added the two

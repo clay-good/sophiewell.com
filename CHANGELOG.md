@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Two more planning documents said work was still to come that was long finished -- a keyboard
+  shortcut for skipping to the page content, and the set of files kept for offline use. Neither names
+  anything in the catalog, so the checks had nothing to go on; the handful in that shape is now
+  listed and counted.
 - Four planning documents said work was still to come that had shipped months ago, one of them a set of
   six psychiatry rating scales that have been live since June. The checks that should have caught this
   could not see the names of tools that have no hyphen in them, and now can.

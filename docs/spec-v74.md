@@ -1,6 +1,12 @@
 # spec-v74.md — Make the "Skip to content" link work in the SPA (WCAG 2.4.1)
 
-> Status: **IMPLEMENTED (2026-06-13). Catalog unchanged at 337.**
+> Status: **SHIPPED (2026-06-13). Catalog unchanged at 337.**
+>
+> **Status corrected 2026-12-09 (spec-v1906):** this read IMPLEMENTED, which the repo's sweep
+> treats as not yet done and which must therefore point at something outstanding. Nothing is: it
+> landed in `0c3dcd24f`, and the link is in `index.html` (`<a class="skip-link" href="#main">`) and `bindSkipLink()` is wired
+> into `boot()` at `app.js:7048`. It was never judged because this spec names no tool at all,
+> so a sweep that measures a spec by whether its tools exist has nothing to measure.
 > An accessibility fix, not a new tile. The skip link
 > (`<a class="skip-link" href="#main">Skip to content</a>`) is the standard
 > keyboard/screen-reader affordance for bypassing the repeated topbar + browse
