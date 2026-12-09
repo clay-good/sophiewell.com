@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Picking the EMS or Biller/Coder chip does show fewer results -- about 60% of what the same search
+  returns with no chip -- but it can never hide a tool from someone who types that tool's own name,
+  and never empties a search the catalog can answer. Both are now checked on every push.
 - The design-system check now also reads app.js, the file that builds the search result and the chips.
   It already followed every rule; nothing was holding it there.
 - Correction to the previous entry: the audience does change what the page ranks, on every audience
