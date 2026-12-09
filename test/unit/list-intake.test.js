@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { listFromFile, LIST_COLUMNS } from '../../lib/list-intake.js';
 import { supdMeasure } from '../../lib/supd-measure-v1638.js';
+import { partdConcurrentUseMeasures } from '../../lib/partd-concurrent-use-measures-v1638.js';
 
 test('a header row reorders the columns into the order the list reads', () => {
   const r = listFromFile('Fill date,Member,Class\n2025-01-10,A,diabetes\n2025-04-10,A,diabetes', 'supd-fills');
@@ -28,4 +29,32 @@ test('a drug list file is read by its generic-name column', () => {
   const bare = listFromFile('methotrexate,2.5 mg\nacetaminophen,325 mg\n', 'hdl-drugs');
   assert.match(bare.note, /no header row/);
   assert.match(listFromFile('Brand name,Strength\nTrexall,2.5 mg\n', 'hdl-drugs').note, /no header row/, 'no drug column: read as rows');
+});
+
+// spec-v1883: found by scripts/probe-exclusion-note-no-band.mjs, the static half of docs/spec-v1882.md's
+// question. Both of these CMS measures run over the measurement year, so a fill dated outside it is right to
+// drop -- and the band, which is the rate, did not say it had been. "0% (0 of 2) had a statin fill" over a
+// statin fill dated the year before reads as a plan that treated nobody; three tallies of "0 of 0" read as a
+// member with no fills. The arithmetic is untouched. The sentence is new.
+test('supd-measure: a fill outside the measurement year is named in the rate', () => {
+  const run = (fills) => supdMeasure({ measurementYear: 2025, members: 'A, 60, yes\nB, 62, yes', fills });
+  const whole = run('A, 2025-01-10, diabetes\nA, 2025-04-10, diabetes\nA, 2025-05-01, statin\nB, 2025-02-01, diabetes\nB, 2025-03-01, diabetes');
+  assert.match(whole.band, /^50% \(1 of 2\) had a statin fill\.$/);
+
+  const outside = run('A, 2025-01-10, diabetes\nA, 2025-04-10, diabetes\nA, 2024-05-01, statin\nB, 2025-02-01, diabetes\nB, 2025-03-01, diabetes');
+  assert.match(outside.band, /^0% \(0 of 2\) had a statin fill\. 1 fill dated outside 2025 is not in this rate\.$/);
+  assert.ok(outside.notes.some((n) => /dated outside 2025/.test(n)), 'the note is still there');
+
+  const two = run('A, 2025-01-10, diabetes\nA, 2025-04-10, diabetes\nA, 2024-05-01, statin'
+    + '\nB, 2025-02-01, diabetes\nB, 2025-03-01, diabetes\nB, 2024-06-01, statin');
+  assert.match(two.band, /2 fills dated outside 2025 are not in this rate\.$/);
+});
+
+test('partd-concurrent-use-measures: a fill outside the measurement year is named in the tallies', () => {
+  const run = (fills) => partdConcurrentUseMeasures({ measurementYear: 2025, members: 'A, 50, yes', fills });
+  const whole = run('A, 2025-01-01, 30, oxycodone, opioid\nA, 2025-01-01, 30, lorazepam, benzodiazepine');
+  assert.ok(!/dated outside/.test(whole.band));
+
+  const outside = run('A, 2024-01-01, 30, oxycodone, opioid\nA, 2025-02-01, 30, oxycodone, opioid');
+  assert.match(outside.band, /1 fill dated outside 2025 is not in these tallies\.$/);
 });

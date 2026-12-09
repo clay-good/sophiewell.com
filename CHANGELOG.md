@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Six more headlines that did not say what they were computed over: a statin-use rate of 0% beside a
+  statin fill dated the year before, Part D tallies of "0 of 0", a STOPP list two criteria long where
+  one went unchecked for want of an eGFR, a 48-hour sale allowance net of a sale it had dropped, an
+  antibiogram cell not counted as tested, and an effective rate over claims it could not place.
 - Four more headlines that spoke for the whole input: a chair day with a line it could not read, a
   day count missing a stay, an antibiogram missing an isolate, and an MTM completion rate of 100%
   over a denominator that had dropped one of two enrollees. Each now says what it left out.

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `39e61f06751f624b`
-Generated: 2026-12-09T12:13:43.061Z
+Build ID: `9f683162e7875ca3`
+Generated: 2026-12-09T12:34:11.572Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -101,7 +101,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/angle-malocclusion-v720.js` | 3749 | `550bb570288e3b855208fcb6d653617ff5a407a361fd819c19a64567397420f2` |
 | `lib/anthro-v238.js` | 8887 | `839992272ef8a5995cd1fe397d9a6a0a64a266f8508ffa66e647e3725e07a87d` |
 | `lib/anthro-v272.js` | 3348 | `e3c7419342dd80c7034ae09801c66c05b3c5ce6e1aa2fdaf1d88e5f07b079485` |
-| `lib/antibiogram-builder-v1636.js` | 14823 | `f54eef7c446802d22917592a863e177b370ded1e772bdedf00cd7d755dcecd0f` |
+| `lib/antibiogram-builder-v1636.js` | 15145 | `020964bdcce8cfe8d3f084a3251c9b9cb53d000c8b00c7b4ce91bfa5d5819545` |
 | `lib/anticholinergic-list-score-v1634.js` | 13014 | `09c48050ae3d14ac41fcb017b845e47518cf83d05640023d190ee091c08c6036` |
 | `lib/anticoag-switch-clock-v1633.js` | 20782 | `32939c29f01e79ef88baff2774c52827d2e3701a49304132df3b3beefa820f1a` |
 | `lib/antidepressant-fluoxetine-equivalent-v1633.js` | 3961 | `59471d4605068c4921c11c8abe36e86f4e3e23d5ec65fe8f07f3d9fe5403479f` |
@@ -213,7 +213,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/c-rads-v371.js` | 4340 | `b28f01035c470be8e300d875c731c1d01d8e8fc0c5c346e2b4eef96b61a046da` |
 | `lib/c2-rx-form-check-v1637.js` | 11449 | `d1f54cf945d116fd2e8eb97573771b29ad79ae93c0e48bdf37844398834ecac3` |
 | `lib/c2hest-v1434.js` | 3302 | `045012cc38eb55df5d850e5ce2c98be2179700c943aab96bb16271681c80c6a4` |
-| `lib/c5-otc-sale-limit-v1637.js` | 9027 | `344563c09df4ace1a2278e6fbd21e8eba3a492a5f78f31817be87c0048d16d40` |
+| `lib/c5-otc-sale-limit-v1637.js` | 9464 | `75725a265cf1bab10c9f8de48902db642d3a26e451a686633cf0e4028881d7bf` |
 | `lib/ca-5150-hold-timeline-v1389.js` | 7253 | `1e40a4897e65167705d3ce2207c6ea8c84a1cb829affdfc4236c814726fc0c7c` |
 | `lib/ca-5585-minor-hold-v1389.js` | 4283 | `675b9b8e3c544a37995af6d8a15e0bc879078f4bdeee037c50bc724c344f6d36` |
 | `lib/ca-adult-tb-risk-v1400.js` | 6009 | `44279cca87ad9c01209120a40c31d1c1717557bbdae42706c358d7dc7b9891e0` |
@@ -1134,7 +1134,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/part-b-or-d.js` | 11017 | `20ae807ade60c91e9cfc71cf5d7370a9bad1c48cd220c94d1cead2239050b121` |
 | `lib/partb-supply-dispensing-fee-v1638.js` | 5914 | `1641aeceaaa7a8dd9334b713882fe1bd1bba6907610ec12cb55b0b58dbd51b93` |
 | `lib/partd-appeals-v1503.js` | 12908 | `d33b11db1e2bdc022d65249dedffe24deae443865aeb33ace96eddf4d4f1d800` |
-| `lib/partd-concurrent-use-measures-v1638.js` | 13051 | `c20ca0e7fab25d85859a111f5b4ebadd2d7fdd8a06c31c5668d42f383872ec0a` |
+| `lib/partd-concurrent-use-measures-v1638.js` | 13412 | `54074d2c8192eab40f0ef8d64f0e9bf4de32ca256bc9dc3ccb94f30ecc014d13` |
 | `lib/partd-costs-v1506.js` | 8541 | `6d3b2ad77e78845caecb14691d0fa02cd21ee2a35339276193173019a7d0703e` |
 | `lib/partd-daily-cost-share-v1638.js` | 6200 | `73fcc7d6a2d70afd62b1b4234dfeac3af9b957c6430b14094c6b13b974c84766` |
 | `lib/partd-dmp-criteria-check-v1638.js` | 7255 | `a4d287c8e1d58fe94add08a8c20c88406b6c8ce26962be6746e9d5e80170f509` |
@@ -1191,7 +1191,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pgx-label-dose-limit-v1640.js` | 23927 | `7990480f4859aec6e5464804b87dc56c17282833d543af393bcfdc4a49f59447` |
 | `lib/pgx-panel-review-v1640.js` | 6832 | `6a5cea7b7cb358d668183972b4b43f05c7d5533eb63595727368fe6295e4b04d` |
 | `lib/ph-hemodynamics-2022-v826.js` | 8423 | `e20e14eb8016d5fa144611a4b3227b54aab332884d0a5ecab8a863689d4078d6` |
-| `lib/pharmacy-effective-rate-v1638.js` | 13579 | `80069e3a43528d7fa89015e433988edeab9227b43491e2a220fe42c4421d8ced` |
+| `lib/pharmacy-effective-rate-v1638.js` | 13992 | `9790a686abfb70c21edb64882c69277ea2078c5e0d6629737cca45087c750b90` |
 | `lib/pharmacy-spread-check.js` | 9449 | `319cb17086ec0eeecadcd2494d69dbb8039242ee7cddaaad434f493a9525e3eb` |
 | `lib/phenytoin-mm-dose-v1631.js` | 10431 | `438ce80260b881f740cf3216aa1475a323e0ed453fa93b02dbbb679bb228f503` |
 | `lib/phq15-v734.js` | 2898 | `7b7affd6a2e2f0c972afe4414d12842b9bba4b1d5fba515e994b15a4a5357e1f` |
@@ -1449,7 +1449,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/steinbrocker-ra-v469.js` | 3579 | `a2fc9925c8ec0461e7b245f71e15664a453dca69636a548f6cf0f012a185c14f` |
 | `lib/step-therapy-v1502.js` | 7907 | `40287cfc7922d98f235d50fce150a3c873edf69844d4cbab4b80f30f71201ac8` |
 | `lib/sternbach-v589.js` | 13055 | `713f457131704adfc068500adfaa664f895a2567ddf9c7ab48665065cf918f20` |
-| `lib/stopp-start-v3-v1634.js` | 75922 | `d37359d8820292c2578c31716c34fd6bfd78348fac777dcc1b2bfff742c99986` |
+| `lib/stopp-start-v3-v1634.js` | 76695 | `a357cf0cc051c9cf16687f57c1f7d0fcdec7c1fafa6685467270a7fac0d2fec8` |
 | `lib/stoppfall-check-v1634.js` | 3615 | `16754b78dbbc1e64a6189e6d523b261fe4234529582e5785c732a6e48b8f1a17` |
 | `lib/storage-excursion-summary-v1630.js` | 12947 | `e8fdab1c6a2c17397ede97a675c953b3c903555a886d7d87fde8a39c7de533b6` |
 | `lib/strasberg-bdi-v348.js` | 4354 | `832252b56530217e303fa2a2dab25cba0b5090e7ecfa32fed5484a53b3a7781e` |
@@ -1465,7 +1465,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/sun-ac-flare-v422.js` | 3437 | `c372e87d2726c6e87123b9971c50eed8b5d23a434bd99dc6dad494e10005b30c` |
 | `lib/sunct-suna-ichd3-v820.js` | 8494 | `81612752c1c7f117f21248d962596095ed04fd2b9f84ea04f948af6de02a75af` |
 | `lib/sunnybrook-facial-v509.js` | 6479 | `44a4dccd9400ffcde761ed885ef5cc3588b42ed8e7a0822e8653a1261fd1b8b5` |
-| `lib/supd-measure-v1638.js` | 9330 | `62447151efaa0eff95a5ef876669c02dff383bdba0a00cec03f9651279e966ce` |
+| `lib/supd-measure-v1638.js` | 9803 | `b1c55f007b952ce4581e49fa02a301e4480c6f055cc5cde571725c4c5889d8b3` |
 | `lib/suppository-displacement-v1629.js` | 7284 | `4a858afdbbfc0bb0b7d7e7fbc246477bea7c80d2e0a4a2032007142327d734c8` |
 | `lib/surg-v142.js` | 17346 | `ba81e7219f6f69c45426efeb79f10ac5f219265376c3b25d333e45961ee89343` |
 | `lib/surgical-prophylaxis-redose-v1636.js` | 10157 | `342a3b24c88c4bb5c0b9264de387a80fdf53951c56f9644db6ae027e9021af4a` |

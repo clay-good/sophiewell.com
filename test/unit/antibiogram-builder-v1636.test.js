@@ -117,3 +117,18 @@ test('rows left out are named in the band, beside the duplicates removed on purp
   const dup = antibiogramBuilder({ isolates: [HEAD, ...ecoli(30), 'P1,Escherichia coli,2026-03-15,final,diagnostic,S,S'].join('\n') });
   assert.match(dup.band, /1 duplicate removed\.$/);
 });
+
+// spec-v1883: docs/spec-v1882.md put the rows it could not use into the band. A RESULT CELL that is not S, I
+// or R is a second exclusion in the same module: it is left out of the agent it belongs to, which shrinks a
+// percent-susceptible denominator without shrinking the isolate count the band reports.
+test('a result cell that is not S, I or R is named in the band too', () => {
+  const whole = antibiogramBuilder({ isolates: [HEAD, ...ecoli(30)].join('\n') });
+  assert.ok(!/not counted as tested/.test(whole.band));
+
+  const rows = [HEAD, ...ecoli(30)];
+  rows[3] = rows[3].replace(/,S,S$/, ',X,S');
+  const odd = antibiogramBuilder({ isolates: rows.join('\n') });
+  assert.match(odd.band, /1 result cell not counted as tested\.$/);
+  assert.equal(cellOf(odd, 'Escherichia coli', 'Ceftriaxone').tested, 29, 'and that agent is tested 29 times');
+  assert.equal(cellOf(odd, 'Escherichia coli', 'Ciprofloxacin').tested, 30, 'while the other is still 30');
+});

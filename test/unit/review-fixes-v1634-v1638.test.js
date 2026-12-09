@@ -66,3 +66,39 @@ test('LTC MRR: future dates are not read, and a partial admission month is expla
 test('effective rate: paid above AWP reads "AWP + 20%", not "AWP - -20%"', () => {
   assert.match(pharmacyEffectiveRate({ awp: '100', ingredientPaid: '120' }).band, /AWP \+ 20%/);
 });
+
+// spec-v1883: docs/spec-v1878.md found a blank in this file read as $0, which flipped a true-up verdict. The
+// rows this reader SKIPS are the same arithmetic by another route -- an achieved rate over the claims it
+// could use -- and the claims-list band gave the rate without saying how many that was.
+test('pharmacy-effective-rate: rows left out of the claims list are named in the band', () => {
+  const head = 'type,awp,ingredient cost paid\n';
+  const whole = pharmacyEffectiveRate({ claims: `${head}generic,100,18\ngeneric,200,36` });
+  assert.match(whole.band, /^Claims list: generic AWP - 82%\.$/);
+
+  // A row with no brand or generic type cannot be placed in either rate, so it is left out.
+  const skipped = pharmacyEffectiveRate({ claims: `${head}generic,100,18\ngeneric,200,36\n,300,60` });
+  assert.match(skipped.band, /^Claims list: generic AWP - 82%\. 1 row was left out of these rates\.$/);
+  assert.ok(skipped.notes.some((n) => /left out/.test(n)), 'the note is still there');
+
+  // An AWP of zero cannot carry a discount off AWP either, and two read as a plural.
+  const two = pharmacyEffectiveRate({ claims: `${head}generic,100,18\ngeneric,200,36\n,300,60\ngeneric,0,5` });
+  assert.match(two.band, /2 rows were left out of these rates\.$/);
+});
+
+// spec-v1883: with no eGFR, a criterion whose rule is "eGFR below X" is not evaluated at all, and the band's
+// count fell with nothing to say so -- a prescriber reading "2 STOPP criteria to review" would take the list
+// for the whole of it. A criterion nobody could check is not a criterion that does not apply.
+test('stopp-start-v3: a criterion left unchecked for want of an eGFR is named in the band', () => {
+  const run = (egfr) => stoppStartV3({ ageYears: 80, drugs: ['benzodiazepine', 'nsaid'], conditions: ['falls', 'hypertension'], egfr });
+
+  const known = run(40);
+  assert.match(known.band, /^3 STOPP criteria and 6 START criteria to review\.$/);
+
+  const blank = run(null);
+  assert.match(blank.band, /^2 STOPP criteria and 6 START criteria to review\. 1 further criterion was not checked: no eGFR was entered\.$/);
+  assert.ok(blank.notes.some((n) => /No eGFR was entered/.test(n)), 'the note is still there');
+
+  // A criterion whose kidney condition is merely unverified is still IN the count, so it is not named here:
+  // the band understates nothing for it. Only a criterion that was dropped is missing.
+  assert.equal(blank.stopp.length + blank.start.length, 8);
+});

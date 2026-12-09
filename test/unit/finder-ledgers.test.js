@@ -264,6 +264,19 @@ const FINDERS = [
     minJudged: 6,
   },
   {
+    probe: 'probe-exclusion-note-no-band.mjs',
+    what: "a module whose note reports a row dropped from its own answer where the BAND neither carries the "
+      + 'exclusion nor names what the note counts -- the static half of the question, reaching every module '
+      + 'and not only the pasted-list examples (docs/spec-v1883.md)',
+    fix: 'Carry the exclusion in the band, in the house wording the finder lists (docs/spec-v1883.md), or '
+      + 'add it to JUDGED in the finder with the reason the band is right to say nothing -- a standing scope '
+      + 'caveat, a count that already states the exclusion, or a note that gives the reason for a verdict '
+      + 'the band states. Drive the module first: this finder names a module, not a line',
+    isFinding: (l) => l.startsWith('  ') && l.includes('|'),
+    informational: ['Reach:', 'exclusion nor names'],
+    minJudged: 4,
+  },
+  {
     probe: 'probe-declared-cap-configs.mjs',
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '

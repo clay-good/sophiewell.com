@@ -63,3 +63,19 @@ test('sale limit: under 18, a state that requires a prescription, and refusals',
   assert.match(sale({ earlierSales: 'yesterday, 30' }).message, /^Enter each earlier sale/);
   assert.match(sale({ requested: '' }).message, /^Enter the quantity requested/);
 });
+
+// spec-v1883: a sale dated AFTER this one is outside a 48-hour look-back and is right to drop. What the band
+// states is a remaining allowance against a legal limit (21 CFR 1306.26), so a mistyped date meant the
+// allowance was computed without a sale the pharmacy had entered, and only the notes said so.
+test('sale limit: an earlier sale dated after this one is named in the band', () => {
+  // `left` is the 48-hour allowance net of the earlier sales counted, not of the quantity now requested.
+  const whole = sale({ requested: 60, earlierSales: '2026-10-11 09:30, 60' });
+  assert.match(whole.band, /^60 mL remain of the 120 allowed to this purchaser in 48 hours\.$/);
+
+  const later = sale({ requested: 60, earlierSales: '2026-10-11 09:30, 60\n2026-10-13 09:30, 60' });
+  assert.match(later.band, /1 sale is dated after this one and is not in this figure\.$/);
+  assert.ok(later.notes.some((n) => /dated after this one/.test(n)), 'the note is still there');
+
+  const two = sale({ requested: 60, earlierSales: '2026-10-13 09:30, 60\n2026-10-14 09:30, 60' });
+  assert.match(two.band, /2 sales are dated after this one and are not in this figure\.$/);
+});
