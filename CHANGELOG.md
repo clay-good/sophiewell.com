@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `nnt-arr` printed two full stops in a row when the control event rate was 0%.
+- Three more finders were re-asked in every branch a calculator has, not only the one its worked example
+  takes. Two fields came back where a blank reads exactly as an entered zero; both were read and judged --
+  the Ghent nosology diagnoses Marfan syndrome under a rule that needs no aortic measurement, and a blank
+  drug-formulation field means the drug is not prescribed, which the answer says.
 - The money finder had the same blind spot, and widening its drive the same way found 19 more figures in six
   more tools: `$11745.67 above the allowed`, `$10000.00 premium`, `Per package of 10000: $76900.00`. One
   library's own money helper turned out to be the single local copy that did not group.

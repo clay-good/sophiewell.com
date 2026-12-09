@@ -82,7 +82,14 @@ for (const [id, entry] of REGISTRY) {
     else if (f.kind === 'number') {
       const lo = Number.isFinite(f.min) ? f.min : 0;
       const hi = Number.isFinite(f.max) ? f.max : 1000;
-      inputs.push({ ...example, [f.dom]: String(lo) }, { ...example, [f.dom]: String(hi) }, { ...example, [f.dom]: '' });
+      // spec-v1857: the floor, the ceiling and blank read three points of a field, and a library returns a
+      // different constant per BAND -- a three-band tool has a middle nobody visited. Quarters of the
+      // declared range, and the small integers a band edge is usually written at.
+      for (const v of [lo, hi, lo + (hi - lo) / 4, (lo + hi) / 2, hi - (hi - lo) / 4, 1, 2, 3, 5, 10, 20, 50]) {
+        if (v < lo || v > hi) continue;
+        inputs.push({ ...example, [f.dom]: String(v) });
+      }
+      inputs.push({ ...example, [f.dom]: '' });
     }
   }
 

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `cc1332afe8817f58`
-Generated: 2026-12-09T00:22:11.687Z
+Build ID: `10b8cf8280392443`
+Generated: 2026-12-09T00:37:32.770Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -449,7 +449,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/e-faced-v571.js` | 9872 | `b5a087604b9557e227a264e501d496566de9d6a7a9fe25b39e53fd8108737443` |
 | `lib/eat-sleep-console-v884.js` | 8499 | `cd6cde5c6890361af9303b274ac15995a7d017f28acec6228762dceb05933e11` |
 | `lib/eaton-littler-v438.js` | 3535 | `b9a87fb8ec59bdee2c88304a9311400ba8e5a1a60244b99ca4aa6bcf04cb3601` |
-| `lib/ebm-v163.js` | 14429 | `b01f67f336dc0e9f8ef8c00bd8856221bcc87baa7e3511b512a48166f38602e2` |
+| `lib/ebm-v163.js` | 14428 | `dc911e1572e96919b2d75ffce3e44a0a8809b42478132e7d643df82a7f6d862e` |
 | `lib/ebmt-score-v584.js` | 12269 | `f0723f4f251cdd845c26cc7d9c7abad9853607913a9c7030003d4e9412c352c5` |
 | `lib/echo-v158.js` | 16739 | `ac67a98b0f965c28979c791404b8492156711a574537c4c90ae5b3253ade6e18` |
 | `lib/eckardt-v519.js` | 6397 | `747cca98ef4bbaab5a3aed5780cd808e444fc5d3d8959e68b820f946070343e0` |

@@ -44,6 +44,15 @@ const LOSES = 'a reading that LOSES a clause rather than fabricating one (spec-v
 const NAMES = 'the reading NAMES what it assessed, so the system this value belongs to is visibly not in it';
 
 const JUDGED = {
+  // spec-v1857: both reached only by moving an enum field off the worked example, and both read.
+  'ghent-marfan|gm-z': 'Blank is not read as a Z of 0 here: with ectopia lentis and an FBN1 mutation known '
+    + 'to be associated with aortic disease, rule 4 diagnoses Marfan syndrome without any aortic measurement, '
+    + 'and the answer names that rule. A Z of 2 or more would add rules 1 and 2 to the list and change no '
+    + 'diagnosis. Where the Z DOES decide -- ectopia lentis without that mutation -- a blank is refused.',
+  'levodopa-equivalent-dose|led-levodopa-ir': 'A blank formulation field means the drug is not prescribed, '
+    + 'which is what a zero dose of it is, and the answer says which items it counted: "300 mg a day, from 1 '
+    + 'item" with pramipexole listed and no levodopa line. Where a COMT inhibitor is entered, which scales '
+    + 'the levodopa it is taken with, a blank levodopa is refused instead.',
   'modified-marshall|mm-fio2': NAMES, 'modified-marshall|mm-creat': NAMES,
   'midas|mi-freq': COUNT,
   'pk-suite|pk-vd': LOSES, 'pk-suite|pk-cl': LOSES, 'pk-suite|pk-cp': LOSES, 'pk-suite|pk-tau': LOSES,
@@ -93,21 +102,36 @@ let driven = 0;
 for (const tool of allCalculators()) {
   const ex = META[tool.id]?.example?.fields;
   if (!ex) continue;
-  const base = computeCalculator({ id: tool.id, inputs: { ...ex } });
+  // spec-v1857: the worked example is one branch. A guard written inside a branch is invisible from the
+  // others, so the same question is asked again with each enum field moved to each of its values.
+  const configs = [{ ...ex }];
+  for (const e of (tool.fields || [])) {
+    if (e.kind !== 'enum' || !Array.isArray(e.values)) continue;
+    for (const v of e.values) {
+      if (String(ex[e.dom] ?? '') === String(v)) continue;
+      configs.push({ ...ex, [e.dom]: v });
+    }
+  }
+  const seenHere = new Set();
+  for (const cfg of configs) {
+  const base = computeCalculator({ id: tool.id, inputs: { ...cfg } });
   if (base?.valid !== true) continue;
   for (const f of (tool.fields || [])) {
     if (f.kind !== 'number' || Array.isArray(f.values)) continue;
-    if (ex[f.dom] === undefined || String(ex[f.dom]).trim() === '') continue;
+    if (cfg[f.dom] === undefined || String(cfg[f.dom]).trim() === '') continue;
+    if (seenHere.has(f.dom)) continue; // one row a field, whichever configuration reached it
     driven += 1;
-    const blank = computeCalculator({ id: tool.id, inputs: { ...ex, [f.dom]: '' } });
-    const zero = computeCalculator({ id: tool.id, inputs: { ...ex, [f.dom]: '0' } });
+    const blank = computeCalculator({ id: tool.id, inputs: { ...cfg, [f.dom]: '' } });
+    const zero = computeCalculator({ id: tool.id, inputs: { ...cfg, [f.dom]: '0' } });
     if (blank?.valid !== true) continue;                       // a blank is refused: nothing to confuse
     if (JSON.stringify(blank.result) !== JSON.stringify(zero?.result)) continue;
     identical += 1;
     if (JSON.stringify(blank.result) === JSON.stringify(base.result)) continue;  // nothing at stake
     if (saysGap(texts(blank.result)) || ownsAGapKey(blank.result, base.result)) continue;
+    seenHere.add(f.dom);
     rows.push({ id: tool.id, dom: f.dom, label: String(f.label || '').slice(0, 40),
       say: String(blank.result.bandLabel || blank.result.band || '(a number, no band)').slice(0, 56) });
+  }
   }
 }
 

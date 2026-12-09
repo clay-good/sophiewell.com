@@ -53,3 +53,12 @@ test('spec-v1746 an event rate of 999999% is told its range; a blank is still as
   assert.equal(nntArr({ cer: '', eer: 15 }).message, 'Enter the control event rate (%).');
   assert.equal(nntArr({ cer: 20, eer: 15 }).valid, true);
 });
+
+// spec-v1857: the branch string ended in a full stop and the sentence added its own, so the detail read
+// "Relative risk undefined (control rate 0%).. NNT/NNH = 1/|ARR|".
+test('spec-v1857 a control event rate of 0% ends the relative-risk sentence once', () => {
+  const out = nntArr({ cer: 0, eer: 15 });
+  assert.equal(out.valid, true);
+  assert.match(out.detail, /Relative risk undefined \(control rate 0%\)\. NNT\/NNH/);
+  assert.doesNotMatch(out.detail, /\.\./);
+});

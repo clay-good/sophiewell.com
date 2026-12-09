@@ -43,28 +43,43 @@ for (const t of allCalculators()) {
   if (ONLY && !ONLY.has(t.id)) continue;
   const ex = META[t.id]?.example?.fields;
   if (!ex) continue;
-  const base = computeCalculator({ id: t.id, inputs: { ...ex } });
+  // spec-v1857: the worked example is ONE branch, and a guard that exists in one branch is invisible in the
+  // others -- which is how spec-v1849's finder missed blood-compat's plasma branch after fixing its twin.
+  // So the same question is asked in the example, and again with each enum field moved to each of its values.
+  const configs = [{ ...ex }];
+  for (const e of (t.fields || [])) {
+    if (e.kind !== 'enum' || !Array.isArray(e.values)) continue;
+    for (const v of e.values) {
+      if (String(ex[e.dom] ?? '') === String(v)) continue;
+      configs.push({ ...ex, [e.dom]: v });
+    }
+  }
+  const seenHere = new Set();
+  for (const cfg of configs) {
+  const base = computeCalculator({ id: t.id, inputs: { ...cfg } });
   if (base.valid === false) continue;
   for (const f of (t.fields || [])) {
     if (f.kind !== 'number' || Array.isArray(f.values)) continue;
-    let x = Number(ex[f.dom]);
+    let x = Number(cfg[f.dom]);
     let here = base;
-    if (ex[f.dom] === undefined || ex[f.dom] === '') {
+    if (cfg[f.dom] === undefined || cfg[f.dom] === '') {
       // spec-v1759: a field the worked example leaves blank was never driven. Fill it with a positive value the tool
       // answers from (the adapter's midpoint, else 1, 10 or 50) and ask the same question; 14 fields answered.
       const mid = Number.isFinite(f.min) && Number.isFinite(f.max) ? (f.min + f.max) / 2 : null;
-      x = [mid, 1, 10, 50].find((v) => v !== null && v > 0 && computeCalculator({ id: t.id, inputs: { ...ex, [f.dom]: String(v) } }).valid !== false);
+      x = [mid, 1, 10, 50].find((v) => v !== null && v > 0 && computeCalculator({ id: t.id, inputs: { ...cfg, [f.dom]: String(v) } }).valid !== false);
       if (x === undefined) continue;
-      here = computeCalculator({ id: t.id, inputs: { ...ex, [f.dom]: String(x) } });
+      here = computeCalculator({ id: t.id, inputs: { ...cfg, [f.dom]: String(x) } });
     }
     if (!Number.isFinite(x) || x <= 0) continue;
-    const neg = computeCalculator({ id: t.id, inputs: { ...ex, [f.dom]: String(-x) } });
+    const neg = computeCalculator({ id: t.id, inputs: { ...cfg, [f.dom]: String(-x) } });
     if (neg.valid === false) continue;
-    const zero = computeCalculator({ id: t.id, inputs: { ...ex, [f.dom]: '0' } });
+    const zero = computeCalculator({ id: t.id, inputs: { ...cfg, [f.dom]: '0' } });
     if (zero.valid === false) continue;
     if (raw(neg) !== raw(zero)) continue; // -x does not answer exactly like 0
     if (raw(neg) === raw(here)) continue; // the field changed nothing at all
     const key = `${t.id}:${f.arg}`;
+    if (seenHere.has(key)) continue; // one row a field, whichever configuration reached it
+    seenHere.add(key);
     if (JUDGED[key]) {
       judgedSeen.add(key);
       if (ALL) console.log(`JUDGED\t${t.id}\t${f.arg}\t${x}\t${JUDGED[key]}`);
@@ -73,6 +88,7 @@ for (const t of allCalculators()) {
     rows++;
     const o = neg.result || {};
     console.log(`${t.id}\t${f.arg}\t${x}\t${String(f.label || '').slice(0, 40)}\t${String(o.bandLabel || o.band || o.verdict || '').slice(0, 80)}`);
+  }
   }
 }
 const staleLedger = Object.keys(JUDGED).filter((k) => !judgedSeen.has(k));
