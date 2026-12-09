@@ -47,6 +47,7 @@ const ALL = process.argv.includes('--all');
 
 // Plurals a sentence writes beside a 1 on purpose, each read.
 const JUDGED = {
+  'gerontonet-adr-risk|1 points': 'Not one count: the GerontoNet item for five drugs scores 0 or 1 depending on which reading the reader takes, and the sentence gives both -- "5 drugs: 0 or 1 points" is the plural of a pair, which the library already decides for the single-score case beside it.',
   'sandvik-incontinence|1 drops': 'Not a count: the Sandvik index prints its own answer options, and "amount of leakage (1 drops, 2 small splashes, 3 more)" is the scale, where 1 is the score and "drops" is what that score means.',
   'mra-potassium-dose-check|1 steps': 'Not a count: "the Inspra label\'s Table 1 steps 50 mg once daily down to 25 mg" names Table 1 and uses "steps" as a verb, so the 1 and the word beside it are not a quantity at all.',
 };
@@ -72,6 +73,11 @@ function wrongSuffix(n) {
   if (t >= 11 && t <= 13) return false;
   return (n % 10) === 1 || (n % 10) === 2 || (n % 10) === 3;
 }
+
+// The counts a field is driven to. 0 to 13 and a few further values, because the count a sentence prints is
+// often NOT the count entered: `robinson-crl-dating` turns a crown-rump length of 10 mm into "7 weeks 1
+// days", and a seven-value drive never reached it (spec-v1855).
+const DRIVE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1.5, 15, 20, 25, 29, 30, 31, 50, 60, 100];
 
 // Every string an answer holds, at any depth. Cycles are walked once.
 function* strings(value, seen = new Set()) {
@@ -100,7 +106,7 @@ for (const [id, entry] of REGISTRY) {
       for (const value of field.values || []) inputs.push({ ...example, [field.dom]: value });
       continue;
     }
-    for (const value of [0, 1, 2, 3, 7, 30, 1.5]) inputs.push({ ...example, [field.dom]: String(value) });
+    for (const value of DRIVE) inputs.push({ ...example, [field.dom]: String(value) });
   }
 
   for (const input of inputs) {

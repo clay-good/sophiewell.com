@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:5be3e6f5-008e-57ba-88bd-612af6a33c04",
+  "serialNumber": "urn:uuid:f48499ec-26f4-5f8f-8a40-7ce8996b1693",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-09T00:00:34.224Z",
+    "timestamp": "2026-12-09T00:10:33.891Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -2981,7 +2981,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a6fab93c9220fdd227e21f3dd6c5f624f246ce3ea0741e6dab46a906ae759c05"
+          "content": "1cee32f0237cd100c57cdca1864d185ba9ff5d6b4081bbb1ac88107c628b13f0"
         }
       ],
       "properties": [
@@ -2991,7 +2991,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "16760"
+          "value": "16792"
         }
       ]
     },
@@ -21524,7 +21524,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b0cca0a87469f759065609338594fb087bcf50f1d18287b75348f22d9db3010a"
+          "content": "2fea6850b4a2a0ed57e511b9b331efac4e6b2cef8e6b98840e66da0e93a1b3ed"
         }
       ],
       "properties": [
@@ -21534,7 +21534,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "8453"
+          "value": "8507"
         }
       ]
     },
@@ -28118,7 +28118,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fad796dce32919f561310dd7bbd18af0e12c6d34aee4dd8141420d3d5bde7655"
+          "content": "ca0d854b410f7b8f729609604cb9c7a10dc8121d7ac91754071c072686c2ace3"
         }
       ],
       "properties": [
@@ -28128,7 +28128,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "9206"
+          "value": "9330"
         }
       ]
     },
@@ -104001,7 +104001,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "5be3e6f5008ef7ba"
+      "value": "f48499ec26f48f8f"
     },
     {
       "name": "sophiewell:runtimeAssetCount",

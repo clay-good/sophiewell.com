@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The finder for the entry below had stopped at the counts a reader types, so four more sentences sat behind
+  it: a gestational age of "7 weeks 1 days", a dose that uses "1 of 1 units", a "half-life 1 hours". The
+  count in a sentence is often one the library derives, not one entered, so the finder now drives 24 values
+  a field instead of seven and reads 183,905 answers.
 - Four libraries printed money without the separators the other 46 give it: `drg-payment` said
   "wage-adjusted base $6500.00 = $21664.50", `apc-payment` "$120000000.00", `medicaid-ura`
   "$19999988.000000", and `anesthesia-units` named its figures "1000000.00 dollars" instead of signing

@@ -83,6 +83,28 @@ test('a concentration of one unit per mL is singular; mg/mL has no plural to mov
   assert.doesNotMatch(said, /1 units\/mL/);
 });
 
+test('a gestational age with one day over says one day -- a count the library derives, not one entered', () => {
+  // spec-v1855: no crown-rump length the first finder drove left one day over, so this sat behind the drive.
+  const said = say('robinson-crl-dating', { 'crl-mm': '10' });
+  assert.match(said, /7 weeks 1 day \(50 days\)/);
+});
+
+test('a dose that uses one whole vial says one unit', () => {
+  const said = say('drug-wastage', { 'dw-vial': '10', 'dw-dose': '10' });
+  assert.match(said, /1 of 1 unit\b/);
+});
+
+test('a half-life of one hour is one hour', () => {
+  const said = say('sawchuk-zaske-dosing', { 'sz-c1': '6', 'sz-t1': '4', 'sz-c2': '1.5', 'sz-t2': '6' });
+  assert.match(said, /half-life 1 hour\b/);
+  assert.doesNotMatch(said, /1 hours/);
+});
+
+test('the GerontoNet item that scores 0 or 1 keeps the plural of a pair', () => {
+  const said = say('gerontonet-adr-risk', { 'gn-drugs': '5' });
+  assert.match(said, /0 or 1 points/);
+});
+
 test('the Sandvik scale still prints its own answer options, where 1 is a score and not a count', () => {
   const said = say('sandvik-incontinence', {});
   assert.match(said, /1 drops, 2 small splashes/);

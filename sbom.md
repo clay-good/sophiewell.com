@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `5be3e6f5008ef7ba`
-Generated: 2026-12-09T00:00:34.224Z
+Build ID: `f48499ec26f48f8f`
+Generated: 2026-12-09T00:10:33.891Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -174,7 +174,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/billing-v78.js` | 14332 | `128e4f622e252608546dd8e8106c3610275d0440f4c4d1532b617f5c1bd1afab` |
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
 | `lib/billing-v80.js` | 26984 | `4833feb08a2dce03837242b3922f9b339cac6b15fffa54917a17157c916ee86a` |
-| `lib/billing-v81.js` | 16760 | `a6fab93c9220fdd227e21f3dd6c5f624f246ce3ea0741e6dab46a906ae759c05` |
+| `lib/billing-v81.js` | 16792 | `1cee32f0237cd100c57cdca1864d185ba9ff5d6b4081bbb1ac88107c628b13f0` |
 | `lib/billing-v82.js` | 28657 | `1cd29be00c154a376e4bee0e7caf2f27cae58f031685ea7aa486ba41f2c8b62c` |
 | `lib/billing-v83.js` | 21469 | `370d95913345d5a0b0112cf1a0615d24a6c80b8ad98e41f812f310fa4823eef1` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
@@ -1057,7 +1057,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/o-rads-v326.js` | 4404 | `92d6104c9737cad58b5bfd157d613629c1aef44e853eaee54256638ed7d64eeb` |
 | `lib/ob-v138.js` | 22390 | `bf3c6606a59851be0f912ff19e467765624febf15d5ee88bfa60285cac8a84f9` |
 | `lib/obgyn-v225.js` | 16327 | `cffcae6729ab497480ca08549dab3eeae0328ea457d0cb2cf0d091ba2916fa19` |
-| `lib/obgyn-v250.js` | 8453 | `b0cca0a87469f759065609338594fb087bcf50f1d18287b75348f22d9db3010a` |
+| `lib/obgyn-v250.js` | 8507 | `2fea6850b4a2a0ed57e511b9b331efac4e6b2cef8e6b98840e66da0e93a1b3ed` |
 | `lib/occupational-dose-limit-check-v1635.js` | 6182 | `782eb92e7ce1d90a0c56e6f0a6394ceb6b023cfdd548778561701cbbaa7ca3b5` |
 | `lib/ocular-trauma-score-v614.js` | 9546 | `49ec3b45d088a7b6003b1aa2f6d8437db613b02e77d35a8d0d482407a027b077` |
 | `lib/offline-status.js` | 2866 | `e7ae9b0570e559dd413259634dda17db5253c1afb1d49d71c4b01c92e40cc62b` |
@@ -1371,7 +1371,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/sartorius-hs-v607.js` | 12996 | `2dfbda2c127f0249e15b5ed8bbd37f4e1eadedda8cb2ad5e90088b66a45a171e` |
 | `lib/savary-miller-v405.js` | 3874 | `224df20e17cf0c2a8e40cb4423623f24271f6c61f38e3eea5f02720f1b17f1ff` |
 | `lib/save-score-v543.js` | 11481 | `4963231eef0ad1d1f634b1e425e4821fd4c640360412645f89b8b302dec5a4dd` |
-| `lib/sawchuk-zaske-dosing-v1631.js` | 9206 | `fad796dce32919f561310dd7bbd18af0e12c6d34aee4dd8141420d3d5bde7655` |
+| `lib/sawchuk-zaske-dosing-v1631.js` | 9330 | `ca0d854b410f7b8f729609604cb9c7a10dc8121d7ac91754071c072686c2ace3` |
 | `lib/sbp-ascitic-fluid-v852.js` | 12777 | `a1ad34ba5925be150fa3c45494d2bdc49626d2d21721e0a26a83246177566bbe` |
 | `lib/scabies-diagnosis-mda-v1561.js` | 7243 | `146285f17ceab8518610edafb1c1810f8d4f515d1891966170b7d36c2e0f97b5` |
 | `lib/scadding-v523.js` | 7404 | `84cf7ee060f59c20cbb4f66be254aee8544a63ac9628038e9d596af3a5fc8e1a` |

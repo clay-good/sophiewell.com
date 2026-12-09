@@ -461,13 +461,15 @@ const FINDERS = [
     // spec-v1853. A count of exactly one printed with the plural noun beside it -- "Fever 1 days", "aPTT 1
     // seconds", "Mean 1 minutes" -- and the same question asked of a rank, where "1th" was said. 309
     // libraries already write the agreement by hand; these 87 answers forgot, one of them twice in a line.
+    // spec-v1855: its drive was the counts a reader TYPES, and four of these counts are ones the library
+    // derives -- "7 weeks 1 days" is the remainder of 50 days divided by 7. 24 values a field now.
     probe: 'probe-plural-agreement.mjs',
     what: 'a count of one printed with a plural noun, or a rank with the wrong ordinal ending',
     fix: 'Print the noun with `plural` and the rank with `ordinal`, both from lib/num.js '
       + '(docs/spec-v1853.md), or add it to JUDGED in the finder with the reason the word is not a count',
     isFinding: (l) => /^[a-z0-9-]+\t/.test(l) && !l.startsWith('JUDGED') && !l.startsWith('STALE-LEDGER'),
     informational: ['probe-plural-agreement:'],
-    minJudged: 2,
+    minJudged: 3,
   },
   {
     // spec-v1854. Money printed in a shape the catalog does not use: a dollar amount of five or more digits
