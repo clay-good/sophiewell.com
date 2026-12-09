@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Nine of the automated checks that hunt for defects across the site now also record how much they
+  looked at, so a check that quietly stopped searching can no longer pass for one that found nothing.
+  They were already counting it and throwing the number away.
 - The page that records which tools software agents can call listed the ones they can in full, but only
   a quarter of the ones they cannot -- while the server kept directing them to that page. All of them
   are now listed with a link to each tool, and a check keeps both halves of the list honest.

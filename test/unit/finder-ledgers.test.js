@@ -19,7 +19,7 @@
 // Both directions were negative-tested by removing a ledger row and by adding a bogus one.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 // `informational` lines are the finder saying what it did, not what it found. `isFinding` overrides that for
@@ -125,6 +125,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-envelope-floor.mjs',
+    reach: /of (\d+) field\(s\) with a floor above 0/,
+    minReach: 450, // 647 today
     what: 'a value at half of a lib/bounds.js floor above zero, still answered',
     fix: 'Apply the envelope\'s floor where the value is read (docs/spec-v1760.md)',
     // Its rows are tab-separated columns at the left margin, like probe-impossible-dates.
@@ -134,6 +136,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-impossible-dates.mjs',
+    reach: /of (\d+) impossible dates or times/,
+    minReach: 1000, // 1437 today
     what: 'an impossible date or time (February 30th, 25:00) still answered',
     fix: 'Refuse it where the date is read (docs/spec-v1737.md)',
     // Its rows are tab-separated columns at the left margin; every other line it prints is prose.
@@ -304,6 +308,8 @@ const FINDERS = [
   },
   {
     probe: 'probe-declared-cap-configs.mjs',
+    reach: /Reach: (\d+) field\(s\) with a declared bound/,
+    minReach: 2000, // 2820 today
     what: 'a declared bound the library answers past in some configuration, so the page answers what the agent is refused',
     fix: 'Hoist the guard above the branch split with gradeFault (docs/spec-v1780.md), drop the declaration, '
       + 'or add it to JUDGED in the finder with the reason',
@@ -394,6 +400,8 @@ const FINDERS = [
     // MEASURED, not judged: a cap that moves with another input, a cap on the range the tool reports its
     // output in, and a range the field itself declares. Each is counted in the reach line.
     probe: 'probe-envelope-inside.mjs',
+    reach: /of (\d+) value\(s\) just inside an envelope/,
+    minReach: 1200, // 1701 today
     what: 'a value just inside a lib/bounds.js envelope refused by a narrower cap that nothing declares',
     fix: 'Declare the narrower cap on the adapter descriptor (docs/spec-v1802.md), or widen the library to '
       + 'the envelope where the narrower copy was an older one',
@@ -445,6 +453,8 @@ const FINDERS = [
     // a borrowed envelope plus a scale is an obfuscated literal -- and the refactor is done. It has no
     // ledger: a borrowed envelope is never the right answer, so there is nothing here to judge.
     probe: 'probe-borrowed-envelope.mjs',
+    reach: /Reach: (\d+) accepted/,
+    minReach: 500, // 706 today
     what: 'a field naming a lib/bounds.js envelope for a quantity it is not, which its library never mentions',
     fix: 'State the range the library enforces as a literal, or name the envelope that does fit '
       + '(docs/spec-v1796.md, docs/spec-v1797.md) -- and drop the boundScale, which was chosen for the borrowed numbers',
@@ -469,6 +479,8 @@ const FINDERS = [
     // -- the comparisons it READ -- because a parser that has been quietened says nothing in exactly the way
     // a clean catalog does; test/unit/band-contradiction.test.js is the other half, and shows it speaking.
     probe: 'probe-band-contradiction.mjs',
+    reach: /(\d+) comparisons read/,
+    minReach: 750, // 1098 today
     what: 'an answer that reports a figure and names a line that figure did not clear, in one sentence',
     fix: 'Fix the band edge or the sentence so the two halves of the answer agree (docs/spec-v1844.md)',
     isFinding: (l) => /^[a-z0-9-]+ {2}\[/.test(l),
@@ -508,6 +520,8 @@ const FINDERS = [
     // own sentence from the array it returned, so one push onto an answer changed what the next answer said.
     // Objects are the same question: `ridley-jopling` copied its list and left every row in it shared.
     probe: 'probe-shared-result.mjs',
+    reach: /across (\d+) calculator\(s\) read/,
+    minReach: 2000, // 2344 today
     what: 'an answer that hands back the data every other answer is built from',
     fix: 'Return a copy -- `[...CONST]` or `{ ...CONST }` at the return, and both when the rows of a list are '
       + 'objects (docs/spec-v1849.md, docs/spec-v1850.md) -- or add it to JUDGED in the finder with the '
@@ -522,6 +536,8 @@ const FINDERS = [
     // tools that group a quantity somewhere themselves are read, which is what makes a bare figure a
     // contradiction rather than a style, and only answers, not refusals quoting back a nonsense entry.
     probe: 'probe-ungrouped-quantity.mjs',
+    reach: /across (\d+) calculator\(s\) that group a quantity/,
+    minReach: 350, // 471 today
     what: 'a five-digit quantity printed without the separator its own library writes elsewhere',
     fix: 'Wrap the figure in `grouped` from lib/num.js where it is printed (docs/spec-v1851.md), or add it '
       + 'to JUDGED in the finder with the reason this figure is written bare on purpose',
@@ -548,6 +564,8 @@ const FINDERS = [
     // with no separator in it, or a figure named "N dollars" instead of signed. 46 libraries declare a local
     // `money` and every one of them groups; four printed "$6500.00 = $21664.50" and "$19999988.000000".
     probe: 'probe-money-format.mjs',
+    reach: /across (\d+) calculator\(s\) read/,
+    minReach: 2000, // 2348 today
     what: 'a money figure printed without the separators every other calculator gives it',
     fix: 'Print it with `money` from lib/num.js, to the places the figure is quoted to '
       + '(docs/spec-v1854.md), or add it to JUDGED in the finder with the reason this figure is written bare',
@@ -564,11 +582,22 @@ const FINDERS = [
   },
 ];
 
-const run = (probe, args = []) => execFileSync(
-  process.execPath,
-  [fileURLToPath(new URL(`../../scripts/${probe}`, import.meta.url)), ...args],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-);
+// spec-v1911: both streams from one run. A finder prints its findings on stdout and its reach -- how much
+// it examined -- on stderr, so a gate that reads only stdout cannot tell "found nothing" from "looked at
+// nothing". spawnSync replaces execFileSync here only to hand back stderr as well; the throw on a non-zero
+// exit is reproduced exactly, because the caller reports that as "the finder did not run".
+const runBoth = (probe, args = []) => {
+  const r = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL(`../../scripts/${probe}`, import.meta.url)), ...args],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(`${probe} exited ${r.status}: ${(r.stderr || '').trim().slice(0, 200)}`);
+  return { out: r.stdout || '', err: r.stderr || '' };
+};
+
+const run = (probe, args = []) => runBoth(probe, args).out;
 
 for (const f of FINDERS) {
   // One run per finder, with --all, so both halves of the ledger are read from the same output: the judged
@@ -577,7 +606,10 @@ for (const f of FINDERS) {
     let out = '';
     // spec-v1813: `args` for a finder whose ledger covers ONE section of a longer report; the rest of
     // its sections are a reading list and are not gated.
-    try { out = run(f.probe, f.args || ['--all']); } catch (err) { assert.fail(`the finder did not run: ${err.message}`); }
+    let err = '';
+    try {
+      ({ out, err } = runBoth(f.probe, f.args || ['--all']));
+    } catch (e) { assert.fail(`the finder did not run: ${e.message}`); }
     const lines = out.split('\n').filter((l) => l.trim() !== '');
     const judged = lines.filter((l) => l.startsWith('JUDGED'));
     const stale = lines.filter((l) => l.startsWith('STALE-LEDGER'));
@@ -587,6 +619,21 @@ for (const f of FINDERS) {
     assert.deepEqual(stale, [], `the ledger judges something the finder no longer reaches:\n${stale.join('\n')}`);
     assert.deepEqual(found, [], `${f.what}. ${f.fix}:\n${found.join('\n')}`);
     assert.ok(judged.length >= f.minJudged, `only ${judged.length} judged rows; the ledger should still cover them`);
+
+    // spec-v1911: what it looked at, not only what it found.
+    //
+    // 21 of these finders are pinned at minJudged 0 -- nothing in their ledger, nothing in their output, and
+    // nothing that can tell "no tile has this defect" from "no tile was examined". For the ones that already
+    // print a denominator, that number is the answer, and it was going unread: a finder prints its reach on
+    // stderr, which the gate did not capture. A floor well under today's count survives refactoring and
+    // still fails the day a selector stops matching.
+    if (f.reach) {
+      const m = f.reach.exec(`${out}\n${err}`);
+      assert.ok(m, `${f.probe} printed no reach line matching ${f.reach}; it may no longer examine anything`);
+      assert.ok(Number(m[1]) >= f.minReach,
+        `${f.probe} examined only ${m[1]}, under its floor of ${f.minReach}: its reach has collapsed, so a `
+        + 'clean report here means nothing. Find what stopped matching before trusting it.');
+    }
     for (const line of judged) {
       const parts = line.split('\t');
       const why = parts[parts.length - 1];
