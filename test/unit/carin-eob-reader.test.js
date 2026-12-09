@@ -137,3 +137,36 @@ test('an EOB whose list is a single object, a string or a number is refused in w
   }
   assert.notEqual(readEob(JSON.stringify(good)).valid, false, 'the well-formed bundle still reads');
 });
+
+// spec-v1866: a figure the file DID state, in a shape the reader could not read. `typeof v === 'number'` read
+// it as an absent figure and printed the rest of the claim with a hole where $620.00 belonged.
+test('an amount the file states in a shape this reader cannot read is refused, not left out', () => {
+  const base = all.find((j) => j.resourceType === 'ExplanationOfBenefit' && Array.isArray(j.item));
+  assert.ok(base, 'a fixture that states amounts');
+  const run = (mutate) => {
+    const j = JSON.parse(JSON.stringify(base));
+    mutate((j.total && j.total[0] && j.total[0].amount) || j.item[0].adjudication[0].amount);
+    return readEob(JSON.stringify(j));
+  };
+
+  const before = run(() => {});
+  assert.equal(before.valid, true);
+  const stated = before.claims[0].amounts.planPaid;
+  assert.ok(stated != null, 'the fixture states a plan-paid amount');
+
+  // a clean numeric string is the number, which is how record-fhir has always read one
+  assert.equal(run((a) => { a.value = String(stated / 100).replace(/^(\d+)$/, '$1.00'); }).claims[0].amounts.planPaid,
+    stated, 'the figure survives a non-conformant export that quotes it');
+
+  for (const [kind, value] of [['an object', { amount: 620 }], ['"N/A"', 'N/A'], ['the value true', true]]) {
+    const r = run((a) => { a.value = value; });
+    assert.equal(r.valid, false, `${kind} is refused`);
+    assert.match(r.message, new RegExp(`This file's planPaid amount is ${kind.replace(/[."]/g, (c) => `\\${c}`)}, not a number`));
+    assert.doesNotMatch(r.message, /NaN|undefined|is not a function/);
+  }
+
+  // and a figure the file never states is still simply absent
+  const absent = run((a) => { delete a.value; });
+  assert.equal(absent.valid, true);
+  assert.equal(absent.claims[0].amounts.planPaid, null);
+});

@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A claims file that quoted a money figure as text answered with that figure missing and the rest of the
+  claim printed, because the reader treated a figure it could not read as one the file never stated. A
+  quoted number is now read as the number, as the record reader had always read one, and a figure in a
+  shape neither can read is refused in a sentence that names it.
 - A gate now keeps that rule: in the fourteen modules that read a reader's own file, a list is read with
   the shared rule or carries a judged row saying whose structure it is. Writing it found a fourth site
   the hand pass had missed, in the claims-file runner.

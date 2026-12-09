@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `bb4631fa845fad44`
-Generated: 2026-12-09T04:51:52.185Z
+Build ID: `6dd693c379df6336`
+Generated: 2026-12-09T05:00:00.134Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -255,7 +255,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cardiology-risk-v209.js` | 9664 | `2ca37f760108ed2774c27cf4ec09e6561e94a9d2f875f8816f06273fce9f028f` |
 | `lib/cardiology-risk-v214.js` | 15776 | `fcd0083c28478e9bd2f22fc89ff95951d5e806db9fa12c5cbe19ff486cc6b5bd` |
 | `lib/cardiometab-v251.js` | 8708 | `5daa26c34dcc3ced1132f9ffe1926ceff7473dd0f6b0914d3a5f1e03fb52a820` |
-| `lib/carin-eob-reader.js` | 13833 | `b1c5054052e2d8fd075943146e014a6f93be15346a349c318e648f96717510f5` |
+| `lib/carin-eob-reader.js` | 13966 | `0ee6c4e4d6b93a2da03e05ade0ff8b3d73547a0a0b3b2b6a177499f261d1c78e` |
 | `lib/carin-run.js` | 2400 | `4f5c910abfe7c29dd8a5f3822d5b3864c92c5f6aa01c209023b5eacbdbc5cdec` |
 | `lib/carin-worker.js` | 649 | `c62a24ab9b0b327eea57a22ff92d346185ef5ec8c3e352c0a097a5106cd5cc5d` |
 | `lib/carpentier-mr-v398.js` | 4463 | `b7d6dbb82a991dc9aa696fed03d7987e822d863a0ddba58babd7ea1f9524eb99` |
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11793 | `9cffb7e6ed1898a4ad285511addab87600d78d52465edd642e2fcd6e90b37e3d` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 30443 | `8efe2302d025233290aa79298f5ada8953fd94ec0df87f5db381544f2d461fc7` |
+| `lib/num.js` | 32024 | `72e42ce2d1c9297e58dbf002a9970753569f94692d3c667cdc5b3bb27e09cf25` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
