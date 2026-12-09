@@ -1,6 +1,6 @@
 # spec-v264.md — Deceased-donor kidney allocation: the Kidney Donor Risk Index, the Kidney Donor Profile Index, and the Estimated Post-Transplant Survival score (+3 tiles)
 
-> Status: **TWO OF THREE SHIPPED (2026-11-07), the third still deferred.** The OPTN guides became
+> Status: **PARTIALLY SHIPPED** (2026-11-07) — two of three; the third still deferred.** The OPTN guides became
 > fetchable, and the donor-side KDRI/KDPI pair shipped as `kdri-kdpi` in [spec-v1717](spec-v1717.md) from
 > OPTN's April 2026 guide and its 2025 mapping table — the eight donor factors, without race or hepatitis C.
 > The recipient-side **EPTS then shipped as `epts-score` in [spec-v1843](spec-v1843.md)** (2026-12-01): the

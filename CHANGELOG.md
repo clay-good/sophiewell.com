@@ -6,6 +6,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Seven specs recorded their state in a sentence nothing could read ("DONE", "HALF REOPENED AND
+  SHIPPED", "Part B COMPLETE + Part C shipped"). Each now opens with a keyword and keeps its detail,
+  so the folder answers "what is left?" in one table.
 - The criteria checklist's "no numbered items were found" message listed fewer numbering styles than
   it actually reads, so a reader with a policy numbered "1)" was told to renumber one it would have
   accepted. It now names every form that works.

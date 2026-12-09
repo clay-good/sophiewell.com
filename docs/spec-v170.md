@@ -1,6 +1,6 @@
 # spec-v170.md — Transplant allocation: KDPI (via KDRI) and EPTS (+2 tiles)
 
-> Status: **HALF REOPENED AND SHIPPED (2026-11-07), half still deferred.** The OPTN guides became
+> Status: **PARTIALLY SHIPPED** (2026-11-07) — half reopened and shipped, half still deferred.** The OPTN guides became
 > fetchable, and `kdri-kdpi` shipped from OPTN's April 2026 guide and its 2025 mapping table in
 > [spec-v1717](spec-v1717.md) (catalog 2,387) — the eight donor factors, without race or hepatitis C,
 > with unknown hypertension or diabetes entering at the share OPTN uses. **`epts-score` then shipped in

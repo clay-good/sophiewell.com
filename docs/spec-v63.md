@@ -1,6 +1,6 @@
 # spec-v63.md — Deepen the operations tools: a regulatory-deadline engine, denial→next-step routing, generator linting, inline rule provenance; +5 ops calculators
 
-> Status: **COMPLETE — OA1 + Part B (2026-06-10) and Part A OA2-OA5 (2026-06-10) all shipped.**
+> Status: **SHIPPED** — OA1 + Part B (2026-06-10) and Part A OA2-OA5 (2026-06-10) all shipped.**
 > The regulatory-deadline engine `lib/deadline.js` (OA1) shipped — calendar +
 > federal-business-day math over UTC-midnight dates with the 5 U.S.C. §6103
 > holiday set and weekend/year-boundary observance — and `breach-clock` was

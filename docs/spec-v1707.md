@@ -1,6 +1,6 @@
 # spec-v1707 — VCF readers measured on a real genome (variant-interpretation-math task 4.4)
 
-> Status: **DONE (2026-11-07)**. Docs only. With it every task of
+> Status: **SHIPPED** (2026-11-07)**. Docs only. With it every task of
 > [variant-interpretation-math](../openspec/changes/variant-interpretation-math/tasks.md) is closed.
 
 [spec-v1698](spec-v1698.md) measured `vcf-qc-summary` on a synthetic file. Task 4.4 asked for a real public

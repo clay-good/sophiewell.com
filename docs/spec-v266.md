@@ -1,6 +1,6 @@
 # spec-v266.md — Localized renal-cell carcinoma prognosis after nephrectomy: the Leibovich score, the SSIGN score, and the UCLA Integrated Staging System (+3 tiles)
 
-> Status: **COMPLETED (2026-07-10).** The two parked instruments shipped the next day in
+> Status: **SHIPPED** (2026-07-10).** The two parked instruments shipped the next day in
 > [spec-v279](spec-v279.md): `leibovich-rcc` and `uiss-rcc` are live, with the pN-cell and
 > staging resolutions that spec records. Original status below.
 >

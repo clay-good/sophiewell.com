@@ -1,6 +1,6 @@
 # spec-v62.md — Deepen the clinical tools: trend, action, and target intelligence; convert the residual reference tables; +9 bedside tiles
 
-> Status: **Part B COMPLETE + Part C shipped; Part A depth pass landed
+> Status: **PARTIALLY SHIPPED** — Part B complete + Part C shipped; Part A depth pass landed
 > wave-by-wave (2026-06-09 → 2026-06-10).** **Part B wave 2 (2026-06-10):**
 > the two deferred pinned-constant tiles shipped, closing Part B and taking
 > the catalog 326 → **328**: `norepi-equiv` (`lib/clinical-v8.js`
