@@ -511,6 +511,48 @@ which catches the grouping case in 20 seconds — but a change of **wording**
 is still only visible on the page. After an edit to how any answer reads,
 grep `lib/meta.js` for the old spelling before you push.
 
+### If you are reading a file a reader handed us
+
+A file is not a form. A form's fields come through `mcp/fields.js` with a kind and
+a range; a file arrives as whatever an export wrote, and the shapes it writes are
+not the shapes the specification promises. Two rules in `lib/num.js` cover it, and
+`check-intake-lists.mjs` keeps the first over the fourteen modules that read such a
+file:
+
+| Instead of | Write |
+| --- | --- |
+| `(eob.item \|\| []).map(...)` | `asList(eob.item, 'item').map(...)` |
+| `typeof v === 'number' ? v : null` | `asNumber(v, 'planPaid amount')` |
+
+`\|\| []` guards against the field being **absent** and not at all against it being
+there with the wrong shape. A list holding one object instead of a list of one
+reached the reader as "(eob.item || []).map is not a function", and a string where
+a list belonged was ignored and the file read anyway (spec-v1864). And a figure
+the file **stated** in a shape you cannot read is not a figure it never stated: a
+plan-paid amount quoted as `"620.00"` answered with that figure missing and the
+rest of the claim printed (spec-v1866).
+
+Both take the reader's own name for the field, because that name is what the
+refusal says back to them. `asNumber` reads a quoted number, because an export
+that quotes its numbers is an export a reader actually has; it refuses an object,
+a boolean, `"N/A"` and a one-element array, each of which `Number()` would have
+turned into a measurement (`Number(true)` is 1, `Number([1.2])` is 1.2).
+
+Three further rules, learned the hard way:
+
+- **A date is `ymdFault`'s business, not `new Date`'s.** An unreadable date makes
+  an age `NaN`, and `NaN` passes both `> MAX_AGE` and `< -1`; then a string sort
+  put `'[object Ob'` above every real date and a garbage-dated lab result won the
+  pick (spec-v1869).
+- **Absent and unreadable are different facts, and the reader is told which.** The
+  claims reader refuses the file; the record reader counts what it could not read
+  and the panel says how many and in which file, because a record of thousands of
+  rows is still worth reading (spec-v1867).
+- **When you add a line that only renders under a condition, add the fixture that
+  makes the condition true.** That panel sentence passed its unit tests and had
+  never been rendered anywhere, because every record fixture read cleanly
+  (spec-v1871).
+
 ### Before you pick up a build-gated tool
 
 A tool that `docs/unbuilt-tools.md` lists is waiting on a source, and the reason
