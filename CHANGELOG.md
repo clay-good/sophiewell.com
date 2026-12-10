@@ -6,6 +6,18 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- An internal check that re-reads each page's cited paper and confirms the paper really contains the
+  numbers the page shows was asking one of its two libraries for the wrong web address, so that
+  library never answered and every paper came from the second one. Papers only the first library
+  holds were therefore recorded as "nobody has a copy" rather than being read. The address is fixed
+  and the check re-run across the whole catalog.
+- The one remaining planned-but-unbuilt page that had no recorded reason now has one. A kidney-surgery
+  score cannot be built accurately: its original paper is not free to read, and the freely readable
+  papers that repeat its scoring bands disagree with each other -- and two disagree with themselves
+  between their own methods and their own results. One version of the bands gives no score at all to
+  two specific measurements; another gives one measurement two different scores. Rather than guess,
+  the reason and the papers searched are written down.
+
 - A long-standing internal report, which asks whether one calculation in a file refuses a frankly
   impossible measurement while its neighbour in the same file does not, has been checked and turned
   into a standing test. It listed 18 calculations; 12 of them do refuse such a value, by a check

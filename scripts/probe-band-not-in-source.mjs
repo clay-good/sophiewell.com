@@ -101,7 +101,18 @@ async function sourceText(pmcid) {
   // as abstract only, and -- more to the point -- it will resolve a DOI or a PMID
   // to a PMC id, which is what lifted this probe's reach from thirteen tiles to
   // most of the catalog's sourceQuoted ones.
-  const epmc = `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC/PMC${pmcid}/fullTextXML`;
+  //
+  // spec-v1933: and this FETCH url was WRONG, so it never served a single paper.
+  // The DOI/PMID resolver above is a different endpoint and does work, so the
+  // reach it is credited with is real -- it just belongs to the resolver, not to
+  // the fetch here. Two legs to one publisher; only this one was dead.
+  // `rest/PMC/PMC<id>/fullTextXML` answers 404 for papers Europe PMC definitely
+  // holds; the path takes the id ONCE, as `rest/PMC<id>/fullTextXML`. Both forms
+  // were tried against the same pmcid to be sure of it. Every one of spec-v1931's
+  // 122 papers came from the efetch fallback below, and a `continue` on a failed
+  // response is indistinguishable from a paper nobody holds -- which is the same
+  // throttle-as-absence fault spec-v1931 fixed one layer up, in the same session.
+  const epmc = `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC${pmcid}/fullTextXML`;
   for (const url of [epmc, 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
     + `?db=pmc&id=${pmcid}&rettype=xml`]) {
     let raw;
