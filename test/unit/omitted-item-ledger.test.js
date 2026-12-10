@@ -5,9 +5,10 @@
 // tile asking for the value or saying it was missing. It is DRIVEN, not grepped, and
 // it has been a report since spec-v1073 -- which meant that reading a row bought
 // nothing: the next session saw the same count and started again. Nineteen rows are
-// now judged (docs/spec-v1934.md, docs/spec-v1935.md) and 95 are not.
+// now judged (docs/spec-v1934.md, docs/spec-v1935.md) and 93 are not -- and spec-v1936
+// records that no tenth gap word will shrink the 93: that vein is measured out.
 //
-// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 95 are
+// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 93 are
 // each fixed or judged: that harness requires every finding to be zero-or-judged, and
 // adding a finder with a hundred open rows would mean weakening the harness to fit it.
 //

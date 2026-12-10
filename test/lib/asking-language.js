@@ -375,8 +375,37 @@ export function saysGap(parts) {
 // it, and neither reaches anything the other does not. Adding both would mean one of them exempting
 // nothing measurable while widening the list over twelve files nobody has driven, which is rule 1 in
 // reverse. If a row ever turns up that only `outstanding` owns, it can be added then, with its own count.
+// spec-v1936: `unstated`, and this one is not a synonym argument at all -- GAP_PHRASES below has
+// matched `not stated` since spec-v1821, so the gap it names was already recognised. What was missing is
+// its ONE-WORD form: `notStated` is two segments and matches the phrase, while `unstated` is a single
+// segment and matched nothing. It is the widest of these words in the libraries, 115 occurrences across
+// 20-odd files, and every one of them means the same thing -- most read `X is not stated` in the very
+// next line of prose.
+//
+// Which is why it moves only TWO rows, both `cpis-vap` (the chest radiograph and the
+// tracheal-aspirate culture), and that is worth saying plainly: the other 113 already disclose in a
+// sentence, so this word is not holding them up. `cpis-vap` is the one that needs the KEY, because
+// lib/critcare-v112.js puts the sentence on the `floored` branch only -- an unstated component can
+// only ADD to a non-negative sum, so once the total is past 6 the verdict cannot move and the tile
+// drops the "at least" framing. The structured `unstated` array is there on BOTH branches. The
+// vocabulary was reading only the prose, and the prose is conditional on the verdict.
+//   probe-omitted-item            95 fields / 71 calculators -> 93 / 70
+//   probe-omitted-field-decides   unchanged in all four sections (0, 0, 108, 5)
+//   probe-half-guarded            0 -> 0
+//   probe-static-exemption        0 rows, and its 930 text exemptions unchanged -- a key exemption is
+//                                 not a text exemption, which is the whole point of counting it there
+//   finder-ledgers.test.js        51 pass, 0 stale: no other finder's judgement rested on these two
+//
+// AND THIS CLOSES THE VEIN. A sweep over every open row asked which ARRAY keys gain a string when a
+// field is dropped -- the exact shape `ownsAGapKey` reads -- and no remaining key is a gap name:
+// `notes` (230 rows), `banners` (4), `steps` (3), `next` (2), `subItems` (2), `dates` (2). None of
+// those says anything about a gap; a `notes` array that gained a line is a tile narrating, and
+// exempting on it would be the static-prose trap with a key in front of it. The two that look closest
+// are `minorsMet` (`systemic-mastocytosis`) and `unmet` (`step-therapy-history`), and both are
+// CRITERIA-NOT-MET lists -- the `tls-cairo-bishop` trap of spec-v1935 in list form rather than object
+// form. So the remaining rows are not waiting on another word. The next one needs a tile read.
 const GAP_WORDS = new Set(['missing', 'unanswered', 'unassessed', 'unrated', 'unscored', 'unadministered',
-  'absent', 'omitted', 'unmeasured']);
+  'absent', 'omitted', 'unmeasured', 'unstated']);
 // `notEntered` and `notStated` are two segments, not one, so the joined form is tested as well.
 const GAP_PHRASES = /\bnot (?:entered|stated|answered|assessed|rated|scored|administered|recorded|graded)\b/;
 const segments = (k) => String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/);

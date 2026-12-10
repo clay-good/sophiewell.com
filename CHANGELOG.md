@@ -6,6 +6,18 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A ventilator-pneumonia score was being flagged by an internal review for staying quiet about a
+  component left out, when it had been listing those components all along. The review reads the
+  sentence a page writes, and this page writes the sentence only where it would change what a reader
+  does: an unstated component can only raise the score, so once the score is already past the
+  threshold the page says the verdict plainly instead of hedging. The listing is there either way, and
+  the review now reads it. That clears the page's two entries, and the review's open list is 93.
+
+  The same sweep then asked whether any other page discloses in a form the review cannot read, and
+  none does -- the lists it was not reading are notes, deadlines and schedules, which say nothing about
+  a measurement left out. Three rounds of this review have been cleared by teaching it another word
+  for "missing"; that is now finished, and the rest need reading one page at a time.
+
 - A colitis severity page was being flagged by an internal review for staying quiet about a
   measurement left out, when in fact it had been naming it all along -- it lists what was not
   measured, and the review's list of words for "this is missing" happened not to include that one.
