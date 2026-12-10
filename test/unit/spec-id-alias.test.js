@@ -37,6 +37,37 @@ test('an id a live tile shipped under a different name is still caught', () => {
   }
 });
 
+// spec-v1921: the name rule stems both sides, and the stem is load-bearing in a
+// way nothing recorded. `/(ing|ed|es|s)$/` turns "bed" into "b", and a one-letter
+// stem prefix-matches every word starting with b -- an exploratory version of
+// this rule without the length guard paired "Berg Balance Scale" with three
+// unrelated tiles that merely contain "Bed". The guard that stops it is
+// `a.length >= 3 && b.length >= 3`, and dropping it would keep the pinned
+// digoxin case passing while the noise came back silently.
+//
+// Asserted on the OUTPUT, not the source, so it holds however the rule is
+// rewritten: every word of a matched id must share a stem of at least three
+// characters with some word of the live name it was matched to.
+test('a name match never rests on a one- or two-letter stem', () => {
+  const { out } = run();
+  const stem = (x) => x.replace(/(ing|ed|es|s)$/, '');
+  const words = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  const rows = out.split('\n').filter((l) => l.startsWith('NAME-MATCH\t'));
+  assert.ok(rows.length >= 80, `only ${rows.length} name-match rows to check`);
+  for (const r of rows) {
+    const m = /^NAME-MATCH\t([a-z0-9-]+)\tmaybe [a-z0-9-]+ \("(.+?)"\)/.exec(r);
+    assert.ok(m, `unparsable name-match row: ${r.slice(0, 90)}`);
+    const nameStems = words(m[2]).map(stem);
+    for (const w of words(m[1]).filter((x) => x.length >= 2)) {
+      const s = stem(w);
+      const ok = nameStems.some((n) => s.length >= 3 && n.length >= 3
+        && (s.startsWith(n) || n.startsWith(s)));
+      assert.ok(ok, `${m[1]} was matched to "${m[2]}" on the word "${w}", which shares no `
+        + 'stem of three characters or more -- the length guard has been dropped');
+    }
+  }
+});
+
 // A ratchet on the name rule's own population, so it cannot quietly stop
 // matching. These are hints awaiting a read, not defects.
 test('the name rule keeps matching', () => {
