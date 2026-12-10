@@ -25,15 +25,68 @@
 // nursing-hppd (a blank category silently out of the total); the rest disclose,
 // are optional extras, or are real zeros. docs/spec-v1732.md lists them.
 //
-// Read each one against the tile. Asserts nothing; prints a report.
+// spec-v1934: it now has a LEDGER, which is what it was missing. Every session that
+// ran this read the same rows from scratch, because a judgment had nowhere to go --
+// its header said "asserts nothing; prints a report", so 118 suspects stayed 118
+// suspects however many were read. That is what spec-v1932 fixed for
+// probe-unguarded-sibling: a row that has been DRIVEN and reasoned about belongs in
+// JUDGED with the reason, the finder prints only what is not judged, and a judged row
+// the finder no longer reaches is reported as STALE so a reason cannot outlive what it
+// describes. The count below is the work LEFT, not the work never done.
+//
+// This is not yet a gate. Gating it needs every row judged or fixed, and most are
+// still unread.
 //
 //   node scripts/probe-omitted-item.mjs
+//   node scripts/probe-omitted-item.mjs --all        (also print the judged rows)
 //   node scripts/probe-omitted-item.mjs --tile snakebite-severity
 
 import { allCalculators } from '../mcp/catalog.js';
 import { computeCalculator } from '../mcp/tools.js';
 import { META } from '../lib/meta.js';
 import { ASKING, DISCLOSING, saysGap, ownsAGapKey } from '../test/lib/asking-language.js';
+
+// A row is keyed `<tool id>|<field dom>`, exactly as the report prints it. Each reason
+// is a statement about a DRIVE: the field was dropped, the reading read, and the tile
+// judged right to answer anyway.
+const JUDGED = {
+  // The two Silness-Loe indices and ICDAS, spec-v1934. Each of these fields is a COUNT of
+  // surfaces at one score, declared `required: false`, and a blank count means none were
+  // seen at that score -- a real reading, not a gap. The tile also prints the denominator
+  // it divided by ("Mean of 80 surface scores"), so a clinician who scored 100 surfaces
+  // sees the discrepancy in the answer. This is the probe's own first category, "a real
+  // zero", and its third, "a disclosure this script's vocabulary does not recognise": the
+  // phrase is in two library files, so it is one tile family's wording rather than a house
+  // phrasing, and test/lib/asking-language.js is for house drift, not carve-outs.
+  'silness-loe-plaque-index|pli-0': 'a count of surfaces scored 0; blank means none, and the answer prints the denominator',
+  'silness-loe-plaque-index|pli-1': 'a count of surfaces scored 1; blank means none, and the answer prints the denominator',
+  'silness-loe-plaque-index|pli-2': 'a count of surfaces scored 2; blank means none, and the answer prints the denominator',
+  'silness-loe-plaque-index|pli-3': 'a count of surfaces scored 3; blank means none, and the answer prints the denominator',
+  'loe-silness-gingival-index|gi-0': 'a count of surfaces scored 0; blank means none, and the answer prints the denominator',
+  'loe-silness-gingival-index|gi-1': 'a count of surfaces scored 1; blank means none, and the answer prints the denominator',
+  'loe-silness-gingival-index|gi-2': 'a count of surfaces scored 2; blank means none, and the answer prints the denominator',
+  'loe-silness-gingival-index|gi-3': 'a count of surfaces scored 3; blank means none, and the answer prints the denominator',
+  // ICDAS reads UP TO six surfaces, says so in its summary, and enumerates what it used
+  // ("3 surfaces: 1 sound, 1 initial, 1 moderate"). Three scored surfaces is a complete
+  // exam, not a partial one, and "most severe of what was examined" is the instrument's
+  // own semantics.
+  'icdas-caries|icdas-s1': 'up to six surfaces by design; the answer enumerates the surfaces it read',
+  'icdas-caries|icdas-s2': 'up to six surfaces by design; the answer enumerates the surfaces it read',
+  'icdas-caries|icdas-s3': 'up to six surfaces by design; the answer enumerates the surfaces it read',
+  'icdas-caries|icdas-s4': 'up to six surfaces by design; the answer enumerates the surfaces it read',
+  // modified-marshall, spec-v1934. All three rows are the ORGAN FAILURE branch, which
+  // names what it assessed ("assessed: renal 2") and reports the alarming verdict. The
+  // score is the worst of three systems, so a system nobody assessed can only RAISE it:
+  // dropping one cannot turn organ failure into a false reassurance. The reassuring
+  // branch, which is the direction that would matter, already carries the house
+  // disclosure in full ("... were not entered, and the score is the worst of the three,
+  // so an unassessed system can only raise it") and is exempt on it.
+  'modified-marshall|mm-pao2': 'organ-failure branch; an unassessed system can only raise the worst-of-three, so the verdict cannot be falsely reassuring',
+  'modified-marshall|mm-fio2': 'organ-failure branch; an unassessed system can only raise the worst-of-three, so the verdict cannot be falsely reassuring',
+  'modified-marshall|mm-creat': 'organ-failure branch; an unassessed system can only raise the worst-of-three, so the verdict cannot be falsely reassuring',
+};
+
+const all = process.argv.includes('--all');
 
 const only = (() => {
   const i = process.argv.indexOf('--tile');
@@ -123,9 +176,19 @@ for (const tool of allCalculators()) {
   }
 }
 
-const tiles = new Set(rows.map((r) => r.id));
-console.log(`${rows.length} field(s) across ${tiles.size} calculator(s) changed the agent's answer when omitted,`);
-console.log('without asking for the value or saying it was missing.\n');
+// spec-v1934: a judged row is a decision already taken, so it leaves the report. A judged
+// row the drive no longer reaches is printed as STALE-LEDGER, because a reason that
+// describes nothing is worse than no reason -- it reads as coverage.
+const reached = new Set(rows.map((r) => `${r.id}|${r.field}`));
+const judged = rows.filter((r) => JUDGED[`${r.id}|${r.field}`]);
+const open = rows.filter((r) => !JUDGED[`${r.id}|${r.field}`]);
+const stale = only ? [] : Object.keys(JUDGED).filter((k) => !reached.has(k));
+
+const tiles = new Set(open.map((r) => r.id));
+console.log(`${open.length} field(s) across ${tiles.size} calculator(s) changed the agent's answer when omitted,`);
+console.log(`without asking for the value or saying it was missing. ${judged.length} more are judged.\n`);
+for (const k of stale) console.log(`STALE-LEDGER\t${k}\t${JUDGED[k]}`);
+if (stale.length) console.log('');
 // spec-v1108: a finder's reach is part of its result (spec-v1099).
 const seen = { number: 0, enum: 0, bool: 0, other: 0 };
 for (const tool of allCalculators()) {
@@ -134,8 +197,11 @@ for (const tool of allCalculators()) {
 }
 console.log(`Reach: ${seen.number} number and ${seen.enum} enum fields are dropped one at a time.`);
 console.log(`${seen.bool} booleans are excluded (an unticked box is a real "no"), and ${seen.other} others.\n`);
-for (const r of rows) {
+for (const r of open) {
   console.log(`  ${r.id}|${r.field}  (${r.label})`);
   if (r.changed) console.log(`      moved: ${r.changed}`);
   console.log(`      -> ${r.after}`);
+}
+if (all) {
+  for (const r of judged) console.log(`JUDGED\t${r.id}|${r.field}\t${JUDGED[`${r.id}|${r.field}`]}`);
 }

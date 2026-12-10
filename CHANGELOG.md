@@ -6,6 +6,15 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- An internal check that drops one answered field at a time from every calculator and watches whether
+  the answer quietly moves can now record a decision. It had printed the same list of 118 for four
+  rounds of review, because reading a row and concluding it was fine left no trace, so the next
+  review started over. Fifteen have now been examined and written down with the reason each is
+  correct -- three dental indices where a blank count genuinely means "none seen" and the answer
+  prints what it divided by, and a pancreatitis score where the missing organ system could only ever
+  make the reading worse, not more reassuring. 103 are left, and a recorded reason that stops
+  describing a real case now fails the test suite.
+
 - An internal check that re-reads each page's cited paper and confirms the paper really contains the
   numbers the page shows was asking one of its two libraries for the wrong web address, so that
   library never answered and every paper came from the second one. Papers only the first library
