@@ -6,6 +6,16 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A colitis severity page was being flagged by an internal review for staying quiet about a
+  measurement left out, when in fact it had been naming it all along -- it lists what was not
+  measured, and the review's list of words for "this is missing" happened not to include that one.
+  The word is added, which clears all four of that page's entries. A tumour-lysis page was flagged
+  the same way and also discloses correctly; it records the gap in a form the review cannot safely be
+  taught to read, so its four entries are written down with the reason instead. The review's open
+  list is now 95, from 118. Adding that word also made a second internal review stop reaching three
+  notes it had already settled, which its own staleness check reported -- the notes are retired, since
+  a written reason that no longer describes anything reads as coverage.
+
 - An internal check that drops one answered field at a time from every calculator and watches whether
   the answer quietly moves can now record a decision. It had printed the same list of 118 for four
   rounds of review, because reading a row and concluding it was fine left no trace, so the next

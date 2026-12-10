@@ -74,6 +74,20 @@ const JUDGED = {
   'icdas-caries|icdas-s2': 'up to six surfaces by design; the answer enumerates the surfaces it read',
   'icdas-caries|icdas-s3': 'up to six surfaces by design; the answer enumerates the surfaces it read',
   'icdas-caries|icdas-s4': 'up to six surfaces by design; the answer enumerates the surfaces it read',
+  // tls-cairo-bishop, spec-v1935. Dropping one of the four laboratory values lowers
+  // `metCount` and leaves the verdict standing: laboratory TLS needs >= 2 of the four, and
+  // the worked example meets all four, so the reading stays "clinical TLS, grade II" -- the
+  // alarming verdict, not a reassuring one. The tile DOES own the gap, in
+  // `criteriaAssessed` ({ ua: false }) and in `criteria` ({ uaMet: null }), but it owns it
+  // in an OBJECT of booleans rather than a list that gained a name, and
+  // ownsAGapKey (test/lib/asking-language.js) reads lists. Teaching it objects is not a
+  // safe widening: a boolean going true -> false means "criterion not met" at least as
+  // often as it means "not assessed", and `criteriaMet` sits in this very reading as the
+  // counter-example. So these are judged on the direction instead.
+  'tls-cairo-bishop|tl-ua': 'a dropped lab lowers metCount and cannot unmake laboratory TLS (>= 2 of 4 already met); the verdict stays the alarming one, and criteriaAssessed.ua records the gap',
+  'tls-cairo-bishop|tl-k': 'a dropped lab lowers metCount and cannot unmake laboratory TLS (>= 2 of 4 already met); the verdict stays the alarming one, and criteriaAssessed.k records the gap',
+  'tls-cairo-bishop|tl-phos': 'a dropped lab lowers metCount and cannot unmake laboratory TLS (>= 2 of 4 already met); the verdict stays the alarming one, and criteriaAssessed.phos records the gap',
+  'tls-cairo-bishop|tl-ca': 'a dropped lab lowers metCount and cannot unmake laboratory TLS (>= 2 of 4 already met); the verdict stays the alarming one, and criteriaAssessed.ca records the gap',
   // modified-marshall, spec-v1934. All three rows are the ORGAN FAILURE branch, which
   // names what it assessed ("assessed: renal 2") and reports the alarming verdict. The
   // score is the worst of three systems, so a system nobody assessed can only RAISE it:

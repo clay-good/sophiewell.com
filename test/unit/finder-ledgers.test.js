@@ -95,7 +95,12 @@ const FINDERS = [
     // Its report is a count line and then two indented lines per row; a row is what is indented.
     isFinding: (l) => l.startsWith('  '),
     informational: [],
-    minJudged: 32,
+    // spec-v1935: 32 until the `unmeasured` gap word landed, which satisfied this probe before it
+    // ever reached three truelove-witts rows it had already judged. Those reasons are retired in the
+    // finder, so the floor drops with them -- the STALE-LEDGER check above is what caught it, and it
+    // is the check that makes lowering this safe: a floor can only be lowered for rows the finder
+    // has stopped reaching, and that assertion is what proves they are gone rather than unread.
+    minJudged: 29,
   },
   {
     probe: 'probe-note-lost-in-a-branch.mjs',

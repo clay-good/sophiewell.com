@@ -381,10 +381,12 @@ const JUDGED_RULED_OUT = {
 const JUDGED_UNFLAGGED = {
   'salicylate-toxicity|sal-unit': 'The reading names the unit it assumed and the factor to the other: "(no '
     + 'unit given; mg/dL assumed, and a level in mmol/L is 13.81 times this)"',
-  'truelove-witts|tw-hr': 'The band ENUMERATES the systemic criteria met, and any one of them is enough for '
-    + 'severe, so the grade cannot move: this is the case spec-v1239 named when it narrowed the vocabulary',
-  'truelove-witts|tw-hgb': 'The same enumerated criteria list, and the same grade either way',
-  'truelove-witts|tw-esr': 'The same enumerated criteria list, and the same grade either way',
+  // spec-v1935: three truelove-witts rows stood here (the heart rate, hemoglobin and ESR), judged on
+  // the band enumerating the criteria it met. They are GONE rather than re-judged: the tile also puts
+  // the dropped field into `unmeasuredSystemic` ("a temperature"), `unmeasured` is now a gap word in
+  // test/lib/asking-language.js, and so this probe is satisfied before it ever reaches the question
+  // these reasons answered. The STALE-LEDGER check is what found them -- the section counts did not
+  // move, because a judged row is not in them, so a count comparison could not have seen this.
   'mayo-uc|mu-en': 'It names WHICH instrument it computed: "Partial Mayo score 6 (0-9)" without the endoscopy '
     + 'subscore and "Full Mayo score 6 (0-12)" with it, each with its own range and its own band',
   'iol-power|iol-target': 'It states the target it assumed in the band: "Emmetropic IOL power 20.05 D '

@@ -351,8 +351,32 @@ export function saysGap(parts) {
 // Matched on the key's camelCase SEGMENTS rather than as a substring, which is the rule
 // `scripts/lib/quantity-name.mjs` had to learn in spec-v1796: a substring is not a word. `intensityMissing`
 // and `missingAtCeiling` both carry the segment `missing`; a key like `dismissing` would not.
+//
+// spec-v1935: a ninth synonym, and the narrowest kind of addition this list takes -- a word that means
+// exactly what four words already here mean. `unmeasured` sits beside `unassessed`, `unrated`, `unscored`
+// and `unadministered`, and it is the segment that names the gap in `unmeasuredSystemic`
+// (`truelove-witts`) and `unmeasuredCriteria` (the SBT readiness check in lib/scoring-v4.js). Both lists
+// are built the same way the eleven keys above are: an item whose value is not finite has its NAME pushed.
+//
+// Measured before adding, as the rule at the top requires: it moves FOUR rows, all four of
+// `truelove-witts` (the temperature, heart rate, hemoglobin and ESR, each of which the tile puts into
+// `unmeasuredSystemic` as "a temperature"), and nothing else.
+//   probe-omitted-item            103 fields / 73 calculators -> 99 / 72
+//   probe-omitted-field-decides   unchanged in all four sections (0, 0, 108, 5)
+//   probe-half-guarded            0 -> 0
+//   probe-static-exemption        0 rows, and its 930 vocabulary exemptions unchanged -- which is the
+//                                 check that these four move on a KEY and not on text that was already
+//                                 there before a field was dropped.
+//
+// `outstanding` was measured at the same time and deliberately NOT added, which is worth recording
+// because the obvious reading is the opposite. It looks like the better candidate: `outstanding:` is a
+// list of what a tile is still owed, in 12 library files against this word's 2. But driven on its own it
+// moves exactly the same FOUR rows -- `truelove-witts` carries both keys, so either word alone exempts
+// it, and neither reaches anything the other does not. Adding both would mean one of them exempting
+// nothing measurable while widening the list over twelve files nobody has driven, which is rule 1 in
+// reverse. If a row ever turns up that only `outstanding` owns, it can be added then, with its own count.
 const GAP_WORDS = new Set(['missing', 'unanswered', 'unassessed', 'unrated', 'unscored', 'unadministered',
-  'absent', 'omitted']);
+  'absent', 'omitted', 'unmeasured']);
 // `notEntered` and `notStated` are two segments, not one, so the joined form is tested as well.
 const GAP_PHRASES = /\bnot (?:entered|stated|answered|assessed|rated|scored|administered|recorded|graded)\b/;
 const segments = (k) => String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/);
