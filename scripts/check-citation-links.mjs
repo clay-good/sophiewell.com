@@ -22,6 +22,22 @@
 
 import { META } from '../lib/meta.js';
 
+// spec-v1926: what this sweep last covered, and when.
+//
+// Being out of the lint chain is the right call -- a publisher outage must not
+// fail CI for an unrelated change -- but it means nothing re-runs this, and its
+// silence slowly turns into a claim about links it never saw. Its sibling,
+// check-citation-agreement.mjs, had drifted a third of the catalog that way
+// before spec-v1925 noticed. test/unit/network-sweep-watermarks checks that
+// every sweep kept out of the chain carries one of these, and that the catalog
+// has not outgrown it.
+export const LAST_SWEEP = { date: '2026-12-09', links: 2824 };
+
+// How far the catalog may outgrow the last sweep before the gate asks for a new
+// one. Liveness decays on the publishers' schedule, not ours, so this is looser
+// than the agreement sweep's: a dead link is found by the next sweep either way.
+export const MAX_UNSWEPT = 150;
+
 const HANDLE = 'https://doi.org/api/handles/';
 const ESUMMARY = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=';
 const ESEARCH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=1&term=';
@@ -164,12 +180,28 @@ async function main() {
     await sleep(300);
   }
 
-  if (problems.length) {
+  // A request that never completed is not a dead link. This script already says
+  // it counts "only 404/410/5xx as broken (publishers routinely answer a script
+  // with 401/403)", and a connection that fails outright deserves the same
+  // treatment: at spec-v1927 it reported four links as not reaching a source,
+  // and all four opened perfectly well in a browser -- a CDPH risk-assessment
+  // PDF, a CDPH health alert, a NYSED training page and a calculator. What they
+  // refuse is a script. Reported, because a domain that has genuinely gone away
+  // also lands here, but not failed, because the sweep cannot tell the
+  // difference from where it runs. Open them and look.
+  const unreachable = problems.filter((x) => /request failed \(/.test(x));
+  const broken = problems.filter((x) => !/request failed \(/.test(x));
+  if (unreachable.length) {
+    console.log('check-citation-links: could not be reached FROM HERE -- check these by hand, '
+      + 'they are usually live and refusing a script:');
+    for (const u of unreachable) console.log(`  ${u}`);
+  }
+  if (broken.length) {
     console.error('check-citation-links: FAIL - source links that do not reach a source:');
-    for (const p of problems) console.error(`  ${p}`);
+    for (const p of broken) console.error(`  ${p}`);
     process.exit(1);
   }
-  console.log(`check-citation-links: clean (${seen.size} distinct links across ${pairs.length} tile references).`);
+  console.log(`check-citation-links: clean (${seen.size} distinct links across ${pairs.length} tile references; ${unreachable.length} unreachable from here).`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
