@@ -106,6 +106,12 @@ async function sourceText(pmcid) {
   // The DOI/PMID resolver above is a different endpoint and does work, so the
   // reach it is credited with is real -- it just belongs to the resolver, not to
   // the fetch here. Two legs to one publisher; only this one was dead.
+  //
+  // And fixing it read FEWER papers, not more: 105 full texts against the 122
+  // spec-v1931 read with the URL broken. efetch below serves the same PMC corpus,
+  // so it was already fetching everything this leg would have; the count that
+  // moves between runs is the rate limiter. The reason to fix a dead fallback is
+  // that a probe must not report absence it never tested for -- not coverage.
   // `rest/PMC/PMC<id>/fullTextXML` answers 404 for papers Europe PMC definitely
   // holds; the path takes the id ONCE, as `rest/PMC<id>/fullTextXML`. Both forms
   // were tried against the same pmcid to be sure of it. Every one of spec-v1931's

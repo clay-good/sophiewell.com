@@ -37,8 +37,31 @@ The failure mode is the one spec-v1931 fixed one layer up, in this same file: a 
 was written for the throttle case and left a dead URL underneath it. **A fallback hides the leg in front of
 it.** When two sources are tried in order and the second works, the first is never tested by the result.
 
-spec-v1931's findings stand — those papers were read and three catalog figures were genuinely wrong — but its
-sweep covered less of the catalog than it claimed.
+## What the fix was worth: almost nothing, and that is the finding
+
+The obvious guess is that a dead fetch leg cost coverage, and that restoring it would read more papers. It
+was measured instead, over the whole catalog, and the guess was wrong:
+
+| | spec-v1931, dead URL | spec-v1933, fixed |
+|---|---|---|
+| full texts read | 122 | **105** |
+| resolver refused the batch | 0 | 20 |
+| in the resolver but not its full text | 762 | 746 |
+| abstract-only or unfetchable | 88 | 101 |
+| tiles stating a band their source lacks | 0 | **0** |
+
+The working leg read **fewer** papers than the broken one. NCBI efetch serves the same PMC corpus Europe PMC
+does, so the fallback was already fetching every paper the dead leg would have returned; and the count that
+does move between runs is the publisher's rate limiter, which is why `test/unit/finder-ledgers.test.js`
+gates the offline population and deliberately leaves the readable count ungated.
+
+So the dead URL cost no coverage. What it cost was the redundancy the two-leg design exists for: the probe
+had one source instead of two, and nothing would have revealed that until efetch had a bad day. **A
+redundant path that is never exercised is not redundancy.** Fix it because a probe must not report absence
+it did not test for, not because the number moved -- it did not.
+
+spec-v1931's findings stand on their own: those 122 papers were read through efetch, and three catalog
+figures were genuinely wrong.
 
 ## mayo-adhesive is blocked, and now says why
 

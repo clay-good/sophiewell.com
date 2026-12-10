@@ -10,7 +10,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   numbers the page shows was asking one of its two libraries for the wrong web address, so that
   library never answered and every paper came from the second one. Papers only the first library
   holds were therefore recorded as "nobody has a copy" rather than being read. The address is fixed
-  and the check re-run across the whole catalog.
+  and the check re-run across the whole catalog. The re-run found no page stating a figure its paper
+  does not contain. Worth recording plainly: fixing the address did not widen what could be read --
+  the second library was already supplying the same papers -- so the repair restores a backup that
+  had quietly stopped being one, rather than correcting anything readers would have seen.
 - The one remaining planned-but-unbuilt page that had no recorded reason now has one. A kidney-surgery
   score cannot be built accurately: its original paper is not free to read, and the freely readable
   papers that repeat its scoring bands disagree with each other -- and two disagree with themselves
