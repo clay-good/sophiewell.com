@@ -309,6 +309,28 @@ const FINDERS = [
     minJudged: 0,
   },
   {
+    probe: 'probe-band-not-in-source.mjs',
+    args: ['--all'],
+    // The GATED number is the population, not the sample. This probe can read 3
+    // tiles; what matters is that it keeps seeing the 1,151 that make the claim,
+    // because a collapse there means it stopped finding the claim surface at all
+    // (spec-v1916). The 3 is deliberately ungated: one citation edit moves it.
+    reach: /out of (\d+) tiles that claim their numeric bands are their source's/,
+    minReach: 800, // 1151 today
+    // The summary line is a count, not a row: without this the gate reads
+    // "0 tile(s) state a band number..." as a finding and fails on a clean run.
+    isFinding: (l) => / band number\(s\) absent from PMC/.test(l),
+    what: 'a tile whose interpretation sets sourceQuoted: true -- a claim that its bands are its SOURCE\'s '
+      + 'and not the house\'s -- while stating a band number the source does not contain. spec-v1915 found '
+      + 'the Edmonton Frail Scale crediting five frailty cut-points to a paper that publishes none',
+    fix: 'Read the source before believing a hit: a paper may write "six" for 6, state a cutoff in other '
+      + 'units, or carry its table as an image. Where the attribution is wrong, correct the ATTRIBUTION '
+      + 'and disclose any disagreement rather than re-cutting a live threshold on a count of papers '
+      + '(docs/spec-v1915.md). This probe reads 3 of 1,151 claims; its clean report is not a clean bill '
+      + 'of health for the rest',
+    minJudged: 0,
+  },
+  {
     probe: 'probe-clause-no-test-renders.mjs',
     reach: /appended clauses with prose a test could match: (\d+)/,
     minReach: 8, // 16 today

@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- A new internal check reads the papers behind a page and asks whether the score ranges shown there
+  really appear in them. It found no mistakes, but it also showed how little of this can be checked
+  automatically: most source papers are not free to read, so the claim rests on a person having read
+  them. The check now records that limit instead of implying a clean sweep.
 - The Edmonton Frail Scale page said its frailty bands came from the 2006 paper behind the score. That
   paper does not set those bands, and published medicine does not agree on where they fall. The score
   itself is unchanged; the page now says where the bands come from and that sources differ, so you can
