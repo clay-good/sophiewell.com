@@ -6,6 +6,15 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A check was added for the one thing the previous fix might have missed: 89 dropdown fields convert
+  an empty choice to the number zero, the same conversion that was causing blank boxes to be read as
+  typed zeros. Every filled dropdown in the catalog was tried empty -- 3,547 of them -- and none of
+  them answers quietly: 3,523 refuse the empty choice outright and the other 24 say in the answer
+  which choice was not made. There was nothing to fix, so the result is now enforced rather than
+  written down, since a new scored dropdown that accepted an empty choice would undo it without
+  anyone noticing. Proof the check works: making one breathlessness-grade dropdown accept an empty
+  choice got two pages reported, one of which read the blank as the mildest grade on the scale.
+
 - A Medicare cost-share page quoted a patient $100.00 when the remaining Part B deductible was left
   blank, and $326.40 when it was filled in with the full year's deductible -- understating what the
   patient owes by $226.40. The page was always written to assume the published annual deductible when

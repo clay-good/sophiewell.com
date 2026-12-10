@@ -279,6 +279,29 @@ const FINDERS = [
     minJudged: 37,
   },
   {
+    // spec-v1941: the enum twin, gated at zero from its first run rather than carried as a report.
+    // 89 enum fields have a `to` that returns 0 for a blank, exactly the coercion spec-v1940 fixed
+    // for numbers -- and the enum path refuses the value before anything can read that zero, so
+    // there was no defect to fix. This locks the property instead: 3,547 filled selects driven
+    // blank, 3,523 refused, 24 owning the gap in their reading, none answering in silence.
+    //
+    // The reach floor is the assertion that matters, since a run that drove nothing would report
+    // no rows just as happily. Sabotage-tested before it was wired: adding '' to bo-mmrc's values
+    // made the probe report TWO tiles, bode-index and mmrc-dyspnea (one adapter field, two tiles),
+    // the latter reading "mMRC grade 0: breathless only with strenuous exercise" off a blank.
+    probe: 'probe-blank-enum.mjs',
+    reach: /Reach: (\d+) filled enum field\(s\) driven blank/,
+    minReach: 3000, // 3547 today
+    what: 'a graded select that ACCEPTS a blank, answers anyway, moves the verdict, and says nothing about '
+      + 'the field -- so its unanswered state is silently a scoring level',
+    fix: 'Refuse the blank by name, as 3,523 of these fields already do, or own the gap in the reading; a '
+      + 'select whose blank scores is rule 8 and rule 9 holding at once (test/integration/'
+      + 'scoring-select-probe.spec.js, docs/spec-v1118.md)',
+    isFinding: (l) => l.startsWith('  ') && l.includes('|'),
+    informational: ['Reach:'],
+    minJudged: 0,
+  },
+  {
     probe: 'probe-blank-list-field.mjs',
     what: 'a quantity INSIDE a pasted line whose blank is read as a figure, where a per-field sweep can only '
       + 'blank the whole list and every such tool refuses that (docs/spec-v1879.md)',
