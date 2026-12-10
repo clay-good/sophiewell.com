@@ -47,9 +47,15 @@ function run() {
   return { out: r.stdout || '', err: r.stderr || '' };
 }
 
-test('spec-v1924: every recorded source block still holds', () => {
+test('spec-v1924: every recorded source block still holds', (t) => {
   const r = run();
-  if (!r) return; // the probe was killed before it could answer
+  if (!r) {
+    // Reported as SKIPPED, not passed: in CI, or on a run the timeout killed,
+    // this test checked nothing, and a green tick saying otherwise is the kind
+    // of false comfort spec-v1930 was about.
+    t.skip(process.env.CI ? 'asks Europe PMC: run it locally' : 'the probe was killed before it answered');
+    return;
+  }
   const { out, err } = r;
   const reach = /Reach: (\d+) of (\d+) blocked source\(s\) checked by DOI/.exec(err);
   if (!reach) return; // no reach line: the probe did not get far enough to say anything

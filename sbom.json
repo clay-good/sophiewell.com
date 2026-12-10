@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:9a1d7843-84f0-5077-8314-591b41cf0902",
+  "serialNumber": "urn:uuid:f05c1136-ec4b-591c-8873-9bcf838df871",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-10T04:05:41.604Z",
+    "timestamp": "2026-12-10T10:30:26.926Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -13985,7 +13985,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3b3d98f48c4b60457502946260a06ab59232a11a65d43edfeafa6f600ccb96ac"
+          "content": "8c68e1629784769df005e10b350557740e572a7c46575cfa295f382d3cb8273d"
         }
       ],
       "properties": [
@@ -13995,7 +13995,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "26243"
+          "value": "26616"
         }
       ]
     },
@@ -18542,7 +18542,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "697446ba993f155b77430387cd4b7657d823c7414fc31634b56dc6e3cd45a991"
+          "content": "89e1737be3edb89d4e12836747e51cd4e501029dacae9b16e1335d6548fd4a9d"
         }
       ],
       "properties": [
@@ -18552,7 +18552,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3093205"
+          "value": "3093651"
         }
       ]
     },
@@ -20243,7 +20243,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7a2ee09ef5a99034461e909ba5ef426376ddfb46ad62a84454c709cee7ee7d39"
+          "content": "5970b9da02fca91f4870af22ae183ea3195888e50d7e11afe80fa2e9a6873f9d"
         }
       ],
       "properties": [
@@ -20253,7 +20253,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "15180"
+          "value": "15410"
         }
       ]
     },
@@ -104001,7 +104001,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "9a1d784384f04077"
+      "value": "f05c1136ec4b991c"
     },
     {
       "name": "sophiewell:runtimeAssetCount",

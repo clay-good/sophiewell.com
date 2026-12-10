@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `9a1d784384f04077`
-Generated: 2026-12-10T04:05:41.604Z
+Build ID: `f05c1136ec4b991c`
+Generated: 2026-12-10T10:30:26.926Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -698,7 +698,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/icer-dominance-v1634.js` | 7464 | `f7c585936819529f57448a3c3579c65855ed4e87a2ffe5123f87d304d83f1537` |
 | `lib/ich-m12.js` | 2953 | `5a7cc22e75460b4072e35f80f5df7a36b44a122129eb5cb08d6bc556f38e2f4b` |
 | `lib/icrs-v338.js` | 4467 | `5e29e3d578cccf7cab83c738db4091fe8c9bb8c0c766b3e34e0ec6022499524b` |
-| `lib/id-v137.js` | 26243 | `3b3d98f48c4b60457502946260a06ab59232a11a65d43edfeafa6f600ccb96ac` |
+| `lib/id-v137.js` | 26616 | `8c68e1629784769df005e10b350557740e572a7c46575cfa295f382d3cb8273d` |
 | `lib/idcrit-v99.js` | 23409 | `ddcfcf56e001acd8bd16d74c3f7a88333807137609ea8f00c75265e14bc3730c` |
 | `lib/ideberg-glenoid-v409.js` | 4070 | `b7cde0877f7d560cb68fc68b7e39b1f8867024c9bccdb1a3fedd89300faff0a9` |
 | `lib/ids-accountability-reconcile-v1635.js` | 7926 | `9a6c2aac334b8da4ff403b7ee1b5b3d011b3646cc4b182bfa2edc7b352b045db` |
@@ -915,7 +915,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3093205 | `697446ba993f155b77430387cd4b7657d823c7414fc31634b56dc6e3cd45a991` |
+| `lib/meta.js` | 3093651 | `89e1737be3edb89d4e12836747e51cd4e501029dacae9b16e1335d6548fd4a9d` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -996,7 +996,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/neuro-disability-v159.js` | 15644 | `b9dd48623e3ef2b0338778acdc24cb6e44f717ef01f94e48358fb554a31e286e` |
 | `lib/neuro-v117.js` | 20896 | `35693be52494a62661f0d997beec12932318a9543dc36fefff9912396d1b7f65` |
 | `lib/neuro-v118.js` | 25487 | `700fb5066c2fcc46d9f15edbfcd7727df12afac95143f0372ab53353b5edf5b8` |
-| `lib/neuro-v119.js` | 15180 | `7a2ee09ef5a99034461e909ba5ef426376ddfb46ad62a84454c709cee7ee7d39` |
+| `lib/neuro-v119.js` | 15410 | `5970b9da02fca91f4870af22ae183ea3195888e50d7e11afe80fa2e9a6873f9d` |
 | `lib/neuro-v120.js` | 17519 | `5ded3d6d2782f0b51a9d40abbd2a269d7f6623102eab154f6b3c3136b1cba17a` |
 | `lib/neuro-v121.js` | 19888 | `33e8a4937da6f78afac280ae3bb7426e8b17fae47265323b31a6926ebd7c42f3` |
 | `lib/neuro-v122.js` | 11470 | `93e42d759c472fa1482d12402a5daa370ce1163060374db83e5118c68579707f` |

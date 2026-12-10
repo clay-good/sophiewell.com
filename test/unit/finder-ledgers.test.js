@@ -311,10 +311,21 @@ const FINDERS = [
   {
     probe: 'probe-band-not-in-source.mjs',
     args: ['--all'],
-    // The GATED number is the population, not the sample. This probe can read 3
-    // tiles; what matters is that it keeps seeing the 1,151 that make the claim,
-    // because a collapse there means it stopped finding the claim surface at all
-    // (spec-v1916). The 3 is deliberately ungated: one citation edit moves it.
+    // spec-v1931: the only finder here that asks a publisher anything, so the
+    // only one this gate cannot run in CI. It is SKIPPED there rather than
+    // passed: its reach is the population, which is computed offline and would
+    // be met by a run that examined nothing -- exactly the "found nothing versus
+    // looked at nothing" confusion the reach line exists to prevent. The probe
+    // itself does no network in CI either (spec-v1930 is what that costs).
+    network: true,
+    // The GATED number is the population, not the sample. What matters is that it
+    // keeps seeing the 1,151 tiles that make the claim, because a collapse there
+    // means it stopped finding the claim surface at all (spec-v1916). How many it
+    // can actually READ is deliberately ungated, and spec-v1931 is the reason:
+    // once it resolved DOIs and PMIDs through Europe PMC the readable count went
+    // from 3 tiles to 1,066 candidates, and then two runs an hour apart read 70
+    // and 21 of them -- that number moves with a publisher's rate limiter, so
+    // gating it would fail the build for someone else's throttling.
     reach: /out of (\d+) tiles that claim their numeric bands are their source's/,
     minReach: 800, // 1151 today
     // The summary line is a count, not a row: without this the gate reads
@@ -648,7 +659,11 @@ const run = (probe, args = []) => runBoth(probe, args).out;
 for (const f of FINDERS) {
   // One run per finder, with --all, so both halves of the ledger are read from the same output: the judged
   // rows print with their reasons, and everything else is a finding.
-  test(`${f.probe}: every row is judged or gone, no judgement is stale, and each reason reads`, () => {
+  test(`${f.probe}: every row is judged or gone, no judgement is stale, and each reason reads`, (t) => {
+    if (f.network && process.env.CI) {
+      t.skip('asks a publisher: run it locally, where its reach means something');
+      return;
+    }
     let out = '';
     // spec-v1813: `args` for a finder whose ledger covers ONE section of a longer report; the rest of
     // its sections are a reading list and are not gated.

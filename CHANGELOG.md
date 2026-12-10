@@ -6,6 +6,23 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Correction to the note below that said the new source-checking test "found no mistakes": it now
+  reads 102 papers instead of 3, and it found three pages stating figures their paper does not
+  contain. A cancer-clot page gave the clot rates as about 2.3% and 6.3-13.3%, where the paper says
+  1.7% and 13.3%. A stroke-severity page quoted accuracy figures "in external validation" that
+  appear in no paper it cites. And an HIV mortality index gave two anchor figures, 1.8% and 85.8%,
+  that its paper never prints -- alongside a note assuring the reader that nothing had been made up.
+  All three now state what their papers state. A fourth page, the Prostate Health Index, keeps its
+  figures: they are the manufacturer's reporting ranges for the cleared blood test, which the page
+  now says, since the paper it names groups its results differently.
+- Two further faults in that check, found only by re-running it after the fixes: it does not read
+  thousands written with a space, which is how JAMA prints them, so it reported a rhabdomyolysis
+  page for a figure its paper states six times; and it could declare a previously recorded
+  explanation out of date on the strength of a paper it had never actually opened.
+- Four faults in that same check, found by refusing to believe its first eleven results: it demanded
+  "1000" of a paper that prints "1,000", read digits out of the middle of a gene name, counted a
+  publisher's rate limiting as a missing paper, and read the wrong paper at pages whose figures are
+  credited, in the page itself, to a second study.
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
