@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Planning notes sometimes refer to a page by a slightly different short name than the one it was
+  published under, which once led to a second copy of a page that already existed. A new check
+  recognizes those alternative names, so the same page does not get built twice.
 - A new internal check reads the papers behind a page and asks whether the score ranges shown there
   really appear in them. It found no mistakes, but it also showed how little of this can be checked
   automatically: most source papers are not free to read, so the claim rests on a person having read
