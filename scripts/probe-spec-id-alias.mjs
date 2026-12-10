@@ -84,12 +84,12 @@ const JUDGED = new Map([
   ['mgap-gcs', 'NOT an alias: the GCS COMPONENT of the MGAP score, not a tile.'],
   ['poseidon-age', 'NOT an alias: age is a CRITERION of the live POSEIDON classification.'],
   ['rucam-course', 'NOT an alias: the time-course DOMAIN of the live RUCAM tile.'],
-  ['digoxin-fab-dose', 'NOT an alias, and a REAL ABSENCE: digoxin immune Fab is the antidote, a different calculation from the live maintenance-dose tile.'],
-  ['fda-ipledge-rems', 'NOT an alias, and a REAL ABSENCE: an ACRONYM COLLISION -- the FDA iPLEDGE REMS program has nothing to do with the live REMS (Rapid Emergency Medicine Score).'],
+  ['digoxin-fab-dose', 'alias of digifab-dosing -- CORRECTED at spec-v1919. The live tile is named "Digoxin Immune Fab (DigiFab) Dosing" and shares no hyphenated token with this id, so the stem rule could not see it. spec-v1918 called it a real absence.'],
+  ['fda-ipledge-rems', 'NOT A TILE, CORRECTED at spec-v1919: spec-v1511 introduces it as a LEDGER ROW id. The collision with the live REMS score is real but beside the point, and the live ipledge-dispense-window tile already covers the window.'],
   ['ipss-m-mds', 'NOT an alias, and a REAL ABSENCE: an ACRONYM COLLISION -- IPSS-M is the molecular prognostic score for MDS, unrelated to the live IPSS prostate symptom index.'],
   ['p-mods', 'NOT an alias, and a REAL ABSENCE: P-MODS is the PEDIATRIC instrument, a separate publication from the live adult MODS.'],
   ['score2-diabetes', 'NOT an alias, and a REAL ABSENCE: SCORE2-Diabetes is a separately published 2023 model, not a variant of the live SCORE2.'],
-  ['urine-osm-gap', 'NOT an alias, and a REAL ABSENCE: an ACRONYM COLLISION -- the urine osmolal gap is unrelated to the live GAP trauma score.'],
+  ['urine-osm-gap', 'alias of urine-osmolal-gap -- CORRECTED at spec-v1919. The live tile IS the urine osmolal gap; the stem rule only saw the unrelated GAP trauma score, and spec-v1918 published that as an acronym collision.'],
   ['westgard-multirule-three-level', 'NOT an alias, and a REAL ABSENCE: the live tile is explicitly Two Levels in its own name; three-level control is an extension of it.'],
   ['fast-uri', 'NOT A TILE: the npm package pinned in spec-v989 (a dependency manifest), caught by the id extractor.'],
   ['gr-killip', 'NOT A TILE: the DOM FIELD ID of the Killip input on the live grace tile, per spec-v12.'],
@@ -115,6 +115,38 @@ for (const f of readdirSync(DOCS).filter((n) => /^spec-v\d+\.md$/.test(n))) {
 }
 
 const slug = (s) => ` ${String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+const words = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+const nameWords = new Map([...live].map(([id, n]) => [id, words(n)]));
+
+// spec-v1919: THE STEM RULE IS BLIND TO A TILE THAT SHIPPED UNDER A DIFFERENT
+// NAME. `digoxin-fab-dose` and the live `digifab-dosing` share no hyphenated
+// token, so nothing above sees them as related -- and the live tile is named
+// "Digoxin Immune Fab (DigiFab) Dosing", which is exactly the proposal. The same
+// held for `urine-osm-gap` and the live `urine-osmolal-gap`. spec-v1918 called
+// both REAL ABSENCES on the strength of the stem rule alone.
+//
+// So also ask the question of the live NAMES: is every word of the absent id the
+// start of a word in some tile's name? That is a strong hint and NOT a proof --
+// `drug-list` matches "NIOSH Hazardous Drug List Lookup" on two generic words --
+// so these are reported for a read, never auto-resolved.
+const stem = (x) => x.replace(/(ing|ed|es|s)$/, '');
+function nameMatch(id) {
+  const w = words(id).filter((x) => x.length >= 2);
+  if (w.length < 2 || !w.some((x) => x.length >= 4)) return null;
+  for (const [lid, nw] of nameWords) {
+    if (lid === id) continue;
+    // "dose" and "dosing" are the same word for this purpose, and that pair is
+    // precisely what hid digifab-dosing: "dosing".startsWith("dose") is false.
+    // A light stem on both sides, compared either way round, costs 3 extra rows
+    // out of 165 -- measured, not assumed.
+    if (w.every((x) => nw.some((n) => {
+      const a = stem(x);
+      const b = stem(n);
+      return a.length >= 3 && b.length >= 3 && (a.startsWith(b) || b.startsWith(a));
+    }))) return lid;
+  }
+  return null;
+}
 const only = process.argv.find((a) => a.startsWith('--id='));
 
 let proven = 0;
@@ -134,9 +166,28 @@ for (const [id, specs] of absent) {
 
 const picked = only ? rows.filter((r) => r.id === only.slice(5)) : rows;
 if (only && !picked.length) {
-  console.log(`${only.slice(5)}: no live tile extends or trims this id. `
-    + `${ids.has(only.slice(5)) ? 'IT IS LIVE.' : 'Scan app.js in full before building it.'}`);
+  const id = only.slice(5);
+  const byName = nameMatch(id);
+  if (ids.has(id)) console.log(`${id}: IT IS LIVE.`);
+  else if (byName) {
+    console.log(`NAME-MATCH\t${id}\tmaybe ${byName} ("${live.get(byName)}")\t`
+      + 'every word of the id starts a word of that live name -- READ IT BEFORE BUILDING');
+  } else {
+    console.log(`${id}: no live tile extends or trims this id, and none whose NAME spells it out. `
+      + 'Still scan app.js in full before building it.');
+  }
   process.exit(0);
+}
+
+// Whatever else is known about the id, show the NAME evidence too. The stem rule
+// and a written judgement can both be wrong; the name of a live tile is the thing
+// spec-v1918 failed to look at.
+if (only) {
+  const byName = nameMatch(only.slice(5));
+  if (byName) {
+    console.log(`NAME-MATCH\t${only.slice(5)}\tmaybe ${byName} ("${live.get(byName)}")\t`
+      + 'every word of the id starts a word of that live name -- READ IT BEFORE BUILDING');
+  }
 }
 
 for (const r of picked.sort((a, b) => a.id.localeCompare(b.id))) {
@@ -161,8 +212,22 @@ if (!only) {
   }
 }
 
+// Name matches outside the stem candidates: reported, counted, not auto-resolved.
+let namedOnly = 0;
+if (!only) {
+  const seen = new Set(rows.map((r) => r.id));
+  for (const [id] of absent) {
+    if (seen.has(id) || JUDGED.has(id)) continue;
+    const byName = nameMatch(id);
+    if (!byName) continue;
+    namedOnly += 1;
+    console.log(`NAME-MATCH\t${id}\tmaybe ${byName} ("${live.get(byName)}")`);
+  }
+}
+
 const unjudged = picked.filter((r) => r.kind === 'unjudged');
 console.log(`unjudged alias candidates: ${unjudged.length}`);
+console.log(`name matches outside those candidates: ${namedOnly}`);
 console.error(`Reach: ${absent.size} absent ids named across every spec, of which ${rows.length} have a `
   + `live tile that extends or trims them (${proven} proven by the live tile's own name, `
   + `${picked.filter((r) => r.kind === 'JUDGED').length} judged by reading), in ${ids.size} live tiles.`);

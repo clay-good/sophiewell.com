@@ -24,6 +24,28 @@ test('the id a spec uses for a live tile resolves to that tile', () => {
     'the probe must resolve a spec\'s shorthand to the live tile it names');
 });
 
+// spec-v1919: the id-stem rule is blind to a tile that shipped under a different
+// name, and spec-v1918 published eight "real absences" on its word alone. Two
+// were live: digifab-dosing and urine-osmolal-gap. The pre-build check has to
+// consult the live NAMES, or it recommends exactly the build that caused this.
+test('an id a live tile shipped under a different name is still caught', () => {
+  for (const [id, expected] of [['digoxin-fab-dose', 'digifab-dosing'],
+    ['urine-osm-gap', 'urine-osmolal-gap']]) {
+    const { out } = run([`--id=${id}`]);
+    assert.match(out, new RegExp(`^NAME-MATCH\\t${id}\\tmaybe ${expected} `, 'm'),
+      `${id} shares no hyphenated token with ${expected}; only the live NAME connects them`);
+  }
+});
+
+// A ratchet on the name rule's own population, so it cannot quietly stop
+// matching. These are hints awaiting a read, not defects.
+test('the name rule keeps matching', () => {
+  const { out } = run();
+  const m = /^name matches outside those candidates: (\d+)$/m.exec(out);
+  assert.ok(m, 'the probe must print its name-match count');
+  assert.ok(Number(m[1]) >= 80, `only ${m[1]} name matches; the rule stopped working`);
+});
+
 // A proof that cannot be checked is not a proof: every tile the probe names as
 // the real one has to be in the catalog.
 test('every PROVEN target is a live tile', async () => {

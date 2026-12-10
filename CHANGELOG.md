@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Correction to the note below: three of those eight were not missing. Two already exist under
+  different names (the DigiFab dosing page and the urine osmolal gap page), and one was never a page
+  at all. Five are genuinely missing. The check now compares against page names, not just their
+  short ids, which is how the two existing ones were found.
 - Reading through those alternative names turned up eight calculators that are genuinely missing and
   had looked like duplicates of existing ones, among them the molecular prognostic score for MDS and
   the pediatric organ-dysfunction score. They are now listed as real gaps rather than dismissed.
