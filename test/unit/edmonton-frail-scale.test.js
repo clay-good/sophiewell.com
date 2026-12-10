@@ -57,3 +57,49 @@ test('selects require a valid 0-2 value; required', () => {
   const partial = { ...ZERO }; delete partial.timedUpGo;
   assert.equal(edmontonFrailScale(partial).field, 'timedUpGo');
 });
+
+// spec-v1915: the band edges are NOT Rolfson's, and the tile must not imply they
+// are. The 2006 paper is open access (PMC5955195) and publishes the eleven
+// items, the 0-17 range and the direction, but no category cut-points at all --
+// "vulnerable", "mild frailty" and "severe frailty" do not appear in it. Three
+// splits are in print, each with open-access support, differing on where
+// "apparently vulnerable" sits: 4-5, 5-6, and the 6-7 this tile uses. The
+// numbers are therefore left alone and the disagreement is disclosed; what was
+// wrong was the attribution.
+test('spec-v1915: the band cut-points are not attributed to the 2006 paper', () => {
+  const r = edmontonFrailScale(ZERO);
+  const blob = `${r.note || ''}\n${r.detail || ''}`;
+  assert.match(blob, /publishes (the items and the 0-to-17 range but )?no(ne| category cut-points)/i,
+    'the tile must say the 2006 paper publishes no cut-points');
+  assert.match(blob, /(are all in print|reports several splits)/i,
+    'the tile must disclose that the later literature disagrees on the edges');
+  assert.doesNotMatch(blob, /bands \(Rolfson/i);
+});
+
+// A guard on the edges themselves, so a later edit cannot quietly re-cut a live
+// frailty threshold while the disclosure above still reads true.
+test('spec-v1915: the published band edges are unchanged', () => {
+  const at = (total) => {
+    const o = { ...ZERO };
+    let left = total;
+    for (const k of ['cognition', 'hospitalizations', 'selfRatedHealth', 'iadlHelp', 'socialSupport', 'timedUpGo']) {
+      const take = Math.min(2, left);
+      o[k] = String(take);
+      left -= take;
+    }
+    for (const k of ['fiveMeds', 'forgetsMeds', 'weightLoss', 'lowMood', 'incontinence']) {
+      if (left > 0) { o[k] = true; left -= 1; }
+    }
+    assert.equal(left, 0, `could not build ${total}`);
+    return edmontonFrailScale(o).tier;
+  };
+  assert.equal(at(5), 'not-frail');
+  assert.equal(at(6), 'vulnerable');
+  assert.equal(at(7), 'vulnerable');
+  assert.equal(at(8), 'mild');
+  assert.equal(at(9), 'mild');
+  assert.equal(at(10), 'moderate');
+  assert.equal(at(11), 'moderate');
+  assert.equal(at(12), 'severe');
+  assert.equal(at(17), 'severe');
+});

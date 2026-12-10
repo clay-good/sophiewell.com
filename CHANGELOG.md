@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- The Edmonton Frail Scale page said its frailty bands came from the 2006 paper behind the score. That
+  paper does not set those bands, and published medicine does not agree on where they fall. The score
+  itself is unchanged; the page now says where the bands come from and that sources differ, so you can
+  weigh the number rather than the label.
 - New: an ARVC risk calculator — the chance of a first sustained ventricular arrhythmia within five
   years for someone with arrhythmogenic right ventricular cardiomyopathy. It is built from the 2022
   version of the paper, because the 2019 one it was going to be built from has been retracted. The

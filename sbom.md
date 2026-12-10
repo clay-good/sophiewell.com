@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `988617eceee88498`
-Generated: 2026-12-09T23:51:27.295Z
+Build ID: `e04297b4d7e48d8c`
+Generated: 2026-12-10T00:44:37.482Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -363,7 +363,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cumulative-dose-limit-v1635.js` | 16346 | `ea2ec44a48937f4faa85aba402f92759229635363e78b82fe92ecc0dd13bffdc` |
 | `lib/cut-display.js` | 1950 | `f2d9226ac4c97667f0a171f315247faee078dbbac277afbb50a5b3d622a42e7a` |
 | `lib/cutaneous-leishmaniasis-americas-v1563.js` | 6914 | `30903542568e2a85a7c33c91a0d0637b8c6187bce27df75169f4628661b07e0a` |
-| `lib/cvrisk-engines-v202.js` | 4782 | `12626dff544986f780c271593f8d8e5cafe034e4fa1711a26953fc4e220eb594` |
+| `lib/cvrisk-engines-v202.js` | 5429 | `84cf7c6ef459d6b92c50669f38a4d123e88acf1bc5e8ec3f63fb0df10a276df0` |
 | `lib/cvrisk-v103.js` | 27813 | `6d0a3dab8e412185c526c5cbdf5c770a6149914d40912138c70b64b6d28f32f0` |
 | `lib/cyanide-antidote-dose-v1636.js` | 5358 | `37a920efd474624f1715c9e975dc8242961fcbbaeee294fa301c0f373bf321aa` |
 | `lib/cyp-list-check-v1701.js` | 9340 | `0992da1452b2e5a882f8fadfc99a6a4a8e0c7ae28d845ba463390cbb9b46b6da` |
@@ -460,7 +460,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/eddecision-v107.js` | 16284 | `3c65ddcb9217d809044cba3a780f75c06b33202f2d1c03f21baebb7a9d09de12` |
 | `lib/edinburgh-caa-v610.js` | 10304 | `fb5605e75a11370d90b16fc49949021691ed4ede58851ccc5bc6fcb199698944` |
 | `lib/edinburgh-claudication-v702.js` | 5035 | `297c5fc34263f6b57507236d4e43bd1e7a6fa6a8046f60bc6ef4adf4dde9097f` |
-| `lib/edmonton-frail-scale-v690.js` | 4777 | `eb4983c2a78e0f8d4794c862ec95d78412c18b265baedf89c5dfd9ab6f7716ba` |
+| `lib/edmonton-frail-scale-v690.js` | 6493 | `6e1273ba9cf78a425581a1e2c524df12e78b982bbc5871e96daa217678964c4a` |
 | `lib/eeg-band-power-v1705.js` | 6041 | `e497cd7ca5e0370e775fdab10dc2414f641abb44f3c5c17a1d0ba09016097ecc` |
 | `lib/effective-osmolality-v683.js` | 5612 | `7ff819da93decb1c65599eb797f0477bac5268b45a4a7f62f9873ab63086eb97` |
 | `lib/egpa-v641.js` | 3821 | `25c4c9e830b415f41dcd6de2d22ba26e7776f4f9fc055edd66d28a388b2e3a96` |
@@ -915,7 +915,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3093231 | `7ab4980b4cc37d32e6f9dcd6789dcb1eb0f42435774c49d65630270c3aceeb93` |
+| `lib/meta.js` | 3093408 | `e4021703bdd55cf25e3d6fcdd6695127e1013dd216eb9c66da108acc6dbf3a65` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |

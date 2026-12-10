@@ -45,7 +45,11 @@ Six are blocked on something no amount of effort here moves, each with its evide
 | spec-v172 | ten of 69 | licensing review or a proprietary item set |
 | spec-v150, spec-v162 | `crib-ii`, `gail-bcrat` and four more | licensing, or parked pending a request — an owner decision |
 
-**Five tools in three specs carry no blocker at all.** `spec-v202` (`advance-cvd`, `seattle-hf`,
+**Five tools in three specs carry no blocker at all.** *(CORRECTED by [spec-v1915](spec-v1915.md): all
+five are blocked. The sweep below read spec TEXT, and a blocker in this repo lives in the lib —
+spec-v1914 found seattle-hf deferred in a lib header, and spec-v1915 measured the open corpus and
+found no paper restating the other three engines. Only arvc-risk was buildable, and it shipped. The
+reading that follows was the method's failure, not a finding about the wave.)* `spec-v202` (`advance-cvd`, `seattle-hf`,
 `ukpds-risk`), `spec-v203` (`garvan-fracture`) and `spec-v209` (`arvc-risk`) contain not one occurrence of
 *held*, *parked*, *licensed* or a blocked-source note. They are published risk engines, and they are the
 real remaining build work in this repo — not the tally, which is mostly blocked, and not another sweep.
