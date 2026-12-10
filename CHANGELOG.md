@@ -3934,6 +3934,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Corrected a source link's credit on the ALBI-platelet tile: it named the tenth author of the
+  paper it links to, and its citation carried the first author of a different paper. Re-checked
+  every source link in the catalog that can be looked up automatically -- 1,675 of them -- against
+  the record it opens, and taught the check to read the label each link carries, so a supporting
+  source is no longer mistaken for the wrong paper.
 ### Changed
 
 - **The envelope probe recognizes four reassuring conclusions it used to miss.**

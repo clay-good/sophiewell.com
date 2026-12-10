@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `e04297b4d7e48d8c`
-Generated: 2026-12-10T00:44:37.482Z
+Build ID: `96f3a0366aee1efc`
+Generated: 2026-12-10T03:39:11.667Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -915,7 +915,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3093408 | `e4021703bdd55cf25e3d6fcdd6695127e1013dd216eb9c66da108acc6dbf3a65` |
+| `lib/meta.js` | 3093409 | `67afb447d9e8944dd203f5f77028a2a703576dc55f253653ddb6043ba63f88a0` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |

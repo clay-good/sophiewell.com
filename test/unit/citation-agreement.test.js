@@ -5,7 +5,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { disagreements, linkRows, KNOWN_DISAGREEMENTS } from '../../scripts/check-citation-agreement.mjs';
+import { disagreements, linkRows, KNOWN_DISAGREEMENTS, labelDisagreements, keyOf, LAST_SWEEP, MAX_UNSWEPT } from '../../scripts/check-citation-agreement.mjs';
 import { META } from '../../lib/meta.js';
 
 const CITATION = 'Pipkin G. Treatment of grade IV fracture-dislocation of the hip. J Bone Joint Surg Am. 1957;39-A(5):1027-1042.';
@@ -122,4 +122,51 @@ test('spec-v954: the guideline links added to the backlog tiles are in place', (
   assert.deepEqual(bad, []);
   // crrt-dose names two works and links both.
   assert.deepEqual(META['crrt-dose'].citationUrls.map((e) => e.label), ['KDIGO 2012', 'Davenport 2009']);
+});
+
+// --- spec-v1925 -------------------------------------------------------------
+// A labelled link is not judged by the tile's citation, and the sweep's silence
+// may not outlive the catalog it covered.
+test('spec-v1925: a label that names the paper its link opens disagrees on nothing', () => {
+  // hypoglycemia-level's second link: the citation names the ADA standards, the
+  // label names the paper, and the old rule compared the record to the citation.
+  assert.deepEqual(labelDisagreements('Alagiakrishnan 2026', { year: 2026, page: '118', author: 'Alagiakrishnan' }), []);
+  assert.deepEqual(labelDisagreements('Collin 2014', { year: 2014, page: '1195-1202', author: 'Collin' }), []);
+});
+
+test('spec-v1925: an organisation label is not expected to name a person', () => {
+  for (const label of ['CDC CAUTI 2009', 'ERC 2021', 'INS 2006', 'ASH/ISTH 2024, Table 9']) {
+    const notes = labelDisagreements(label, { year: Number(/(\d{4})/.exec(label)[1]), page: '319', author: 'Gould' });
+    assert.deepEqual(notes, [], `${label} -> ${notes.join(', ')}`);
+  }
+});
+
+test('spec-v1925: a reprint is allowed to carry the reprint year', () => {
+  assert.deepEqual(labelDisagreements('Du Bois 1916 (reprint)', { year: 1989, page: '303', author: 'Du Bois' }), []);
+  assert.deepEqual(labelDisagreements('Fridericia 1920 (reprint)', { year: 2003, page: '343', author: 'Fridericia' }), []);
+});
+
+test('spec-v1925: a label on the wrong paper still disagrees on two counts', () => {
+  const notes = labelDisagreements('Snyder 1990', { year: 2015, page: '12', author: 'Jones' });
+  assert.equal(notes.length, 2, notes.join(', '));
+  assert.ok(notes.some((n) => n.startsWith('year')));
+  assert.ok(notes.some((n) => n.startsWith('author')));
+});
+
+test('spec-v1925: the label rule never fires on a page, because a label has none', () => {
+  // The page test was a free disagreement, which turned two-of-three into
+  // "one mismatch is enough" and flagged four correct tiles.
+  const notes = labelDisagreements('Chen 2018', { year: 2018, page: '230-239.e2', author: 'Chen' });
+  assert.deepEqual(notes, []);
+});
+
+test('spec-v1925: the sweep records what it covered, and the catalog has not outgrown it', () => {
+  const resolvable = linkRows().filter((r) => keyOf(r.url)).length;
+  assert.ok(LAST_SWEEP.checked > 0 && /^\d{4}-\d{2}-\d{2}$/.test(LAST_SWEEP.date),
+    'the watermark must say what was checked and when');
+  assert.ok(resolvable - LAST_SWEEP.resolvable <= MAX_UNSWEPT,
+    `${resolvable - LAST_SWEEP.resolvable} resolvable links have been added since the sweep of `
+    + `${LAST_SWEEP.date} (${LAST_SWEEP.resolvable}), past the ${MAX_UNSWEPT} allowed. This does not `
+    + 'mean a link is wrong -- it means nobody has asked. Run '
+    + 'node scripts/check-citation-agreement.mjs and update LAST_SWEEP.');
 });
