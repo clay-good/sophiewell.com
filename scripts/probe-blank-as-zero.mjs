@@ -65,7 +65,12 @@ const JUDGED = {
     + 'correction-only case and zero carbohydrate is what it means',
   'vent-sbt-peep|vs-lf': LOSES,
   'lund-browder|lb-head': AREA, 'lund-browder|lb-ant-trunk': AREA,
-  'era-balance|era-co': AMOUNT, 'era-balance|era-pr': AMOUNT, 'drg-payment|drg-cap': AMOUNT,
+  // spec-v1939: era-balance's two adjustment groups stood here as AMOUNT rows. They are GONE
+  // rather than re-judged: this probe now reads a note that moved, and with either group blank the
+  // note IS "OUT OF BALANCE by $50.00 (billed exceeds paid + adjustments -- a posting line is
+  // missing). Do not post until ...". The tile refuses the posting outright, which is a stronger
+  // disclosure than the reason they carried ("zero is the ordinary reading of a blank line").
+  'drg-payment|drg-cap': AMOUNT,
   'sequestration-adjust|seq-patient': AMOUNT, 'anesthesia-units|an-mod': COUNT,
   'medicare-cost-share|mc-ded': AMOUNT, 'cob-calc|cob-sec-would': AMOUNT, 'allowed-amount|aa-ded': AMOUNT,
   'nsa-cost-share|nsa-charge': AMOUNT,
@@ -127,7 +132,22 @@ for (const tool of allCalculators()) {
     if (JSON.stringify(blank.result) !== JSON.stringify(zero?.result)) continue;
     identical += 1;
     if (JSON.stringify(blank.result) === JSON.stringify(base.result)) continue;  // nothing at stake
-    if (saysGap(texts(blank.result)) || ownsAGapKey(blank.result, base.result)) continue;
+    const said = texts(blank.result);
+    // spec-v1939: the top-level note when it MOVED, on the rule spec-v1937 gave the sibling
+    // probes. `base` here is the reading with the field at its example value, so the comparison
+    // is the same pair the siblings use. It exempts TWO rows, era-balance|era-co and |era-pr,
+    // both judged before and both now self-evident; the baseline run had no stale rows, so the
+    // attribution is measured rather than assumed.
+    //
+    // It does NOT exempt drg-payment|drg-cap, whose note also moves -- and the reason why is a
+    // finding of its own, recorded in docs/spec-v1939.md: that tile says "The capital
+    // standardized amount was not entered ... the payment above is short by the capital share"
+    // when the KEY IS OMITTED and drops the sentence when the field is BLANK, because
+    // makeToArgs in mcp/fields.js hands a blank number's `null` to the field's `to` transform
+    // and Math.round(null * 100) is a stated 0. The lib's own `capitalStated` guard already
+    // excludes '' and is unreachable through that surface.
+    if (blank.result?.note && blank.result.note !== base.result?.note) said.push(blank.result.note);
+    if (saysGap(said) || ownsAGapKey(blank.result, base.result)) continue;
     seenHere.add(f.dom);
     rows.push({ id: tool.id, dom: f.dom, label: String(f.label || '').slice(0, 40),
       say: String(blank.result.bandLabel || blank.result.band || '(a number, no band)').slice(0, 56) });

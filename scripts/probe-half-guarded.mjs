@@ -141,10 +141,10 @@ const JUDGED = {
     + 'does not reach are the ones the IgM decides',
   'leprosy-reaction-prednisolone:lr-week': 'The week is an optional extra that selects which line of the track to '
     + 'highlight; with it blank the tool prints the WHOLE 20-week track week by week, so nothing is withheld',
-  'osha-lead-airborne-pel-shift:olp-measured': 'spec-v1788: it reports the day\'s limit and ASKS for the '
-    + 'measured TWA -- "Enter the measured TWA for the day to compare it with the limit and the 30 µg/m³ action '
-    + 'level" -- and claims no compliance. The sentence is in the top-level `note`, which this probe skips '
-    + 'because a note is usually standing prose; here it is the conditional ask, and the probe cannot tell',
+  // spec-v1939: osha-lead-airborne-pel-shift:olp-measured stood here from spec-v1788, judged with
+  // "the probe cannot tell". It can now -- this probe reads the top-level note when the note moved --
+  // so the row exempts itself as `asks` and needs no reason. This ledger is where the gap was
+  // DIAGNOSED, a year of probes before it was fixed; the reason named the limitation precisely.
   'levodopa-equivalent-dose:led-pramipexole-salt': 'The notes itemise every drug that WAS entered with its '
     + 'factor and the band says how many items the total is from ("from 2 items"), so a drug left out is absent '
     + 'from a list the reader is looking at rather than silently scored as zero',
@@ -192,6 +192,12 @@ for (const tool of allCalculators()) {
     // it said "HEAR score at least 3". Testing the strings one at a time is what the anchor was written
     // for; a phrase matched anywhere still matches, because every string is still read.
     const said = texts(got.result);
+    // spec-v1939: the top-level note when it MOVED, on the rule spec-v1937 gave the sibling probes.
+    // This probe's own ledger named the gap: osha-lead-airborne-pel-shift's row was judged with
+    // "the sentence is in the top-level `note`, which this probe skips ... and the probe cannot
+    // tell". It can tell now -- a note identical in the full reading cannot be about a gap the
+    // full reading did not have, and one that changed because a field was dropped is the reading.
+    if (got.result?.note && got.result.note !== full.result?.note) said.push(got.result.note);
     if (said.some((x) => ASKING.test(x))) { guarded.push({ dom: f.dom, how: 'asks' }); continue; }
     if (saysGap(said) || ownsAGapKey(got.result, full.result)) { guarded.push({ dom: f.dom, how: 'discloses' }); continue; }
 

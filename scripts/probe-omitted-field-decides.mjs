@@ -308,6 +308,12 @@ for (const tool of allCalculators()) {
       if (base?.valid !== true) continue;                    // refused: correct
 
       const parts = texts(base.result);
+      // spec-v1939: the moved note here too. spec-v1938 measured this arm and concluded it exempts
+      // zero rows, which was true of the COUNTS and blind to the ledger: JUDGED_RULED_OUT holds
+      // osha-lead-airborne-pel-shift|olp-measured, judged because "the ask is in the top-level note,
+      // which this probe skips", and a judged row exempting itself moves no count. That is the
+      // spec-v1935 mistake exactly, made again one chunk after writing it down.
+      if (base.result?.note && base.result.note !== full.result?.note) parts.push(base.result.note);
       // spec-v1821: a structured `unanswered` / `missing` list that gained the dropped field says so too.
       if (saysGap(parts) || ownsAGapKey(base.result, full.result)) continue;
       const said = parts.join(' ');
@@ -370,9 +376,10 @@ const JUDGED_RULED_OUT = {
   'vitamin-d-level|vd-unit': 'It prints BOTH units for the level it read: "50 ng/mL (124.8 nmol/L)"',
   'newborn-hypoglycemia-who|nh-unit': 'The band carries the unit it read the glucose in: "glucose 4.8 mmol/L '
     + '(2.6 or more)", so a value entered in mg/dL is visibly not the one being judged',
-  'osha-lead-airborne-pel-shift|olp-measured': 'It reports the day\'s limit and ASKS for the measurement '
-    + 'rather than claiming compliance -- "Enter the measured TWA for the day to compare it with the limit '
-    + 'and the 30 µg/m³ action level". The ask is in the top-level note, which this probe skips',
+  // spec-v1939: osha-lead-airborne-pel-shift|olp-measured stood here, judged because the ask is in
+  // the top-level note "which this probe skips". It is GONE rather than re-judged: the band arm now
+  // reads a note that moved, so the probe sees the ask itself and exempts the row without a reason.
+  // A reason whose content is the finder's own blindness expires the moment the finder can see.
   'ischemia-time-clock|itc-limit': 'The limit is an optional extra: without it the tool gives the interval it '
     + 'was asked for and makes no statement about any threshold',
   'herd-immunity-threshold|hit-cov': 'The coverage reached is the optional comparison; without it the tool '

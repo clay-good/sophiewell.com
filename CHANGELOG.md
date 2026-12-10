@@ -6,6 +6,24 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Three notes in the internal review records existed only because a review could not read a page's
+  explanatory footnote. One of them said so outright -- "the probe cannot tell" -- and had sat there
+  describing that limitation since well before the fix existed. The three reviews can read the
+  footnote now, when the footnote changed because a figure was left out, so the pages account for
+  themselves and the notes are gone. A remittance-balance page turned out to deserve better than the
+  note it had: with either adjustment group blank it refuses the posting outright rather than quietly
+  treating the blank as nothing.
+
+  A correction: the previous entry said reading the footnote changed nothing for one of those reviews.
+  That was measured on the counts it prints, and a note that has already been settled is not in those
+  counts, so the measurement could not have shown the one it did change.
+
+  Found along the way, not yet fixed: a hospital-payment page tells a caller who omits the capital
+  base rate that the payment is short by the capital share, and says nothing to someone who leaves the
+  box empty. The page's own check is right; a blank is being converted to a real zero before it gets
+  there. It affects one shared conversion step used by many pages, so it is being measured before
+  anything moves.
+
 - One arm of an internal review accepted a page's explanatory footnote as proof that the page had
   disclosed a figure left out, whatever the footnote said. That arm covers pages whose answer is a
   bare number, where the footnote is the only prose there is, so reading it was right -- but reading it

@@ -82,7 +82,10 @@ const FINDERS = [
     // Its report is a three-line preamble and then a tile per indented block; a row is what is indented.
     isFinding: (l) => l.startsWith('  '),
     informational: [],
-    minJudged: 13,
+    // spec-v1939: 13 until osha-lead-airborne-pel-shift:olp-measured was retired. Its reason was
+    // "the probe cannot tell", and the probe can tell now, so the row exempts itself as `asks`.
+    // The floor drops only because STALE-LEDGER above proved the row GONE rather than unread.
+    minJudged: 12,
   },
   {
     probe: 'probe-omitted-field-decides.mjs',
@@ -95,12 +98,16 @@ const FINDERS = [
     // Its report is a count line and then two indented lines per row; a row is what is indented.
     isFinding: (l) => l.startsWith('  '),
     informational: [],
+    // spec-v1939: 29 until the band arm began reading a note that moved, which retired
+    // osha-lead-airborne-pel-shift|olp-measured -- judged because "the ask is in the top-level
+    // note, which this probe skips". Same licence as below: STALE-LEDGER proved it gone.
+    //
     // spec-v1935: 32 until the `unmeasured` gap word landed, which satisfied this probe before it
     // ever reached three truelove-witts rows it had already judged. Those reasons are retired in the
     // finder, so the floor drops with them -- the STALE-LEDGER check above is what caught it, and it
     // is the check that makes lowering this safe: a floor can only be lowered for rows the finder
     // has stopped reaching, and that assertion is what proves they are gone rather than unread.
-    minJudged: 29,
+    minJudged: 28,
   },
   {
     probe: 'probe-note-lost-in-a-branch.mjs',
