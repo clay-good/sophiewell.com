@@ -54,3 +54,22 @@ test('spec-v1926: the liveness sweep still covers the catalog', async () => {
     + `(${LAST_SWEEP.links}), past the ${MAX_UNSWEPT} allowed. This does not mean a link is dead -- it `
     + 'means nobody has checked. Run node scripts/check-citation-links.mjs and update LAST_SWEEP.');
 });
+
+// --- spec-v1929 -------------------------------------------------------------
+test('spec-v1929: every hand-checked link is still one the catalog cites', async () => {
+  const { SCRIPT_REFUSED, linkPairs } = await import('../../scripts/check-citation-links.mjs');
+  const cited = new Set(linkPairs().map((r) => r.url));
+  const orphans = [...SCRIPT_REFUSED.keys()].filter((u) => !cited.has(u));
+  assert.deepEqual(orphans, [],
+    'these links were hand-checked but no tile cites them any more; remove them from SCRIPT_REFUSED '
+    + 'so the list stays a record of what is actually in the catalog');
+});
+
+test('spec-v1929: and says when it was looked at, and what came back', async () => {
+  const { SCRIPT_REFUSED } = await import('../../scripts/check-citation-links.mjs');
+  assert.ok(SCRIPT_REFUSED.size > 0, 'the record may be empty, but then it should be deleted');
+  for (const [url, note] of SCRIPT_REFUSED) {
+    assert.match(note, /^\d{4}-\d{2}-\d{2}: /, `${url}: the note must start with the date it was opened`);
+    assert.ok(note.length > 40, `${url}: say what came back, so the claim can be disagreed with`);
+  }
+});

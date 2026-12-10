@@ -43,6 +43,29 @@ const ESUMMARY = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db
 const ESEARCH = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=1&term=';
 const UA = 'sophiewell-citation-linkcheck/1.0 (https://sophiewell.com)';
 
+// spec-v1929: links that refuse a script but serve a reader perfectly well.
+//
+// spec-v1927 taught this sweep not to fail on a connection that never completed,
+// because all four such links opened fine in a browser. What it did not do was
+// write down that anyone had looked -- so the next person to run the sweep sees
+// four unexplained lines and does the browser work again, and a link that has
+// GENUINELY died blends in with the four that have not.
+//
+// Each entry says when it was opened and what came back, so the claim can be
+// disagreed with. A line that is not here is one nobody has checked.
+export const SCRIPT_REFUSED = new Map([
+  ['https://www.mdapp.co/renal-failure-index-rfi-calculator-for-acute-tubular-necrosis-195/',
+    '2026-12-09: loads as "Renal Failure Index (RFI) Calculator For Acute Tubular Necrosis", '
+    + 'with its urine sodium / serum creatinine / urine creatinine form'],
+  ['https://www.cdph.ca.gov/Programs/CID/DCDC/CDPH%20Document%20Library/CA-Adult-TB-Risk-Assessment.pdf',
+    '2026-12-09: serves the PDF as a download rather than a page, which is why a fetch sees nothing'],
+  ['https://www.op.nysed.gov/professions/registered-professional-nursing/mandated-training/mandated-training-related-child-abuse',
+    '2026-12-09: loads as "Mandated Training Related to Child Abuse | Office of the Professions"'],
+  ['https://www.cdph.ca.gov/Programs/OPA/Pages/CAHAN/Substantial-Rise-in-Coccidioidomycosis-in-California-Recommendations-for-California-Healthcare-Providers.aspx',
+    '2026-12-09: loads as "Substantial Rise in Coccidioidomycosis in California: Recommendations '
+    + 'for California Healthcare Providers"'],
+]);
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // linkPairs() -> [{ id, url }]. Both link shapes, one row per tile per link.
@@ -191,17 +214,25 @@ async function main() {
   // difference from where it runs. Open them and look.
   const unreachable = problems.filter((x) => /request failed \(/.test(x));
   const broken = problems.filter((x) => !/request failed \(/.test(x));
-  if (unreachable.length) {
-    console.log('check-citation-links: could not be reached FROM HERE -- check these by hand, '
-      + 'they are usually live and refusing a script:');
-    for (const u of unreachable) console.log(`  ${u}`);
+  // A line nobody has looked at is the one worth looking at.
+  const unseen = unreachable.filter((x) => ![...SCRIPT_REFUSED.keys()].some((u) => x.includes(u)));
+  // Not `known`: that name is already the set of PubMed records in this function.
+  const examined = unreachable.filter((x) => [...SCRIPT_REFUSED.keys()].some((u) => x.includes(u)));
+  if (examined.length) {
+    console.log(`check-citation-links: ${examined.length} link(s) refuse a script and were opened by hand; `
+      + 'see SCRIPT_REFUSED for the date and what came back.');
+  }
+  if (unseen.length) {
+    console.log('check-citation-links: could not be reached FROM HERE and NOBODY HAS LOOKED -- open '
+      + 'each in a browser; if it is live, add it to SCRIPT_REFUSED with what you saw:');
+    for (const u of unseen) console.log(`  ${u}`);
   }
   if (broken.length) {
     console.error('check-citation-links: FAIL - source links that do not reach a source:');
     for (const p of broken) console.error(`  ${p}`);
     process.exit(1);
   }
-  console.log(`check-citation-links: clean (${seen.size} distinct links across ${pairs.length} tile references; ${unreachable.length} unreachable from here).`);
+  console.log(`check-citation-links: clean (${seen.size} distinct links across ${pairs.length} tile references; ${unreachable.length} unreachable from here, ${unseen.length} of them unexamined).`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
