@@ -39,11 +39,11 @@ test('every PROVEN target is a live tile', async () => {
   }
 });
 
-// A RATCHET, not a budget. 55 candidates await a human read; the number may only
-// go down as they are judged. It rising means a spec introduced a new way of
-// writing a live tile's name, which is the thing that caused the duplicate --
-// so that is worth failing over even though none of the 55 is itself a defect.
-const MAX_UNJUDGED = 55;
+// A RATCHET, now at zero: spec-v1918 read all 55 and recorded what each one is.
+// Any new row means a spec has named a live tile by an id nobody has judged --
+// the condition that caused the duplicate -- so it fails until someone reads it
+// and writes down which of the five kinds it is.
+const MAX_UNJUDGED = 0;
 test('no new unread alias candidate appears', () => {
   const { out } = run();
   const m = /^unjudged alias candidates: (\d+)$/m.exec(out);

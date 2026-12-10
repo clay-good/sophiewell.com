@@ -9,6 +9,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- Reading through those alternative names turned up eight calculators that are genuinely missing and
+  had looked like duplicates of existing ones, among them the molecular prognostic score for MDS and
+  the pediatric organ-dysfunction score. They are now listed as real gaps rather than dismissed.
 - Planning notes sometimes refer to a page by a slightly different short name than the one it was
   published under, which once led to a second copy of a page that already existed. A new check
   recognizes those alternative names, so the same page does not get built twice.

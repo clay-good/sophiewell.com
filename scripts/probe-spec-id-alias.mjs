@@ -41,6 +41,61 @@ const JUDGED = new Map([
   ['baveno-vii-portal-htn', 'alias of baveno-vii -- the live tile is "Baveno VII (Portal Hypertension & Varices Rule-Out)".'],
   ['billing-medicare-cost-share', 'alias of medicare-cost-share -- "billing-" is a spec-side prefix, not a second tool.'],
   ['asp-payment-limits', 'alias of asp-payment -- the live tile publishes the Part B payment limits.'],
+  ['aminoglycoside-initial-dose', 'alias of aminoglycoside -- the Hartford nomogram the live tile publishes IS an initial dose.'],
+  ['caspar-psa', 'alias of caspar -- PsA is the psoriatic arthritis already in the live name.'],
+  ['centor-mcisaac-peds', 'alias of centor -- the live tile is Centor / McIsaac and its age adjustment is the pediatric arm.'],
+  ['cholera-rehydration-plan', 'alias of cholera-rehydration -- the plan is what the live GTFCC tile outputs.'],
+  ['debakey-type', 'alias of debakey -- a DeBakey type IS the classification the live tile publishes.'],
+  ['disproportionality-2x2-v1634', 'alias of disproportionality-2x2 -- the -v1634 is a spec stamp, not a second tool.'],
+  ['downes-rds', 'alias of downes -- RDS is the neonatal respiratory distress in the live name.'],
+  ['enneking-stage', 'alias of enneking -- the live tile is Enneking Surgical Staging.'],
+  ['fast-check', 'alias of fast -- the live FAST and BE-FAST Stroke Assessment is the check.'],
+  ['ipss-bph', 'alias of ipss -- BPH is the prostate indication already in the live name.'],
+  ['irmaa-2026', 'alias of irmaa -- a year stamp on the live Medicare IRMAA tile, which carries the year figures.'],
+  ['kadish-stage', 'alias of kadish -- the live tile is Kadish Staging (Esthesioneuroblastoma).'],
+  ['kfre-tangri', 'alias of kfre -- Tangri is the author of the live kidney failure risk equation.'],
+  ['lansky-score', 'alias of lansky -- the live tile is the Lansky Play-Performance Scale.'],
+  ['li-rads-2018', 'alias of li-rads -- the live tile is LI-RADS v2018 Category.'],
+  ['lung-rads-2022', 'alias of lung-rads -- the live tile is Lung-RADS v2022 Category.'],
+  ['maggic-hf', 'alias of maggic -- HF is the heart failure in the live name.'],
+  ['mascc-fn', 'alias of mascc -- FN is the febrile neutropenia in the live name.'],
+  ['mrecist-hcc', 'alias of mrecist -- HCC is the hepatocellular carcinoma in the live name.'],
+  ['naloxone-infusion', 'alias of naloxone -- the live dosing tile covers the infusion, checked in its published fields.'],
+  ['pecarn-head-2-plus', 'alias of pecarn-head -- the age-2-and-over arm of the live PECARN rule.'],
+  ['pecarn-head-under-2', 'alias of pecarn-head -- the under-2 arm of the live PECARN rule.'],
+  ['peds-asa-ps', 'alias of asa-ps -- ASA publishes pediatric examples within the one Physical Status classification.'],
+  ['pews-brighton', 'alias of pews -- Brighton is the version of the live Pediatric Early Warning Score.'],
+  ['qtc-formulas', 'alias of qtc -- the live QTc Correction tile publishes the formulas.'],
+  ['qtc-suite', 'alias of qtc -- eleven specs use suite for the one live QTc tile.'],
+  ['reference-ncci-ptp', 'alias of ncci-ptp -- reference- is a spec-side prefix for the dataset behind the live checker.'],
+  ['simplified-pesi', 'alias of pesi -- the live PESI tile covers sPESI, checked in its published fields.'],
+  ['stulberg-class', 'alias of stulberg -- the live tile is Stulberg Classification.'],
+  ['tetanus-pep', 'alias of tetanus -- PEP is what the live Tetanus Prophylaxis Decision Tree decides.'],
+  ['thi-25', 'alias of thi -- 25 items is the standard Tinnitus Handicap Inventory the live tile publishes.'],
+  ['timi-stemi-index', 'alias of timi-stemi -- the live tile is TIMI Risk Score for STEMI (Morrow).'],
+  ['traynelis-type', 'alias of traynelis -- the live tile is Traynelis Classification.'],
+  ['vasopressor-doses', 'alias of vasopressor -- the live Vasopressor Dose to Rate Calculator.'],
+  ['zabramski-type', 'alias of zabramski -- the live tile is Zabramski Classification.'],
+  ['capd-q8', 'NOT an alias: an ITEM of the CAPD instrument, like capd-q1. A real non-gap.'],
+  ['conut-chol', 'NOT an alias: cholesterol is a COMPONENT the live CONUT tile already reads.'],
+  ['ipss-qol', 'NOT an alias: the quality-of-life ITEM of the live IPSS tile, not a tile of its own.'],
+  ['mecki-lvef', 'NOT an alias: LVEF is a COMPONENT the live MECKI tile already reads.'],
+  ['gap-gcs', 'NOT an alias: the GCS COMPONENT of the GAP trauma score, not a tile.'],
+  ['mgap-gcs', 'NOT an alias: the GCS COMPONENT of the MGAP score, not a tile.'],
+  ['poseidon-age', 'NOT an alias: age is a CRITERION of the live POSEIDON classification.'],
+  ['rucam-course', 'NOT an alias: the time-course DOMAIN of the live RUCAM tile.'],
+  ['digoxin-fab-dose', 'NOT an alias, and a REAL ABSENCE: digoxin immune Fab is the antidote, a different calculation from the live maintenance-dose tile.'],
+  ['fda-ipledge-rems', 'NOT an alias, and a REAL ABSENCE: an ACRONYM COLLISION -- the FDA iPLEDGE REMS program has nothing to do with the live REMS (Rapid Emergency Medicine Score).'],
+  ['ipss-m-mds', 'NOT an alias, and a REAL ABSENCE: an ACRONYM COLLISION -- IPSS-M is the molecular prognostic score for MDS, unrelated to the live IPSS prostate symptom index.'],
+  ['p-mods', 'NOT an alias, and a REAL ABSENCE: P-MODS is the PEDIATRIC instrument, a separate publication from the live adult MODS.'],
+  ['score2-diabetes', 'NOT an alias, and a REAL ABSENCE: SCORE2-Diabetes is a separately published 2023 model, not a variant of the live SCORE2.'],
+  ['urine-osm-gap', 'NOT an alias, and a REAL ABSENCE: an ACRONYM COLLISION -- the urine osmolal gap is unrelated to the live GAP trauma score.'],
+  ['westgard-multirule-three-level', 'NOT an alias, and a REAL ABSENCE: the live tile is explicitly Two Levels in its own name; three-level control is an extension of it.'],
+  ['fast-uri', 'NOT A TILE: the npm package pinned in spec-v989 (a dependency manifest), caught by the id extractor.'],
+  ['gr-killip', 'NOT A TILE: the DOM FIELD ID of the Killip input on the live grace tile, per spec-v12.'],
+  ['ir-gcs', 'NOT A TILE: a DOM FIELD ID in a spec-v1189 code example about on-screen ranges.'],
+  ['prior-auth-denial', 'NOT A TILE: a document-TYPE value in the spec-v52 intake classifier list.'],
+  ['prior-auth-decoder', 'NOT an alias, and a REAL ABSENCE: spec-v24 section 3.6.5 proposes a prior-authorization STATUS decoder with its own citation; the live prior-auth tile is a checklist generator.'],
   ['capd-q1', 'NOT an alias: an ITEM of the CAPD instrument, not a tile of its own. A real non-gap.'],
   ['big-gcs', 'NOT an alias: the BIG score and the GCS are different instruments; this is a real absence.'],
 ]);
@@ -93,6 +148,19 @@ for (const r of picked.sort((a, b) => a.id.localeCompare(b.id))) {
     console.log(`  ${r.id}\tmaybe ${r.near.join(', ')} ("${live.get(r.by)}")\tnamed by ${r.specs.join(' ')}`);
   }
 }
+// A judgement the probe never prints would rot unseen: the near-miss rule may
+// not flag the id at all (mets-activity has no live tile sharing a stem), or the
+// id may have shipped since. The house finders call this a STALE-LEDGER row and
+// fail on it; here the knowledge is still worth keeping, so it is reported
+// rather than dropped.
+if (!only) {
+  const reached = new Set(rows.map((r) => r.id));
+  for (const [id, why] of JUDGED) {
+    if (reached.has(id)) continue;
+    console.log(`OFF-LIST\t${id}\t${ids.has(id) ? 'NOW LIVE -- drop this row' : why}`);
+  }
+}
+
 const unjudged = picked.filter((r) => r.kind === 'unjudged');
 console.log(`unjudged alias candidates: ${unjudged.length}`);
 console.error(`Reach: ${absent.size} absent ids named across every spec, of which ${rows.length} have a `
