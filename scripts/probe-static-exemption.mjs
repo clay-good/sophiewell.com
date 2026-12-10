@@ -54,7 +54,12 @@ const showAll = !!arg('--all');
 
 // The reading as a LIST of strings rather than one joined blob, so a string can
 // be compared with the same string in the undropped reading. Same top-level
-// `note` exclusion as the sibling probes.
+// `note` exclusion as the sibling probes -- and spec-v1937 keeps that parity
+// deliberately, because this probe AUDITS what the siblings exempt on. It must
+// read a note exactly where probe-omitted-item.mjs reads one: only when the note
+// MOVED. A note excluded there and included here would report an exemption no
+// probe grants; included there and excluded here would leave the new exemptions
+// unaudited, which is the half this probe exists to cover.
 function strings(v, out = [], top = true) {
   if (typeof v === 'string') out.push(v);
   else if (Array.isArray(v)) v.forEach((x) => strings(x, out, false));
@@ -103,6 +108,14 @@ for (const tool of allCalculators()) {
     if (got?.valid !== true) continue;
 
     const all = strings(got.result);
+    // spec-v1937: the moved note, on the same rule as scripts/probe-omitted-item.mjs. The
+    // comparison against `before` below is what makes this safe to read at all: a note that moved
+    // by naming the dropped field is a statement about the gap, and one that moved only by
+    // interpolating a different number is still measured against the strings that were already
+    // there. `allowed-amount` is the case that needs it -- its FULL note already says "The copay
+    // was not entered", so an unconditional note read would have exempted two of its rows on text
+    // that predates the drop, and this probe is what would have had to catch that.
+    if (got.result?.note && got.result.note !== full.result?.note) all.push(got.result.note);
     // spec-v1812: each string on its own, because two of the vocabulary's phrases are anchored. The
     // phrase and its context are reported, so the string that granted the exemption is the one quoted.
     const granting = all.find((x) => ASKING.test(x) || DISCLOSING.test(x));

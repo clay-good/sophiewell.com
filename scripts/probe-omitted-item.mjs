@@ -74,6 +74,17 @@ const JUDGED = {
   'icdas-caries|icdas-s2': 'up to six surfaces by design; the answer enumerates the surfaces it read',
   'icdas-caries|icdas-s3': 'up to six surfaces by design; the answer enumerates the surfaces it read',
   'icdas-caries|icdas-s4': 'up to six surfaces by design; the answer enumerates the surfaces it read',
+  // ischemia-time-clock, spec-v1937. `itc-limit` is an optional limit to compare the
+  // interval against, and dropping it is the ONLY row left in this report where
+  // `abnormal` goes true -> false. It is not a reassuring answer: `totalMinutes` is 735
+  // either way and the band still states "Cross-clamp to Reperfusion: 12 h 15 min". What
+  // disappears is the sentence about the limit ("12 hours from Cross-clamp is 2026-10-20
+  // 10:10, before Reperfusion"), because with no limit entered there is nothing to be
+  // past. `abnormal: false` here is the ABSENCE of a breach claim, not a claim of none --
+  // the tile never says the interval is acceptable, and the OPTN definitions it declines
+  // to apply are named in its own citation. This is the "reading only LOST a clause"
+  // category that spec-v1091 named.
+  'ischemia-time-clock|itc-limit': 'an optional limit to compare against; the interval and its band are unchanged, and what is lost is the breach sentence, so the false flag is the absence of a breach claim rather than a claim of none',
   // tls-cairo-bishop, spec-v1935. Dropping one of the four laboratory values lowers
   // `metCount` and leaves the verdict standing: laboratory TLS needs >= 2 of the four, and
   // the worked example meets all four, so the reading stays "clinical TLS, grade II" -- the
@@ -169,6 +180,22 @@ for (const tool of allCalculators()) {
     if (JSON.stringify(got.result) === JSON.stringify(full.result)) continue;  // did not matter
 
     const parts = texts(got.result);
+    // spec-v1937: and the top-level `note` back, but ONLY when it moved.
+    //
+    // texts() drops it for the reason spec-v1075 found: `note` is the tile's static explanatory
+    // prose, four-ts-hit's says "where key information is missing the Society advises erring
+    // towards a higher score", and reading it excused a gate while an unscored domain was being
+    // counted as zero. That reason is about PROSE THAT WAS ALREADY THERE, and the exclusion was
+    // written unconditionally, so it also throws away a note that is the ask itself.
+    //
+    // `osha-lead-airborne-pel-shift` drops the measured TWA and its note becomes "Enter the
+    // measured TWA for the day to compare it with the limit and the 30 ug/m3 action level." That
+    // is a plain ask, in ASKING, and this probe could not see it.
+    //
+    // The movement rule separates the two exactly, and it is the rule ownsAGapKey below and
+    // probe-static-exemption already run on: a string that is the same in the full reading cannot
+    // be a statement about a gap the full reading did not have.
+    if (got.result?.note && got.result.note !== full.result?.note) parts.push(got.result.note);
     // spec-v1821: the gap a tile owns in a STRUCTURED field -- an `unanswered` or `missing` list that
     // gained the field that was dropped -- counts as saying so, and the sentence in it is the field's
     // own name, which no vocabulary can recognise.

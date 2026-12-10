@@ -4,11 +4,13 @@
 // calculator's worked example and asks whether the agent's answer moved without the
 // tile asking for the value or saying it was missing. It is DRIVEN, not grepped, and
 // it has been a report since spec-v1073 -- which meant that reading a row bought
-// nothing: the next session saw the same count and started again. Nineteen rows are
-// now judged (docs/spec-v1934.md, docs/spec-v1935.md) and 93 are not -- and spec-v1936
-// records that no tenth gap word will shrink the 93: that vein is measured out.
+// nothing: the next session saw the same count and started again. Twenty rows are
+// now judged (docs/spec-v1934.md to docs/spec-v1937.md) and 84 are not -- and spec-v1936
+// records that no tenth gap word will shrink them: that vein is measured out. spec-v1937
+// adds the one property of the remainder worth carrying: NOT ONE of the open rows flips
+// `abnormal` from true to false. Every one moves a number or drops a clause.
 //
-// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 93 are
+// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 84 are
 // each fixed or judged: that harness requires every finding to be zero-or-judged, and
 // adding a finder with a hundred open rows would mean weakening the harness to fit it.
 //
@@ -26,7 +28,7 @@
 // test/unit/finder-ledgers.test.js records against the band probe. Sabotaging the drive
 // to examine nothing left the reach floor GREEN.
 //
-// What caught it was the judged count. Nineteen rows are known to be reachable, so a run
+// What caught it was the judged count. Twenty rows are known to be reachable, so a run
 // reporting fewer than fifteen judged has stopped reading tiles, whatever its reach line
 // says. That is asserted here, and the reach floor is kept as the weaker check it is:
 // it catches the catalog shrinking, not the drive stopping.

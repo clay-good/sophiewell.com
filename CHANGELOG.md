@@ -6,6 +6,23 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Eight pages across billing, payment and occupational-exposure checks were being flagged by an
+  internal review for answering quietly when a figure was left out, and all eight had been saying so
+  plainly -- an air-lead check asks "enter the measured TWA for the day", a remittance check refuses
+  with "out of balance ... a posting line is missing", a payment check says the capital amount was not
+  entered. The review collected every sentence a page writes except the explanatory footnote, which it
+  learned to skip years ago because a footnote that happens to contain the word "missing" once excused
+  a real fault. It now reads that footnote in the one case where it cannot be stale boilerplate: when
+  the footnote itself changed because the figure was left out. One page shows why that distinction
+  matters -- its footnote already mentioned a different figure nobody entered, and what earns it is
+  that the sentence grew to name the new one.
+
+  The companion check that audits those excuses was taught the same rule in the same change, since an
+  auditor that cannot see an excuse reports a clean sheet for the wrong reason. It now examines 939
+  excused readings, up from 930, and still finds none resting on wording that predates the gap.
+
+  Of the review's remaining 84 entries, none turns an alarming reading into a reassuring one.
+
 - A ventilator-pneumonia score was being flagged by an internal review for staying quiet about a
   component left out, when it had been listing those components all along. The review reads the
   sentence a page writes, and this page writes the sentence only where it would change what a reader
