@@ -1026,3 +1026,5 @@ experience**.
 > v1843, Estimated Post-Transplant Survival Score — [spec-v1843](spec-v1843.md), which adds `epts-score` from OPTN's April 2026 EPTS guide (the raw-EPTS formula) and its 2025 mapping table, both read December 1, 2026 through the in-app browser after curl and WebFetch stayed 403, and validated against the live OPTN calculator — is 2391.)
 
 > v1657 (tool 11), ED Throughput — [spec-v1657](spec-v1657.md), which adds `ed-throughput-measures` from CMS's Hospital OQR Specifications Manual v20.0 (OP-18 and its three strata, OP-22), read December 8, 2026 once the owner accepted the AMA CPT license for the download, with no CPT code or descriptor reproduced — is 2392.)
+
+> v1914, ARVC arrhythmic risk — [spec-v1914](spec-v1914.md), which adds `arvc-risk` from the 2022 republication of the Cadrin-Tourigny ARVC model (the 2019 original is retracted) — is 2393.)

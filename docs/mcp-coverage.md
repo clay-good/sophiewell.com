@@ -10930,6 +10930,7 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 ### lib/cardiology-risk-v209.js
 - `hcm-risk-scd`
 - `charge-af`
+- `arvc-risk`
 
 ### lib/stroke-prognosis-v210.js
 - `span-100`

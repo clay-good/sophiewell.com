@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `cee760dc8c2ec303`
-Generated: 2026-12-09T19:47:39.059Z
+Build ID: `988617eceee88498`
+Generated: 2026-12-09T23:51:27.295Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -25,9 +25,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 156752 | `a60a776b3644c5d5d19a19f32fe2687cda84f4d89deda9725f96622a9b611db1` |
+| `index.html` | 156821 | `06ea8bc0af71665cea1c058917e8cb0b8095797bbc62050b26762d4b68139826` |
 | `styles.css` | 87914 | `1f9a3673b22924aeca160cdf0260f0e81f3387d1f3364153ffe55ae966c3ad1a` |
-| `app.js` | 657994 | `09c3c8286184e84da698593a99a32b8ba85d0fc3c0e942ec8fbd3b1230bb7072` |
+| `app.js` | 658159 | `82803805d9d8b7ea247949202077c86f2aaa15b6444cd2e01c714e258b3bbc38` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3132 | `6910af0b4c65869c6a3d24d17842bb2cc88c7d23f8fb32506fcdbfeec70ce979` |
@@ -35,7 +35,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `sw.js` | 6994 | `215b6fa7b871cac7b775393d28a00c11ff3ccd1ce1b3230b378bcb8d8f881b40` |
 | `site.webmanifest` | 709 | `0e0de4da60590a12e8b27a0ae2a2f5ffdb6500b7d2b78f93631ec2f64ed3d5ce` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
-| `sitemap.xml` | 301507 | `0aae61fe58123e2874473645234a9c5c171551e882a82457eacc236ed41cee22` |
+| `sitemap.xml` | 301627 | `8cc15152a3ca30ff4627da4b1e1b6dbbfa8263a40bee7145fbaeecd773eec29b` |
 | `_headers` | 2063 | `1a500c03dd4add8641287d189c20f15afa3657931417b11ea2a51f39b501773f` |
 | `logo.png` | 63440 | `11afaf1b0d3ca68393d202e4810bf766b5b6d591b4e3ec52f41d3cacaa4616ec` |
 | `favicon.ico` | 3682 | `8dd13c4dd66de0c9ec93c2c1561e5fec1902f144b677d3581cf56b124b04a1b8` |
@@ -48,7 +48,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `report-worker.mjs` | 13434 | `bcbebe960bf79e0cb2038f7ddc216dfb0753a9665f071fa32966d5d460ffc794` |
-| `report-catalog.js` | 147888 | `0eccd76c57ba17ea8e8e2f9b89f652389255e210841dc29b9c6160640a2912cb` |
+| `report-catalog.js` | 147956 | `ace1974113218f54ae7851341e58df7700c8343675deb7035d3ebb287fe5a323` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 
 ## Source-of-truth modules (lib + views)
@@ -252,7 +252,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cardio-v104.js` | 14365 | `581150411141a634b4314d5ccf1fe560c96ce8d5c9b8d2555c2a840a2af873f3` |
 | `lib/cardio-v90.js` | 27616 | `145ec037560f7cc8ec902a97a4c6c33b68e1d7a4d45fff4f098d39a76623ecc2` |
 | `lib/cardioecho-v237.js` | 12287 | `72c07c17e63ffe79f5103ead4967d4cbb8276e1b89dc7afa0e6907f74bd7eb20` |
-| `lib/cardiology-risk-v209.js` | 9664 | `2ca37f760108ed2774c27cf4ec09e6561e94a9d2f875f8816f06273fce9f028f` |
+| `lib/cardiology-risk-v209.js` | 16212 | `3b50bf7ea49eb1c75f1ac9d5b542f60ae0a9cb7a04221dfe07b48ad8654e2dc7` |
 | `lib/cardiology-risk-v214.js` | 15776 | `fcd0083c28478e9bd2f22fc89ff95951d5e806db9fa12c5cbe19ff486cc6b5bd` |
 | `lib/cardiometab-v251.js` | 8708 | `5daa26c34dcc3ced1132f9ffe1926ceff7473dd0f6b0914d3a5f1e03fb52a820` |
 | `lib/carin-eob-reader.js` | 17555 | `2336ca5526121c1b3834c0d38fe7175077a3c1aeb47bc18382fea7acdb2b6481` |
@@ -915,7 +915,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3091095 | `25398cfccb311b3158f0505da0e2784f49d39cf2c22b7eb225a65d645b0740fc` |
+| `lib/meta.js` | 3093231 | `7ab4980b4cc37d32e6f9dcd6789dcb1eb0f42435774c49d65630270c3aceeb93` |
 | `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1849,7 +1849,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/cardio-v104.js` | 5298 | `9b9c4175b2a439cf95af1ca89056f5a7903708971018214b49282d3c3ed51bb5` |
 | `mcp/adapters/cardio-v90.js` | 6014 | `dab6a8b11a94f42ac4431117b720c2a24c1fc83212647dcda22faf51deb9c1c9` |
 | `mcp/adapters/cardioecho-v237.js` | 3669 | `2255b2e61a0a5b7e96b6d5577a28252c9d1e88bf3315311652446e9d91627b5e` |
-| `mcp/adapters/cardiology-risk-v209.js` | 3247 | `a6fd13123b43aa762cab3aa4be9552a0f01440fbf5e6fd3863a923f3066d94cd` |
+| `mcp/adapters/cardiology-risk-v209.js` | 4866 | `973c34d6b3641be9eead9a248d6ccc34a2c48e0cda99074c1317b97027ad6e21` |
 | `mcp/adapters/cardiology-risk-v214.js` | 7224 | `7b8b93d300fa2dae9052d1baadba38a3729462057038981b5ada3e7d010251b1` |
 | `mcp/adapters/cardiometab-v251.js` | 2677 | `5b45faed600b5d664db254a8f5657aaeacb9110b1990777a3ac7bce83413ed48` |
 | `mcp/adapters/carpentier-mr-v398.js` | 1564 | `52d28281e4a5dca6cd30b387c1ff62eae05688be5add4127f94f75e18c8e9b83` |
@@ -3373,7 +3373,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v206.js` | 9268 | `a55957f9f59184af61c8e686331f055f6d0e5d6cad88a67c0816af2bd579b1f5` |
 | `views/group-v207.js` | 7057 | `0d2260e2202736e5c0fe08c8b32194fde4d6c93b478a5643065f81dad13b5c8a` |
 | `views/group-v208.js` | 8105 | `083bc31b9d68dae4fb2c40549e782814f4d57b6f0fd3dfb1cc8252cd83bc4623` |
-| `views/group-v209.js` | 6405 | `8cf71e8f08cb1514f3ca2c8290359fac140dc69ff422cfd9837f993fb38c5777` |
+| `views/group-v209.js` | 9075 | `12256d2727f4a26c131d9ecafc5871eb3a2403bb6e6389e393a09f9ec8bebfbc` |
 | `views/group-v21.js` | 12712 | `44d6c6385f68131cf60fa2aa79e44019e6e183b20d5ca677a88ee9883fe323ea` |
 | `views/group-v210.js` | 3226 | `e18440003543f94caf5ff1cd27c144ddd825aac7a153f72a4d13d69ce2671b14` |
 | `views/group-v211.js` | 8346 | `7693d32edb463997f888511f808f059a5ad165056b4ae3a3ad6e6a9db4cfbf51` |

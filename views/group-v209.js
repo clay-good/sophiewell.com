@@ -1,5 +1,5 @@
 // spec-v209 §2: renderers for the advanced cardiology risk-equation & prognosis
-// instruments — HCM Risk-SCD, CHARGE-AF, and the 2019 ARVC model. Group G.
+// instruments — HCM Risk-SCD, CHARGE-AF, and the ARVC model. Group G.
 // Shipped one tile at a time. (mecki is already live from spec-v202; seattle-hf
 // is deferred — neither is rendered here.)
 //
@@ -14,6 +14,7 @@
 import { el, clear } from '../lib/dom.js';
 import * as M from '../lib/cardiology-risk-v209.js';
 import { resultRow } from '../lib/result-copy.js';
+import { segmentedFromSelect } from '../lib/components.js';
 
 function field(label, id, attrs) {
   const wrap = el('p');
@@ -31,6 +32,30 @@ function checkField(label, id) {
   wrap.appendChild(el('label', { for: id, text: ' ' + label }));
   return wrap;
 }
+function selectField(label, id, options) {
+  const wrap = el('p');
+  wrap.appendChild(el('label', { for: id, text: label }));
+  wrap.appendChild(el('br'));
+  const sel = el('select', { id });
+  for (const o of options) sel.appendChild(el('option', { value: o.value, text: o.text }));
+  wrap.appendChild(sel);
+  return wrap;
+}
+
+// Sex as a segmented control, same shape as views/group-e.js: the hidden
+// <select> keeps the id and the male/female values, matching the MCP adapter's
+// own `values` (spec-v1629), and it opens on NEITHER, because an
+// unanswered sex has to refuse rather than score as female (spec-v1684).
+function sexField(label, id) {
+  const wrap = selectField(label, id, [
+    { value: '', text: 'Select' },
+    { value: 'male', text: 'Male' },
+    { value: 'female', text: 'Female' },
+  ]);
+  segmentedFromSelect(wrap.querySelector('select'), { ariaLabel: label });
+  return wrap;
+}
+
 function out() { return el('div', { id: 'q-results', 'aria-live': 'polite' }); }
 function val(id) { const n = document.getElementById(id); return n ? n.value : ''; }
 function chk(id) { const n = document.getElementById(id); return n ? n.checked : false; }
@@ -71,6 +96,32 @@ export const renderers = {
   },
 
   // ----- 2.4 charge-af -------------------------------------------------------
+  'arvc-risk'(root) {
+    note(root, 'ARVC risk calculator (Cadrin-Tourigny 2022): the 5-year risk of a FIRST sustained '
+      + 'ventricular arrhythmia in definite ARVC by 2010 Task Force Criteria, in patients with no prior '
+      + 'sustained VA. Every predictor is taken at the time of diagnosis. The coefficients are the 2022 '
+      + 'republication\'s \u2014 the 2019 original was retracted and republished.');
+    root.appendChild(num('Age at diagnosis (years)', 'arvc-age', { min: '10', max: 100 }));
+    root.appendChild(sexField('Sex', 'arvc-sex'));
+    root.appendChild(num('PVCs on 24-hour Holter', 'arvc-pvc', { min: '1', max: 150000 }));
+    root.appendChild(num('Anterior + inferior leads with T-wave inversion (0\u20139)', 'arvc-twi', { min: '0', max: 9 }));
+    root.appendChild(num('Right-ventricular ejection fraction (%)', 'arvc-rvef', { min: '5', max: 80 }));
+    root.appendChild(checkField('Cardiac syncope in the prior 6 months', 'arvc-syncope'));
+    root.appendChild(checkField('Prior non-sustained VT (NSVT)', 'arvc-nsvt'));
+    const o = out(); root.appendChild(o);
+    const ids = ['arvc-age', 'arvc-sex', 'arvc-pvc', 'arvc-twi', 'arvc-rvef', 'arvc-syncope', 'arvc-nsvt'];
+    wire(ids, () => safe(o, () => {
+      const r = M.arvcRisk({
+        age: val('arvc-age'), sex: val('arvc-sex'), pvc24h: val('arvc-pvc'),
+        twiLeads: val('arvc-twi'), rvef: val('arvc-rvef'),
+        syncope: chk('arvc-syncope'), nsvt: chk('arvc-nsvt'),
+      });
+      if (!r.valid) { showInvalid(o, r); return; }
+      resultRow(o, [{ text: r.band, cls: 'warn' }, { label: '5-year VA risk', value: `${r.score}%` }]);
+      note(o, r.detail); note(o, r.note);
+    }));
+    postureNote(root);
+  },
   'charge-af'(root) {
     note(root, 'CHARGE-AF (Alonso 2013): a simple 5-year incident-atrial-fibrillation risk model from routine variables — age, race, height, weight, BP, smoking, antihypertensive use, diabetes, heart failure, and prior MI. Used to select patients for AF screening.');
     root.appendChild(num('Age (years)', 'charge-age', { max: 130, min: '18' }));

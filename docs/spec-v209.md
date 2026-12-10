@@ -82,20 +82,25 @@ algorithm, whose weights are owned and not openly published) does not enter the 
 
 ### 2.2 `arvc-risk` — 2019 ARVC risk calculator (5-year ventricular-arrhythmia risk)
 
-- **Citation:** Cadrin-Tourigny J, Bosman LP, Nozza A, et al. A new prediction model for
-  ventricular arrhythmias in arrhythmogenic right ventricular cardiomyopathy. *Eur Heart
-  J.* 2019;40(23):1850-1858. **Validation:** Cadrin-Tourigny J, et al. Sudden cardiac
-  death prediction in arrhythmogenic right ventricular cardiomyopathy: a multinational
-  collaboration. *Circ Arrhythm Electrophysiol.* 2021;14(1):e008509.
-- **citationUrl:** https://doi.org/10.1093/eurheartj/ehz103
+- **Citation (CORRECTED at [spec-v1914](spec-v1914.md)):** Cadrin-Tourigny J, Bosman LP,
+  Nozza A, et al. A new prediction model for ventricular arrhythmias in arrhythmogenic
+  right ventricular cardiomyopathy. *Eur Heart J.* 2022;43(32):e1-e9.
+  **The 2019 paper this spec originally cited — *Eur Heart J* 2019;40(23):1850-1858,
+  doi:10.1093/eurheartj/ehz103 — is RETRACTED AND REPUBLISHED**, and PubMed carries it
+  under that exact title. Building from it would have shipped a withdrawn model. The
+  coefficients in force are the 2022 republication's.
+- **citationUrl:** https://doi.org/10.1093/eurheartj/ehac180
 - **Group:** G. **Specialties:** `cardiology`, `electrophysiology`.
 - **Inputs:** age (years), sex, recent cardiac syncope (yes/no), number of premature
   ventricular complexes per 24 hours (Holter), number of leads with T-wave inversion
   (anterior + inferior), right-ventricular ejection fraction (%), and prior sustained
   VT/VF or NSVT status per the model's definition *(the exact predictor set and Cox
   coefficients are transcribed verbatim at implementation, [spec-v97](spec-v97.md))*.
-- **Output:** the **predicted risk of a first sustained ventricular arrhythmia at 1, 2,
-  and 5 years** from the published Cox model, named with the value and the model's
+- **Output (NARROWED at [spec-v1914](spec-v1914.md) to 5 years):** the **predicted risk of
+  a first sustained ventricular arrhythmia at 5 years** from the published Cox model.
+  *Only the 5-year baseline survival is in the paper's main text; the 1- to 4-year terms
+  are in supplementary Table S7, which is not readable from any reachable source, and a
+  1-year number would have meant inventing a baseline*, named with the value and the model's
   validated domain (definite ARVC by 2010 Task Force Criteria, no prior sustained VA).
   Framed as the arrhythmic-risk estimator that supports — but does not make — the primary-
   prevention ICD decision in ARVC. Class A. Cross-links `hcm-risk-scd`, `hunt-hess-wfns`.

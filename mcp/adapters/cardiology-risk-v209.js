@@ -1,6 +1,7 @@
-// spec-v183 MCP wave 31: adapters for the two cardiology risk engines in
+// spec-v183 MCP wave 31: adapters for the cardiology risk engines in
 // lib/cardiology-risk-v209.js — the HCM Risk-SCD 5-year sudden-cardiac-death
-// model and the CHARGE-AF 5-year incident-atrial-fibrillation model. dom keys
+// model, the CHARGE-AF 5-year incident-atrial-fibrillation model, and
+// (spec-v1914) the ARVC ventricular-arrhythmia model. dom keys
 // mirror views/group-v209.js; every clinical flag is a boolean and the
 // remaining inputs are plain numeric measurements.
 
@@ -37,6 +38,20 @@ export default [
       { dom: 'charge-dm', arg: 'diabetes', kind: 'bool', required: false, label: 'Diabetes' },
       { dom: 'charge-hf', arg: 'heartFailure', kind: 'bool', required: false, label: 'Heart failure' },
       { dom: 'charge-mi', arg: 'mi', kind: 'bool', required: false, label: 'Prior myocardial infarction' },
+    ],
+  },
+  {
+    id: 'arvc-risk',
+    summary: 'ARVC risk calculator (Cadrin-Tourigny 2022 republication): the risk of a first sustained ventricular arrhythmia within five years in definite ARVC. Developed in patients meeting the 2010 Task Force Criteria with no prior sustained VA, from age at diagnosis, sex, recent cardiac syncope, prior NSVT, the 24-hour PVC count, the number of anterior and inferior leads with T-wave inversion, and RVEF. Informs a primary-prevention ICD discussion; it does not indicate or order a device. The source endorses no implantation threshold, so none is applied.',
+    compute: F.arvcRisk,
+    fields: [
+      { dom: 'arvc-age', arg: 'age', kind: 'number', required: true, label: 'Age at diagnosis', unit: 'years', min: 10, max: 100 },
+      { dom: 'arvc-sex', arg: 'sex', kind: 'enum', values: ['male', 'female'], required: true, label: 'Sex' },
+      { dom: 'arvc-pvc', arg: 'pvc24h', kind: 'number', required: true, label: 'PVCs on 24-hour Holter', unit: 'beats/24 h', min: 1, max: 150000 },
+      { dom: 'arvc-twi', arg: 'twiLeads', kind: 'number', required: true, label: 'Anterior + inferior leads with T-wave inversion', min: 0, max: 9 },
+      { dom: 'arvc-rvef', arg: 'rvef', kind: 'number', required: true, label: 'Right-ventricular ejection fraction', unit: '%', min: 5, max: 80 },
+      { dom: 'arvc-syncope', arg: 'syncope', kind: 'bool', required: false, label: 'Cardiac syncope in the prior 6 months' },
+      { dom: 'arvc-nsvt', arg: 'nsvt', kind: 'bool', required: false, label: 'Prior non-sustained VT (NSVT)' },
     ],
   },
 ];

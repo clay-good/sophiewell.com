@@ -16,16 +16,16 @@
     "bands",
     "answers"
   ],
-  "count": 2392,
-  "withSummary": 2348,
+  "count": 2393,
+  "withSummary": 2349,
   "budgetGzip": 231424,
-  "gzipBytes": 86366,
-  "hash": "d150450f492bee4c",
+  "gzipBytes": 86402,
+  "hash": "9b854272fbab6edc",
   "detail": {
     "file": "corpus-detail.json",
-    "count": 2392,
+    "count": 2393,
     "budgetGzip": 327680,
-    "gzipBytes": 283672,
-    "hash": "46abd4395bd8756d"
+    "gzipBytes": 283814,
+    "hash": "dd99bbe2c35b21c8"
   }
 }

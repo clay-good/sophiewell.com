@@ -75,7 +75,7 @@ const OPEN = {
   'spec-v203': 'clinical-frailty-scale (licensing review) and garvan-fracture.',
   'spec-v207': 'cahp-score and crash2-mortality, both held on coefficients that have to be read from papers behind a bot check (academic.oup.com answers 403); and spec-v1862 found the spec\'s own CAHP band percentages disagreeing with a secondary source, so they have to be re-read too. abc-mtp shipped as abc-transfusion-score (spec-v1862).',
   'spec-v208': 'pg-sga, which is a licensed instrument.',
-  'spec-v209': 'arvc-risk and seattle-hf.',
+  'spec-v209': 'seattle-hf only; arvc-risk shipped at spec-v1914. seattle-hf is deferred under spec-v97 and the reason is recorded in lib/cardiology-risk-v209.js, not here: its coefficient, baseline-survival and device-modifier set is not reproducible from >= 2 open sources. mecki-score is this spec\'s shorthand for `mecki`, which shipped at spec-v202.',
   'spec-v212': 'balad-2, held on a source contradiction and not on effort (spec-v1907): the coefficients are transcribed from the open-access original (PMC3992496), but its text and signs make a sicker patient score HIGHER while its cut-points and Table 2 make the highest band the BEST prognosis -- both cannot hold, and building either reading risks calling the sickest patient low-risk. BALAD-2d appears in exactly one open-access paper, the original; Berhane 2016 (doi 10.1016/j.cgh.2015.12.042) has no PMC copy. Owner decision.',
 };
 

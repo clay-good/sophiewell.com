@@ -4332,6 +4332,7 @@ const UTILITIES = [
   // mecki already live (v202); seattle-hf deferred.
   { id: 'hcm-risk-scd',         name: 'HCM Risk-SCD (5-year Sudden Cardiac Death, HCM)',  group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'charge-af',            name: 'CHARGE-AF (5-year Atrial Fibrillation Risk)',      group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  { id: 'arvc-risk',            name: 'ARVC Risk Calculator (Ventricular Arrhythmia in ARVC)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'c2hest', name: 'C2HEST Score (Incident Atrial Fibrillation)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   // spec-v210: ischemic-stroke & ICH prognosis (Advanced Prognostic &
   // Risk-Equation Instruments program). lib/stroke-prognosis-v210.js, RV210.

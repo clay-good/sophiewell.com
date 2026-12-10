@@ -9,6 +9,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - "Copy results", the per-tool copy button, now carries the receipt as well. It builds its text from
   the result items, so the receipt beside it was never in reach -- the same gap as the previous entry,
   for a different reason.
+- New: an ARVC risk calculator — the chance of a first sustained ventricular arrhythmia within five
+  years for someone with arrhythmogenic right ventricular cardiomyopathy. It is built from the 2022
+  version of the paper, because the 2019 one it was going to be built from has been retracted. The
+  paper does not say what level of risk should lead to a defibrillator, so neither does the page.
 - Two more plans were marked unfinished while their own notes said nothing was left to do, and a third
   note claimed six instruments were missing that have been on the site since June. All three are now
   accurate, and the record of what remains balances exactly.
