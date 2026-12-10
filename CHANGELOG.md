@@ -6,6 +6,18 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- One arm of an internal review accepted a page's explanatory footnote as proof that the page had
+  disclosed a figure left out, whatever the footnote said. That arm covers pages whose answer is a
+  bare number, where the footnote is the only prose there is, so reading it was right -- but reading it
+  unconditionally meant any page whose standing footnote happened to contain a phrase like "not
+  entered" was excused without having said anything about the figure in question. It now accepts the
+  footnote only when the footnote itself changed because the figure was left out, matching the two
+  companion reviews.
+
+  No page's status changes today, so the fix was demonstrated rather than counted: adding one unchanging
+  sentence to a weight-conversion page's footnote removed two genuine entries from the old review and
+  none from the new one. The test sentence was removed afterwards.
+
 - Eight pages across billing, payment and occupational-exposure checks were being flagged by an
   internal review for answering quietly when a figure was left out, and all eight had been saying so
   plainly -- an air-lead check asks "enter the measured TWA for the day", a remittance check refuses

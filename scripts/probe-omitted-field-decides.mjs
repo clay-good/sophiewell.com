@@ -87,6 +87,13 @@ const only = (() => {
 
 // Same rule as the older probe: a disclosure has to be in what the tile said
 // about THESE inputs, not in its static explanatory prose.
+//
+// spec-v1938: that sentence is the MOVEMENT RULE, and the two arms below now both obey it
+// rather than only this blunt exclusion. The numeric arm reads the top-level `note` when the
+// note moved (the comment there has the measurement). The band arm does NOT, and that was
+// measured too: pushing a moved note into the band arm's strings exempts ZERO rows, because a
+// banded tile that discloses does it in the band. So the exclusion really is right for the
+// three band sections, which this file asserted and nobody had checked.
 function texts(v, out = [], top = true) {
   if (typeof v === 'string') out.push(v);
   else if (Array.isArray(v)) v.forEach((x) => texts(x, out, false));
@@ -258,7 +265,19 @@ for (const tool of allCalculators()) {
         // `era-balance`'s two adjustment groups, whose reading when one is
         // dropped IS "OUT OF BALANCE ... a posting line is missing".
         // spec-v1812: each string on its own, because two of the vocabulary's phrases are anchored.
-        const said = [...texts(got.result), String(got.result?.note || '')];
+        // spec-v1938: and the note is read only when it MOVED. Reading it unconditionally is
+        // the very defect spec-v1075 found in the sibling -- a tile whose STATIC note happens to
+        // carry a vocabulary word is excused without having said anything about THESE inputs,
+        // which is what this file's own texts() comment at the top asks for. All four rows
+        // spec-v1143 measured have notes that move, so the exemption they earned is unchanged.
+        //
+        // Which means the gate changes NO count today (0, 0, 108, 5 either way), so it was proved
+        // by sabotage instead: one unchanging sentence in mcp/adapters/unit-convert.js --
+        // "a value was not entered somewhere in this static sentence" -- took this section from 5
+        // rows to 3 under the old read, silently excusing both peds-weight-conv rows. Under this
+        // one it stays at 5. The sabotage was reverted; see docs/spec-v1938.md.
+        const noteMoved = got.result?.note && got.result.note !== full.result?.note;
+        const said = [...texts(got.result), noteMoved ? String(got.result.note) : ''];
         if (!saysGap(said)) {
           const after = numbersIn(got.result);
           const moved = Object.keys(fullNumbers).filter((k) => after[k] !== undefined && after[k] !== fullNumbers[k]);
