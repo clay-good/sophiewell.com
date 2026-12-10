@@ -6,6 +6,13 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The check that looks for pages answering differently when a value is left out was counting 31 pages it
+  should not have. It already knew to ignore a page that simply drops the line needing the missing value,
+  but only when the line was emptied -- not when it disappeared altogether, which is what most pages
+  actually do. All 31 were then read one by one to confirm nothing real was being waved through: 19 only
+  drop lines, 9 drop a clause from a sentence, and 3 answer a narrower question on a field their own label
+  marks optional. The list of pages still worth reading is down from 84 to 53.
+
 - A check was added for the one thing the previous fix might have missed: 89 dropdown fields convert
   an empty choice to the number zero, the same conversion that was causing blank boxes to be read as
   typed zeros. Every filled dropdown in the catalog was tried empty -- 3,547 of them -- and none of

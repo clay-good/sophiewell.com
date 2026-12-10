@@ -5,12 +5,22 @@
 // tile asking for the value or saying it was missing. It is DRIVEN, not grepped, and
 // it has been a report since spec-v1073 -- which meant that reading a row bought
 // nothing: the next session saw the same count and started again. Twenty rows are
-// now judged (docs/spec-v1934.md to docs/spec-v1937.md) and 84 are not -- and spec-v1936
+// now judged (docs/spec-v1934.md to docs/spec-v1937.md) and 53 are not -- and spec-v1936
 // records that no tenth gap word will shrink them: that vein is measured out. spec-v1937
 // adds the one property of the remainder worth carrying: NOT ONE of the open rows flips
-// `abnormal` from true to false. Every one moves a number or drops a clause.
+// `abnormal` from true to false. Every one moves a number or drops a clause. It still
+// holds, because the open set has only ever shrunk.
 //
-// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 84 are
+// 84 of them were open until spec-v1942, when 31 turned out not to be rows at all. This
+// probe exempts "a dependent line that simply disappears" -- its own category two -- and
+// the test for it walked the keys of the DROPPED reading, so it saw a line set to `null`
+// and could not see a line whose key was GONE. anion-gap drops the albumin its label calls
+// "optional; omit for the uncorrected gap" and `correctedAnionGap` goes from 16 to
+// undefined, not to null. All 31 were then read: 19 lose only vanished values, 9 lose a
+// clause from a sentence, and 3 answer a narrower question on an optional field -- one of
+// them, lvh-criteria, naming the absent lead in `sokolowMissingLead`.
+//
+// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 53 are
 // each fixed or judged: that harness requires every finding to be zero-or-judged, and
 // adding a finder with a hundred open rows would mean weakening the harness to fit it.
 //

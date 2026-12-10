@@ -150,6 +150,17 @@ function nums(v, path = '', out = {}) {
   return out;
 }
 
+// MEASURED AND REJECTED, spec-v1942: a second condition on the exemption above, that the reading
+// gained no string either -- "simply disappears" ought to mean nothing took the line's place.
+// Driven, it was wrong about almost everything it caught. A sentence that merely LOSES ITS CLAUSE
+// is a different string, so `ipss` reporting "IPSS 8/35 -- moderate symptoms." without the quality
+// of life sentence read as new content, and `us-antivenom-dose` dropping "Cumulative 12 vials" read
+// as new content. Worse, it flagged DISCLOSURES: lvh-criteria answers a dropped RV6 with
+// `sokolowMissingLead: "RV6"`, and the guard saw that naming as the replacement. It moved the open
+// count from 53 to 82 and all 29 were this artefact -- the same trap as comparing a chip-less
+// textContent, recorded in the design-system notes. Read what a sentence MEANS before treating its
+// text as evidence; identity of strings is not identity of claims.
+
 const rows = [];
 for (const tool of allCalculators()) {
   if (only && tool.id !== only) continue;
@@ -202,10 +213,22 @@ for (const tool of allCalculators()) {
     if (saysGap(parts) || ownsAGapKey(got.result, full.result)) continue;
     const after = parts.join(' ');
 
+    // spec-v1942: "a dependent line that simply disappears" is category two in this probe's own
+    // header, and the test for it only ever caught HALF the shape. It walked the keys of the
+    // dropped reading, so a line set to `null` was recognised -- and a line whose KEY IS GONE
+    // was invisible, because an absent key is in no key list. anion-gap drops its albumin and
+    // `correctedAnionGap` goes from 16 to undefined, not to null; the field's own label says
+    // "optional; omit for the uncorrected gap".
+    //
+    // The union of both readings' keys is what makes the two spellings one case. A key that
+    // APPEARS in the dropped reading is still a change and still reported: a[k] is undefined,
+    // b[k] is a number, so the row survives the filter below.
     const a = nums(full.result);
     const b = nums(got.result);
-    const changed = Object.keys(b).filter((k) => k in a && a[k] !== b[k]);
-    if (changed.length && changed.every((k) => b[k] === null)) continue;  // line dropped
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    const changed = [...keys].filter((k) => a[k] !== b[k]);
+    const gone = (v) => v === null || v === undefined;
+    if (changed.length && changed.every((k) => gone(b[k]))) continue;  // line dropped
 
     rows.push({
       id: tool.id,
