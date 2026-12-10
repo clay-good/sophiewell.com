@@ -70,9 +70,15 @@ const JUDGED = {
   // note IS "OUT OF BALANCE by $50.00 (billed exceeds paid + adjustments -- a posting line is
   // missing). Do not post until ...". The tile refuses the posting outright, which is a stronger
   // disclosure than the reason they carried ("zero is the ordinary reading of a blank line").
-  'drg-payment|drg-cap': AMOUNT,
-  'sequestration-adjust|seq-patient': AMOUNT, 'anesthesia-units|an-mod': COUNT,
-  'medicare-cost-share|mc-ded': AMOUNT, 'cob-calc|cob-sec-would': AMOUNT, 'allowed-amount|aa-ded': AMOUNT,
+  //
+  // spec-v1940: and FOUR MORE are gone for a better reason -- the defect they described was fixed.
+  // drg-payment|drg-cap, sequestration-adjust|seq-patient, medicare-cost-share|mc-ded and
+  // allowed-amount|aa-ded were all AMOUNT rows, judged on "zero is the ordinary reading of a blank
+  // line". A blank no longer reaches those libs as a zero at all: mcp/fields.js stopped handing a
+  // blank number's `null` to the field's `to` transform, so each lib's own stated()/footing guard
+  // fires and the reading says what was not entered. The premise of the row is gone, not excused.
+  'anesthesia-units|an-mod': COUNT,
+  'cob-calc|cob-sec-would': AMOUNT,
   'nsa-cost-share|nsa-charge': AMOUNT,
   'peds-weight-conv|pw-lb': 'a pounds-and-ounces pair: a blank pounds beside an entered ounces is zero '
     + 'pounds, which is the conversion asked for',

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `f05c1136ec4b991c`
-Generated: 2026-12-10T10:30:26.926Z
+Build ID: `4288f9064ff50456`
+Generated: 2026-12-10T19:52:08.436Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -175,7 +175,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/billing-v79.js` | 23854 | `5f5355521903de4700e70c30c13d342356a40d2102637e39ded33b6f6c9b267c` |
 | `lib/billing-v80.js` | 26984 | `4833feb08a2dce03837242b3922f9b339cac6b15fffa54917a17157c916ee86a` |
 | `lib/billing-v81.js` | 18013 | `b74350b7df4403234ec75895fbf00f9d84795d689fcf323a5c383a7f3dcf56f6` |
-| `lib/billing-v82.js` | 28616 | `2e87b5d91072de384afc42b7b79b69c3a2661eedb5ce85a06553e4d3bed021bf` |
+| `lib/billing-v82.js` | 29649 | `1a6fbab2df69de9c256b9bb2356baf53173ab567317cea64cceaffdb0cd88de2` |
 | `lib/billing-v83.js` | 21469 | `370d95913345d5a0b0112cf1a0615d24a6c80b8ad98e41f812f310fa4823eef1` |
 | `lib/bilsky-escc-v604.js` | 10899 | `001a75fe88ef711e5693d88ff5bdd4c9a4656fc04c5a0c8b6977567c562acc6a` |
 | `lib/biological-variation-goals-v923.js` | 8513 | `bc3a936df6486d59cb2ba906d5bb5b4b9d2c8ed536754fce98960ce2bc33da74` |
@@ -3085,7 +3085,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/catalog.js` | 173514 | `4a449999811d48e2c3b8089a1fdc8712c7a36914592ed88d45f0bb22b768eb83` |
 | `mcp/cpic-disk.js` | 835 | `0330f6f5bef6e8755d0763ae8643c64ab674351720e50fc647619bad2730af4c` |
 | `mcp/fda-ddi-disk.js` | 784 | `c58b9984e45b3c47192aac3d74c36b8170fd654b5be3e096f29919860fdff4e9` |
-| `mcp/fields.js` | 16651 | `d79c1690bad24707043634483ec839282343a0feecfd2ca3f4f1b315ac6c973d` |
+| `mcp/fields.js` | 17070 | `45c0b23ca9aef794a653d8a6a12919e64c38e305ad33bbe975717601f9b5cee1` |
 | `mcp/file-tools.js` | 12978 | `094df4778642dda51dc6b3d03540ae118a85b4c9d4aed6d618d9469994b247f3` |
 | `mcp/server.js` | 2985 | `6531d95a89218f599811c82c817e36abafd59b97a619927ae58a7f82157c4865` |
 | `mcp/tools.js` | 66947 | `4d6f9cf669506bee5c021e344b16c7177f3358017e1605698947e1f7e312ebe9` |

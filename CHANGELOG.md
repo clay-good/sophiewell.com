@@ -6,6 +6,21 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A Medicare cost-share page quoted a patient $100.00 when the remaining Part B deductible was left
+  blank, and $326.40 when it was filled in with the full year's deductible -- understating what the
+  patient owes by $226.40. The page was always written to assume the published annual deductible when
+  none is given, which is the careful direction; it never got the chance, because a blank box was
+  being converted into a typed "0" before the page saw it. Blanks now arrive as blanks. The page
+  applies the CY2026 figure of $283.00 and, new in this change, says so in the answer: the deductible
+  was not entered, this is what was assumed, enter what is left if some has been met.
+
+  The same conversion affected 41 money and unit fields across about 17 pages. Thirty-six were
+  checked one by one: thirty read identically either way, and six now speak up -- a hospital-payment
+  page warns that its figure is short by the capital share, a coordination-of-benefits page refuses
+  rather than inventing a secondary payment, and three others name the figure nobody entered. Four
+  long-standing review notes about blanks reading as zeros were retired, because the behavior they
+  described no longer happens.
+
 - Three notes in the internal review records existed only because a review could not read a page's
   explanatory footnote. One of them said so outright -- "the probe cannot tell" -- and had sat there
   describing that limitation since well before the fix existed. The three reviews can read the

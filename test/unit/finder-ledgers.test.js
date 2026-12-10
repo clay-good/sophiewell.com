@@ -272,7 +272,11 @@ const FINDERS = [
       + 'amount, an unburned area, a drug not taken, or a reading that only lost a clause',
     isFinding: (l) => l.startsWith('  '),
     informational: ['Reach:'],
-    minJudged: 41,
+    // spec-v1940: 41 until mcp/fields.js stopped turning a blank number into a stated zero on the
+    // way in. Four AMOUNT rows left because the behaviour they described stopped happening -- the
+    // best reason a judged row can go -- and STALE-LEDGER named all four. Read the probe's reach
+    // line for the result, not this floor: 386 blanks reading exactly as an entered 0 became 382.
+    minJudged: 37,
   },
   {
     probe: 'probe-blank-list-field.mjs',

@@ -274,7 +274,11 @@ export function makeToArgs(fields) {
       if (f.kind === 'number') v = (raw === '' || raw === null || raw === undefined) ? null : (parseDecimal(raw).value ?? Number(raw));
       else if (f.kind === 'bool') v = toBool(raw);
       else v = String(raw);
-      if (typeof f.to === 'function') v = f.to(v);
+      // spec-v1940: not on a blank. A blank number is `null` two lines up, and handing that null to
+      // the field's own transform turns it into a stated value -- Math.round(null * 100) is 0 -- so a
+      // lib's own "was this given?" guard never sees the gap. drg-payment's capitalStated excludes ''
+      // correctly and was unreachable through this surface for exactly that reason (spec-v1939).
+      if (typeof f.to === 'function' && v !== null) v = f.to(v);
       args[f.arg] = v;
     }
     return args;
