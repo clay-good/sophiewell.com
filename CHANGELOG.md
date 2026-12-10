@@ -6,6 +6,16 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A long-standing internal report, which asks whether one calculation in a file refuses a frankly
+  impossible measurement while its neighbour in the same file does not, has been checked and turned
+  into a standing test. It listed 18 calculations; 12 of them do refuse such a value, by a check
+  written out by hand rather than through the shared helper the report was looking for. Each of the
+  18 is now actually tried with an impossible number, so the report says what was answered rather
+  than what might be. Six still answer, each one a quantity for which no published maximum could be
+  found, and each is now recorded with the search behind it -- so a new one fails the test suite
+  instead of joining a list of known exceptions. Also noticed while checking: a urine-calcium page
+  carries no unit on one of its two fields by design, which is why a published range for that
+  measurement cannot be applied to it.
 - Correction to the note below that said the new source-checking test "found no mistakes": it now
   reads 102 papers instead of 3, and it found three pages stating figures their paper does not
   contain. A cancer-clot page gave the clot rates as about 2.3% and 6.3-13.3%, where the paper says

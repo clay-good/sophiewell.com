@@ -178,6 +178,22 @@ const FINDERS = [
     minJudged: 0,
   },
   {
+    // spec-v1932: a report became a gate. Its static half finds a function whose siblings refuse an
+    // impossible measurement and it does not, and that half is a SUSPECT list -- eleven of its eighteen
+    // rows refuse by hand, with no helper name to grep for. Each suspect is now driven at 999999, so a row
+    // is a tool that answered.
+    probe: 'probe-unguarded-sibling.mjs',
+    reach: /Reach: (\d+) sibling\(s\) of a guarded function were compared/,
+    minReach: 350, // 485 today
+    what: 'a function whose siblings refuse an impossible measurement, and whose own tool still answers one',
+    fix: 'Apply the guard the module already uses (docs/spec-v1202.md, docs/spec-v1932.md), or add it to '
+      + 'JUDGED in the finder with the source search that found no ceiling to cite -- spec-v1206 and '
+      + 'spec-v1797 both forbid one that is chosen rather than cited',
+    isFinding: (l) => l.startsWith('  '),
+    informational: [],
+    minJudged: 6,
+  },
+  {
     probe: 'probe-envelope-unbounded.mjs',
     reach: /Reach: (\d+) field\(s\) map to one of/,
     minReach: 700, // 1055 today

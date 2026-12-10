@@ -96,6 +96,8 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { META } from '../lib/meta.js';
+import { computeCalculator } from '../mcp/tools.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const arg = (name) => {
@@ -175,7 +177,98 @@ function bodyOf(src, from) {
   return src.slice(from);
 }
 
-const rows = [];
+// spec-v1932: ...and a SUSPECT is not a FINDING. Everything above this line is the static half: it finds a
+// function whose siblings refuse an impossible measurement and it does not. That question has been asked
+// four times with a list of NAMES -- six helpers, then `gradeFault`, then a direct `BOUNDS.<key>.max`
+// comparison -- and each time the list drifted from the thing it is a list of. It drifted a fourth time.
+// `mrs` in lib/neuro-v95.js refuses a grade of 99 outright:
+//
+//   if (g == null || !Number.isInteger(g) || g < 0 || g > 6) return { valid: false, ... };
+//
+// There is no helper to grep for. The guard is three comparisons written by hand, and the probe called it
+// absent -- and so for ELEVEN of its eighteen rows. Driving all eighteen with 999999 in every number field
+// of their own worked example: twelve refuse every field, and six answer. The fifth version of a name list
+// would have been wrong too, so the name list is no longer the answer. It still finds the suspects, and
+// then the suspect is DRIVEN: a row is a function whose tool still answers an impossible value.
+//
+// That is what makes this a gate rather than a report. The six that stand are the six quantities the notes
+// above already account for, each one a ceiling nobody has found a source for, and each is in JUDGED with
+// its reason -- so a NEW unguarded sibling fails test/unit/finder-ledgers.test.js, and a reason cannot
+// outlive what it describes.
+//
+// Judged rows, keyed `<lib file>:<exported function>`. A reason here is a claim about a source search, not
+// a preference: spec-v1206 and spec-v1797 both forbid a ceiling that is chosen rather than cited.
+const JUDGED = {
+  'cardio-v90.js:ecgAxis': 'The net QRS deflection in leads I and aVF (mm at standard calibration). The one '
+    + 'exposure of the six: a deflection of 999999 reads as "Mean QRS axis 0 deg: NORMAL axis" where the '
+    + 'worked example reads 50.2 degrees, so a typo moves the axis toward normal rather than out of range. '
+    + 'A fence needs the highest R-wave amplitude the literature reports at 10 mm/mV; searched in spec-v1826 '
+    + 'and not found.',
+  'neuro-v117.js:ichVolumeAbc2': 'The three ABC/2 hematoma diameters in cm. It prints an impossible volume '
+    + 'rather than a wrong band -- "ICH volume 5,999,994 mL", against a head of about 1,180 to 1,761 mL by '
+    + 'MRI. The stroke literature reports ICH THRESHOLDS (25 mL life-threatening, over 50 poor outcome, 60 '
+    + 'with GCS under 8 over 90% 30-day mortality) and no maximum, so a ceiling would be chosen rather than '
+    + 'cited; the intracranial volume is the figure to start from when someone sources it (spec-v1826).',
+  'peds-growth-v141.js:correctedAge': 'A chronological age in MONTHS. `BOUNDS.ageYears` times 12 is an '
+    + 'envelope for a DIFFERENT quantity, and borrowing one for its ceiling is an obfuscated literal rather '
+    + 'than a bound (spec-v1797).',
+  'pulm-v91.js:goldSpirometry': 'An FEV1 percent predicted, and it needs no fence: `gold-spirometry`, '
+    + '`bode-index`, `bronchiectasis-bsi` and `faced-bronchiectasis` give the IDENTICAL reading at 80, 160 '
+    + 'and 999999 percent, because every one of those instruments has an open-ended top band (GOLD 1 is '
+    + '">= 80%"). There is no wrong answer to fix, and no individual maximum is published (spec-v1826).',
+  'pulmnod-v115.js:fleischner2017': 'A lung-nodule diameter in mm. Not an envelope question but a SCOPE '
+    + 'one: the 2017 statement is guidance for incidental pulmonary NODULES, and the nodule/mass boundary '
+    + 'is defined in the Fleischner Society glossary (Hansell DM et al, Radiology 2008;246(3):697-722), not '
+    + 'in the statement the tile cites. Read the glossary, then refuse past it the way `fittedAgeFault` '
+    + 'refuses outside a model\'s fitted ages.',
+  'nephro-fluids-v204.js:urineCalcium': 'The spot urine creatinine of the Ca/Cr ratio. `BOUNDS.urineCreatinine` '
+    + 'exists (1 to 2,000 mg/dL, CDC NHANES) and cannot be applied here: this field carries NO unit. Both '
+    + 'fields are labelled "same mass unit as" the other and the ratio is reported in mg/mg, so a mg/dL '
+    + 'ceiling would refuse a legitimate mg/L entry -- the borrowed-envelope trap of spec-v1796 exactly.',
+};
+
+// A suspect is a library function; what gets driven is the TOOL it computes. The adapter is where the two
+// are tied together (`compute: F.urineCalcium` under `id: 'urine-calcium-cr'`), so the mapping is read from
+// there rather than guessed from the name. Two things it must not assume. The import namespace is not
+// always `F` -- cardio-v90.js is `C`, neuro-v118.js is `N`, pulm-v91.js is `P` -- and the first version
+// read only `F.`, so five of the eighteen came back as "no tool computes it" when four of them have one
+// and answer an impossible value. And three do not match their own id by any rule
+// (`cardShock` is `cardshock-score`, `urineCalcium` is `urine-calcium-cr`, `universityTexasDfu` is
+// `ut-diabetic-foot`).
+function toolsByFunction(libFile) {
+  const map = new Map();
+  let src;
+  try { src = readFileSync(`${ROOT}mcp/adapters/${libFile}`, 'utf8'); } catch { return map; }
+  let id = null;
+  for (const line of src.split('\n')) {
+    const mId = line.match(/^\s*id:\s*'([^']+)'/);
+    if (mId) { id = mId[1]; continue; }
+    const mFn = line.match(/^\s*compute:\s*[A-Za-z0-9_$]+\.([A-Za-z0-9_$]+)/);
+    if (mFn && id) {
+      if (!map.has(mFn[1])) map.set(mFn[1], []);
+      map.get(mFn[1]).push(id);
+    }
+  }
+  return map;
+}
+
+// Does the tool still answer an impossible value? One number field of its own worked example at a time,
+// set to 999999 -- the same value spec-v1731 drove this probe's residue with. A refusal for ANY reason
+// counts as a refusal: the question is whether the answer is shown, not which guard showed it.
+const IMPOSSIBLE = '999999';
+function answeredFields(id) {
+  const ex = META[id]?.example?.fields;
+  if (!ex) return { skip: 'no worked example' };
+  if (computeCalculator({ id, inputs: ex }).valid === false) return { skip: 'its own example is refused' };
+  const nums = Object.entries(ex).filter(([, v]) => /^-?\d+(?:\.\d+)?$/.test(String(v)));
+  if (!nums.length) return { skip: 'no number field in its example' };
+  const answered = nums
+    .filter(([f]) => computeCalculator({ id, inputs: { ...ex, [f]: IMPOSSIBLE } }).valid !== false)
+    .map(([f]) => f);
+  return { answered };
+}
+
+const suspects = [];
 let modulesRead = 0;
 let modulesWithAGuard = 0;
 let skippedNoNumber = 0;
@@ -215,25 +308,71 @@ for (const file of readdirSync(`${ROOT}lib`).filter((f) => f.endsWith('.js')).so
   });
   if (!candidates.length) continue;
 
-  rows.push({
+  suspects.push({
     file, helpers,
     guarded: guarded.map((b) => b.name),
     unguarded: candidates.map((b) => b.name),
   });
 }
 
-console.log('Modules where one exported function calls a measurement guard and a');
-console.log('sibling that also reads numbers does not. A module is written by one');
-console.log('hand at one sitting, so this is rarely a considered difference.\n');
-console.log(`${rows.length} module(s), ${rows.reduce((n, r) => n + r.unguarded.length, 0)} function(s).\n`);
-
-for (const r of rows) {
-  console.log(`  ${r.file}   [${r.helpers.join(', ')}]`);
-  console.log(`      guards  : ${r.guarded.join(', ')}`);
-  console.log(`      does not: ${r.unguarded.join(', ')}`);
+// Drive every suspect. A suspect with no tool, no worked example or no number field in it cannot be
+// asked the question, and is counted out loud rather than dropped quietly.
+const findings = [];
+const refused = [];
+const unaskable = [];
+for (const s of suspects) {
+  const map = toolsByFunction(s.file);
+  for (const fn of s.unguarded) {
+    const ids = map.get(fn) || [];
+    if (!ids.length) { unaskable.push(`${s.file}:${fn} -- no tool computes it`); continue; }
+    const answered = [];
+    const skips = [];
+    for (const id of ids) {
+      const r = answeredFields(id);
+      if (r.skip) { skips.push(`${id} (${r.skip})`); continue; }
+      for (const f of r.answered) answered.push(`${id}/${f}`);
+    }
+    if (answered.length) findings.push({ key: `${s.file}:${fn}`, s, fn, answered });
+    else if (skips.length === ids.length) unaskable.push(`${s.file}:${fn} -- ${skips.join(', ')}`);
+    else refused.push(`${s.file}:${fn}`);
+  }
 }
 
-console.log(`\nReach: ${modulesRead} of the modules in lib/ call one of ${GUARDS.length} watched guards;`);
-console.log('a direct `BOUNDS.<key>.max` comparison counts as a guard too (spec-v1237).');
-console.log(`${modulesWithAGuard} of those export more than one function and are comparable,`);
-console.log(`and ${skippedNoNumber} sibling(s) were skipped for reading no numeric input at all.`);
+const unjudged = findings.filter((f) => !JUDGED[f.key]);
+const stale = Object.keys(JUDGED).filter((k) => !findings.some((f) => f.key === k));
+
+console.log('A function whose siblings in the same module refuse an impossible measurement, and whose own');
+console.log('tool still answers one. A module is written by one hand at one sitting, so this is rarely a');
+console.log(`considered difference. Every suspect is driven at ${IMPOSSIBLE} in each number field of its`);
+console.log('own worked example; a row is a field that was answered.\n');
+console.log(`${unjudged.length} function(s) answer an impossible value and are not judged.\n`);
+
+for (const f of unjudged) {
+  console.log(`  ${f.s.file}   [${f.s.helpers.join(', ')}]`);
+  console.log(`      guards  : ${f.s.guarded.join(', ')}`);
+  console.log(`      does not: ${f.fn}`);
+  console.log(`      answers : ${f.answered.join(', ')}`);
+}
+
+if (showAll) {
+  for (const f of findings.filter((x) => JUDGED[x.key])) {
+    console.log(`JUDGED\t${f.key}\t${f.answered.join(', ')}\t${JUDGED[f.key]}`);
+  }
+}
+for (const k of stale) {
+  console.log(`STALE-LEDGER\t${k}\t(judged here, but the finder no longer reaches it)`);
+}
+
+// The gated number is the SIBLING POPULATION, not the suspects: a broken function splitter or a renamed
+// helper leaves `modulesRead` where it is and quietly takes the suspects to zero, which reads as a clean
+// report. The siblings compared is the number that collapses with it.
+const driven = suspects.reduce((n, s) => n + s.unguarded.length, 0);
+console.error(`Reach: ${skippedNoNumber + driven} sibling(s) of a guarded function were compared;`);
+console.error(`${modulesRead} of the modules in lib/ call one of ${GUARDS.length} watched guards, and a`);
+console.error('direct `BOUNDS.<key>.max` comparison counts as a guard too (spec-v1237).');
+console.error(`${modulesWithAGuard} of those export more than one function and are comparable,`);
+console.error(`and ${skippedNoNumber} sibling(s) were skipped for reading no numeric input at all.`);
+console.error(`${driven} suspect(s) were driven: `
+  + `${findings.length} answered an impossible value (${findings.length - unjudged.length} of them judged), `
+  + `${refused.length} refused every number field, ${unaskable.length} could not be asked.`);
+for (const u of unaskable) console.error(`Could not be asked: ${u}`);
