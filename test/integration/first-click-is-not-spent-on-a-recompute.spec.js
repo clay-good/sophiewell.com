@@ -14,8 +14,21 @@ import { test, expect } from '@playwright/test';
 
 const TOOLS = ['recist', 'midas', 'ipass-handoff'];
 
-test.beforeEach(async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test.beforeEach(async ({ page, context, browserName }) => {
+  // spec-v1943: `clipboard-read` and `clipboard-write` are Chromium-only permission names in
+  // Playwright. Firefox and WebKit reject them outright -- `browserContext.grantPermissions:
+  // Unknown permission: clipboard-read` -- so this line threw in `beforeEach` and failed all five
+  // tests in this file, three times each, in both engines of the nightly cross-browser lane from
+  // the night this spec landed. The two sibling copy specs (docs/spec-v1897.md, spec-v1898) skip
+  // off Chromium entirely and so never met it.
+  //
+  // Skipping is the wrong fix here: what this file guards is the ORDER in which an engine fires a
+  // text input's native `change` against the click that follows, which is exactly the thing that
+  // differs between engines. So the tests keep running in all three and only the grant is
+  // Chromium's. Nothing here reads the clipboard back -- every assertion is on `window.__writes`,
+  // filled by the interception below before the real write is attempted -- so the grant buys only
+  // a clean write underneath, and its absence cannot make a pass look like a failure.
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.addInitScript(() => {
     window.__writes = [];
     const orig = navigator.clipboard.writeText.bind(navigator.clipboard);
