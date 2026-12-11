@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:4288f906-4ff5-5456-8908-ba08bdd46800",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-10T19:52:08.436Z",
+    "timestamp": "2026-12-11T00:41:25.957Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -94582,9 +94582,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/protobufjs",
       "type": "library",
       "name": "protobufjs",
-      "version": "8.7.1",
+      "version": "8.8.1",
       "scope": "optional",
-      "purl": "pkg:npm/protobufjs@8.7.1",
+      "purl": "pkg:npm/protobufjs@8.8.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -94594,7 +94594,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "6a07461eb5cd4efd08ad8b1c24f0e8bbf3e510993573f84167da3f079347da2fe748fb4fa9a70dc738307f509e6d7c4532332b647e6caaff6e42ec3de9a1adfc"
+          "content": "77d7bdd7bf5b8d7489769277f91f5f3fc8735ec9ca2f2c538c72c6d5d5338def1adbba4fc9709ee8fadc46d831dab8e8337219cc7776bc0b3ee89fc1b0ed64ed"
         }
       ],
       "licenses": [
