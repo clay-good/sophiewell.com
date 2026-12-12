@@ -4,7 +4,7 @@
 // tools that quote that row then withhold their figures -- the fail-closed rule of spec-v1628 route D,
 // working. The checks that assert those figures fail with it, correctly. What must NOT happen is what
 // happened on 2026-11-08: the job died at the checks, before it packaged anything, so no pull request
-// opened, the "Data freshness" issue went unwritten, and fifteen datasets' updates were discarded.
+// opened and fifteen datasets' updates were discarded.
 //
 // Both directions are pinned here, because each failure is quiet in the opposite way. Reordering the
 // suite back in front of packaging loses a week's work and looks like a normal red run; deleting the
@@ -45,7 +45,7 @@ test('a red suite reports itself but does not abort the job before the upload', 
 });
 
 test('a red suite reddens the run from its own job, so refresh keeps its outputs', () => {
-  // If `refresh` failed, publish and freshness would hang on whether GitHub hands a FAILED job's
+  // If `refresh` failed, publish would hang on whether GitHub hands a FAILED job's
   // outputs to its dependents. If it does not, they skip and the week is lost silently -- the very
   // bug this replaces. So the refresh job must END on the suite step and fail nowhere after it.
   const steps = yaml.slice(at('  refresh:'), at('  suite-result:'));
@@ -54,11 +54,11 @@ test('a red suite reddens the run from its own job, so refresh keeps its outputs
   assert.ok(/suite-result:[\s\S]*exit 1/.test(yaml), 'suite-result must fail the run');
 });
 
-test('publish and freshness run on the artifact, not on the job having survived', () => {
+test('publish runs on the artifact, not on the job having survived', () => {
   // `${{ }}` is required, not cosmetic: a bare leading `!` is a YAML tag indicator and the file
   // will not parse without it.
   const gate = /if: \$\{\{ !cancelled\(\) && needs\.refresh\.outputs\.packaged == 'true' \}\}/g;
-  assert.equal((yaml.match(gate) || []).length, 2, 'both publish and freshness must be gated on the artifact');
+  assert.equal((yaml.match(gate) || []).length, 1, 'publish must be gated on the artifact');
   assert.match(yaml, /outputs:\s*\n\s*packaged: \$\{\{ steps\.pack\.outputs\.packaged \}\}/);
   assert.match(yaml, /suite: \$\{\{ steps\.suite\.outcome \}\}/);
   assert.match(yaml, /echo "packaged=true" >> "\$GITHUB_OUTPUT"/);
@@ -77,4 +77,41 @@ test('nothing auto-merges bytes the suite did not pass', () => {
 test('the pull request says in its body when the suite was red', () => {
   assert.match(yaml, /if: needs\.refresh\.outputs\.suite != 'success'/);
   assert.ok(at('- name: Say so when the suite did not pass') < at('- name: Open pull request if data changed'));
+});
+
+// The rolling "Data freshness" issue was replaced by docs/freshness.md, committed by the refresh pull
+// request itself. The issue went stale between runs (it still listed fixed problems a week later) and
+// kept one item open forever. What it did that nothing else did is pinned below, so it is not lost.
+test('freshness lives in the repository, not in a rolling issue', () => {
+  assert.ok(!/issues: write/.test(yaml), 'the workflow must not need to write issues');
+  assert.ok(!/gh issue (create|edit)/.test(yaml), 'the workflow must not create or rewrite an issue');
+  assert.ok(at('node scripts/report-freshness.mjs --doc') < at('- name: Package reviewed changes'),
+    'docs/freshness.md must be rewritten before the patch is packaged');
+  const pack = yaml.slice(at('- name: Package reviewed changes'), at('- name: Upload reviewed changes'));
+  assert.ok(pack.includes('docs/freshness.md'), 'the packaged patch must carry docs/freshness.md');
+  const pr = yaml.slice(at('- name: Open pull request if data changed'), at('- name: Merge, or ask for review'));
+  assert.ok(pr.includes('docs/freshness.md'), 'the pull request must commit docs/freshness.md');
+});
+
+test('a watcher flag holds the pull request for a person', () => {
+  // The eCFR, page and upstream watchers only print notes. With no issue to read them from, an
+  // otherwise clean week would merge itself and the note would be seen by no one.
+  const merge = yaml.slice(at('- name: Merge, or ask for review'));
+  const line = merge.split('\n').find((l) => l.includes('Tools to re-check:'));
+  assert.ok(line && line.includes('decision=review'), 'an eCFR flag must force review');
+  const pattern = new RegExp(line.match(/grep -q -E '([^']+)'/)[1]);
+  const flags = [
+    '- 45 CFR 147.212 was amended on 2026-12-07. Tools to re-check: `tic-file-check` (verified 2026-10-09).',
+    '- https://www.cdc.gov/x changed since it was read on 2026-10-11. Re-check the values in `lib/x.js`, then record it.',
+    '- `CMSgov/hospital-price-transparency` (pinned at 5333564a710f by `lib/hpt-v1515.js`): 3 commits on master since the pin. Read them; if the template changed, update the module.',
+    '- `CMSgov/price-transparency-guide` (pinned at v2.2.1 by `lib/tic-schemas.js`): newer version v2.3.0. A new version is a new pin: read its changes.',
+  ];
+  for (const f of flags) assert.match(f, pattern, `not held for review: ${f}`);
+  const clean = [
+    '- `hl7.fhir.us.carin-bb` (pinned at 2.2.0 by `lib/carin-eob-reader.js`): the registry\'s latest version is the pin.',
+    '- `CMSgov/hospital-price-transparency` (pinned at 6855f04377ec by `lib/hpt-v1515.js`): no change on master since the pin.',
+    '- `CMSgov/price-transparency-guide` (pinned at v2.2.1 by `lib/tic-schemas.js`): no newer version tag.',
+  ];
+  for (const c of clean) assert.doesNotMatch(c, pattern, `a clean watcher line held for review: ${c}`);
+  assert.ok(merge.indexOf(line) < merge.indexOf('gh pr merge'), 'the watcher check must come before the merge');
 });

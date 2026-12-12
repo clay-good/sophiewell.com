@@ -4,6 +4,17 @@ All notable changes to sophiewell.com are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### Changed
+
+- Data freshness is now recorded in the repository instead of in a GitHub issue that never closed. The
+  weekly refresh rewrites `docs/freshness.md`, a table of every dataset and dated value with its
+  edition and the date it lapses, inside the same pull request that updates the data, and `npm run
+  lint` fails if the file falls out of step. The old issue went stale between runs: on December 12 it
+  still listed problems fixed the week before. A clean week still merges itself. A week where a
+  regulation, a source page, a pinned schema or a drug label moved now waits for a person instead of
+  merging past the note, since the issue was the only other place that note appeared. In a healthy
+  week nothing is left open.
+
 ### Fixed
 
 - The check that looks for pages answering differently when a value is left out was counting 31 pages it
