@@ -74,7 +74,9 @@ function show(r, o) {
   if (!r.valid) { note(o, r.message); return; }
   resultRow(o, [{ text: r.band, cls: r.abnormal ? 'warn' : null }, { label: 'Result', value: r.bandLabel }]);
   list(o, r.notes);
-  note(o, r.note);
+  // spec-v1948: `note` is `notes` joined into one string for an agent, which reads one field. Printed
+  // under the list it said every line twice; a note that says something else still prints.
+  if (!(Array.isArray(r.notes) && r.notes.length && r.note === r.notes.join(' '))) note(o, r.note);
 }
 
 // A label tool's result names the labels it read; each gets its own link.

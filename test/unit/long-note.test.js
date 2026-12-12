@@ -320,6 +320,46 @@ test('hoistIntroNote does not put back an ask the tile has since answered', asyn
   });
 });
 
+// spec-v1948: foldRestatedNote can wrap the hoisted prompt in a fold of its
+// own, because a prompt paraphrases the lede above it. Undo took the prompt
+// out and left the fold holding only its summary: `heffner` opened with an
+// empty "More detail".
+test('hoistIntroNote leaves no empty fold behind when it takes a wrapped paragraph back', async () => {
+  await withStubDom(async (doc) => {
+    const { hoistIntroNote } = await import('../../lib/long-note.js');
+    const body = doc.createElement('div');
+    const live = doc.createElement('div');
+    live.setAttribute('aria-live', 'polite');
+    body.appendChild(live);
+    const ask = doc.createElement('p');
+    ask.setAttribute('class', 'muted');
+    ask.textContent = `Enter the pleural fluid LDH, cholesterol and protein. ${LONG}`;
+    live.appendChild(ask);
+    const handle = hoistIntroNote(body);
+    assert.ok(handle.node() === ask, 'precondition: the prompt is hoisted');
+    // What foldRestatedNote does to it.
+    const fold = doc.createElement('details');
+    fold.setAttribute('class', 'note-more');
+    const summary = doc.createElement('summary');
+    summary.textContent = 'More detail';
+    fold.appendChild(summary);
+    body.insertBefore(fold, ask);
+    fold.appendChild(ask);
+
+    live.children.length = 0;
+    const result = doc.createElement('ul');
+    result.textContent = 'Exudate';
+    live.appendChild(result);
+    const computed = doc.createElement('p');
+    computed.setAttribute('class', 'muted');
+    computed.textContent = LONG.replace('four groups', 'five groups');
+    live.appendChild(computed);
+    handle.recheck();
+
+    assert.ok(!body.children.includes(fold), 'the emptied fold goes with it');
+  });
+});
+
 // 45 tiles write a long computed detail and then the note. Both arrive in the
 // same mutation, so there is never a moment when only one is there; the note is
 // the one appended last.
@@ -465,6 +505,49 @@ test('dropRestatedSentences drops what the page already says, and keeps what it 
     assert.ok(!said.textContent.includes(RESTATED), 'the restatement is gone');
     assert.ok(said.textContent.startsWith(COMPUTED), 'the computed answer leads, untouched');
     assert.ok(said.textContent.includes(UNIQUE), 'a sentence the page does not carry stays');
+  });
+});
+
+// spec-v1948: a closed picklist shows one option. A field's paragraph holds its
+// select, and reading the paragraph's text as "already on the page" claimed
+// every option had been read -- `baden-walker`'s note listing the grades lost
+// them all.
+test('dropRestatedSentences does not count a picklist\'s options as on the page', async () => {
+  await withStubDom(async (doc) => {
+    const { dropRestatedSentences } = await import('../../lib/long-note.js');
+    const announced = `${COMPUTED} ${RESTATED} ${UNIQUE} ${LONG.slice(0, 120)}`;
+    const { body, said } = tileRestating(doc, announced, []);
+    const field = doc.createElement('p');
+    field.textContent = `Fistulas ${RESTATED}`;
+    const select = doc.createElement('select');
+    select.textContent = RESTATED;
+    field.appendChild(select);
+    body.insertBefore(field, body.children[0]);
+
+    assert.equal(dropRestatedSentences(body), 0);
+    assert.ok(said.textContent.includes(RESTATED), 'the option list is not a sentence the reader has seen');
+  });
+});
+
+// spec-v1948: the note hoistIntroNote lifts out of the region gets the same
+// trim. `zulewski`'s result note joins the tile's six field notes for an agent;
+// hoisted, it escaped dropRestatedSentences and printed all six twice.
+test('hoistIntroNote drops from the hoisted note what the page already says', async () => {
+  await withStubDom(async (doc) => {
+    const { hoistIntroNote } = await import('../../lib/long-note.js');
+    const { body, live } = tileWith(doc, `${LONG} ${RESTATED} ${UNIQUE}`);
+    const fieldNote = doc.createElement('p');
+    fieldNote.setAttribute('class', 'muted');
+    fieldNote.textContent = RESTATED;
+    body.appendChild(fieldNote);
+
+    const handle = hoistIntroNote(body);
+    assert.ok(handle.node(), 'precondition: the note is hoisted');
+    const said = body.children.filter((n) => n !== fieldNote && n !== live)
+      .map((n) => [n.textContent, ...(n.children || []).map((c) => c.textContent)].join(' ')).join(' ');
+    assert.ok(!said.includes(RESTATED), 'the field note is not said a second time');
+    assert.ok(said.includes(UNIQUE), 'what only the note says stays');
+    assert.ok(said.includes('The POSEIDON classification'), 'its lede stays');
   });
 });
 

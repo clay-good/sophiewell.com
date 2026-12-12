@@ -88,9 +88,21 @@ for (const id of LATE_TILES) {
     await expect.poll(async () => page.evaluate(() => {
       const body = document.querySelector('#tool-body');
       const live = body.querySelector('[aria-live]');
-      const longest = Array.from(body.children)
-        .filter((n) => n.tagName === 'DETAILS' && n.classList.contains('note-more'))
-        .reduce((a, n) => Math.max(a, n.querySelector('p').textContent.length), 0);
+      const folds = Array.from(body.children)
+        .filter((n) => n.tagName === 'DETAILS' && n.classList.contains('note-more'));
+      // spec-v1948: no fold left holding only its summary -- `heffner` opened
+      // with one when the hoisted prompt was taken back out of a fold that
+      // foldRestatedNote had wrapped it in.
+      if (folds.some((n) => !n.querySelector('p'))) return false;
+      // The explanation is out of the region and folded under its lede. This
+      // used to ask for a fold over 1,000 characters; spec-v1948 trims from the
+      // hoisted note every sentence the page already shows beside its field,
+      // so a correct fold is now shorter (`hijdra`'s is 261).
+      // Directly under the answer, where the hoist parks it: a folded field
+      // note further down has the same shape and must not count.
+      const lede = live.nextElementSibling;
+      const hoisted = !!lede && lede.tagName === 'P' && lede.classList.contains('muted')
+        && folds.includes(lede.nextElementSibling);
       const longsInLive = Array.from(live.children)
         .filter((n) => n.tagName === 'P' && n.classList.contains('muted') && n.textContent.length > 280)
         .length;
@@ -98,7 +110,7 @@ for (const id of LATE_TILES) {
       // folded nothing over 350 characters. Two is what is left once the
       // constant one is out: the computed detail about this answer, and the
       // prompt for the inputs still missing. The fold is where the third went.
-      return longsInLive <= 2 && longest > 1000;
+      return longsInLive <= 2 && hoisted;
     })).toBe(true);
   });
 }

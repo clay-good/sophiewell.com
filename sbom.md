@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `dcfab79ad3936384`
-Generated: 2026-12-12T19:47:08.364Z
+Build ID: `a8854a7b64adb81a`
+Generated: 2026-12-12T20:51:43.358Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -838,7 +838,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/lmwh-fondaparinux-dose-check-v1632.js` | 15929 | `95a63accbae9a8d42ce08eda5042673654f0003b1d1bf4973993bac33867feb4` |
 | `lib/lodwick-grade-v496.js` | 3715 | `8c5aee72ee779640837fa2cba4ae459aff9e50b9c76c6da64751c2077ae3f283` |
 | `lib/loe-silness-gingival-index-v722.js` | 3699 | `7989570e77f68e2ebd6a2c41b1b1fcab8bf7b85773888ea5f29f8a17ea69b1c8` |
-| `lib/long-note.js` | 30809 | `7bf49a80260dee8d719b6149324b09dc1d3615100a5369a14fe80c5149b7e2eb` |
+| `lib/long-note.js` | 32889 | `311702d06ab6ddef87746ed3434680838b97fc64d9737d144b90d8e07fae6dba` |
 | `lib/lown-ectopy-v493.js` | 3439 | `01a09f6591bd9b5920fbbde72749e59fa8f2d9d0b158f0f1e25f5a8c0fefefb4` |
 | `lib/ltbi-regimen-dosing-v1400.js` | 9990 | `4dba6faf187b6a15311c1f68999e2d5f69ff13408a7651859a1f1c71ea050e52` |
 | `lib/ltc-mrr-tracker-v1638.js` | 9389 | `4cbbe183532f9ed5c09ef67aa1d1cadc83738279139b4c9eec57e98bcc37dc3f` |
@@ -3304,10 +3304,10 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v1633.js` | 31917 | `3a9e5ea96b6953d825885f8b9273086c2f509dd71f8e5f301ded66a4b1d19429` |
 | `views/group-v1634.js` | 27147 | `e92192e9ca012fedcaa1e18125d209fe72ff6ac1b2aa46c541622ffad8b0ca72` |
 | `views/group-v1635.js` | 42082 | `28cd4db517fd53785a3004e8b8f0cb53468530198e1b235f2b840e53b6c65b14` |
-| `views/group-v1636.js` | 26009 | `a997e2027ff389545a1e8cd251154071e6b9e5bf5116871ee3b0794953125b27` |
-| `views/group-v1637.js` | 24258 | `e0986663c23768ee2ecae26a098cb5d5ae827270b532fa087f875efc2e26b566` |
-| `views/group-v1638.js` | 41666 | `a185e374dbc2bf055f5a79f88e589b4c962e3593df6617bc3084aee5622afa1c` |
-| `views/group-v1639.js` | 19294 | `b19f63e4ceca2422ee12d6e8ca56a5c0988ad95e3d75b3129671bc06def36627` |
+| `views/group-v1636.js` | 26285 | `341d525526ed60eff58ccb7d9c62895e5cb89a80517291aed1d3bedf9155047c` |
+| `views/group-v1637.js` | 24534 | `d8f1b65357c855e30b1e36dd6b60fb86b1d23e108b27949464cf16d27afad8f3` |
+| `views/group-v1638.js` | 41942 | `5c24bf0a5fe44ed79b4caf3b2ad716d84cfb70a703de05a6ea9652753f22de59` |
+| `views/group-v1639.js` | 19570 | `4731beb885fe68d95254568c00dd9c7ce5080b9c5da3ee721c34f821009be682` |
 | `views/group-v164.js` | 6813 | `5a0323f067dd18462c7b977c3b2b5a37c924dd181ab9fff597d54ce4afc21b07` |
 | `views/group-v1640.js` | 12526 | `f6fc19f50fdaca8f8b95f75a20f80a203a6cde1f9d049e097d54073017025316` |
 | `views/group-v165.js` | 10575 | `bc3f3b3fe1cddf43d5b5ab8e99063a80d75ecaf527ed9fe608bbed3c8c59b1a9` |

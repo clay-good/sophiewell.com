@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Over a hundred pages said some of their text twice. The 60 pharmacy calculators printed their whole result as a list and
+  then again as one paragraph. Others, like the Zulewski score, printed each field's explanation next
+  to the field and again under "More detail". Each sentence is now said once.
+
 - "Reset to example" now resets the whole form. Before, it re-applied the example's values and left
   every other change in place, so a box the example does not tick stayed ticked and the answer after
   a reset could be one the example never gives (a Geneva score of 16 in place of 14).
