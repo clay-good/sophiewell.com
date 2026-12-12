@@ -6,98 +6,98 @@
   "agency": "FDA",
   "status": "public-domain",
   "cadence": "monthly",
-  "recordCount": 25660,
+  "recordCount": 25761,
   "shardLayout": "shards",
   "shards": [
     {
       "name": "A.json",
-      "sha256": "e17d9f2056d19f5ee522f1f9e0d964d02c7fc5e17e7f58fe11b73c8d10deed9f",
-      "records": 2499,
-      "bytes": 601375
+      "sha256": "4ae36d29f3f2a49435ecdbd0a29a41c23c8ad76ce06ccca18183a1a90aedc42f",
+      "records": 2503,
+      "bytes": 602165
     },
     {
       "name": "B.json",
-      "sha256": "857b3e56d65c17335cf62c7b0ddba8aacf9d8f35fc9264aa7a05462f206c026e",
-      "records": 1139,
-      "bytes": 258074
+      "sha256": "611a40d80a63964cc12ed8e088c32b5593758e8bd8b51245e5b67a38f3d42e87",
+      "records": 1143,
+      "bytes": 258813
     },
     {
       "name": "C.json",
-      "sha256": "5cd072b9eaeaf15bf6367850a3a6cbcc2b0bf912e7d0ce66ed24a953c9c8a457",
-      "records": 2358,
-      "bytes": 526378
+      "sha256": "4e1fd6fcd1e3447dd8420f511956cfdb0e0a242f9461e73905f5722e9e6cca52",
+      "records": 2359,
+      "bytes": 527450
     },
     {
       "name": "D.json",
-      "sha256": "459dd586417679b12818cdbb4240872bfe5f808d0ffc8078ea4aace597bf1427",
-      "records": 2388,
-      "bytes": 547634
+      "sha256": "3e806759ab333d159d856bc0acff0940776c7e2601c160d22b57ca8b0ef8b63d",
+      "records": 2379,
+      "bytes": 545311
     },
     {
       "name": "E.json",
-      "sha256": "9aab186e243d1651247070205cd0c0f4980d035debfe29281183b58aa32e789b",
-      "records": 1360,
-      "bytes": 304306
+      "sha256": "fcf55725089b67d2ba7568f1cd288fd7d426587d6e5ce65e1f98e978b8cbd673",
+      "records": 1357,
+      "bytes": 303774
     },
     {
       "name": "F.json",
-      "sha256": "a90047d8c4d2ba97adaa905b2c37a548245786a458e22c2ff506d3762107dcc5",
-      "records": 1159,
-      "bytes": 253985
+      "sha256": "48f6b302bddb95345fa86518aeee22025db69f9d5b0f4ccff07f73662455ee5b",
+      "records": 1161,
+      "bytes": 254390
     },
     {
       "name": "G.json",
-      "sha256": "b6d5fd18c7f748b6c74ab1a0577a63f2ede32f71df45fc1236a0ea6baba86924",
-      "records": 706,
-      "bytes": 155482
+      "sha256": "2a6a620e9e75981b12335ba2cea08254cef85abeb817da1aa0f1257f79214932",
+      "records": 705,
+      "bytes": 155312
     },
     {
       "name": "H.json",
-      "sha256": "128b26227654c9af0916c7a83b794eec235dd5fe94a6547d3534399f4ab3f8e8",
-      "records": 729,
-      "bytes": 168859
+      "sha256": "4e67f1f8afa8dcfe7b0090d9c1d1c09f50ceaae7f838f1bc4d3acfb1f6a634b3",
+      "records": 732,
+      "bytes": 169602
     },
     {
       "name": "I.json",
-      "sha256": "86ced8f3e2f8e4b12c51cf51fdc53099a530fb44160d4292d01c659ae30ed655",
-      "records": 686,
-      "bytes": 145639
+      "sha256": "10b09c965bccfaa9520f3e035496047e960a062c85bf8c7104cc6f343802b09f",
+      "records": 684,
+      "bytes": 145332
     },
     {
       "name": "K.json",
-      "sha256": "c5a2c15ada0b831d823b437b6b647aa196c7260f1d9ebebbc23735bb481d9031",
+      "sha256": "6893af8c31ad026bac374141edb1a2f7906fe8cff2c35add9007d9b784fbf434",
       "records": 89,
-      "bytes": 19769
+      "bytes": 19777
     },
     {
       "name": "L.json",
-      "sha256": "030ca08ce198ed08011005563e1443d8891c056a780e7cdeaf0353ad90e97a9b",
-      "records": 2021,
-      "bytes": 448443
+      "sha256": "a3e6d2c5c4d6b878d8425b91be1374e4a712c9feb635c6f707d8826c58a6573d",
+      "records": 2019,
+      "bytes": 447965
     },
     {
       "name": "M.json",
-      "sha256": "8b241fea44314cff1857e6b68dd885bce53685d5315ff7238c64747efd4ef55b",
-      "records": 1935,
-      "bytes": 435793
+      "sha256": "bf5d081458acb30473b046aea80ac7cb45102fc5b07d5e826f4d5677b56c6fc3",
+      "records": 1968,
+      "bytes": 444903
     },
     {
       "name": "N.json",
-      "sha256": "793674e03dc00457a9f735a5ded0011892f5470db4a78a837e3368a2e4c6b24b",
-      "records": 865,
-      "bytes": 190394
+      "sha256": "212e443523ae09392acd008d054e2bef2d42e600431a2cec2e72bbd99bce302d",
+      "records": 867,
+      "bytes": 190920
     },
     {
       "name": "O.json",
-      "sha256": "b01dd5464759f21dba5ed35c43832e96eef09378242cf0eb799a1d5e4e2476b8",
-      "records": 839,
-      "bytes": 183811
+      "sha256": "8bf126d7e1a543f29ebdae996b90da61bb64c40802bc2d2aaaad0a2c5a9284a4",
+      "records": 846,
+      "bytes": 185271
     },
     {
       "name": "P.json",
-      "sha256": "99b122a5882c4156aa87db9ed10c51ad873cc6878221a8d14e1dc618e4236894",
-      "records": 2017,
-      "bytes": 447839
+      "sha256": "26f8c21ce0ce0d03b2f0de09dc34b55040b175d39accd557a7e7fb70a1eed537",
+      "records": 2028,
+      "bytes": 450356
     },
     {
       "name": "Q.json",
@@ -107,33 +107,33 @@
     },
     {
       "name": "R.json",
-      "sha256": "fcc78bca3dd2de62f8641e8e232726766c4800b19735cc37ea4449bdedb679f5",
-      "records": 922,
-      "bytes": 197654
+      "sha256": "9a43912abc66c7af415469f4868f2da67436035153658fce1e0ab4f8b57089c3",
+      "records": 933,
+      "bytes": 199794
     },
     {
       "name": "S.json",
-      "sha256": "795e19c7bdb4030b687f9234d9afd11fa6ad321f2f65182b11039d60983614e3",
-      "records": 1116,
-      "bytes": 245133
+      "sha256": "d171d2e2cd77de22d2ac31364cdc5523b46d16fe4fd93b71d99411000ae7c80d",
+      "records": 1149,
+      "bytes": 252530
     },
     {
       "name": "T.json",
-      "sha256": "d07e5cc3fad83a2a0b2c51e13a1c094ea5584f58884fdac70e82510c3db9be76",
+      "sha256": "a23be14509c87269d2f00386fc016c5ddb74900a416f08154c038679c18f09d5",
       "records": 1709,
-      "bytes": 362102
+      "bytes": 361955
     },
     {
       "name": "U.json",
-      "sha256": "28c3ff8ffd88798a431795018212aeb86f6d3a3d911c5e29ebb88b08ac85d702",
+      "sha256": "322b8b618d4b1546935db1b66b53c7aea41bf9f08d66f320e3c6ab99522524b7",
       "records": 36,
-      "bytes": 7045
+      "bytes": 7042
     },
     {
       "name": "V.json",
-      "sha256": "968d76deab7aa81641b6656afce03c4270cd89949aed53ad10e91f96144a4b7b",
-      "records": 633,
-      "bytes": 142169
+      "sha256": "705974f26c91b8940645ac7a1c6916436aa432e989d3d053c661a687f972c183",
+      "records": 638,
+      "bytes": 143369
     },
     {
       "name": "W.json",
@@ -149,9 +149,9 @@
     },
     {
       "name": "Z.json",
-      "sha256": "b110b2faa89442c36402e395aae86622e9b5262aba3953c7da2ee7207f36eafd",
-      "records": 234,
-      "bytes": 49772
+      "sha256": "e0f53c5145d49997133d29362db7a55a0a980b59ddb839cf5b65fa722db0c0de",
+      "records": 236,
+      "bytes": 50370
     }
   ],
   "ancillary": [
@@ -159,14 +159,14 @@
   ],
   "notes": "One record per marketed (Rx or OTC) product from products.txt: ingredient, dosage form and route, strength, trade name, applicant, application and product number, therapeutic equivalence code, and the RLD and RS flags. Discontinued products are dropped. The Orange Book has no NDCs.",
   "coverage": "full",
-  "sourceEdition": "2026-11 (products.txt of 2026-11-13)",
-  "effectiveFrom": "2026-11-13",
-  "fetchedAt": "2026-11-15",
-  "contentChangedAt": "2026-11-15",
-  "expiresOn": "2027-01-13",
-  "nextExpected": "2026-12-18",
-  "sourceSha256": "d4dbc9d85df4fbd78c5e448f130a55b05054f529d2054a46df10735437792241",
-  "recordsSha256": "f06efd0c258b29e068f367e2a207d0597d6741bf5b58cbe8baf3d1f46867753a",
+  "sourceEdition": "2026-12 (products.txt of 2026-12-11)",
+  "effectiveFrom": "2026-12-11",
+  "fetchedAt": "2026-12-12",
+  "contentChangedAt": "2026-12-12",
+  "expiresOn": "2027-02-10",
+  "nextExpected": "2027-01-15",
+  "sourceSha256": "6fcd9fda20cbfde1f089722b80e90cb1b5ff57d772685205c68b16eef9f920da",
+  "recordsSha256": "03064960b9cf060597a6cdf1827dbce3df63ee65f1ad786c91ad2c958d12af79",
   "recordBounds": {
     "min": 15000,
     "max": 40000

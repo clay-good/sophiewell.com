@@ -6,7 +6,7 @@
   "agency": "CMS",
   "status": "public-domain",
   "cadence": "weekly",
-  "recordCount": 1083,
+  "recordCount": 1089,
   "shardLayout": "shards",
   "shards": [
     {
@@ -2699,9 +2699,9 @@
     },
     {
       "name": "56973.json",
-      "sha256": "02068a1d27a64c05fce447745f66a575f5cab2962959e44035ae417a27ab6660",
+      "sha256": "f4c1a55aad89110ea3dd7c9cd94e23d3362da11de99a8e9819d938c68f47aedc",
       "records": 1,
-      "bytes": 5880
+      "bytes": 6144
     },
     {
       "name": "56980.json",
@@ -3551,7 +3551,7 @@
     },
     {
       "name": "57560.json",
-      "sha256": "a4a1de6745b7c60ac99457070a606abf1512332f5d2750d4b4ec3809a57e26d5",
+      "sha256": "14a8a6d2141296a17a02a7b6859c909d6ace4faea439a47c2239976a302cc0df",
       "records": 1,
       "bytes": 825
     },
@@ -4493,7 +4493,7 @@
     },
     {
       "name": "58376.json",
-      "sha256": "84fca98e7b8da505200de57d2b727e9d6469d277a95a1b546349d1ad6608bd55",
+      "sha256": "3341fb74737b98e4b99cff91bf8825b83090cc9798061e02680533e311ee3772",
       "records": 1,
       "bytes": 12941
     },
@@ -4559,7 +4559,7 @@
     },
     {
       "name": "58454.json",
-      "sha256": "9f16ec4f463b520de5ca70e7653a25d12ad71c4839cc6ab50fc7cc4441f177e2",
+      "sha256": "243606fdeac052deddc3d5a33c6de2ca38c8efdf560b228dc6a520c366c087f0",
       "records": 1,
       "bytes": 13062
     },
@@ -6274,10 +6274,22 @@
       "bytes": 501
     },
     {
+      "name": "60398.json",
+      "sha256": "1c81255d04454e7f425ec910d286748a9e7317acef358d970429448df7d4038e",
+      "records": 1,
+      "bytes": 485
+    },
+    {
       "name": "60407.json",
       "sha256": "a6ba0a39d461b95067cfae8fc31de5d1cfbbeee437288bed571c0debb3086a78",
       "records": 1,
       "bytes": 1136
+    },
+    {
+      "name": "60408.json",
+      "sha256": "a0cc5908315d4d119b19eceb8ab827cf8f0a3fe51039d2419f038f4f4d527e78",
+      "records": 1,
+      "bytes": 1167
     },
     {
       "name": "60409.json",
@@ -6292,16 +6304,34 @@
       "bytes": 1266
     },
     {
+      "name": "60411.json",
+      "sha256": "9df0e190c19f83f7830d1e4b09bc75b52306791242954539f7fbb9abcf60e7d5",
+      "records": 1,
+      "bytes": 1297
+    },
+    {
       "name": "60418.json",
       "sha256": "f1cd78a7303c70dd23087ba7c3c6df27413abbe9f6fd5146a31acafb406b933f",
       "records": 1,
       "bytes": 1250
     },
     {
+      "name": "60419.json",
+      "sha256": "d1ce469330db66e50372d42cf363063e6b32e172f3b2de9bc240df569c16fe8e",
+      "records": 1,
+      "bytes": 1264
+    },
+    {
       "name": "60420.json",
       "sha256": "9e5abc950f6a45da880928e98faa0d6a4146d471708c0dc3d451d5a5a13c3d1d",
       "records": 1,
       "bytes": 1150
+    },
+    {
+      "name": "60421.json",
+      "sha256": "8884c408fcf884138791e4389aa445cfa0f846c1d4ad54e982cc6be03edeaf06",
+      "records": 1,
+      "bytes": 1181
     },
     {
       "name": "60422.json",
@@ -6338,6 +6368,12 @@
       "sha256": "92ddd6e30c725f3b69a7edbd4a5e5d4500f896597a7b881263f98c9cb55378c1",
       "records": 1,
       "bytes": 1393
+    },
+    {
+      "name": "60433.json",
+      "sha256": "56c5ce12ede1125461a475d462f6ef02cba643c76fb88fce9e67984c10a5e748",
+      "records": 1,
+      "bytes": 1424
     },
     {
       "name": "60435.json",
@@ -6513,14 +6549,14 @@
   ],
   "notes": "One record per current article that lists HCPCS/CPT codes: code groups, covered and non-covered ICD-10-CM groups (ranges already listed code by code in the export), group paragraphs as plain text, asterisked codes, and the states its contractors serve. index.json maps each code to [article id, group]. Descriptions dropped.",
   "coverage": "full",
-  "sourceEdition": "2026-11-30 weekly",
-  "effectiveFrom": "2026-11-30",
-  "fetchedAt": "2026-12-07",
-  "contentChangedAt": "2026-12-07",
-  "expiresOn": "2026-12-14",
-  "nextExpected": "2026-12-07",
-  "sourceSha256": "afb3d768f9731e96714ac2d737e23d86cd58a1870cb762b93308ede3a47a8782",
-  "recordsSha256": "a187f46943eb5911f746d08b7d16bbef0ca1fdb472c892b6dcfe645f93ce724c",
+  "sourceEdition": "2026-12-07 weekly",
+  "effectiveFrom": "2026-12-07",
+  "fetchedAt": "2026-12-12",
+  "contentChangedAt": "2026-12-12",
+  "expiresOn": "2026-12-21",
+  "nextExpected": "2026-12-14",
+  "sourceSha256": "1983fc5740efbf3dd092f937462487d85e996466cb5238cbb335d9b96ff15406",
+  "recordsSha256": "df4b822bc062343b2f4179a2e3f637ef057654eaa374fe44011d73831f6ed1ae",
   "recordBounds": {
     "min": 400,
     "max": 3000
