@@ -198,12 +198,16 @@ export const renderers = {
     root.appendChild(field('Heart rate (beats/min)', 'gv-hr', { min: 0, max: 600, placeholder: '95' }));
     root.appendChild(checkField('Previous DVT or PE', 'gv-vte'));
     root.appendChild(checkField('Surgery within 4 weeks', 'gv-surg'));
+    // spec-v1945: both gases opened on "normal", so a reader with no blood gas was scored as if it were
+    // normal (up to 6 points) -- the browser half of the spec-v1944 defect. A blank is now missing.
     root.appendChild(selectField('PaCO2 (arterial)', 'gv-co2', [
+      { value: '', text: '-- not measured --' },
       { value: 'normal', text: '>= 39 mmHg (>= 5.2 kPa) -- 0' },
       { value: 'low1', text: '36-38.9 mmHg (4.8-5.19 kPa) -- +1' },
       { value: 'low2', text: '< 36 mmHg (< 4.8 kPa) -- +2' },
     ]));
     root.appendChild(selectField('PaO2 (arterial)', 'gv-o2', [
+      { value: '', text: '-- not measured --' },
       { value: 'normal', text: '>= 82.5 mmHg (>= 11 kPa) -- 0' },
       { value: 'b1', text: '71.2-82.4 mmHg (9.5-10.99 kPa) -- +1' },
       { value: 'b2', text: '60-71.1 mmHg (8-9.49 kPa) -- +2' },

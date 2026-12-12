@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `e532960135bab56d`
-Generated: 2026-12-12T18:16:04.307Z
+Build ID: `8de1b40c903cb4e1`
+Generated: 2026-12-12T18:43:57.520Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1252,7 +1252,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pufa-index-v1491.js` | 4112 | `f4458cbd2a0f04bab58c40cdef58b6817178094b1311140e2a9bf21dce63fb1c` |
 | `lib/pulm-copd-v205.js` | 17658 | `3fee26d1381a759e9921041df89b9d70716b22c75e27ff9e28d31f62fc74184d` |
 | `lib/pulm-v114.js` | 18455 | `dfa16add429f4bf2d5eceb5457a98a2c1ebe1f01e57cac250a9ee1ccb555e4c6` |
-| `lib/pulm-v91.js` | 22418 | `b1974ee48a3fdb7987de69ee6ba9878336b709eea6270185fca4a53595e17a49` |
+| `lib/pulm-v91.js` | 22975 | `29af464bfbef738b160a4b62665c6719dac15cf48ba4f9fb973bc128c9bb8682` |
 | `lib/pulmnod-v115.js` | 21560 | `461778e4e4ab4ae8b4e98ac25d490e9c6c4a587e8f79d313d3356b3866d98909` |
 | `lib/pulmonary-risk-v221.js` | 16597 | `5c142e4789935592b2e6f34eb850b2f8d63f56289e0a0da9641eab3e37862ca4` |
 | `lib/puqe24-v553.js` | 10458 | `97bff15d22021c1a21761c57fee54d19c8b70d286e7d3b52ab820105b0424b91` |
@@ -3471,7 +3471,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v307.js` | 3473 | `3f5da8e885d48c4ac3ca694f78e30b9146beafe0cef26a09d19ebfd9bc24371f` |
 | `views/group-v308.js` | 3050 | `c368faa3a9d3ce54fbd2a34da2d6c60f4c7fe425a07b7fb93f2101be7e9a9f6f` |
 | `views/group-v309.js` | 3522 | `a08ab576fb20ece55fd9349353e60850cd56e613095218b5c2298f3c7bc8467f` |
-| `views/group-v31.js` | 12692 | `3be9ea173d00557a1cd8bc1847c56308eba8e765ed876864998f4a665445f35c` |
+| `views/group-v31.js` | 12996 | `f2c43db28e9eb9dc9b2752767c409d9d277ecabfd647deb608716a5bd3969425` |
 | `views/group-v310.js` | 4106 | `38100ffdb7e48ff0123115dd9993a7e1121a477480108d6b8b97ee3fc0dc696a` |
 | `views/group-v311.js` | 4088 | `cca2a0962437ed3bb6a698ad01bb779624bf89830041b51fa75e9e8fb3ab923a` |
 | `views/group-v312.js` | 3613 | `521a8cc177c311642d906c3117785560485db93905d4564aa4f262ee898edafb` |

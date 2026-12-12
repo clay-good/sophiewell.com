@@ -70,3 +70,13 @@ test('spec-v1740: a negative FVC or DLCO % predicted is refused; cannot-perform 
   assert.equal(gapIpf({ ...base, dlcoPct: undefined, dlcoCannotPerform: true }).valid, true);
   assert.equal(gapIpf(base).total, 5);
 });
+
+// spec-v1945: a measured DLCO and "cannot be performed" both set scored the 3-point cannot-perform
+// term over the measured value, moving DLCO 40% from 1 point to 3 and stage II to III without a word.
+test('spec-v1945: a DLCO value with cannot-perform also set is refused, naming both', () => {
+  const r = gapIpf({ sex: 'male', age: 68, fvcPct: 60, dlcoPct: 40, dlcoCannotPerform: true });
+  assert.equal(r.valid, false);
+  assert.match(r.band, /DLCO of 40% predicted was entered, and DLCO was also marked as not possible/);
+  assert.equal(gapIpf({ sex: 'male', age: 68, fvcPct: 60, dlcoPct: 40, dlcoCannotPerform: false }).total, 5);
+  assert.equal(gapIpf({ sex: 'male', age: 68, fvcPct: 60, dlcoCannotPerform: true }).dlcoPts, 3);
+});

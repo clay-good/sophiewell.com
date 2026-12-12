@@ -17,6 +17,14 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The GAP index for pulmonary fibrosis let "DLCO cannot be performed" override a DLCO that was
+  entered: a DLCO of 40% scored the 3-point "cannot perform" term instead of 1 point, and moved the
+  stage from II to III. When both are given it now asks you to clear one.
+
+- The original Geneva score's blood-gas boxes now offer "not measured". Before, the page had no way to
+  say a blood gas was missing, so it was scored as normal; now a missing gas is asked for before the
+  score can read as low probability, and any other result says which value it was scored without.
+
 - The original Geneva score for pulmonary embolism read a blood gas that was not sent as a normal one.
   An agent that left out the PaO2 and PaCO2 got a score up to 6 points short, enough to move a patient
   from intermediate or high probability down to "low", with no word that the gases were missing. A
