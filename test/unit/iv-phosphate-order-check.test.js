@@ -82,3 +82,16 @@ test('every choice is required', () => {
     assert.ok(r.message.length <= 280, k);
   }
 });
+
+// spec-v1944: with no potassium entered the band read as a clean order while the row that rules
+// potassium phosphates out altogether (a serum potassium of 4 or more) was never checked.
+test('spec-v1944: a blank serum potassium is named, not passed over, for potassium phosphates', () => {
+  const r = c(base, now);
+  assert.equal(r.potassiumAgainst, 'not entered');
+  assert.equal(r.abnormal, false, 'nothing was found above the label, so it is not a flag');
+  assert.match(r.band, /serum potassium not entered, so the under-4 row is not checked/);
+  assert.match(r.notes.join(' '), /Serum potassium not entered/);
+  // Entered, the clause goes; and sodium phosphates carry no potassium row at all.
+  assert.doesNotMatch(c({ ...base, serumPotassium: 3.6 }, now).band, /not entered/);
+  assert.doesNotMatch(c({ ...base, salt: 'sodium' }, now).band, /not entered/);
+});

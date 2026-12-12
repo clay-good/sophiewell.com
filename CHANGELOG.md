@@ -17,6 +17,25 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The original Geneva score for pulmonary embolism read a blood gas that was not sent as a normal one.
+  An agent that left out the PaO2 and PaCO2 got a score up to 6 points short, enough to move a patient
+  from intermediate or high probability down to "low", with no word that the gases were missing. A
+  missing blood gas is now treated the way a missing heart rate already was: the low-probability answer
+  is withheld until it is entered, and any other answer says which value it was scored without.
+
+- The IV phosphate order check said "nothing above the label rows checked" when no serum potassium was
+  entered, although the potassium phosphates label restricts the product to a potassium under 4. It now
+  says that row was not checked.
+
+- The CKD staging calculator let a chosen albuminuria category override a measured one. Entering a
+  UACR of 340 mg/g and also choosing A1 reported "A1 (UACR < 30 mg/g)" and lowered the risk from very
+  high to high. The category is meant for when there is no UACR; when the two disagree the calculator
+  now asks you to clear one.
+
+- The check for pages that answer differently when a value is left out is now a test that fails, not a
+  report. Its last 53 open rows were each tried: the two above were real and are fixed, and the other 50
+  are recorded in the check with the reason the narrower answer is right, so any new case fails the build.
+
 - The check that looks for pages answering differently when a value is left out was counting 31 pages it
   should not have. It already knew to ignore a page that simply drops the line needing the missing value,
   but only when the line was emptied -- not when it disappeared altogether, which is what most pages

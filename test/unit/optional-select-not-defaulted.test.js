@@ -37,8 +37,8 @@ const MEAN_OF_ANSWERED = new Set(['haq-di', 'oswestry-odi', 'compera-2']);
 const ACCEPTED = {
   // GLI-2012's own other/mixed equations are its fallback, and a printed note says so (spec-v1116).
   'predicted-spirometry|ethnicity': 'GLI-2012 fallback, stated in a note',
-  // Derived from the UACR when that is entered, so the blank is not a default.
-  'ckd-staging|aCategory': 'derived from the entered UACR',
+  // ckd-staging|aCategory left in spec-v1944: a category that disagrees with the entered UACR is
+  // refused now, so no other option answers as the blank does.
   // The blank's value is named in the answer ("Wilson 95% CI", "RMI 1 = ...", "capped at 125").
   'proportion-ci|level': 'named in the answer',
   'rmi-ovarian|variant': 'named in the answer',

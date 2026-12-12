@@ -20,9 +20,9 @@
 // clause from a sentence, and 3 answer a narrower question on an optional field -- one of
 // them, lvh-criteria, naming the absent lead in `sokolowMissingLead`.
 //
-// It is NOT in test/unit/finder-ledgers.test.js, and should not be until those 53 are
-// each fixed or judged: that harness requires every finding to be zero-or-judged, and
-// adding a finder with a hundred open rows would mean weakening the harness to fit it.
+// spec-v1944: it IS in test/unit/finder-ledgers.test.js now. The last 53 were each
+// driven: two were fixed and the rest judged, so the harness's zero-or-judged rule
+// holds without weakening it. This file keeps its two claims as the cheaper check.
 //
 // What CAN be held today is the pair of claims that do not depend on the open rows:
 //

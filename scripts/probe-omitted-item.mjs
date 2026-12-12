@@ -34,8 +34,8 @@
 // the finder no longer reaches is reported as STALE so a reason cannot outlive what it
 // describes. The count below is the work LEFT, not the work never done.
 //
-// This is not yet a gate. Gating it needs every row judged or fixed, and most are
-// still unread.
+// spec-v1944: it is a gate now (test/unit/finder-ledgers.test.js). Every row was fixed
+// or judged, so a new open row fails the suite rather than joining a report.
 //
 //   node scripts/probe-omitted-item.mjs
 //   node scripts/probe-omitted-item.mjs --all        (also print the judged rows)
@@ -109,6 +109,62 @@ const JUDGED = {
   'modified-marshall|mm-pao2': 'organ-failure branch; an unassessed system can only raise the worst-of-three, so the verdict cannot be falsely reassuring',
   'modified-marshall|mm-fio2': 'organ-failure branch; an unassessed system can only raise the worst-of-three, so the verdict cannot be falsely reassuring',
   'modified-marshall|mm-creat': 'organ-failure branch; an unassessed system can only raise the worst-of-three, so the verdict cannot be falsely reassuring',
+  // A spec-v1944 sweep read every remaining row: each was dropped, both readings diffed, and the tile judged. Two rows were defects and were fixed instead (geneva-original's blood gases, iv-phosphate-order-check's potassium); these are the rest, grouped by why they stand.
+  // Disclosures this probe's vocabulary does not recognise: the reading names the assumption or the gap in its own words.
+  'salicylate-toxicity|sal-unit': 'the recommendation says "no unit given; mg/dL assumed" and gives the mmol/L factor',
+  'calcium-phosphate-product|capo4-unit': 'the band says "no unit given; the calcium and phosphate were read as mg/dL" and gives the mmol/L factor; unitStated goes false',
+  'lvh-criteria|lv-rv5': 'sokolowPartial goes true and sokolowMissingLead names RV5; the criterion uses the larger of RV5 and RV6, so the other lead still answers',
+  'predicted-spirometry|ps-eth': 'ethnicityFallback goes true and ethnicityUsed reads "other", the GLI-2012 other/mixed equation, which is the published fallback',
+  'mayo-uc|mu-en': 'the label marks endoscopy optional and the answer becomes the Partial Mayo score (0-9) with its own bands, named as partial',
+  'tsat|ts-ferritin': 'the label marks ferritin optional and the pattern says "check ferritin to separate absolute vs functional", an ask',
+  'syphilis-serology-sequence|syq-nontreponemal': 'with no nontreponemal result the next step IS the nontreponemal test: "Order a quantitative RPR or VDRL", an ask',
+  'niss|ni-a2': 'partial goes true and the band enumerates the AIS values used; an AIS 6 fixes NISS at 75 whatever the other two are',
+  // Real zeros: a count or an amount where blank means none, and the answer enumerates what it added.
+  'pbac-hmb|pb-mp': 'a tally of pads; blank is none, and a lower tally can only under-call a score already over 100',
+  'pbac-hmb|pb-lc': 'a tally of clots; blank is none, and a lower tally can only under-call a score already over 100',
+  'lund-browder|lb-head': 'a burned fraction of one region; blank is unburned, and the items list names every region counted',
+  'lund-browder|lb-ant-trunk': 'a burned fraction of one region; blank is unburned, and the items list names every region counted',
+  'topical-quantity-ftu|ftu-arms': 'how many arms are treated; blank is none, and the notes name each site counted',
+  'topical-quantity-ftu|ftu-hands': 'how many hands are treated; blank is none, and the notes name each site counted',
+  'levodopa-equivalent-dose|led-pramipexole-salt': 'a sum over the drugs taken; the band says "from 2 items" and the contributions name each one',
+  'levodopa-equivalent-dose|led-comt': 'a sum over the drugs taken; the band says "from 2 items" and the contributions name each one',
+  'occupational-dose-limit-check|odl-tede': 'compares each dose entered with its limit and says "None of the 1 entered", naming the count it checked',
+  'anesthesia-units|an-mod': 'modifying units are added only when a qualifying circumstance applies; the text prints "0 modifying"',
+  'insulin-correction|ic-carbs': 'the label says "omit for a correction-only dose" and the text prints "meal 0 U"',
+  'peds-weight-conv|pw-lb': 'a unit converter; each entered weight is converted on its own and none is a verdict',
+  'peds-weight-conv|pw-oz': 'a unit converter; blank ounces is 7 lb 0 oz, and the reading prints oz 0',
+  'lab-interpret|lab-a1c': 'interprets only the analytes entered; with none entered count is 0 and nothing is said',
+  'midas|mi-freq': 'ancillary question A is outside the MIDAS score and grade, which do not move',
+  // Optional extras: the main answer stands and what is lost is the clause the extra fed.
+  'rox|rx-hr': 'the lib computes hourDecides, and it is false: at 7.83 the reading is above every Roca time-point threshold',
+  'days-supply|ds-discard': 'the label asks for a discard limit only "if the label gives one"; the answer is the arithmetic supply',
+  'nursing-hppd|hppd-target': 'an optional target; HPPD is unchanged and only the comparison sentence goes',
+  'staffing-grid|sg-step': 'the label says "default 1"; a finer grid over the same census range, every row still correct',
+  'ectopy-burden|ecb-hours': 'the burden is beats over beats; hours only add the per-hour rate, which goes',
+  'rasburicase-dose|rbd-day': 'an optional day of the course; the dose is unchanged and only the days-remaining note goes',
+  'cleanroom-class-check|cr-air': 'an optional active-air sample; the particle class is unchanged and only its clause goes',
+  'isotonicity-e-value|ie-vol': 'White-Vincent answers in isotonic volume without a final volume, as its label says; only the vehicle line goes',
+  'cystic-echinococcosis-stage|ce-weight': 'the albendazole line keeps its mg/kg dose; only the weight-specific milligrams go',
+  'leprosy-reaction-prednisolone|lr-week': 'an optional week; the answer gives the whole 20-week taper instead of one week of it',
+  'nj-death-religious-exemption|njd-source': 'the verdict does not depend on the source; the "Basis" clause goes and askNote still says to record it',
+  // Criteria where any one suffices, or a highest-of: the dropped item cannot change the verdict, which stays the alarming one.
+  'snake-antivenom-indication|ai-wbct': 'either a non-clotting 20WBCT or an abnormal lab indicates antivenom; the band names the one that did',
+  'snake-antivenom-indication|ai-lab': 'either a non-clotting 20WBCT or an abnormal lab indicates antivenom; the band names the one that did',
+  'ca-valley-fever-test-prompt|vf-endemic': 'either criterion prompts testing; the band names the one that did',
+  'ca-valley-fever-test-prompt|vf-noresp': 'either criterion prompts testing; the band names the one that did',
+  'aast-cholecystitis|aastc-imaging': 'the AAST grade is the highest category entered; setBy names the operative grade, and a dropped lower one cannot lower it',
+  'nichd-fhr|nf-latedecels': 'with minimal variability only Category II is possible (I needs moderate, III needs absent); unobservedFeatures counts the gap',
+  'nichd-fhr|nf-variabledecels': 'with minimal variability only Category II is possible (I needs moderate, III needs absent); unobservedFeatures counts the gap',
+  'startback|sb-bother': 'item 9 can add one point; the lib withholds a firm tier (floorOnly) where that point crosses a boundary, and here it does not',
+  // Blank read as the cautious or the default state, stated in the answer.
+  'yellow-fever-case-def|yfd-igm': 'without IgM the WHO case definition is Suspected, the lower tier, which is what the band says',
+  'hat-treatment|hat-follow': 'unconfirmed follow-up takes the WHO route that does not rely on it (LP, then NECT), and the band says "follow-up not assured"',
+  'pph-who-2025|pph-txa': 'blank is read as not yet given, so the bundle still includes tranexamic acid: the safe direction',
+  'mfp-refund-check|mr-recv': 'blank is read as not received, so it flags the refund past due and says "If it has not arrived": the alarming direction',
+  'systemic-mastocytosis|sm-copies': 'blank is no known hereditary alpha-tryptasemia, the WHO criterion on the raw tryptase; the correction is applied only when copies are known',
+  'ca-surrogate-decisionmaker|cas-spouse': 'a 4712(b) list of who is available, unranked; it names exactly the relatives entered and displaces no one',
+  'ca-surrogate-decisionmaker|cas-child': 'a 4712(b) list of who is available, unranked; it names exactly the relatives entered and displaces no one',
+  'ca-surrogate-decisionmaker|cas-sibling': 'a 4712(b) list of who is available, unranked; it names exactly the relatives entered and displaces no one',
 };
 
 const all = process.argv.includes('--all');

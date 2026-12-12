@@ -107,7 +107,10 @@ const FINDERS = [
     // finder, so the floor drops with them -- the STALE-LEDGER check above is what caught it, and it
     // is the check that makes lowering this safe: a floor can only be lowered for rows the finder
     // has stopped reaching, and that assertion is what proves they are gone rather than unread.
-    minJudged: 28,
+    //
+    // spec-v1944: 28 -> 27. iv-phosphate-order-check|ip-k left when its band began naming the unchecked
+    // potassium row; STALE-LEDGER proved it gone, the same licence.
+    minJudged: 27,
   },
   {
     probe: 'probe-note-lost-in-a-branch.mjs',
@@ -691,6 +694,27 @@ const FINDERS = [
     fix: 'Fix the conversion (docs/spec-v1771.md), or add it to JUDGED in the finder with the reason the difference is right',
     informational: ['FILLED'],
     minJudged: 5,
+  },
+  {
+    // spec-v1944: gated once its last open row was fixed or judged. It drops one answered field at a time
+    // from every worked example and reports an answer that moved without asking for the value or saying it
+    // was missing. It was a report for 870 specs because it never reached zero: 118 rows, then 53 once the
+    // finder itself was corrected (spec-v1942), then 0 when every remaining row was driven -- two were
+    // defects (a blank blood gas scored as normal in geneva-original, an unchecked potassium in
+    // iv-phosphate-order-check) and 50 are judged in the finder with their reasons.
+    //
+    // A finding is an indented row; the header and the reach lines are not. The judged floor is what proves
+    // the drive still runs: the reach line counts catalog fields in a loop of its own and prints the same
+    // number whether or not anything was dropped (test/unit/omitted-item-ledger.test.js records that
+    // sabotage), while 70 judged rows can only print if 70 tiles were actually driven.
+    probe: 'probe-omitted-item.mjs',
+    what: 'an answered field, dropped, moved the answer without the tile asking for it or saying it was missing',
+    fix: 'Ask for the value or name the gap in the reading (docs/spec-v1944.md), or add it to JUDGED in the finder '
+      + 'with the reason the narrower answer is right',
+    isFinding: (l) => l.startsWith('  '),
+    reach: /Reach: (\d+) number and \d+ enum fields are dropped/,
+    minReach: 4500,
+    minJudged: 60,
   },
 ];
 

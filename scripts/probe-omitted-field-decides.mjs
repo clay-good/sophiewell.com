@@ -390,8 +390,8 @@ const JUDGED_RULED_OUT = {
   'occupational-dose-limit-check|odl-tede': 'The band says how many doses the comparison is over -- "None of '
     + 'the 1 entered is at its limit" -- so a reader who entered one of several sees the count they gave',
   'occupational-dose-limit-check|odl-lens': 'The same count in the same sentence',
-  'iv-phosphate-order-check|ip-k': 'Its verdict is scoped to what it checked in the words of the band: "within '
-    + 'the label rows checked", and the potassium row is simply not among them when it is blank',
+  // iv-phosphate-order-check|ip-k left in spec-v1944: the band now SAYS the potassium row was not
+  // checked ("serum potassium not entered, so the under-4 row is not checked"), so it is no longer a row.
   'cleanroom-class-check|cr-air': 'The particle-count verdict is the one asked for and is complete without the '
     + 'air sample; with a sample the tool adds a second clause about it rather than changing the first',
   'isotonicity-e-value|ie-vol': 'The final volume is optional for the sodium-chloride-equivalent reading the '

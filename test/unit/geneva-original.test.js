@@ -7,15 +7,15 @@ import { genevaOriginal } from '../../lib/vte-v106.js';
 test('young, no findings -> 0 points, low probability', () => {
   // spec-v1064: an explicit normal rate. The low band is withheld while the rate
   // is blank, because the point it can add takes the score out of that band.
-  const r = genevaOriginal({ age: 40, heartRate: 80 });
+  const r = genevaOriginal({ age: 40, heartRate: 80, paco2Band: 'normal', pao2Band: 'normal' });
   assert.equal(r.total, 0);
   assert.equal(r.probability, 'low');
   assert.equal(r.prevalence, 10);
 });
 
 test('age bands: 60-79 +1, >= 80 +2', () => {
-  assert.equal(genevaOriginal({ age: 65, heartRate: 80 }).total, 1);
-  assert.equal(genevaOriginal({ age: 85, heartRate: 80 }).total, 2);
+  assert.equal(genevaOriginal({ age: 65, heartRate: 80, paco2Band: 'normal', pao2Band: 'normal' }).total, 1);
+  assert.equal(genevaOriginal({ age: 85, heartRate: 80, paco2Band: 'normal', pao2Band: 'normal' }).total, 2);
 });
 
 test('band flip: total crossing into the high band (8 -> 9)', () => {
@@ -36,9 +36,23 @@ test('ABG bands score per the paper (PaCO2 < 36 +2, PaO2 < 48.7 +4)', () => {
   assert.equal(r.probability, 'intermediate');
 });
 
-test('unrecognized ABG band defaults to the 0-point normal band', () => {
+// spec-v1944: a blank or unrecognized blood gas used to read as the 0-point normal band,
+// so an agent that sent no ABG got a score up to 6 points short and no word that it was.
+test('spec-v1944: a blank or unrecognized ABG band is missing, not normal', () => {
   const r = genevaOriginal({ age: 40, heartRate: 80, paco2Band: 'bogus', pao2Band: '' });
-  assert.equal(r.total, 0);
+  assert.equal(r.valid, false, 'a low score without the gases must not read as low probability');
+  assert.match(r.band, /Enter a PaCO2 and a PaO2/);
+  // Entered as normal, the same patient reads as low.
+  const n = genevaOriginal({ age: 40, heartRate: 80, paco2Band: 'normal', pao2Band: 'normal' });
+  assert.equal(n.valid, true);
+  assert.equal(n.probability, 'low');
+  assert.deepEqual(n.abgMissing, []);
+  // Above the low band it scores and names the gas it was scored without.
+  const hi = genevaOriginal({ age: 85, heartRate: 110, priorVte: true, recentSurgery: true, paco2Band: 'low2' });
+  assert.equal(hi.valid, true);
+  assert.equal(hi.total, 10);
+  assert.deepEqual(hi.abgMissing, ['PaO2']);
+  assert.match(hi.band, /Scored without a PaO2, which can only raise it\./);
 });
 
 test('age required; blank age -> fallback', () => {
@@ -49,13 +63,13 @@ test('a blank heart rate may not read as low probability (spec-v1064)', () => {
   // The rate adds a point or nothing, so a total scored without it is a floor.
   // That is safe once the score has left the low band and unsafe at the boundary:
   // "low clinical probability" is the sentence a PE gets ruled out on.
-  const low = genevaOriginal({ age: 65 });
+  const low = genevaOriginal({ age: 65, paco2Band: 'normal', pao2Band: 'normal' });
   assert.equal(low.valid, false);
   assert.match(low.band, /Enter a heart rate/);
 
   // Above the boundary it still scores, and says what it was scored from.
   const high = genevaOriginal({
-    age: 85, priorVte: true, recentSurgery: true, pao2Band: 'b4',
+    age: 85, priorVte: true, recentSurgery: true, pao2Band: 'b4', paco2Band: 'normal',
     bandAtelectasis: true, elevatedHemidiaphragm: true,
   });
   assert.equal(high.valid, true);
@@ -63,7 +77,7 @@ test('a blank heart rate may not read as low probability (spec-v1064)', () => {
   assert.match(high.band, /can only raise it/);
 
   // With the rate entered nothing is appended.
-  const full = genevaOriginal({ age: 65, heartRate: 110 });
+  const full = genevaOriginal({ age: 65, heartRate: 110, paco2Band: 'normal', pao2Band: 'normal' });
   assert.equal(full.hrMissing, false);
   assert.doesNotMatch(full.band, /can only raise it/);
 });

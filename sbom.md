@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `58998254c6c21564`
-Generated: 2026-12-12T17:18:45.913Z
+Build ID: `e532960135bab56d`
+Generated: 2026-12-12T18:16:04.307Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -753,7 +753,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/iv-antithrombotic-renal-check-v1632.js` | 11380 | `d3c04ee9d306528f5a8a70b170df5271730783e9bb3f42d44e77bcf83da3d2ff` |
 | `lib/iv-iron-course-v1633.js` | 17573 | `47d9a23da7e81257f40de7afb07d6e1f4ddaffe6ac4e9d393842e9fded79e1d9` |
 | `lib/iv-label-rate-check-v1630.js` | 15288 | `830d2cb34c17162caa00464276b7cf25273e1f8f75b6e59ee4cc70124f467c01` |
-| `lib/iv-phosphate-order-check-v1630.js` | 13346 | `dc0b1c7fe308b868ba4032b4178fce8f10df135e8908fa9518c1a4dd4eb6413a` |
+| `lib/iv-phosphate-order-check-v1630.js` | 14108 | `3d9666a7cbefa6970d097867d235a1c49d51f9d01c32ef56f961d8878e3f6c74` |
 | `lib/jemt-papilla-v1487.js` | 3382 | `ed174c99d577b1548f2308be50cfdcbc2384001e6cae8343203e81f0ee5f6b07` |
 | `lib/jerger-tympanogram-v506.js` | 3975 | `ed9af7d9feec2f25b555e647a7e1ca4c2a34bb358e9c4aeb7d771f6a99af35c2` |
 | `lib/jnet-v336.js` | 4614 | `367fba74608bdc656ea1a37baa690c87f325d19942168360f1201a754d82fad4` |
@@ -989,7 +989,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/neostigmine-reversal-dose-v1636.js` | 7794 | `f01340992ae59706a679fc87ff81116fed2cb140fc86425dc92cbb527c944383` |
 | `lib/nephro-fluids-v204.js` | 18586 | `4c5dfaa688ca1bbb71951645586d3eda8a6a2c47c12660f0920af2d74742b4b1` |
 | `lib/nephro-v127.js` | 18370 | `f9a60e614a867ce678be8f1b772507e129b17afb2f858e0d1bd71dd05fa41a5d` |
-| `lib/nephro-v92.js` | 27317 | `979bbc49b35387bb35d523c44e27fdb9bfd5ba0994ec42605d169f3c0484d9ba` |
+| `lib/nephro-v92.js` | 28044 | `a08210a75ddfd8b82baddeb19afd2b03979c190c935efbd4f5f7dd2c54c7ed30` |
 | `lib/nephrology-v226.js` | 15659 | `d782355a6150bf8921f88fa1f89282bd37119411c557b03ed53b288bbdc079b2` |
 | `lib/nerot-sirveaux-v1429.js` | 4806 | `9e8a648e2fc87ea9b376aebd3d84cdfb65416fdd751934e3d9a2deb1ccc34089` |
 | `lib/nerve-injury-v297.js` | 4746 | `13741ba46f672eb344024cfed6d066a3bffd6ea90974a2fa578f282407695d00` |
@@ -1595,7 +1595,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/vivax-radical-cure-v1552.js` | 9673 | `61dc46fd1217c76f4515260b33e263de8745b411122275c793e10f1c881b0aa7` |
 | `lib/vod-sos-v907.js` | 15034 | `e7da6c9c67a1cde4182b69b09cac281c9533eaf0bfb4b176ae999d13302c96c9` |
 | `lib/vras-v602.js` | 11407 | `788dc1747f4d5b22b34b75ccd5d75f0e4bf2d3eca57156b6d360f28183f29098` |
-| `lib/vte-v106.js` | 19719 | `21ea81d554323af8f72c1ae7535cec3212bc1a3614db020395a881858ab39144` |
+| `lib/vte-v106.js` | 20882 | `795d3cf7faeb46a2bc31d1aba0145ec9934768d8ee46dcd018945795f02b427c` |
 | `lib/vur-grade-v425.js` | 3871 | `c913640f0b99a847e24489017c9694b2e1a3e4483824ba5fcc13dec377b77352` |
 | `lib/walch-glenoid-v740.js` | 5573 | `fa53d69e13142be840701cb312c8af69291775935dca4ae2ca7322d4b75952d5` |
 | `lib/waldenstrom-perthes-v463.js` | 3215 | `61142875bbb4fe034e8b075c8dfd4c0d5169d11325bf43db82a05803685fa5c7` |

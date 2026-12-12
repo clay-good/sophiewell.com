@@ -33,3 +33,14 @@ test('A-category accepted directly; missing albuminuria is refused', () => {
   assert.equal(ckdStaging({ egfr: 80 }).valid, false);
   assert.equal(ckdStaging({ uacr: 50 }).valid, false);
 });
+
+// spec-v1944: the category is for when there is no UACR, and it silently won over an entered one.
+test('spec-v1944: a UACR and a category that disagree are refused, naming both', () => {
+  const r = ckdStaging({ egfr: 38, uacr: 340, aCategory: 'A1' });
+  assert.equal(r.valid, false);
+  assert.match(r.band, /UACR of 340 mg\/g is category A3, but A1 was chosen/);
+  // Agreeing entries, or either one alone, still answer.
+  assert.equal(ckdStaging({ egfr: 38, uacr: 340, aCategory: 'A3' }).riskKey, 'vhigh');
+  assert.equal(ckdStaging({ egfr: 38, uacr: 340 }).aStage, 'A3');
+  assert.equal(ckdStaging({ egfr: 38, aCategory: 'A1' }).aStage, 'A1');
+});
