@@ -425,6 +425,19 @@ test('spec-v1947 reset to example clears what the example does not cover', async
   await expect(page.locator('#gv-atel')).not.toBeChecked();
   await expect(page.locator('#gv-diaph')).not.toBeChecked();
   await expect(page.locator('#q-results')).toContainText('Original Geneva score 14');
+  // spec-v1951: the hint says the whole form is the example again, not "6 fields ... not yours".
+  await expect(page.locator('.example-hint')).toHaveCount(1);
+  await expect(page.locator('.example-hint')).toHaveText('These are example values. Replace them with your own.');
+  // ... and comes back after every example field was edited, which had taken it away for good.
+  await page.fill('#gv-age', '50');
+  await page.fill('#gv-hr', '70');
+  await page.locator('#gv-vte').uncheck();
+  await page.locator('#gv-surg').uncheck();
+  await page.selectOption('#gv-co2', '');
+  await page.selectOption('#gv-o2', '');
+  await expect(page.locator('.example-hint')).toHaveCount(0);
+  await page.locator('.example-reset').first().click();
+  await expect(page.locator('.example-hint')).toHaveText('These are example values. Replace them with your own.');
   // A field the view renders with a value of its own goes back to that value, not to blank.
   await page.goto('/#mppr', { waitUntil: 'load' });
   await page.fill('#mppr-pct', '25');

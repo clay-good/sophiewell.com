@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- After "Reset to example", the line under the answer kept saying some fields were "not yours", or was
+  gone altogether if every example value had been changed. It now says again that these are example
+  values.
+
 - The TIMI risk score for STEMI opened with a leftover note saying the age was blank and the mortality
   band withheld, under an entered age and a shown band. The leftover is gone.
 

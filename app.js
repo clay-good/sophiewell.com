@@ -5354,8 +5354,15 @@ function renderMetaBlock(util) {
     const note = el('span', { class: 'example-expected muted' });
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      restoreNonExampleDefaults(document.getElementById('tool-body'), meta.example.fields || {});
+      const body = document.getElementById('tool-body');
+      // spec-v1951: the hint only ever moved toward "N fields still hold example values, not
+      // yours" and never back, and it took itself away once every example field was edited. After
+      // a reset the whole form is the example again, so it says that, fresh.
+      const oldHint = body && body.querySelector('.example-hint');
+      if (oldHint) (oldHint._teardown || (() => oldHint.remove()))();
+      restoreNonExampleDefaults(body, meta.example.fields || {});
       applyExample(util);
+      showExampleHint(body, meta.example.fields || null);
       note.textContent = ` Expected: ${meta.example.expected}`;
     });
     block.appendChild(el('p', { class: 'example-row' }, [link, note]));
@@ -5703,6 +5710,12 @@ function showExampleHint(body, exampleFields = null) {
   };
   body.addEventListener('input', onEdit, true);
   body.addEventListener('change', onEdit, true);
+  // spec-v1951: Reset to example takes this hint down and puts a fresh one up.
+  hint._teardown = () => {
+    body.removeEventListener('input', onEdit, true);
+    body.removeEventListener('change', onEdit, true);
+    hint.remove();
+  };
 }
 
 // spec-v1009: a number outside the range the field itself declares must not get a
