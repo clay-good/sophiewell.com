@@ -6,14 +6,14 @@
   "agency": "CPIC",
   "status": "cc0",
   "cadence": "weekly",
-  "recordCount": 4367,
+  "recordCount": 4368,
   "shardLayout": "shards",
   "shards": [
     {
       "name": "allele.json",
-      "sha256": "6c2d269f946faf8b6b32c80922a20babbabcac87271a9ee2b19cf2d162107c96",
-      "records": 1378,
-      "bytes": 117489
+      "sha256": "1124c552ac9b197b629f04e34f66aff742d50cbffea931579c6aad031dee98b8",
+      "records": 1379,
+      "bytes": 117570
     },
     {
       "name": "gene.json",
@@ -35,9 +35,9 @@
     },
     {
       "name": "rec.json",
-      "sha256": "d47bda94b30e90d68595639a427391d1f18a0daf69313f64b77551a34f2a6205",
+      "sha256": "04949249c8605660f5b8de018162e11206fa7c83fa1a276199938504c8a3a086",
       "records": 2159,
-      "bytes": 567388
+      "bytes": 1067972
     },
     {
       "name": "rule.json",
@@ -51,13 +51,13 @@
   ],
   "notes": "Allele function, diplotype-to-phenotype rules, recommendations, guidelines and gene-drug pairs read from the CPIC API (CC0). The PharmGKB columns of pair_view are not kept. The edition is the newest CPIC change-log date; the check date is the fetch plus 14 days.",
   "coverage": "full",
-  "sourceEdition": "2026-08-03",
-  "fetchedAt": "2026-12-07",
-  "contentChangedAt": "2026-11-01",
-  "expiresOn": "2026-12-21",
-  "nextExpected": "2026-12-14",
-  "sourceSha256": "cf05986205e39c3f64806a7a291ca4144639cdd7b0deaed6ec60b1662688c41a",
-  "recordsSha256": "d5d55fbc00fd01b10a049ef1306c098503ac13a9c64e1ce9c6c429fc6e1c935a",
+  "sourceEdition": "2026-12-09",
+  "fetchedAt": "2026-12-12",
+  "contentChangedAt": "2026-12-12",
+  "expiresOn": "2026-12-26",
+  "nextExpected": "2026-12-19",
+  "sourceSha256": "dd6f7ffc9659c1da134c0ddee003eaf64906862e9328bda706cae67037b9401b",
+  "recordsSha256": "a109461cac294a27efc8d0717d65aebcd8b4b94f79a1acf5ac1c318e367e13e1",
   "recordBounds": {
     "min": 3000,
     "max": 9000

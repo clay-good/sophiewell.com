@@ -296,6 +296,12 @@
   "ADENOSINE": [
     "A"
   ],
+  "LEMBAZ": [
+    "A"
+  ],
+  "ADRABETADEX": [
+    "A"
+  ],
   "SCENESSE": [
     "A"
   ],
@@ -923,9 +929,6 @@
   "MYDAYIS": [
     "A"
   ],
-  "EVEKEO": [
-    "A"
-  ],
   "AMPHETAMINE SULFATE": [
     "A"
   ],
@@ -1222,6 +1225,12 @@
     "A"
   ],
   "ASPIRIN; HYDROCODONE BITARTRATE": [
+    "A"
+  ],
+  "SUNHARBO": [
+    "A"
+  ],
+  "ASUNDEXIAN": [
     "A"
   ],
   "ATAZANAVIR SULFATE": [
@@ -1869,6 +1878,12 @@
   "TARGRETIN": [
     "B"
   ],
+  "EKITNA": [
+    "B"
+  ],
+  "BEZUCLASTINIB": [
+    "B"
+  ],
   "BICALUTAMIDE": [
     "B"
   ],
@@ -1908,10 +1923,10 @@
   "ZOLYMBUS": [
     "B"
   ],
-  "MEKTOVI": [
+  "BINIMETINIB": [
     "B"
   ],
-  "BINIMETINIB": [
+  "MEKTOVI": [
     "B"
   ],
   "FILSUVEZ": [
@@ -2436,6 +2451,12 @@
   "PRISMASOL BGK 4/0/1.2 IN PLASTIC CONTAINER": [
     "C"
   ],
+  "MULTIBIC": [
+    "C"
+  ],
+  "CALCIUM CHLORIDE; DEXTROSE; MAGNESIUM CHLORIDE; POTASSIUM CHLORIDE; SODIUM BICARBONATE; SODIUM CHLORIDE": [
+    "C"
+  ],
   "DIANEAL PD-2 W/ DEXTROSE 1.5% IN PLASTIC CONTAINER": [
     "C"
   ],
@@ -2508,6 +2529,9 @@
   "CALCIUM CHLORIDE; DEXTROSE; POTASSIUM CHLORIDE; SODIUM CHLORIDE; SODIUM LACTATE": [
     "C"
   ],
+  "POTASSIUM CHLORIDE 20MEQ IN DEXTROSE 5% AND LACTATED RINGER'S IN PLASTIC CONTAINER": [
+    "C"
+  ],
   "LACTATED RINGER'S AND DEXTROSE 5% IN PLASTIC CONTAINER": [
     "C"
   ],
@@ -2518,9 +2542,6 @@
     "C"
   ],
   "POTASSIUM CHLORIDE 10MEQ IN DEXTROSE 5% AND LACTATED RINGER'S IN PLASTIC CONTAINER": [
-    "C"
-  ],
-  "POTASSIUM CHLORIDE 20MEQ IN DEXTROSE 5% AND LACTATED RINGER'S IN PLASTIC CONTAINER": [
     "C"
   ],
   "POTASSIUM CHLORIDE 15MEQ IN DEXTROSE 5% AND LACTATED RINGER'S IN PLASTIC CONTAINER": [
@@ -2977,6 +2998,12 @@
     "C"
   ],
   "ELYXYB": [
+    "C"
+  ],
+  "LIVSAYIS": [
+    "C"
+  ],
+  "CEMDISIRAN SODIUM": [
     "C"
   ],
   "XCOPRI": [
@@ -4971,9 +4998,6 @@
   "DIHYDROERGOTAMINE MESYLATE": [
     "D"
   ],
-  "MIGRANAL": [
-    "D"
-  ],
   "TRUDHESA": [
     "D"
   ],
@@ -5067,10 +5091,10 @@
   "DIPYRIDAMOLE": [
     "D"
   ],
-  "DIROXIMEL FUMARATE": [
+  "VUMERITY": [
     "D"
   ],
-  "VUMERITY": [
+  "DIROXIMEL FUMARATE": [
     "D"
   ],
   "DISOPYRAMIDE PHOSPHATE": [
@@ -5253,6 +5277,9 @@
   "DOXIL (LIPOSOMAL)": [
     "D"
   ],
+  "OXDERYS": [
+    "D"
+  ],
   "DOXYCYCLINE": [
     "D"
   ],
@@ -5275,6 +5302,9 @@
     "D"
   ],
   "ACTICLATE": [
+    "D"
+  ],
+  "BACFENSSI": [
     "D"
   ],
   "DOXYLAMINE SUCCINATE": [
@@ -5890,9 +5920,6 @@
     "E"
   ],
   "ERYTHROMYCIN": [
-    "E"
-  ],
-  "ERY-TAB": [
     "E"
   ],
   "ERYTHRA-DERM": [
@@ -7519,6 +7546,12 @@
   "GILTERITINIB FUMARATE": [
     "G"
   ],
+  "WILSERDLY": [
+    "G"
+  ],
+  "GIREDESTRANT TARTRATE": [
+    "G"
+  ],
   "DUVYZAT": [
     "G"
   ],
@@ -8615,9 +8648,6 @@
     "I"
   ],
   "IVERMECTIN": [
-    "I"
-  ],
-  "STROMECTOL": [
     "I"
   ],
   "SKLICE": [
@@ -10618,9 +10648,6 @@
   "NAPROXEN SODIUM; SUMATRIPTAN SUCCINATE": [
     "N"
   ],
-  "TREXIMET": [
-    "N"
-  ],
   "NARATRIPTAN": [
     "N"
   ],
@@ -10661,6 +10688,12 @@
     "N"
   ],
   "NEFAZODONE HYDROCHLORIDE": [
+    "N"
+  ],
+  "NELKARMI": [
+    "N"
+  ],
+  "NELADALKIB": [
     "N"
   ],
   "NELARABINE": [
@@ -11215,6 +11248,12 @@
   "OTESECONAZOLE": [
     "O"
   ],
+  "ORZEYFUL": [
+    "O"
+  ],
+  "OVEPOREXTON": [
+    "O"
+  ],
   "OXACILLIN SODIUM": [
     "O"
   ],
@@ -11485,6 +11524,9 @@
   "ALIMTA": [
     "P"
   ],
+  "PEMETREXED DITROMETHAMINE": [
+    "P"
+  ],
   "PEMAZYRE": [
     "P"
   ],
@@ -11747,6 +11789,12 @@
     "P"
   ],
   "ELIDEL": [
+    "P"
+  ],
+  "PIMJETMI": [
+    "P"
+  ],
+  "PIMICOTINIB HYDROCHLORIDE": [
     "P"
   ],
   "PIMOZIDE": [
@@ -12436,6 +12484,12 @@
   "RIBAVIRIN": [
     "R"
   ],
+  "WELGEMDA": [
+    "R"
+  ],
+  "RIBITOL": [
+    "R"
+  ],
   "KISQALI": [
     "R"
   ],
@@ -12566,6 +12620,9 @@
     "R"
   ],
   "XARELTO": [
+    "R"
+  ],
+  "AUSUSVAR": [
     "R"
   ],
   "YULZETY": [
@@ -13396,9 +13453,6 @@
   "TAFAMIDIS": [
     "T"
   ],
-  "TAFAMIDIS MEGLUMINE": [
-    "T"
-  ],
   "ARAKODA": [
     "T"
   ],
@@ -13724,9 +13778,6 @@
     "T"
   ],
   "TERBUTALINE SULFATE": [
-    "T"
-  ],
-  "BRETHINE": [
     "T"
   ],
   "TERCONAZOLE": [
@@ -14182,10 +14233,10 @@
   "TYVASO DPI": [
     "T"
   ],
-  "ORENITRAM": [
+  "TREPROSTINIL DIOLAMINE": [
     "T"
   ],
-  "TREPROSTINIL DIOLAMINE": [
+  "ORENITRAM": [
     "T"
   ],
   "YUTREPIA": [
@@ -14545,6 +14596,12 @@
   "VENCLEXTA": [
     "V"
   ],
+  "INFILBRAY": [
+    "V"
+  ],
+  "VENGLUSTAT MALATE": [
+    "V"
+  ],
   "VENLAFAXINE BESYLATE": [
     "V"
   ],
@@ -14780,6 +14837,9 @@
     "Z"
   ],
   "ZILUCOPLAN SODIUM": [
+    "Z"
+  ],
+  "ZILBRYSQ (AUTOINJECTOR)": [
     "Z"
   ],
   "ATEBRIOZ": [
