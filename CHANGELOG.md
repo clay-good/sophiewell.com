@@ -17,6 +17,14 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- "Reset to example" now resets the whole form. Before, it re-applied the example's values and left
+  every other change in place, so a box the example does not tick stayed ticked and the answer after
+  a reset could be one the example never gives (a Geneva score of 16 in place of 14).
+
+- 26 tools opened with their blank-form prompt still showing under the answer, such as the Zulewski
+  score reading "4 of 13: intermediate suspicion" above "Enter the age and answer all 12 items." The
+  prompt now goes away once the form is filled.
+
 - A shared link now opens exactly as it was shared. Before, any box the sender left empty or unticked
   was filled back in from the page's example, so the person opening the link could see a different
   answer from the sender's (a Geneva score of 14 where the sender saw 8) with no sign that some values

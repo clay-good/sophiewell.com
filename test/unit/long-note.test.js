@@ -285,6 +285,41 @@ test('hoistIntroNote undoes itself when the text turns out to change', async () 
   });
 });
 
+// spec-v1947: the blank form's ask is the only long paragraph on the first
+// render, so it is hoisted. Once the example fills the form the tile rebuilds
+// its region without it, and putting it back left `zulewski` reading "4 of 13:
+// intermediate suspicion" over "Enter the age and answer all 12 items." -- on
+// 26 tiles, the moment they opened.
+test('hoistIntroNote does not put back an ask the tile has since answered', async () => {
+  await withStubDom(async (doc) => {
+    const { hoistIntroNote } = await import('../../lib/long-note.js');
+    const body = doc.createElement('div');
+    const live = doc.createElement('div');
+    live.setAttribute('aria-live', 'polite');
+    body.appendChild(live);
+    const ask = doc.createElement('p');
+    ask.setAttribute('class', 'muted');
+    ask.textContent = 'Answer every item. Still needed: temperature, central nervous system effects, gastrointestinal findings, bradycardia, a precipitating event, other ECG changes, hypotension, hypothermia, the sodium, the glucose, the oxygen saturation, the respiratory rate, the free T4, the TSH, the cortisol, and whether the patient is on a vasopressor.';
+    live.appendChild(ask);
+    const handle = hoistIntroNote(body);
+    assert.ok(!live.children.includes(ask), 'precondition: the ask is hoisted on the first render');
+
+    live.children.length = 0;
+    const result = doc.createElement('ul');
+    result.textContent = 'Score 45 of 100';
+    live.appendChild(result);
+    const computed = doc.createElement('p');
+    computed.setAttribute('class', 'muted');
+    computed.textContent = LONG;
+    live.appendChild(computed);
+    handle.recheck();
+
+    assert.ok(!live.children.some((n) => /^Answer every item/.test(n.textContent)), 'the answered ask is gone');
+    assert.ok(!body.children.some((n) => /^Answer every item/.test(n.textContent || '')), 'and not parked above the answer either');
+    assert.equal(live.children[0], result, 'the answer is left where the tile put it');
+  });
+});
+
 // 45 tiles write a long computed detail and then the note. Both arrive in the
 // same mutation, so there is never a moment when only one is there; the note is
 // the one appended last.

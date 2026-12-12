@@ -414,6 +414,24 @@ test('spec-v1946 a shared link opens as shared: blanks stay blank, unticked stay
   await expect(page.locator('.example-hint')).toHaveCount(0);
 });
 
+// spec-v1947: "Reset to example" wrote only the example's own fields, so a field the reader had filled
+// that the example leaves blank survived it -- Geneva reset to 16 directly under "Expected: ... 14".
+test('spec-v1947 reset to example clears what the example does not cover', async ({ page }) => {
+  await page.goto('/#geneva-original', { waitUntil: 'load' });
+  await page.locator('#gv-atel').check();
+  await page.locator('#gv-diaph').check();
+  await expect(page.locator('#q-results')).toContainText('Original Geneva score 16');
+  await page.locator('.example-reset').first().click();
+  await expect(page.locator('#gv-atel')).not.toBeChecked();
+  await expect(page.locator('#gv-diaph')).not.toBeChecked();
+  await expect(page.locator('#q-results')).toContainText('Original Geneva score 14');
+  // A field the view renders with a value of its own goes back to that value, not to blank.
+  await page.goto('/#mppr', { waitUntil: 'load' });
+  await page.fill('#mppr-pct', '25');
+  await page.locator('.example-reset').first().click();
+  await expect(page.locator('#mppr-pct')).toHaveValue('50');
+});
+
 test('spec-v755 ask card: one missing value is asked for in words', async ({ page }) => {
   await ask(page, 'crcl for a 72 year old woman, creatinine 1.4');
   // The weight box pre-selects lb, so the question has to say which unit it is

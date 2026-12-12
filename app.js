@@ -5354,6 +5354,7 @@ function renderMetaBlock(util) {
     const note = el('span', { class: 'example-expected muted' });
     link.addEventListener('click', (e) => {
       e.preventDefault();
+      restoreNonExampleDefaults(document.getElementById('tool-body'), meta.example.fields || {});
       applyExample(util);
       note.textContent = ` Expected: ${meta.example.expected}`;
     });
@@ -5425,6 +5426,48 @@ function renderMetaBlock(util) {
 // spec-v9 §3.3: fill a tile's inputs from META[id].example. Returns the set
 // of input IDs that were filled so callers can avoid clobbering values that
 // hash-state already set.
+// spec-v1947: "Reset to example" wrote only the example's own fields, so anything the reader had
+// filled that the example leaves blank survived it. Geneva with both chest-film boxes ticked reset to
+// a score of 16 directly under "Expected: ... score 14". Every other field goes back to the value it
+// was rendered with (snapshotted when the tile mounts, else the markup's defaults), so
+// the form after a reset is the example and nothing else. A `-unit` select of an example field is
+// left to applyExample, which resets it to canonical.
+const FIELD_DEFAULTS = new WeakMap();
+function snapshotFieldDefaults(body) {
+  if (!body) return;
+  body.querySelectorAll('input, select, textarea').forEach((node) => {
+    FIELD_DEFAULTS.set(node, { value: node.value, checked: node.checked, index: node.selectedIndex });
+  });
+}
+
+function restoreNonExampleDefaults(body, fields) {
+  if (!body) return;
+  body.querySelectorAll('input, select, textarea').forEach((node) => {
+    if (!node.id || node.type === 'file' || node.type === 'hidden' || node.type === 'button') return;
+    if (Object.prototype.hasOwnProperty.call(fields, node.id)) return;
+    if (node.id.endsWith('-unit') && Object.prototype.hasOwnProperty.call(fields, node.id.slice(0, -5))) return;
+    // The render-time snapshot when there is one; a row added since (a picklist built by a fetch, a
+    // line the reader added) falls back to the markup's own defaults.
+    const snap = FIELD_DEFAULTS.get(node);
+    let changed = false;
+    if (node.type === 'checkbox' || node.type === 'radio') {
+      const want = snap ? snap.checked : node.defaultChecked;
+      if (node.checked !== want) { node.checked = want; changed = true; }
+    } else if (node.tagName === 'SELECT') {
+      const opts = [...node.options];
+      const def = opts.findIndex((o) => o.defaultSelected);
+      const idx = snap && snap.index >= 0 && snap.index < opts.length ? snap.index : (def >= 0 ? def : 0);
+      if (opts.length && node.selectedIndex !== idx) { node.selectedIndex = idx; changed = true; }
+    } else {
+      const want = snap ? snap.value : node.defaultValue;
+      if (node.value !== want) { node.value = want; changed = true; }
+    }
+    if (!changed) return;
+    node.dispatchEvent(new Event('input', { bubbles: true }));
+    node.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+}
+
 function applyExample(util, { skip } = {}) {
   const meta = META[util.id];
   if (!meta || !meta.example || !meta.example.fields) return new Set();
@@ -6173,6 +6216,9 @@ function renderToolView(util) {
       // spec-v9 §3.3: pre-fill META[id].example after the renderer mounts,
       // but let URL-hash state win (deep links keep their values).
       Promise.resolve().then(() => {
+        // spec-v1947: what each field held as rendered, before a record, a link or the example
+        // lands -- "Reset to example" puts every field the example does not cover back to this.
+        snapshotFieldDefaults(body);
         // spec-v1624: a record fills this tool from memory. Its values never
         // reach the URL: hash tracking stays off for this view, the example is
         // not applied, and each filled field says it came from the file.
