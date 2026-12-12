@@ -5887,14 +5887,19 @@ function markAutofilled(body, keys) {
     const tag = el('span', { class: 'field-provenance', text: PROVENANCE_TEXT });
     const anchor = node.closest('p, div, li, fieldset') || node;
     if (anchor.parentNode) anchor.appendChild(tag);
-    const drop = () => {
-      tag.remove();
-      node.removeEventListener('input', drop);
-      node.removeEventListener('change', drop);
-    };
-    node.addEventListener('input', drop);
-    node.addEventListener('change', drop);
+    dropOnEdit(node, tag);
   }
+}
+
+// A field's "where this value came from" caption is true only of the value it was put up for.
+function dropOnEdit(node, tag) {
+  const drop = () => {
+    tag.remove();
+    node.removeEventListener('input', drop);
+    node.removeEventListener('change', drop);
+  };
+  node.addEventListener('input', drop);
+  node.addEventListener('change', drop);
 }
 
 // spec-v755: the human name of a field, taken from what the page actually
@@ -6243,7 +6248,13 @@ function renderToolView(util) {
             const node = body.querySelector(`#${CSS.escape(dom)}`);
             const anchor = node && (node.closest('p, div, li, fieldset') || node);
             const date = fromRecord.dates[dom];
-            if (anchor) anchor.appendChild(el('span', { class: 'field-provenance', text: date ? `${FILE_PROVENANCE_TEXT}, ${recordDate(date)}` : FILE_PROVENANCE_TEXT }));
+            if (!anchor) continue;
+            const tag = el('span', { class: 'field-provenance', text: date ? `${FILE_PROVENANCE_TEXT}, ${recordDate(date)}` : FILE_PROVENANCE_TEXT });
+            anchor.appendChild(tag);
+            // spec-v1952: and it goes once the value is no longer the file's. It never did: an age typed
+            // over the file's 58, or the example put in by Reset, still read "from your file, June 14,
+            // 2026". The question path (markAutofilled) has dropped its caption on edit since spec-v754.
+            if (node) dropOnEdit(node, tag);
           }
           const copyLink = [...content.querySelectorAll('.copy-row button')].find((b) => /copy link/i.test(b.textContent));
           if (copyLink) copyLink.replaceWith(el('span', { class: 'muted', text: "Links aren't made from file values." }));

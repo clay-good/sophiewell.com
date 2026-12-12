@@ -56,7 +56,10 @@ test('opening a ready tool fills it from memory, marks each field, and keeps the
   await page.waitForTimeout(300);
   // Nothing from the file in the fragment, now or after an edit.
   expect(new URL(page.url()).hash).toBe('#egfr');
+  const captions = await page.locator('.field-provenance').count();
   await page.locator('#age').fill('59');
+  // spec-v1952: a value the reader typed is not "from your file"; the other fields still are.
+  await expect(page.locator('.field-provenance')).toHaveCount(captions - 1);
   await page.waitForTimeout(300);
   expect(new URL(page.url()).hash).toBe('#egfr');
   expect(await page.evaluate(() => history.length)).toBe(historyBefore + 1);

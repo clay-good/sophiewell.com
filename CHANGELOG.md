@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A tool filled from a health record kept "from your file" next to a field after you typed your own value
+  into it. The label now goes when the value changes, as it already did for values filled from a question.
+
 - After "Reset to example", the line under the answer kept saying some fields were "not yours", or was
   gone altogether if every example value had been changed. It now says again that these are example
   values.
