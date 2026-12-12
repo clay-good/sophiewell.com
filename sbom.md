@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
 Build ID: `58998254c6c21564`
-Generated: 2026-12-12T13:36:27.241Z
+Generated: 2026-12-12T17:18:45.913Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -18,7 +18,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 |---|---|---|
 | `@playwright/test` | `1.59.1` | dev |
 | `eslint` | `9.39.4` | dev |
-| `openlore` | `2.1.3` | dev |
+| `openlore` | `2.1.8` | dev |
 | `wrangler` | `4.156.0` | dev |
 
 ## Runtime asset hashes (SHA-256)
