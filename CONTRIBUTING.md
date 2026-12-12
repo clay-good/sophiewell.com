@@ -146,6 +146,7 @@ When one fails it names itself; this is where to look it up.
 | `check-design-system.mjs` | a view that styles itself inline, a file input off the shared dropzone card, or a status chip built without its word |
 | `check-doc-internal-links.mjs` | a markdown link pointing at a file, heading or npm script that is not there |
 | `build-data-sources-doc.mjs --check` | an edition or record count in `docs/data-sources.md` that no longer matches the dataset's manifest |
+| `report-freshness.mjs --doc --check` | an edition or lapse date in `docs/freshness.md` that no longer matches a dataset manifest or a dated-value table |
 | `build-field-index.mjs --check` | a committed `data/fields/` bucket that no longer matches the adapters (only `npm run build` rewrites them) |
 | `check-spec-status.mjs` | a spec still marked PROPOSED after every tool it names has shipped, or an open one with nothing in its ledger saying what is left |
 | `check-intake-lists.mjs` | a module that reads a reader's own file writing `x.y || []`, which guards against the field being absent and not against it being there with the wrong shape |

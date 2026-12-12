@@ -119,10 +119,11 @@ jobs:
           node scripts/build-label-editions.mjs
           node scripts/build-sbom.mjs
 
-      # spec-v1622 step 5: the one list of every dataset and dated constant,
-      # which the freshness job below publishes as an issue.
-      - name: Freshness report
-        run: node scripts/report-freshness.mjs > freshness.md
+      # spec-v1622 step 5: the one list of every dataset and dated constant. It is committed as
+      # docs/freshness.md and carried by the pull request below, so the repository itself says what the
+      # site answers from. It replaced a rolling "Data freshness" issue that went stale between runs.
+      - name: Rewrite docs/freshness.md
+        run: node scripts/report-freshness.mjs --doc
 
       # The corpus belongs to whoever changed the catalog: carrying catalog drift inside a data pull
       # request is what left #13 unmergeable. So it is excluded UNLESS it differs from the baseline
@@ -134,7 +135,7 @@ jobs:
         # them, since it lists only tracked paths.
         run: |
           git add --intent-to-add -- data scripts/expected-hashes.json scripts/data/label-editions.json
-          paths=(data scripts/expected-hashes.json scripts/data/label-editions.json lib/label-editions.js sbom.json sbom.md docs/data-sources.md)
+          paths=(data scripts/expected-hashes.json scripts/data/label-editions.json lib/label-editions.js sbom.json sbom.md docs/data-sources.md docs/freshness.md)
           if diff -q -r /tmp/corpus-baseline data/search-corpus >/dev/null 2>&1; then
             paths+=(':!data/search-corpus')
             echo "The refreshed datasets left the search corpus byte-identical; it is not carried."
@@ -160,7 +161,6 @@ jobs:
             data-refresh.patch
             data-refresh-summary.md
             data-refresh-summary.json
-            freshness.md
           retention-days: 1
 
       # spec-v1721: this runs AFTER the patch is packaged and uploaded, and it does not abort the job.
@@ -193,7 +193,7 @@ jobs:
   #
   # The difference matters. If `refresh` itself failed, everything below would hang on whether GitHub
   # hands a FAILED job's outputs to its dependents -- and if it does not, `packaged` reads empty,
-  # publish and freshness skip, and the week's work is lost exactly as it is today, silently. Leaving
+  # publish skips, and the week's work is lost exactly as it is today, silently. Leaving
   # `refresh` to conclude successfully puts that question beyond doubt. The run still goes red here.
   suite-result:
     needs: refresh
@@ -227,9 +227,8 @@ jobs:
       - name: Apply reviewed changes
         run: git apply .data-refresh/data-refresh.patch
 
-      # spec-v1721: say it at the top of the pull request, and of the freshness issue, which is
-      # rewritten from this same file. A reader must not have to open the run log to learn that the
-      # gates did not pass on the bytes in front of them.
+      # spec-v1721: say it at the top of the pull request. A reader must not have to open the run log
+      # to learn that the gates did not pass on the bytes in front of them.
       - name: Say so when the suite did not pass
         if: needs.refresh.outputs.suite != 'success'
         run: |
@@ -265,6 +264,7 @@ jobs:
             sbom.json
             sbom.md
             docs/data-sources.md
+            docs/freshness.md
 
       # spec-v1621 §5: merge the pull request only when the run's own
       # decision says every dataset is unchanged or updated cleanly -- canaries
@@ -281,6 +281,10 @@ jobs:
           # spec-v1628 section 1: a label section a tool reads changed, or its set id was retired.
           # The row is marked superseded in this pull request; a person re-reads the label before it merges.
           if grep -q -E '^- .*(Re-read these rows in|Re-read the label for)' .data-refresh/data-refresh-summary.md; then decision=review; fi
+          # The other three watchers flag a cited regulation, a source page or a pinned schema that moved.
+          # They used to be read off the rolling "Data freshness" issue; with that gone, the pull request
+          # is the only place a person sees them, so it must not merge itself past one.
+          if grep -q -E '^- .*(Tools to re-check:|Re-check the values in|A new version is a new pin|since the pin\. Read them)' .data-refresh/data-refresh-summary.md; then decision=review; fi
           # spec-v1721: the refresh job's own comment below this one used to be able to say "the lint
           # and unit tests already ran on these bytes" and stop there, because a red suite killed the
           # run. The suite no longer does that, so the merge decision has to read its result itself.
@@ -294,40 +298,3 @@ jobs:
             gh label create data-review --color D93F0B --description "Weekly data refresh needs a person" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
             gh pr edit "$PR" --add-label data-review --repo "$GITHUB_REPOSITORY"
           fi
-
-  # spec-v1621 §5: one issue titled "Data freshness", rewritten every run, so
-  # anyone can see every dataset's coverage, edition, status and expiry
-  # without reading the repository. Pinning it is one click for the maintainer.
-  freshness:
-    needs: refresh
-    # spec-v1721: as above. A week whose suite went red is a week the freshness issue must still be
-    # rewritten -- the 2026-11-08 failure left it stating the state of 2026-11-01 for a fortnight.
-    if: ${{ !cancelled() && needs.refresh.outputs.packaged == 'true' }}
-    runs-on: ubuntu-latest
-    permissions:
-      issues: write
-    steps:
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
-        with:
-          name: data-refresh
-          path: .data-refresh
-      - name: Rewrite the Data freshness issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          {
-            echo "Rewritten by the weekly data-refresh workflow on $(date -u +%Y-%m-%d). Do not edit by hand."
-            echo
-            echo "## Last run"
-            echo
-            cat .data-refresh/data-refresh-summary.md
-            echo
-            echo "## Every dataset and dated value"
-            echo
-            cat .data-refresh/freshness.md
-            echo
-            echo "NCCI procedure-to-procedure edits and OPPS Addendum B are not fetched: they sit behind the AMA click-through (spec-v1621 section 3.4). Tools ask for the reader's own copy."
-          } > body.md
-          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Data freshness"' --json number,title --jq '.[] | select(.title == "Data freshness") | .number' | head -1)
-          if [ -n "$n" ]; then gh issue edit "$n" --repo "$GITHUB_REPOSITORY" --body-file body.md
-          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Data freshness" --body-file body.md; fi

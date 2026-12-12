@@ -29,7 +29,8 @@ page stamp under bundled data comes from `stampText()` in `lib/data.js`
 ("Curated from ... Checked by a person May 5, 2026."), and no live tool
 reads a `sample` or an expired dataset (`test/unit/data-freshness.test.js`).
 `npm run data:freshness` prints every dataset and dated constant with
-its status. The verifier (`scripts/verify-integrity.mjs`) checks every
+its status. [freshness.md](freshness.md) is the committed copy, which every
+weekly refresh pull request rewrites. The verifier (`scripts/verify-integrity.mjs`) checks every
 manifest and shard hash on `npm run test` and `npm run release:check`.
 
 ## Clinical reference data
