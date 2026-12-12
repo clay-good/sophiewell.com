@@ -4,7 +4,7 @@
   "serialNumber": "urn:uuid:58998254-c6c2-5564-81b8-39a9454d80af",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-12T13:36:27.241Z",
+    "timestamp": "2026-12-12T17:18:45.913Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -84434,519 +84434,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/code-frame",
-      "type": "library",
-      "name": "@babel/code-frame",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/code-frame@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "02ea7b69439fa5b01483644e38937a230e5ff43301973bb4988926fe66a52d014dfd84203b8f300a3d0ac5adec10726f3d5160eec891faa4489f05dddaa8502b"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/compat-data",
-      "type": "library",
-      "name": "@babel/compat-data",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/compat-data@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "968713910c8abf0204801cd5ae7f3af7779b73dec5d94f191e36d7c035c9e459f64c2a4dc1394a71a28b91d1e8a7973f89c38513baaded0f490b986728d6ba1a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/core",
-      "type": "library",
-      "name": "@babel/core",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/core@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4601c10afb636ce2b681748d04d22436811cf6aa1512d6aede18fc804a8a42e2f71d90226ca6ab585108dcb7e6e8460a90b6a53a1f1e4ab8fd6fe721f47fd504"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/generator",
-      "type": "library",
-      "name": "@babel/generator",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/generator@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "0e45c3e4e250680408759d5bb775197449c7027f4899ddc8541757d375057bea27cbd3a3c39a73afd6152860d8d63b7e19c9ff1671a435ff2bf958f934e256b5"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-compilation-targets",
-      "type": "library",
-      "name": "@babel/helper-compilation-targets",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-compilation-targets@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "c1e9ba59a063e0d69561574d84b3cf55a7044ba649f8a0417d2913303dd86716cfdeb9b70e2f39b4953996369436168eca7b7e023d31aee858bb3401b7c9fbd6"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-globals",
-      "type": "library",
-      "name": "@babel/helper-globals",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-globals@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "de7415500b6f90a1fdcda85f5a0c3de8973fb853a68c0084d64433f3613696a5a61c1823cdb365b02db69ee4137da86659e42d4eae6743fe0d9ddd80d708f8cc"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-module-imports",
-      "type": "library",
-      "name": "@babel/helper-module-imports",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-module-imports@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "7a31f0ad0418726f719d38af4a19f62033a5233227377e005ec92fabd42272f0ad133ab5573725bbfb4a17c26ad4283c246d862fafc49a382c093ee55dea44de"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-module-transforms",
-      "type": "library",
-      "name": "@babel/helper-module-transforms",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-module-transforms@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "50f5154b25db3a1eb6eca8822064128305b319e04a2e4689f4f24476b9e0230312cf12d1e234b8f9fd5fd636fb57305b83c9c52da628b6f54f1424ea76b99302"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-plugin-utils",
-      "type": "library",
-      "name": "@babel/helper-plugin-utils",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-plugin-utils@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "1bbb0762280f635ee83b94985a77c3ff4313070551efcd52fc923ae377bf26151881581613feb54a85b7347f4a5942b22aae4b561de7a627fdf5692dea3f3a27"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-string-parser",
-      "type": "library",
-      "name": "@babel/helper-string-parser",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "3dbe628cfad9f3d1831fcdb6dcbe143fc8ba400a56c6cd3845b3d02537960d5d3f91e476137e8c78a9f2afa2d899452fa91448f88bfced2b85d56e84ac837363"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-validator-identifier",
-      "type": "library",
-      "name": "@babel/helper-validator-identifier",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "a9e8711a4463e7987f7dff0431a27e71887268a947231a980e7ebcdb0403ed1369f54ba3390b07a20dae4b4af6bf3af8a56fac5dff7435e79aca370d697ddf16"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helper-validator-option",
-      "type": "library",
-      "name": "@babel/helper-validator-option",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helper-validator-option@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "37d644aeb0fec96e607820ed06a9cea31991f3eb4d2a21aec4a943a6e2717ecaa96b674571ec5ace218013faa81cb8830eb79534cba9c46992a0d972bec03783"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/helpers",
-      "type": "library",
-      "name": "@babel/helpers",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/helpers@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "d64da500644c7c74dcc2e35870235499a51f7e642ff0a58c7e1da225451e465c25c07e0574d1bb99f3c8d7434f7cb1c9153844e13cabe26bfb9133593a23ee06"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/parser",
-      "type": "library",
-      "name": "@babel/parser",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/parser@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "8673919e33ffd4fff31449dda1e5fe9feb7547059126226933f8ceec55b7d8a9fdaf9fac241d8958e758a382fa93bf23d79782c18dc69bfef7eb807510cc2d36"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/plugin-transform-react-jsx-self",
-      "type": "library",
-      "name": "@babel/plugin-transform-react-jsx-self",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx-self@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4cbd2131cf71cf2f3a543df59d48b0cdde68b5101cc843dcb1e802c6894ed0fbdc5ee1f5bf490409efd42339d816286992f539c20fe3938bf44d31057e6e777f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/plugin-transform-react-jsx-source",
-      "type": "library",
-      "name": "@babel/plugin-transform-react-jsx-source",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/plugin-transform-react-jsx-source@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "d3a2322b4f47df08b87066e10c1c29e60506a3420ab6761af2dc9389ea618ab3c22ba7dba1b54689730c239ccb43868a1183f7c19dc0ad4e38a3ef0a32b486fd"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/template",
-      "type": "library",
-      "name": "@babel/template",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/template@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "a6eabe19fdf9a08db815e375d4b92851016abfdbb035e5a9c57662fc98b7ad1228280cca9f145a67e1a48f4bca4bd6428931127e783537d2f23b25efa3e9be1a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/traverse",
-      "type": "library",
-      "name": "@babel/traverse",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/traverse@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "12195f350b59f8d2b6db0e4133ad5c8ae8aad66e7c79ddf75abd576a7fff6514f2ea18239f0c827df458c33b065dd012252509d60b9920bb04ae1d5e41c97ecf"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@babel/types",
-      "type": "library",
-      "name": "@babel/types",
-      "version": "7.29.7",
-      "scope": "optional",
-      "purl": "pkg:npm/%40babel/types@7.29.7",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "e33048c693f3a30899a6eb28164c865706a4751254cae1f93f143f3ebaa085f7455966acbe709d3df4171eb7a70da8be8322c046e9598d9a3008e8fa7e34f8a4"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@cloudflare/kv-asset-handler",
       "type": "library",
       "name": "@cloudflare/kv-asset-handler",
@@ -86270,6 +85757,87 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@huggingface/jinja",
+      "type": "library",
+      "name": "@huggingface/jinja",
+      "version": "0.5.13",
+      "scope": "optional",
+      "purl": "pkg:npm/%40huggingface/jinja@0.5.13",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8ccd7b32a162972d62c93ff52c3debe70f3f0998b26a9541d3eeef3b0e3c3df56dcf22ac5d2b661c4e23553c83003d394eabf7ba7d71ad2f482d4535ba040061"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@huggingface/tokenizers",
+      "type": "library",
+      "name": "@huggingface/tokenizers",
+      "version": "0.2.0",
+      "scope": "optional",
+      "purl": "pkg:npm/%40huggingface/tokenizers@0.2.0",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2e274c1ded45a5c4981f8bdc4a35e8a1d6b7e290b433c9b58260cebfb4908ba22ffa26f5cd7ec9dec1c1082f7fdc53c2927da4d5be79167795a8c471aebf7da6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@huggingface/transformers",
+      "type": "library",
+      "name": "@huggingface/transformers",
+      "version": "4.3.2",
+      "scope": "optional",
+      "purl": "pkg:npm/%40huggingface/transformers@4.3.2",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "577f9da9fde25a545827d23d1ab78cdf31907749405e79e83de75d9a439061600413897ff858baa7bb71fea55426529080b5c68a6d96efaad33b3cfe782d22ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@humanfs/core",
       "type": "library",
       "name": "@humanfs/core",
@@ -87137,9 +86705,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/ansi",
       "type": "library",
       "name": "@inquirer/ansi",
-      "version": "1.0.2",
+      "version": "2.1.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/ansi@1.0.2",
+      "purl": "pkg:npm/%40inquirer/ansi@2.1.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87149,7 +86717,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "4bca8d499898cc5774c007321b90170af5070b94abef1a59f70676a72f5747cf23533f30a284ad571e4ce9d4737336c15a389cf4d3fbfab6345e2eeaa8afda31"
+          "content": "82cf759dcfca96934011629d4abc59f92ab0bff23158c5ef1a439176bd20980cf5783aded68f58ed10aeb11312efc4ef5323468b2fa73e342922c324d850d97e"
         }
       ],
       "licenses": [
@@ -87164,9 +86732,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/checkbox",
       "type": "library",
       "name": "@inquirer/checkbox",
-      "version": "4.3.2",
+      "version": "5.3.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/checkbox@4.3.2",
+      "purl": "pkg:npm/%40inquirer/checkbox@5.3.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87176,7 +86744,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "557ba41dfd1147576819ee929b8174126ed25982d31d2b1b19f25d4bd25ad9b5f9fc3e6ec153848ebd3b72770b44e741be69ef0804d8116947a98997bf622540"
+          "content": "5104d51eb94fc02aabda72d85e418802984558abacd516b05297e5593ac36475e6a37dc31c518b248ac0a325905dcb0307d1eb6d982521975ea60a94c7540fd1"
         }
       ],
       "licenses": [
@@ -87191,9 +86759,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/confirm",
       "type": "library",
       "name": "@inquirer/confirm",
-      "version": "5.1.21",
+      "version": "6.4.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/confirm@5.1.21",
+      "purl": "pkg:npm/%40inquirer/confirm@6.4.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87203,7 +86771,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "291f1e751908b146b231757ea371affaae2396110d17d9cc61466cf4f0361f3ad778723c339b836a0ef453b4499fdcb288c6526ed179fd47b106d015b591926d"
+          "content": "e2fa81156f822df651c1f0390c700f32fa51dca03b244a161298aa91014010a2a875ceb44792383f60aeb3474a3f9850a24921cefa77a651ae86a1d8d20beaec"
         }
       ],
       "licenses": [
@@ -87218,9 +86786,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/core",
       "type": "library",
       "name": "@inquirer/core",
-      "version": "10.3.2",
+      "version": "12.1.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/core@10.3.2",
+      "purl": "pkg:npm/%40inquirer/core@12.1.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87230,7 +86798,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "e37453b846df3fc31b2b379d36a06b96184d295c282bffef505356dd0def67cf012dcaece246291a0f81da69b9a762bf1dfca0a02c6e2b02498aff0f6c6984d0"
+          "content": "9ca3b2340edc8a648303114fd0fe2497870ea6dd45b0682102587f3d00681e8cf8b4a9a0f4f5a19460f638424cb997af47783c5f849536b228ed9ea2473082e1"
         }
       ],
       "licenses": [
@@ -87245,9 +86813,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/editor",
       "type": "library",
       "name": "@inquirer/editor",
-      "version": "4.2.23",
+      "version": "5.5.1",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/editor@4.2.23",
+      "purl": "pkg:npm/%40inquirer/editor@5.5.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87257,7 +86825,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "68b4913a41308aba2dc59d6905a3fcb6e8174450b15bde20c2b40bc577eb66c2a47e33980b5691bc066e86924e6f972ee0805325db028a05257f68823aee190d"
+          "content": "d2c501bbdd823d537d42daaa33a6b10c8a59578905c2fe77e7e187f65873b7e8c640bf5c1e1705c34689d470262c8e3aad60ba20f9d72af8df2bc845f5fff8db"
         }
       ],
       "licenses": [
@@ -87272,9 +86840,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/expand",
       "type": "library",
       "name": "@inquirer/expand",
-      "version": "4.0.23",
+      "version": "5.2.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/expand@4.0.23",
+      "purl": "pkg:npm/%40inquirer/expand@5.2.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87284,7 +86852,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9d1cdd3b21589e97984d3476a85c04566216ca9cdd031fec22408c79335371f9453a8bdfa9493e1dc1614105417ed021f60986ae9163e9070612aac33033a27b"
+          "content": "83e3e44701cfae498e8db7547ab2a0e9ea4a10f478ebb22fa6ee22105b89715824c978c3cd58cd7330b703e9ee67a83a834d4f6c46fe2760a47925c800f28ff1"
         }
       ],
       "licenses": [
@@ -87299,9 +86867,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/external-editor",
       "type": "library",
       "name": "@inquirer/external-editor",
-      "version": "1.0.3",
+      "version": "3.1.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/external-editor@1.0.3",
+      "purl": "pkg:npm/%40inquirer/external-editor@3.1.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87311,7 +86879,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "4566d2ac389898ee0b6de8d663bb6da71733bb043264b054cb282c03d36cbfde61a73516c27353550980ab7c6e87bbcdc02a74ed44e61398b5d57004131c7844"
+          "content": "fb01a407eb73ad00cf194ceafe5429c04ccbbc5593e5bace2f8e4d652f781b98da8aa235d7d4612cf6abb68b4fe4dafbcfd9cf197e77ecb80f2d8e165400b293"
         }
       ],
       "licenses": [
@@ -87326,9 +86894,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/figures",
       "type": "library",
       "name": "@inquirer/figures",
-      "version": "1.0.15",
+      "version": "2.1.1",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/figures@1.0.15",
+      "purl": "pkg:npm/%40inquirer/figures@2.1.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87338,7 +86906,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b7620463eba71873b301a54ce57c7a0c458a7979430dc34f783c94a6c45ce8252105f53755038497e56cb21ed5369d5d47c31d50905686e39b8d70ac5698cde6"
+          "content": "eb700ea0a8bd5a5b1dd46f97e5d291835e46ccdfd62047f45608711e47159fd26cc2275e325c2ae34a893003b7208e89ca1a4364f9a2dc29952a3c0e49804098"
         }
       ],
       "licenses": [
@@ -87353,9 +86921,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/input",
       "type": "library",
       "name": "@inquirer/input",
-      "version": "4.3.1",
+      "version": "5.2.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/input@4.3.1",
+      "purl": "pkg:npm/%40inquirer/input@5.2.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87365,7 +86933,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "90dd2900ce323eb2e32755c90630f1c9f0ddb973ae407ac107c68b0ccb9ebb05069febcda45ec6abb4efc95c71f2ee121e51458f8b6b9a3f9ad9c6e91b8267d6"
+          "content": "fd6de7f4d9336f07d5294fb8c1c578f561571c9277d3ebd395c7395d1c5eadffc8e58fe3ae371985fcf938a4f1336ee6a3b893f5709659093e8d5445bbe5135b"
         }
       ],
       "licenses": [
@@ -87380,9 +86948,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/number",
       "type": "library",
       "name": "@inquirer/number",
-      "version": "3.0.23",
+      "version": "4.3.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/number@3.0.23",
+      "purl": "pkg:npm/%40inquirer/number@4.3.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87392,7 +86960,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "e529afd0e2bb2b4294cd47d85170d741cf63adff0e1e8e24b6511ac8595e9428f0317cf4dbdf58f0eac8fa58fb8b8802058d7950e6e4efaab442dc63cc570572"
+          "content": "b322c9c88ec903c695acfe515af05bb752dc90c41b5545d34275f40e3b97566ee72d865fa032b5c11f2ca2f1373bf7c1d982eb5554469c4056b93b57f30c2e0a"
         }
       ],
       "licenses": [
@@ -87407,9 +86975,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/password",
       "type": "library",
       "name": "@inquirer/password",
-      "version": "4.0.23",
+      "version": "5.3.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/password@4.0.23",
+      "purl": "pkg:npm/%40inquirer/password@5.3.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87419,7 +86987,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "cd11091e3853e6f2413195ff2146f223dcd5b557ce2e24ceeba32b17fdc6159619ed3e1820b5b931290460771e4a28bf2ad464fb88b7444ec4d425170368c770"
+          "content": "c520bdb427e5f63a204e6e340ccf5a4d99fd01e39d832d651ebd3915af89174573bce4b5ab59d0c2b2c493224d31a070d0ade05f372400be70f8a130cf7b32bc"
         }
       ],
       "licenses": [
@@ -87434,9 +87002,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/prompts",
       "type": "library",
       "name": "@inquirer/prompts",
-      "version": "7.10.1",
+      "version": "8.8.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/prompts@7.10.1",
+      "purl": "pkg:npm/%40inquirer/prompts@8.8.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87446,7 +87014,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "0f1ff2f5b0907172c8e68a10e4acaf03815381ea368d88ffee99567d5e40939c033ca41982e74a7b3da2c727f3eed297cdc25c893c6a2de2bb47d1c8b70881ca"
+          "content": "8a3954b905b8f79b93430c5e45644531ef487233317a7c737163f1e7113c43bafcb1234fc94dd86656a36a88670102f34382e26c216f6254b75269c322e86a7b"
         }
       ],
       "licenses": [
@@ -87461,9 +87029,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/rawlist",
       "type": "library",
       "name": "@inquirer/rawlist",
-      "version": "4.1.11",
+      "version": "5.4.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/rawlist@4.1.11",
+      "purl": "pkg:npm/%40inquirer/rawlist@5.4.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87473,7 +87041,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "f8b2d007c5c6af72392d937f1ae007a3e1a90c97a0430b8f0112c286530808d7705bb3b05768b3942482c4de9caa92f4b0c5e66ca6c5708b4981d42ae440574f"
+          "content": "59134ec08957b809de756a6ff95631343025d06062f94674d5089c65692a9b4f07ee4e06c64b02b33ef90045aa4c9d215ace056b3eca0c0e46701eb5411fc251"
         }
       ],
       "licenses": [
@@ -87488,9 +87056,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/search",
       "type": "library",
       "name": "@inquirer/search",
-      "version": "3.2.2",
+      "version": "4.4.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/search@3.2.2",
+      "purl": "pkg:npm/%40inquirer/search@4.4.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87500,7 +87068,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "a766ef45f10d5c265d585fd4d815ef9d223d87eb6e03c88daad50a6fd5166e62d809143177c5a4bf05af627fb736061a370754907cad24c186e0c30bb9c23590"
+          "content": "aac947b2f8c9a928fd579b6be1c7fae28a661d7f0cc0fb76966057c19385b07a7fd2da2e25159f9eb6ae19d67230a770e276547d9fc2583a24554471583cf653"
         }
       ],
       "licenses": [
@@ -87515,9 +87083,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/select",
       "type": "library",
       "name": "@inquirer/select",
-      "version": "4.4.2",
+      "version": "5.3.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/select@4.4.2",
+      "purl": "pkg:npm/%40inquirer/select@5.3.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87527,7 +87095,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "978c4cb89a39e4c01ef8ded0af8ad7f74bf2a45c026a349a931e7da9efed31a0b56841d62f2c3af30178a3403848b018e04d2777e56df84cac91e0c8aaed4ceb"
+          "content": "42bd0d9922b8b3488084fa9387cbce40ece8b608a5b100001d4009ea647f358a7db108d46b3dfce0aa15f57ae2a2fc802c73dc8e8549aba01b2c5bc05dd0612d"
         }
       ],
       "licenses": [
@@ -87542,9 +87110,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@inquirer/type",
       "type": "library",
       "name": "@inquirer/type",
-      "version": "3.0.10",
+      "version": "4.3.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40inquirer/type@3.0.10",
+      "purl": "pkg:npm/%40inquirer/type@4.3.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -87554,7 +87122,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "06fce2491c5fcf93aff1c874cff9f7a228d1484704b079e18209b8c4565ef770c771409396eb65abd3b1e125443407dc443db6510abb4ff6ad83d5abde4d3d78"
+          "content": "f2abf9d9325ccf5a54bd4719e15149db14904042370d56c250915f54e450eaa02a81bf17694b8d65a67a113dc3f29f5906fd9d5af34028f6a65cd624fa8daf8a"
         }
       ],
       "licenses": [
@@ -87588,60 +87156,6 @@
         {
           "license": {
             "id": "BlueOak-1.0.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@jridgewell/gen-mapping",
-      "type": "library",
-      "name": "@jridgewell/gen-mapping",
-      "version": "0.3.13",
-      "scope": "optional",
-      "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "da492dffb9e227a32010fc45d1b61d43a7ad65a03e7d0bc370b29c921cb5c8840ecdaa0a8c10634a3eb7fda2d58d8137aa146de5dbccfae5327c283a50a0816c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@jridgewell/remapping",
-      "type": "library",
-      "name": "@jridgewell/remapping",
-      "version": "2.3.5",
-      "scope": "optional",
-      "purl": "pkg:npm/%40jridgewell/remapping@2.3.5",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "2c8f6effe95a606e03b354c3292256d983eb22571560ec22d9f502eb1078de5b9e0a383157895f7ce0990ad605887e9334e5feb50297c7ded3e082876e1c8711"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
           }
         }
       ]
@@ -87690,33 +87204,6 @@
         {
           "alg": "SHA-512",
           "content": "71843ddf5d20aeac6e7966e5f96b885086a251a0dc8fb58eab97d58449633558117ce52163d7f2db34ef7e8a96b2779b87c4a5ef45527056c80af2672ca0743a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@jridgewell/trace-mapping",
-      "type": "library",
-      "name": "@jridgewell/trace-mapping",
-      "version": "0.3.31",
-      "scope": "optional",
-      "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "cf3351f9275048327373c8e869e3fc410a0242bf0db98c76748232b65d507811191c9f6e5ba85e6ecad881bcfc849c1441aa374d608cb667d5f0dbb5b7038b03"
         }
       ],
       "licenses": [
@@ -88082,9 +87569,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@oxc-project/types",
       "type": "library",
       "name": "@oxc-project/types",
-      "version": "0.155.0",
+      "version": "0.161.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40oxc-project/types@0.155.0",
+      "purl": "pkg:npm/%40oxc-project/types@0.161.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88094,7 +87581,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "49e13c24fc16d71b35b4778dc9c8d4b5405d868ad16bca388e5be3c24e3d47bfd9dbdd62fb80d06bb2492203a6fd3698419c7e42b3d06d527ff5cf1d30864df1"
+          "content": "f6f25dc1686696603f6eaca44b87dd44423b683bc28e862e717001f0046c2195852f1ff535e3578533e041a6fa66e0e9f7d7b1257065635998fe825feeb5d8aa"
         }
       ],
       "licenses": [
@@ -88244,9 +87731,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-android-arm-eabi",
       "type": "library",
       "name": "@rolldown/binding-android-arm-eabi",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88256,7 +87743,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "68b7202bd808277611bebaed7d205b45adbb1795aba624da3ee967169b073f1a541e01654a09d4e3ce78307c2844610185f4490d6092d9643b9488ec904f4e97"
+          "content": "5efa2e3a60b0895e9eacb867e2ede0b734f7444fed5e6b46fb41d2e2beedd6c6d49922f32b8654b22f3f75ec5f6ff8c61209a3761fbdbd68ec3b3ea98e91f0d1"
         }
       ],
       "licenses": [
@@ -88271,9 +87758,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-android-arm64",
       "type": "library",
       "name": "@rolldown/binding-android-arm64",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88283,7 +87770,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "c43ec37590ab6d384abb1360ee8a109afa74ef2b3827fa674843131b7fce74e5a5e9d682ebb9bf4387cbefcb111ccc531ff3787c651b62170f334305e5614792"
+          "content": "629fa2559de33f296370b8c7fb4b89bdc599e069fddbe852a16c8427be982fb2e53d3d43e63c487618bbb4574025cb335551e7d1b1375e78d6b6878cad09c68c"
         }
       ],
       "licenses": [
@@ -88298,9 +87785,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-darwin-arm64",
       "type": "library",
       "name": "@rolldown/binding-darwin-arm64",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88310,7 +87797,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9b65ae43aaf4078393631c8fa4d2ed5da3116d10d46c6f18415d90dca4dd4922bc4e1e8a1c29c2f2354226df1bbd87920795a2be490d6dcf3998a69d69274ec4"
+          "content": "bd1386c4b6de870a442739f3a15980b7aba702bad10815535c06819e57711c20120e17a73142e83e3a99ce45b09d0dffdb40bfa44463fda7534ebf4f4329e5eb"
         }
       ],
       "licenses": [
@@ -88325,9 +87812,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-darwin-x64",
       "type": "library",
       "name": "@rolldown/binding-darwin-x64",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88337,7 +87824,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "e51b67b07337ea7a1d33d59b332fb38a9d0b192fc6fb2e70ae8e511eba4e96be1a736e3ed734a2f64895d8c3f59b265e67f89f1077ee9507168e7017cdcd82d8"
+          "content": "035d8d847a4d6140509facf24370e2e7c56f19d709203d8a9ddd3e7e33a2100f409ce625fc0e03eb5b2473f27fd83354e17501eafe7d00b86e250c0f505c575f"
         }
       ],
       "licenses": [
@@ -88352,9 +87839,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-freebsd-x64",
       "type": "library",
       "name": "@rolldown/binding-freebsd-x64",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88364,7 +87851,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "837974f69c85aa1bbed77e492a46e4c22286426c14e6150c50f27855d0400efbaa47c777dcbe87e7bf2b87c9bbaedc5b769f95997ffe9f323b9ef852665ce951"
+          "content": "2501066c2232877262399c16778478009512a3483a7f88ddb092248058b356ac3fe7badcf23e1add5030f202547a14974c7d190cf4942564efb9ec6a663eb795"
         }
       ],
       "licenses": [
@@ -88379,9 +87866,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-arm-gnueabihf",
       "type": "library",
       "name": "@rolldown/binding-linux-arm-gnueabihf",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88391,7 +87878,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "9c87b756e808f7b9c642db293f10ea038b17314a5e8a870a20ffc2aa963fbbfbe06d3f9a957f9c571bb50bfa1504f2a0e1f78d4e6628bc4f75bf80e05ef5cdc1"
+          "content": "b88a8839a54bf9f5dea67f78e7abc27dcea477555e8fd8ee0a24073f9e6d89f8ed28ebe5ea4e3355378450d7095075c249298381c4eebccb5053ca3d49a0d0ad"
         }
       ],
       "licenses": [
@@ -88406,9 +87893,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-arm64-gnu",
       "type": "library",
       "name": "@rolldown/binding-linux-arm64-gnu",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88418,7 +87905,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "8930635f1f81e504af808f3d9497e6aa1e304e1f0d69b47561920837784dc78cd21b41157d5aa43af2ee94da46e36e75a5b77afc802667f2de7d5935638acf87"
+          "content": "38b2c88dbb615dd576e6dbedd2dfc983594e41bdc1208051777170069211f30e692c95b94645b010453a8b372687c9130453b3efd30aba4a8daede4136e60b0b"
         }
       ],
       "licenses": [
@@ -88433,9 +87920,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-arm64-musl",
       "type": "library",
       "name": "@rolldown/binding-linux-arm64-musl",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88445,7 +87932,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b8ddba5ce9d547baea42ea46dd5f68006d841866ad5a37091ce7833875050a1e1305698fdad1d316854dd776986f07e6d1a1ea240126730840bbab28a088dfa9"
+          "content": "9bcd9cabff1e5631303478aa639d0f5a53141fb1f8d4f255ba3e01e62ea81e344bbecb79b9e96a7c4e2cb1dfa939c456d1b167e1ccb3679d205e29998219704a"
         }
       ],
       "licenses": [
@@ -88460,9 +87947,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-ppc64-gnu",
       "type": "library",
       "name": "@rolldown/binding-linux-ppc64-gnu",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88472,7 +87959,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "f675a471d77e1fe5e1680ddf408c291e7288adfc7f3d0eab3b4a62bebefc3a0d3bb5795495cb41049a0460b3df85398247f431115767eae3e31d5e52ca63e177"
+          "content": "3c4d1ce05d1848512ef027b44270a823ade0b4542a4f65ab24cd8f18dde5711d225cbe8234b331f61d8dac67f89ce5aeac8be3281531f12274a25d758cdbe3f9"
         }
       ],
       "licenses": [
@@ -88487,9 +87974,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-s390x-gnu",
       "type": "library",
       "name": "@rolldown/binding-linux-s390x-gnu",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88499,7 +87986,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "1a08747221632f022eb0b48bcfb2d96046867713805095c8f90bb92426e13c924712df2f3fe2234404d32617a226c773cd36205221d48b0dd7d446b766930174"
+          "content": "759772cfa268a6eb3e1cfa0652716efb2db326805db9e5b0f965750779ce68a8bffec527c69ea08cb35895bfecadf3e7151fda497e27dc96dd85c9736600d10c"
         }
       ],
       "licenses": [
@@ -88514,9 +88001,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-x64-gnu",
       "type": "library",
       "name": "@rolldown/binding-linux-x64-gnu",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88526,7 +88013,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "14783ad2b4ba0c178f01867d5fd17aef1f8939b15d9a09fab6ea40d42fdadc1f82b9f1664c3e265fe7bc33be6d0a200eddfa11ffac70541234290888eec9ffaf"
+          "content": "39184ee36abafaf1e6a6ef639ecd960775a805818b24b258aad1492d1a30d09f96a9d1a5b345ba5937d820f4ba534fe3e0947391c747fca1008b53daf3799c8d"
         }
       ],
       "licenses": [
@@ -88541,9 +88028,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-linux-x64-musl",
       "type": "library",
       "name": "@rolldown/binding-linux-x64-musl",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88553,7 +88040,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "fdcbd5ffbbf9546cff9a88b3d172918f6744f03cec2b2848bb52a93af2463e3472c20df2b1c38df3cf541af01ef337e224b1eea7b54b8c176ea065a2dc7bac59"
+          "content": "eef7c5755004c4615fd8a87d44324ab480ff33fa7f043a215e35971e89c036616ef9c3e062aa53163b26eca80190a9c1a352d8733e324e7d5021297e5bd186cf"
         }
       ],
       "licenses": [
@@ -88568,9 +88055,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-openharmony-arm64",
       "type": "library",
       "name": "@rolldown/binding-openharmony-arm64",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88580,7 +88067,34 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "332cc2e47aeffec9be67b4d218a3ff8fcd34d513b6c509b5ccea423552f88f4718fd584166f8a5b9d03660543b8b8947e99017c509b495c31d07333ef7d984ef"
+          "content": "c51f5c3e4e4eacf625bd57db9c8f5576899e786c1e7ae54095c67e29ea699648519261b7fb24965bbb40bdd3c27c7d2a5e9ad9512614acae737861fcfd8b3213"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-wasm32-wasi",
+      "type": "library",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.4.0",
+      "scope": "optional",
+      "purl": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.4.0",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "062eea73f549cf876ec9e5d32759c8d073bf0fe99aa2735c227ac2171de5957596549bd95915a95943cd9c671d99ff57f9c66d5f4bc9685582edd5542851a9bf"
         }
       ],
       "licenses": [
@@ -88595,9 +88109,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-win32-arm64-msvc",
       "type": "library",
       "name": "@rolldown/binding-win32-arm64-msvc",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88607,7 +88121,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "f8f818892f801f9a26cba2f8e592f1c9b6ac6ae25a8f733c6eea13f370fe9f33e609ac97971515f61c9d85c882295c8883407fbf406d5cf0c4d6e1aa37008fa6"
+          "content": "fcc31babc322fa3b8f99b4b6f0406e185f5e84fde2376131cb1b9915a7bc9ac5875746ceb31183e3ff464bf6b0393cb7e7509a9133d43015911c55dd2988c583"
         }
       ],
       "licenses": [
@@ -88622,9 +88136,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/binding-win32-x64-msvc",
       "type": "library",
       "name": "@rolldown/binding-win32-x64-msvc",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.2.15",
+      "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88634,7 +88148,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "1c565dd90350627d496c88be1e977b1feaff9645b171f22edbc9e2ad9e9e0a7d8b69fbaf984c4c95bfcff7a49fc79b5fee93c0af0dfd21d866085f2f995f8d85"
+          "content": "e68f6b96161a71326383a9665bf1710cdcd55215e36b4388b0467479ec53e5a6ae09a1655aee1bbf9cc2b7665c5eadd6ab60ba4564841e305e9a5766c083a3e0"
         }
       ],
       "licenses": [
@@ -88649,9 +88163,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@rolldown/pluginutils",
       "type": "library",
       "name": "@rolldown/pluginutils",
-      "version": "1.0.0-rc.3",
+      "version": "1.1.2",
       "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.0-rc.3",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -88661,7 +88175,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "7b26e4dd38f3cf357dec3963e5cf97ac1156e7b793361ce877aeb2f47ac197327a36c0ab582a7fda468f4b72bdc099aeac10b44ddc38c8f8d7299aa5ce78a6dd"
+          "content": "f6bd5c0ed0f44f134117d955a16dd78f6f71cbe2beeb9f35c3848dfbec29a820e9f8f1bb8ba84bd6253a1f7a71cb450b900a402da867e2cf2ebcdfc0b0a00858"
         }
       ],
       "licenses": [
@@ -88749,114 +88263,6 @@
         {
           "license": {
             "id": "Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@types/babel__core",
-      "type": "library",
-      "name": "@types/babel__core",
-      "version": "7.20.5",
-      "scope": "optional",
-      "purl": "pkg:npm/%40types/babel__core@7.20.5",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "aa8429ad9bf3e70405270303a9eb1e4575afdeba8cbe18296d715f5725a16f1f57e3b3ce200ea2ffe75779f12664aa0080e69375a22035232a30853ad72472cc"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@types/babel__generator",
-      "type": "library",
-      "name": "@types/babel__generator",
-      "version": "7.27.0",
-      "scope": "optional",
-      "purl": "pkg:npm/%40types/babel__generator@7.27.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "b9f15dd978bdd8e0153d8b32f8fe27eff53b7baf1f7b1d3e11ef20486f4a5fb7a8d3ce025a2438b1dc64b6f765d1b38fba95ed5493d8d7dce4e84c16a9443c96"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@types/babel__template",
-      "type": "library",
-      "name": "@types/babel__template",
-      "version": "7.4.4",
-      "scope": "optional",
-      "purl": "pkg:npm/%40types/babel__template@7.4.4",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "87f354692c86e44cb1048a7c611c68e1131edbfa9082fca8c11c1533385884108e35b5bc3d4b20e2590532b86066151ee73dcbdcc88b0eebf227f09a3dad80f0"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@types/babel__traverse",
-      "type": "library",
-      "name": "@types/babel__traverse",
-      "version": "7.28.0",
-      "scope": "optional",
-      "purl": "pkg:npm/%40types/babel__traverse@7.28.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "f0fbdc5dfef48130d9060b7da6dc49f1e9417818dc2ce01c3ada0efe63c98ed8e2d7e09d19b1e09bbee89b51abb0fc6c884fae5c8a4d48aeb8518688c105dde1"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
           }
         }
       ]
@@ -89000,9 +88406,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/@vitejs/plugin-react",
       "type": "library",
       "name": "@vitejs/plugin-react",
-      "version": "5.2.0",
+      "version": "6.3.1",
       "scope": "optional",
-      "purl": "pkg:npm/%40vitejs/plugin-react@5.2.0",
+      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -89012,7 +88418,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "6262a47e13808b7c2c0753e126ae52723dc65cc9f75afb50fc90b4c68a29b87a1749d9ad752b4ea45ad8693d6489ed9880505c21eeb844eccc6118c2ad839d63"
+          "content": "91873f99067c867a455cd25776b6e6ea451b2f26be57e439a375768f4ead47ee25552c98f4f831d1e070f9e61356c78d522318da1affdcf33f10754e60d2ae1f"
         }
       ],
       "licenses": [
@@ -89094,6 +88500,33 @@
         {
           "alg": "SHA-512",
           "content": "aeaf6cf893617f4202863b435f196527b838d68664e52957b69d0b1f0c80e5c7a3c27eef2a62a9e293eb8ba60478fbf63d4eb9b00b1e81b5ed2229e60c50d781"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/adm-zip",
+      "type": "library",
+      "name": "adm-zip",
+      "version": "0.6.1",
+      "scope": "optional",
+      "purl": "pkg:npm/adm-zip@0.6.1",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5f0ae36bc9f1f5ee68d8dd66cb80ec28278aa5dae7002cabd70b5b3f1043806ccaccac84f6446d04503c99695d23e455943ec205935663fc10dbec9dc0e47a91"
         }
       ],
       "licenses": [
@@ -89216,9 +88649,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/ansi-regex",
       "type": "library",
       "name": "ansi-regex",
-      "version": "6.2.2",
+      "version": "6.6.0",
       "scope": "optional",
-      "purl": "pkg:npm/ansi-regex@6.2.2",
+      "purl": "pkg:npm/ansi-regex@6.6.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -89228,7 +88661,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "06add2992a721476968cf93c21ff7273ab2f33c739e9d079040b56e106f0e631d3c305d77132e844c9290c9a7a54bd17ce559a0874d7ae415444c6260f4b0baa"
+          "content": "5d9e5aa5bceb7826d748ac0f8c9b2dbbc474cce8b6e3bc375d8c16c6dc015e0a59ac2c9cd4a6bba7dff163403dfdd88c7b09876c42b3f8522b6966845a394de6"
         }
       ],
       "licenses": [
@@ -89375,33 +88808,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/baseline-browser-mapping",
-      "type": "library",
-      "name": "baseline-browser-mapping",
-      "version": "2.11.20",
-      "scope": "optional",
-      "purl": "pkg:npm/baseline-browser-mapping@2.11.20",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "1f4ba5c928a0bfa89c0c9d45ed28ed7420fa3eb853a5d60298fd0269cb56cb5f9e921d0015dd28d569f94fc6fe8674e6741c75f6ef7284beb0bc2ca55cc63bcf"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/blake3-wasm",
       "type": "library",
       "name": "blake3-wasm",
@@ -89499,33 +88905,6 @@
         {
           "alg": "SHA-512",
           "content": "628bd0debce168b308ac38cd0cc90d4b4d6d79af77aa11211b9c72f1febe47497e770dca8bee6c0a822823de368ae2d94c75a881692d830543854d3d88d12299"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/browserslist",
-      "type": "library",
-      "name": "browserslist",
-      "version": "4.28.8",
-      "scope": "optional",
-      "purl": "pkg:npm/browserslist@4.28.8",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "576369a1f2db946eb899f3ad4a00e13891126441a88330cc06ffeaf96ea87382d758ffeaef978e5e839a68ebb510e69d07d538070c7f7b4cb36efc0a1fccda94"
         }
       ],
       "licenses": [
@@ -89645,33 +89024,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/caniuse-lite",
-      "type": "library",
-      "name": "caniuse-lite",
-      "version": "1.0.30001810",
-      "scope": "optional",
-      "purl": "pkg:npm/caniuse-lite@1.0.30001810",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4c84d03d491acfe69593918be8d84e77093568468d4d20cfb06156ad3ba1286b634c5ef48cbfce86dd96e1ceab5d47b97eeec87b5f5521a8405c720889658d7a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "CC-BY-4.0"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/chalk",
       "type": "library",
       "name": "chalk",
@@ -89729,9 +89081,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/chardet",
       "type": "library",
       "name": "chardet",
-      "version": "2.1.1",
+      "version": "2.2.0",
       "scope": "optional",
-      "purl": "pkg:npm/chardet@2.1.1",
+      "purl": "pkg:npm/chardet@2.2.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -89741,7 +89093,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "3ec7b31f5aea755f55bf2361c71396df6fddef9af4d4d63b4d00a63aaa26468d7965238a6e94c556c7e3821c68e899684140869c7e24d4b1aed11e3208b95641"
+          "content": "add75e95660d3d1ad7aba3ed3443764b77fab7d20bcefa9a379a55822e24aadf631d06972226a5f4fce70798923d595048b35a687db622d5b3dc426d435d3e38"
         }
       ],
       "licenses": [
@@ -89810,9 +89162,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/cli-spinners",
       "type": "library",
       "name": "cli-spinners",
-      "version": "2.9.2",
+      "version": "3.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/cli-spinners@2.9.2",
+      "purl": "pkg:npm/cli-spinners@3.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -89822,7 +89174,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "cb0a95fb9326c8be04ef26d780acace03ba065b5f4142e8b9f0ae18eeca42239caf64f0e41a710edac462a78c35d63619ecd31a2dddb648e61e791fcca8f5c26"
+          "content": "6d77ce0b841c4f5b4a5c6a2bc4bdf06c99ba5c93c3a849e28f6810da6ec4490b84fbfcfd6052169e5ff94694e22966ccab7115291e1f44b2469fa0d57eed26a7"
         }
       ],
       "licenses": [
@@ -90026,9 +89378,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/commander",
       "type": "library",
       "name": "commander",
-      "version": "12.1.0",
+      "version": "15.1.0",
       "scope": "optional",
-      "purl": "pkg:npm/commander@12.1.0",
+      "purl": "pkg:npm/commander@15.1.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -90038,7 +89390,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "570f2a1caddb64cf72fcfd74bb75626fca3f0dd92f0363ad3ed66f0fcef540a8f2ef85a3d5648a1482cc3d13d27544b1e5114ad5aae527312d0383e41609dbb8"
+          "content": "7209d0f3c4d1ad6702ee956ae3a47325544c92dbb75b645c6e7a227677c1b25d5b983081c094bfb9d7086692a80ab6c0618682aaccf5c990952206c8694ddd75"
         }
       ],
       "licenses": [
@@ -90093,33 +89445,6 @@
         {
           "alg": "SHA-512",
           "content": "9d38ea7dc045122a4a7570afe180d05827e670b64a9bcd65745d29028a53bf2ac51956dc47a3ff54001de46ecdfb4b53afc42a894d2d15a743e852b836d27038"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/convert-source-map",
-      "type": "library",
-      "name": "convert-source-map",
-      "version": "2.0.0",
-      "scope": "optional",
-      "purl": "pkg:npm/convert-source-map@2.0.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "2afa78e7d1eb576144275080b22d4abbe318de46ac1f5f53172913cf6c5698c7aae9b936354dd75ef7c9f90eb59b4c64b56c2dfb51d261fdc966c4e6b3769126"
         }
       ],
       "licenses": [
@@ -90293,6 +89618,60 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/define-data-property",
+      "type": "library",
+      "name": "define-data-property",
+      "version": "1.1.4",
+      "scope": "optional",
+      "purl": "pkg:npm/define-data-property@1.1.4",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "ac132f23396903cbfa13e489668a3ef87018aac2eb920ecc49f2229cc3c5866928af0ed7f9d39754942cf904faf731a4cccc9f0e720c3765a2775f8d6cbdd3f8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/define-properties",
+      "type": "library",
+      "name": "define-properties",
+      "version": "1.2.1",
+      "scope": "optional",
+      "purl": "pkg:npm/define-properties@1.2.1",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "f109902aa10048b7799f1d14d41d6890b1256d4baeb6d27f0276264576db6c60d687ab92db4f048c3e17aaafc8f702bbbb4bfa3b4f178535a7b795ed11b47a0e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/depd",
       "type": "library",
       "name": "depd",
@@ -90390,60 +89769,6 @@
         {
           "alg": "SHA-512",
           "content": "58cc26f4b851528f9651a44dfaf46e113a86f3d22066985548d91d16079beac4bf1383ab0c837bb78f0201ec121d773a0bc95e7c3f0a29faf9bd8eb56eb425a3"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/electron-to-chromium",
-      "type": "library",
-      "name": "electron-to-chromium",
-      "version": "1.5.420",
-      "scope": "optional",
-      "purl": "pkg:npm/electron-to-chromium@1.5.420",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "db20fa5eb786bac39f355f9d51cbe2a491177379ff9fb7e0afbf7de9ab334c6f986391389aa338b4eabfdee84fd76f5c6b32fd6076d5592a5cefd78fa2d5ad3c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/emoji-regex",
-      "type": "library",
-      "name": "emoji-regex",
-      "version": "10.6.0",
-      "scope": "optional",
-      "purl": "pkg:npm/emoji-regex@10.6.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "b68508f38612e589b15b6d7d7ab9e2583d022153a8e3ac46282a2578d41180ecc3a2b8018b5bf80fbd7f385ce00fd18ed9418a22fd42dd2a7c0c09f4fa3e70ec"
         }
       ],
       "licenses": [
@@ -90606,33 +89931,6 @@
         {
           "alg": "SHA-512",
           "content": "1ca54b4bc76f208fb1a0a5bd926ab16d12ab9d61177c926bfc56618499a2a880747b4e7740d605a8e068b9330efe4e6c203e0cbc28940afbfc6fd338877db020"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/escalade",
-      "type": "library",
-      "name": "escalade",
-      "version": "3.2.0",
-      "scope": "optional",
-      "purl": "pkg:npm/escalade@3.2.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "5948f6aa5c5a42d3b883a3eae5cdbd193716183c9df22b4bf334e58a98040b3dc97ac02288e2a8b5df0953aa2d0773c00a01bac64254c9585ba0c4be6e37bf8c"
         }
       ],
       "licenses": [
@@ -91157,6 +90455,60 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/fast-string-truncated-width",
+      "type": "library",
+      "name": "fast-string-truncated-width",
+      "version": "3.0.3",
+      "scope": "optional",
+      "purl": "pkg:npm/fast-string-truncated-width@3.0.3",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "d238e32042fafb48da8379765d65a2cceeb8fda655b69886137b74660ab1bf40cfbb188c8ef077336e1f0b285950ee0aa262503e3dcb4d25270cfdc6a5dc02d2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/fast-string-width",
+      "type": "library",
+      "name": "fast-string-width",
+      "version": "3.0.2",
+      "scope": "optional",
+      "purl": "pkg:npm/fast-string-width@3.0.2",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "817f0baed34423986af035547d140c6ebe65a5a4b89cc21657eed711b5e4d9bf24890222ce09e5af5d81e1d037644c77df4f337b43b843547e707b6cf24c9426"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/fast-uri",
       "type": "library",
       "name": "fast-uri",
@@ -91179,6 +90531,33 @@
         {
           "license": {
             "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/fast-wrap-ansi",
+      "type": "library",
+      "name": "fast-wrap-ansi",
+      "version": "0.2.4",
+      "scope": "optional",
+      "purl": "pkg:npm/fast-wrap-ansi@0.2.4",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "24e783dab78571b805ed0cfb3971fac19f81414186258bcc063625eb01891e101edac2da84e6b05d7318768577ee91999e3a7f458e5de571628ce80edb409633"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
           }
         }
       ]
@@ -91508,39 +90887,12 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/gensync",
-      "type": "library",
-      "name": "gensync",
-      "version": "1.0.0-beta.2",
-      "scope": "optional",
-      "purl": "pkg:npm/gensync@1.0.0-beta.2",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "de137b35ab2462f3032d0639e609d6dcd43e99eb0401ea53aa583e5446e3ef3cea10c055361cdc19861ea85a3f4e5633e9e42215ca751dcb0264efa71a04bcce"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/get-east-asian-width",
       "type": "library",
       "name": "get-east-asian-width",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "scope": "optional",
-      "purl": "pkg:npm/get-east-asian-width@1.6.0",
+      "purl": "pkg:npm/get-east-asian-width@1.7.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -91550,7 +90902,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "4116ef0c86f1e9892551ee91c5e4de95e311d32bf77181fa3ec3d91dc9d59fbc6fef33b504737caf45c44eef27e987b743e6a1b526ab7375a0b4d5a67a12017c"
+          "content": "5e31f50040b17f48222f6575694f2f2b2451da9a5151be5cd04bd3ef3b894e8910ef86cda39db33ad821a9d588aab8540fbf5fa37c7459f29974eab117a2c6d5"
         }
       ],
       "licenses": [
@@ -91670,6 +91022,33 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/global-agent",
+      "type": "library",
+      "name": "global-agent",
+      "version": "4.1.10",
+      "scope": "optional",
+      "purl": "pkg:npm/global-agent@4.1.10",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e85fdecc473b69b511572e24d5cdbce39a0f6486a7943ba4c34b10159669aa9edea78ceff859ef798f419741be9f4aa4966d6c73cc60b601951855527c5ce303"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/globals",
       "type": "library",
       "name": "globals",
@@ -91686,6 +91065,33 @@
         {
           "alg": "SHA-512",
           "content": "a1a846bee3064253f0fe2bc86018d54ab5807d62c17a4bb9b693c4d9f38f2e2f961df7c859bba1dad0a38724214c13cc7f913d8c3107e053a64d8818c1b2b0b5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/globalthis",
+      "type": "library",
+      "name": "globalthis",
+      "version": "1.0.4",
+      "scope": "optional",
+      "purl": "pkg:npm/globalthis@1.0.4",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0e92ca6cd5385b2969c49ca442e8df09cc185a257f2619b9d06a28d30ad520b02fe633abf5df87f944773e14820f6ac2084220d2e73e1be9ae053c03e782610d"
         }
       ],
       "licenses": [
@@ -91724,6 +91130,33 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/guid-typescript",
+      "type": "library",
+      "name": "guid-typescript",
+      "version": "1.0.9",
+      "scope": "optional",
+      "purl": "pkg:npm/guid-typescript@1.0.9",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "63c4f8bd88447f024e4dba2e444bc6fb75c3b23afc137908afbb9ff8967405896816cb6d88753459fbc0355b11ed3c4d5096bf5a90a7c3f227a3fa7e0de06105"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/has-flag",
       "type": "library",
       "name": "has-flag",
@@ -91740,6 +91173,33 @@
         {
           "alg": "SHA-512",
           "content": "1329094ff4352a34d672da698080207d23b4b4a56e6548e180caf5ee4a93ba6325e807efdc421295e53ba99533a170c54c01d30c2e0d3a81bf67153712f94c3d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/has-property-descriptors",
+      "type": "library",
+      "name": "has-property-descriptors",
+      "version": "1.0.2",
+      "scope": "optional",
+      "purl": "pkg:npm/has-property-descriptors@1.0.2",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e7924d2ae216fafab829ed418ce4e333661cb5022f093ec61731f099f64f1a8e709eb82489dd1842d9c095e152aae9999b86b3de7d814be7ab6f2e62a49760ae"
         }
       ],
       "licenses": [
@@ -92075,33 +91535,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/is-fullwidth-code-point",
-      "type": "library",
-      "name": "is-fullwidth-code-point",
-      "version": "3.0.0",
-      "scope": "optional",
-      "purl": "pkg:npm/is-fullwidth-code-point@3.0.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "cf29a6e7ebbeb02b125b20fda8d69e8d5dc316f84229c94a762cd868952e1c0f3744b8dbee74ae1a775d0871afd2193e298ec130096c59e2b851e83a115e9742"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/is-glob",
       "type": "library",
       "name": "is-glob",
@@ -92264,33 +91697,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/js-tokens",
-      "type": "library",
-      "name": "js-tokens",
-      "version": "4.0.0",
-      "scope": "optional",
-      "purl": "pkg:npm/js-tokens@4.0.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "45d2547e5704ddc5332a232a420b02bb4e853eef5474824ed1b7986cf84737893a6a9809b627dca02b53f5b7313a9601b690f690233a49bce0e026aeb16fcf29"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/js-yaml",
       "type": "library",
       "name": "js-yaml",
@@ -92307,33 +91713,6 @@
         {
           "alg": "SHA-512",
           "content": "9be6aabbe2f03b53bab08a2969f8fc1d4565e5a6b0213c1941eff21e93022a369605a03f774ec1fd074c6f7e76f5111fb6253e44c3072f7565b30de138deef5a"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/jsesc",
-      "type": "library",
-      "name": "jsesc",
-      "version": "3.1.0",
-      "scope": "optional",
-      "purl": "pkg:npm/jsesc@3.1.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "fec33774ed853b35e3290849ba8d10d7bdf07f628ea3cb7823cbc7cba945f69a14a7b6ca4f4fcd1c4f1f3d7db73f07e19f291faa70b6c51c4e9d5c395ee18868"
         }
       ],
       "licenses": [
@@ -92462,33 +91841,6 @@
         {
           "alg": "SHA-512",
           "content": "05d6e8cbe97bb40dce196e858f21475a43f92ee0728f54e4df72e3caad1ac72cdd93dfff2528b6bb77cfd504a677528dc2ae9538a606940bbcec28ac562afa3f"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/json5",
-      "type": "library",
-      "name": "json5",
-      "version": "2.2.3",
-      "scope": "optional",
-      "purl": "pkg:npm/json5@2.2.3",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "5e63967bb7b21d81f5e1c2dd54fa3283e18e1f7ad85fef8aa73af2949c125bdf2ddcd93e53c5ce97c15628e830b7375bf255c67facd8c035337873167f16acca"
         }
       ],
       "licenses": [
@@ -93016,9 +92368,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/log-symbols",
       "type": "library",
       "name": "log-symbols",
-      "version": "6.0.0",
+      "version": "7.0.1",
       "scope": "optional",
-      "purl": "pkg:npm/log-symbols@6.0.0",
+      "purl": "pkg:npm/log-symbols@7.0.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93028,61 +92380,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "8b6e26f2ba708663c84b8cec70dccae8c484864d035166bff226105b185f7d5f23908e0f86fb3717eaae2f9c6f4b481d411d05c9308c307df763bf1d0d3cf323"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/log-symbols/node_modules/chalk",
-      "type": "library",
-      "name": "chalk",
-      "version": "5.6.2",
-      "scope": "optional",
-      "purl": "pkg:npm/chalk@5.6.2",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "ecdcc12f4acde9f3145be7fb03a228e21e34a90946fb11a6b4cc5f6e71ff2bb4c0b6df094165502beea0d145ca31e549a3257912490db04ad0f29543ddb2c76c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/log-symbols/node_modules/is-unicode-supported",
-      "type": "library",
-      "name": "is-unicode-supported",
-      "version": "1.3.0",
-      "scope": "optional",
-      "purl": "pkg:npm/is-unicode-supported@1.3.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "e37af6991bf3fbc25120a9d627ede3f09b6344a67a1a68f37da13faa20499e290d9d8bffe9b6a0449d64521364f11e445ff1a4a1b0feafeb1fc423c9b222812d"
+          "content": "8dad44df20abf62ff486605568cd1b7f00e39c6cbc23fb3a3cfe03169fb23fe6be9ab1cee119bb0ed9a7a913935241c892a7df0bce1863b01ea97ea8164d1616"
         }
       ],
       "licenses": [
@@ -93121,12 +92419,12 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/lru-cache",
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/matcher",
       "type": "library",
-      "name": "lru-cache",
-      "version": "5.1.1",
+      "name": "matcher",
+      "version": "4.0.0",
       "scope": "optional",
-      "purl": "pkg:npm/lru-cache@5.1.1",
+      "purl": "pkg:npm/matcher@4.0.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93136,13 +92434,13 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "2a9340450037230bfe8d3034bad51555bae1f8996baf516fd1ee7a186cc014e5cdedd93f16f89a0d6f0b1e62b9d8395c1f858fda7ea023cbcdd5a7ac045828f7"
+          "content": "4bac79c267039ac0d1454fdcd9d91c703c103d7a05733739f87a50da538df299ef1e59ef1c01e3e5694b56fc3a9fabcdc87b95ba062b168858c5b4bea6f16929"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "ISC"
+            "id": "MIT"
           }
         }
       ]
@@ -93421,9 +92719,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/mute-stream",
       "type": "library",
       "name": "mute-stream",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "scope": "optional",
-      "purl": "pkg:npm/mute-stream@2.0.0",
+      "purl": "pkg:npm/mute-stream@3.0.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93433,7 +92731,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "596748c69ca3127f8585025042ff5a4006251e835577323353248d57580750f0d2759277c999fba4001b41c57b079e8cbeef3cd6af45655fb4571db10b8e1558"
+          "content": "7641093d5bee9f816bcaa0666792a10e8d0af620d70309f4f2d30b0e29cd75104d3dc6040e2598cac2dc73a9379a34cc95b3fd2b2ca5bd1a5de3016dc2b4fdaf"
         }
       ],
       "licenses": [
@@ -93448,9 +92746,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/nanoid",
       "type": "library",
       "name": "nanoid",
-      "version": "3.3.18",
+      "version": "3.3.20",
       "scope": "optional",
-      "purl": "pkg:npm/nanoid@3.3.18",
+      "purl": "pkg:npm/nanoid@3.3.20",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93460,7 +92758,34 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "0d38383096c631691f8ba55915d36ddbf71a31b432e0ebbe3a9fe1250bc611672755fa00d5003ec7344a033c3d8c3ebe19538e798aff98872e0d276e83a17afb"
+          "content": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/napi-windows-process-start-time",
+      "type": "library",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "scope": "optional",
+      "purl": "pkg:npm/napi-windows-process-start-time@0.1.0",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cc7c61ccab0816edde95c877785c3af5611419cefd0c585b7379c3fd610ecd62ffa4514b6515b5dc41e7b8ed1cfb46239dc139b82692f48087c4e05791beaf3f"
         }
       ],
       "licenses": [
@@ -93580,33 +92905,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/node-releases",
-      "type": "library",
-      "name": "node-releases",
-      "version": "2.0.54",
-      "scope": "optional",
-      "purl": "pkg:npm/node-releases@2.0.54",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "607b3b06699cb1d008e4ecee7fc259a3a3d3d26bf6188582f6f31fbd40b7769eb933c867ed4c7c08f2feda8048ee3b8dba3f5dd277614dcce7ab6383069b3d71"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/object-assign",
       "type": "library",
       "name": "object-assign",
@@ -93650,6 +92948,33 @@
         {
           "alg": "SHA-512",
           "content": "5baee22e5e09d845c41936df78709f7eb8c37e2b6f2c0360d14957df01545124f1f762974457a0307515812a84fb0be101b8b85aa8c683d733cac4d5d84a5b7b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/object-keys",
+      "type": "library",
+      "name": "object-keys",
+      "version": "1.1.1",
+      "scope": "optional",
+      "purl": "pkg:npm/object-keys@1.1.1",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "36e00449439432b9485ce7c72b30fa6e93eeded62ddf1be335d44843e15e4f494d6f82bc591ef409a0f186e360b92d971be1a39323303b3b0de5992d2267e12c"
         }
       ],
       "licenses": [
@@ -93742,12 +93067,12 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/openlore",
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/onnxruntime-common",
       "type": "library",
-      "name": "openlore",
-      "version": "2.1.3",
+      "name": "onnxruntime-common",
+      "version": "1.30.0",
       "scope": "optional",
-      "purl": "pkg:npm/openlore@2.1.3",
+      "purl": "pkg:npm/onnxruntime-common@1.30.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93757,7 +93082,142 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "1491d91b268858401dd938b6ccf3fa9d87a66137447912bb5937ff6a7b6141755b0f15f33cc10c1669d0b3d81e0590f20b2c6ded2914cecfc987e2809b3a1e1f"
+          "content": "edf7555a30080f5755847fc6f2a2b700f011ba7578564045a024003fbaa9e1691a6f49aba2bbe673eb2a893fa62973b30ea7633798fefd9f676f883334f59cc8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/onnxruntime-node",
+      "type": "library",
+      "name": "onnxruntime-node",
+      "version": "1.30.0",
+      "scope": "optional",
+      "purl": "pkg:npm/onnxruntime-node@1.30.0",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "b7086cd42d82fc1164cf5c9ce4e634288536194aba0d444eee10f86f1e50d90cb79c0309c115d6f31537355733136f5503d96894b3987a9a03f1f8d318e7c8ab"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/onnxruntime-web",
+      "type": "library",
+      "name": "onnxruntime-web",
+      "version": "1.31.0-dev.20260914-8d85527a0",
+      "scope": "optional",
+      "purl": "pkg:npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "232eebb5a768060c52fcb2ef0ebdd05b7f030753cd5d19ebd0624c70bd1302dedcf6a8e055097cdd4946095c9e0272b6227a665bc51cdcf2fc5c8baab43785ea"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/onnxruntime-web/node_modules/flatbuffers",
+      "type": "library",
+      "name": "flatbuffers",
+      "version": "25.9.23",
+      "scope": "optional",
+      "purl": "pkg:npm/flatbuffers@25.9.23",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "308d6ab3b2e8e12cb0d043b3525d318ecda5b287aa164bb8e0aa6781f21db87058bf39bc876fbb2bc60c421d49b55555ad4be12e9370a958b80c445e8142613d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/onnxruntime-web/node_modules/onnxruntime-common",
+      "type": "library",
+      "name": "onnxruntime-common",
+      "version": "1.31.0-dev.20260911-2a43ec07e",
+      "scope": "optional",
+      "purl": "pkg:npm/onnxruntime-common@1.31.0-dev.20260911-2a43ec07e",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "801b85e94df6604aca200b7ec83ec37860698d1c61275b89c1a928eb2823a2449950b0d4e8f77e2960a8997f13ba69358585474718cf8fb99d3270f4af200f3b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/openlore",
+      "type": "library",
+      "name": "openlore",
+      "version": "2.1.8",
+      "scope": "optional",
+      "purl": "pkg:npm/openlore@2.1.8",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "914212f6d32295f3e26936c7e99650c5c03ce2ae706c7d1b584f89d3966ad3eebbe07604b0f19b7126b342a5522178cd719a791c895672827feeeca058dfa9ac"
         }
       ],
       "licenses": [
@@ -93853,9 +93313,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/openlore/node_modules/chalk",
       "type": "library",
       "name": "chalk",
-      "version": "5.6.2",
+      "version": "6.0.1",
       "scope": "optional",
-      "purl": "pkg:npm/chalk@5.6.2",
+      "purl": "pkg:npm/chalk@6.0.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93865,7 +93325,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "ecdcc12f4acde9f3145be7fb03a228e21e34a90946fb11a6b4cc5f6e71ff2bb4c0b6df094165502beea0d145ca31e549a3257912490db04ad0f29543ddb2c76c"
+          "content": "fc27ba28d9b7bc86d674c94d9dae9154867f2024319c9c4289c7ade4b04a2bd65f7c192acc3c34c61f4488a4a58dd46d8884354b5cf862072c714506ccd096ac"
         }
       ],
       "licenses": [
@@ -93961,9 +93421,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/openlore/node_modules/ignore",
       "type": "library",
       "name": "ignore",
-      "version": "6.0.2",
+      "version": "7.0.17",
       "scope": "optional",
-      "purl": "pkg:npm/ignore@6.0.2",
+      "purl": "pkg:npm/ignore@7.0.17",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -93973,7 +93433,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "227c2a7871cdd97a6e98890cbe997f0c2255ac01e00ac1b9f9c9f55e59cb586c2d6419bc4097d2bac22d7ebc31f35093a796a0359aa9294d89fdc702e67193e0"
+          "content": "d1cdf37014655a670a85c21059c9339189dc251bf91c707c3b7db03bf15c58bf030d758326088417a497f5385b4efe61fde67ec492be56f0e38d0f9c409869dd"
         }
       ],
       "licenses": [
@@ -94069,9 +93529,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/ora",
       "type": "library",
       "name": "ora",
-      "version": "8.2.0",
+      "version": "9.4.1",
       "scope": "optional",
-      "purl": "pkg:npm/ora@8.2.0",
+      "purl": "pkg:npm/ora@9.4.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -94081,7 +93541,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "c1e3fe059f0c54d9e50a6f1cd1075cd56496ab8427ec8fbd0891a6ed06a58ba838e1efcf5336e336a257e4d27d96394d328b1f26f8357ca10620b9252bd7309f"
+          "content": "e95954f4c2d76e35500f4e00642317dbc855b40e5b52869dbd4a8eefa3140950348a5c096cc887b084d13dfc959baa7f042d00bff05732e8f1dfd5827b52c4ab"
         }
       ],
       "licenses": [
@@ -94471,6 +93931,33 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/platform",
+      "type": "library",
+      "name": "platform",
+      "version": "1.3.6",
+      "scope": "optional",
+      "purl": "pkg:npm/platform@1.3.6",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7e759596351c853ae8e9188216f09705b36125cd8d8a337ba084316f0b322f46ee5893c6f39bfcd5e8651c8f5f5eb26c30d813a1f12858841e0a52a983114bae"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/playwright",
       "type": "library",
       "name": "playwright",
@@ -94528,9 +94015,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/postcss",
       "type": "library",
       "name": "postcss",
-      "version": "8.5.23",
+      "version": "8.5.35",
       "scope": "optional",
-      "purl": "pkg:npm/postcss@8.5.23",
+      "purl": "pkg:npm/postcss@8.5.35",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -94540,7 +94027,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "839d39f3acebe1b666c0589395f94cbbc1346c34dbe48e607abb60c002a6b1d5254d022166dba7cd4943d564b3c1c5563e8015a6cac0eaf95f083ee85ef47082"
+          "content": "05c3b60084eb99c2cc4fd13a78f31e3c5d9bf3320eddb0d0af07288e7099167709d15e5c7484d2d3d4ce493ee68f5c26fe508230f9b0918517de4639cdd2e27c"
         }
       ],
       "licenses": [
@@ -94795,33 +94282,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/react-refresh",
-      "type": "library",
-      "name": "react-refresh",
-      "version": "0.18.0",
-      "scope": "optional",
-      "purl": "pkg:npm/react-refresh@0.18.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4204f9fff0f78df8c96fa1ac8f1bf44a5a63db78a9f87b4ea673609dbd92e73537081dba1bf2033c6a32e11241e36c33144e3a0d1b2cb5b5bab4a1e829b840c7"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/readdirp",
       "type": "library",
       "name": "readdirp",
@@ -94960,9 +94420,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/rolldown",
       "type": "library",
       "name": "rolldown",
-      "version": "1.2.15",
+      "version": "1.4.0",
       "scope": "optional",
-      "purl": "pkg:npm/rolldown@1.2.15",
+      "purl": "pkg:npm/rolldown@1.4.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -94972,34 +94432,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "ea874d0fe7de979cd5c3723861cd9eebd82f82e0e75f408000688d0d94aae2293959471a2eb903d862eea20d1770e0dba2bdf5859e5ac843205439e8f8a3d5e6"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/rolldown/node_modules/@rolldown/pluginutils",
-      "type": "library",
-      "name": "@rolldown/pluginutils",
-      "version": "1.0.1",
-      "scope": "optional",
-      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.1",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "da3f5b1ade4987c863faf3ed8333ed97bda3d324711c0cae9a8a3a4cd7c08ec2c1d3852da52bcf6cf703701331cfb9fef42601d1cd46c501716118368e29aa1b"
+          "content": "4daf2c98b76d855a616fa666972bf8622b2a0e22180c46c1ab562b79d38a29e676062036d2240d7571f63b1ea4f32d20faca87dc93aee3aaef9da5363263bc9d"
         }
       ],
       "licenses": [
@@ -95095,9 +94528,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/semver",
       "type": "library",
       "name": "semver",
-      "version": "6.3.1",
+      "version": "7.8.6",
       "scope": "optional",
-      "purl": "pkg:npm/semver@6.3.1",
+      "purl": "pkg:npm/semver@7.8.6",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -95107,7 +94540,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "051ed5bc30951cefaadb10445ac9314ba0c9135a919dbec3c7352ba206fbd425a849f89c07162c88019df8a9749a6abf329ac6f7202b464cab4314cee978cccc"
+          "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
         }
       ],
       "licenses": [
@@ -95135,6 +94568,33 @@
         {
           "alg": "SHA-512",
           "content": "d609d97fb0c572821c6a34e34f08f0b838f3bb3e0f3dc6364ad28f96c180435f981f6d08455ac169749699d8e8c1327abbc45cd353e860e1875df3f599871935"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/serialize-error",
+      "type": "library",
+      "name": "serialize-error",
+      "version": "8.1.0",
+      "scope": "optional",
+      "purl": "pkg:npm/serialize-error@8.1.0",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "dcd9ee59f33abc1628cb981916f1e262c55b69fbc8f6f66fffe8e52228059f8a0fe338cd3cadcb85c634c520a079bd5ae4bf233bbd4c8adf4b94da22d947c30d"
         }
       ],
       "licenses": [
@@ -95222,33 +94682,6 @@
         {
           "license": {
             "id": "Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/sharp/node_modules/semver",
-      "type": "library",
-      "name": "semver",
-      "version": "7.8.5",
-      "scope": "optional",
-      "purl": "pkg:npm/semver@7.8.5",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "63bfca0ec6fc2e3a28669c1aa86cae94ee8342592c8029dc7211c693eb19218e1206f52870c044147e54af57c8e1d57e26f974c3a723bee71a222e34a6e462a0"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
           }
         }
       ]
@@ -95446,9 +94879,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/source-map-js",
       "type": "library",
       "name": "source-map-js",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/source-map-js@1.2.2",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -95458,7 +94891,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "2868fff18e37c77e5a6550edb7e27898ad61a0b18750b3187d290e0c93508cd0c2de85b53ea3e8c4cc28d292d4b1633f5041b338dfcdc5e1f2c047cd5cd3f757"
+          "content": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
         }
       ],
       "licenses": [
@@ -95500,9 +94933,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/stdin-discarder",
       "type": "library",
       "name": "stdin-discarder",
-      "version": "0.2.2",
+      "version": "0.3.2",
       "scope": "optional",
-      "purl": "pkg:npm/stdin-discarder@0.2.2",
+      "purl": "pkg:npm/stdin-discarder@0.3.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -95512,7 +94945,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "5210df1e603dd9802536709f866ab455e34be5b0db8991a0eec67622f3ec5ee6c692235af440beb544ec8c146c614033f3b6ed23aff5c1fe17a15bd0dee46799"
+          "content": "7823eed6a4713d5925e7ad39393585f16cf8d1be0c7f8e4d6392d09953d0e7df649dfb39421012526f466c9e410cc0ce5e0ae7874c3211dbf398bfff60c970d0"
         }
       ],
       "licenses": [
@@ -95527,9 +94960,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/string-width",
       "type": "library",
       "name": "string-width",
-      "version": "7.2.0",
+      "version": "8.3.0",
       "scope": "optional",
-      "purl": "pkg:npm/string-width@7.2.0",
+      "purl": "pkg:npm/string-width@8.3.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -95539,7 +94972,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "b6c693224296f5be0df80123f92540f96849cd5effccc85c4aeefc98b2964a4edc5cc3921ec04a15652cd1f5b0abc4322b73202414115fa19b8b89186ddbc691"
+          "content": "65b9993342428a140df757569f1a22a53d8a384c87a84c9f4575328ee4615bc6ffc67a8f0e8ab88161150294d56bd75bdb037c9a6a229201416e387bd7e70679"
         }
       ],
       "licenses": [
@@ -95824,9 +95257,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/tree-sitter-c-sharp",
       "type": "library",
       "name": "tree-sitter-c-sharp",
-      "version": "0.23.5",
+      "version": "0.21.3",
       "scope": "optional",
-      "purl": "pkg:npm/tree-sitter-c-sharp@0.23.5",
+      "purl": "pkg:npm/tree-sitter-c-sharp@0.21.3",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -95836,7 +95269,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "c4918e7973cc9a57749c44b9fb4f3437fd3ac98e8b422f8a586595e0b7d96997bab2b24fb54b5f8486d148dec464de8869abb35b6f2fe96e101c5c267945ba1d"
+          "content": "4d5b25e44866a9eb4efe68730cf56730ae933c59e934c28fd0e4cdb80408a6bb219391f1ebbd8e0d1c682281b95aabd4525b2706ef09d339a7df986626a7a5b0"
         }
       ],
       "licenses": [
@@ -96361,6 +95794,33 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/type-fest",
+      "type": "library",
+      "name": "type-fest",
+      "version": "0.20.2",
+      "scope": "optional",
+      "purl": "pkg:npm/type-fest@0.20.2",
+      "properties": [
+        {
+          "name": "sophiewell:lockfile",
+          "value": "package-lock.json"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "35ef9e138af4fe25a7a40c43f39db3dc0f8dd01b7944dfff36327045dd95147126af2c317f9bec66587847a962c65e81fb0cfff1dfa669348090dd452242372d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "(MIT OR CC0-1.0)"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/type-is",
       "type": "library",
       "name": "type-is",
@@ -96550,33 +96010,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/update-browserslist-db",
-      "type": "library",
-      "name": "update-browserslist-db",
-      "version": "1.3.2",
-      "scope": "optional",
-      "purl": "pkg:npm/update-browserslist-db@1.3.2",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "510f8c4b1961466d5bce3854f8372e5df8c53b517336daa12b9fbd62f969f7422d0cb939bd3f77d80d2b16eeb5f677fb4554be63f55e6945b58da443a99f1527"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/uri-js",
       "type": "library",
       "name": "uri-js",
@@ -96634,9 +96067,9 @@
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/vite",
       "type": "library",
       "name": "vite",
-      "version": "8.3.5",
+      "version": "8.4.2",
       "scope": "optional",
-      "purl": "pkg:npm/vite@8.3.5",
+      "purl": "pkg:npm/vite@8.4.2",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -96646,7 +96079,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "cf56298e2789f60d1e6d3990a4b06ffe8abd13717d10894e7beecb6a15bc4ab1372d3886dee7414545d03a56173fd6fe202daada9847795c63f711a5c37e0e11"
+          "content": "7787421ef7f02022a020c86333fcfb8de0dc9346fc8bf5b1fa05d728d3de27f9168b0b2c77c6f47ae1d5495d405cf25f9d3fd671321ac6cb9e5817a67b1529cf"
         }
       ],
       "licenses": [
@@ -96901,141 +96334,6 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/wrap-ansi",
-      "type": "library",
-      "name": "wrap-ansi",
-      "version": "6.2.0",
-      "scope": "optional",
-      "purl": "pkg:npm/wrap-ansi@6.2.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "afa94f7011b1657948732984bbb227c43321756d0a0f1a4b82814b720b9ab3109a27f48e219c0835ab4af4a63fb5ff99ae5cb038a5345038f70135d405fc495c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/wrap-ansi/node_modules/ansi-regex",
-      "type": "library",
-      "name": "ansi-regex",
-      "version": "5.0.1",
-      "scope": "optional",
-      "purl": "pkg:npm/ansi-regex@5.0.1",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "aae2505e54d25062f62c7f52517a3c570b18e2ca1a9e1828e8b3529bce04d4b05c13cb373b4c29762473c91f73fd9649325316bf7eea38e6fda5d26531410a15"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/wrap-ansi/node_modules/emoji-regex",
-      "type": "library",
-      "name": "emoji-regex",
-      "version": "8.0.0",
-      "scope": "optional",
-      "purl": "pkg:npm/emoji-regex@8.0.0",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "3128d8cdc58d380d1ec001e9cf4331a5816fc20eb28f2d4d1b7c6d7a8ab3eb8e150a8fd13e09ebd7f186b7e89cde2253cd0f04bb74dd335e126b09d5526184e8"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/wrap-ansi/node_modules/string-width",
-      "type": "library",
-      "name": "string-width",
-      "version": "4.2.3",
-      "scope": "optional",
-      "purl": "pkg:npm/string-width@4.2.3",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "c0ac90450a63274b08a7ad84ad265d1ac8cc256b1aa79a1136284786ee86ec954effd8c807a5327af2feb57b8eaab9e0f23fdcc4a4d6c96530bd24eb8a2673fe"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/wrap-ansi/node_modules/strip-ansi",
-      "type": "library",
-      "name": "strip-ansi",
-      "version": "6.0.1",
-      "scope": "optional",
-      "purl": "pkg:npm/strip-ansi@6.0.1",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "637f153d21dcaa416b0a916743dbee4979aabaebf9a1738aa46793e9a1abaf7a3719cf409556ba2417d448e0a76f1186645fbfd28a08ecaacfb944b3b54754e4"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/wrappy",
       "type": "library",
       "name": "wrappy",
@@ -97090,39 +96388,12 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/yallist",
-      "type": "library",
-      "name": "yallist",
-      "version": "3.1.1",
-      "scope": "optional",
-      "purl": "pkg:npm/yallist@3.1.1",
-      "properties": [
-        {
-          "name": "sophiewell:lockfile",
-          "value": "package-lock.json"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "6b850641a58f1f9f663975189c01b67b09dc412e22e05e374efdc9a0033eb365430264bd36c2bc1a90cc2eb0873e4b054fb8772ba4cea14367da96fb4685f1e2"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/yaml",
       "type": "library",
       "name": "yaml",
-      "version": "2.9.0",
+      "version": "2.9.1",
       "scope": "optional",
-      "purl": "pkg:npm/yaml@2.9.0",
+      "purl": "pkg:npm/yaml@2.9.1",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -97132,7 +96403,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "d80be1357de66fccdde99cbb20d4ed4a9975175e475ba5a7aa3d2cad696428b729625fe03083098b2b86ab629e236605c543e376507edcb735d2c78c2ed2f870"
+          "content": "dcdc4df3eefc39dcdb4fb0bf5a31acc9f3c0b4968ddc5343b16c6fed8ee6703b13fe83a6816f01a72410145067bd91378fd63649dcf550b14b7b32fb11bdb217"
         }
       ],
       "licenses": [
@@ -97171,12 +96442,12 @@
       ]
     },
     {
-      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/yoctocolors-cjs",
+      "bom-ref": "urn:sophiewell:npm:package-lock.json:node_modules/yoctocolors",
       "type": "library",
-      "name": "yoctocolors-cjs",
-      "version": "2.1.3",
+      "name": "yoctocolors",
+      "version": "2.2.0",
       "scope": "optional",
-      "purl": "pkg:npm/yoctocolors-cjs@2.1.3",
+      "purl": "pkg:npm/yoctocolors@2.2.0",
       "properties": [
         {
           "name": "sophiewell:lockfile",
@@ -97186,7 +96457,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "53f3c1b437f7e5f7f40fc5fc0f48df7731d810f171008ee3265c595f00927b3e4cdf5f749be4286c87e1fac5835921cc0965893760166a691e827eafafa6014f"
+          "content": "c58a9d64550afd561accd97fa020d837edd6968590c0c7d9c41a2236deaa37293ec5f39d8b9f7c9ae584e36acd645a7590d3a2a96f77eaae51854767a6a1254a"
         }
       ],
       "licenses": [
@@ -104017,7 +103288,7 @@
     },
     {
       "name": "sophiewell:rootLockedPackageCount",
-      "value": "478"
+      "value": "451"
     },
     {
       "name": "sophiewell:mcpLockedPackageCount",
