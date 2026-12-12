@@ -79,7 +79,6 @@ export const renderers = {
       if (r.domainNote) note(o, r.domainNote);
       note(o, r.designNumberNote);
       note(o, r.scopeOfEquationNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

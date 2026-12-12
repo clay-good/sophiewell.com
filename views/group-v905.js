@@ -49,7 +49,6 @@ export const renderers = {
       note(o, r.notGlucoseNote);
       note(o, r.twoOfThreeNote);
       note(o, r.ketoneNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -44,7 +44,6 @@ export const renderers = {
       if (r.confusedNote) note(o, r.confusedNote);
       note(o, r.windowNote);
       note(o, r.notRestraintNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

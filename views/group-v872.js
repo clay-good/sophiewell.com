@@ -60,7 +60,6 @@ export const renderers = {
       if (r.igmEarlyNote) note(o, r.igmEarlyNote);
       note(o, r.vaccineNote);
       note(o, r.isolationNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

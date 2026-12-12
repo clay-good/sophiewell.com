@@ -46,7 +46,6 @@ export const renderers = {
       note(o, r.biasInputNote);
       note(o, r.sourceNote);
       note(o, r.hierarchyNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

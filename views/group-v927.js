@@ -45,7 +45,6 @@ export const renderers = {
       note(o, r.tubeNote);
       note(o, r.passiveNote);
       note(o, r.complianceNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -58,7 +58,6 @@ export const renderers = {
       note(o, r.notAnErrorNote);
       note(o, r.rcvNote);
       if (r.zeroNote) note(o, r.zeroNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

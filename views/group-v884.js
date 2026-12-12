@@ -50,7 +50,6 @@ export const renderers = {
       note(o, r.notAScoreNote);
       note(o, r.careFirstNote);
       note(o, r.attributionNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

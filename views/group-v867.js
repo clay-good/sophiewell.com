@@ -70,7 +70,6 @@ export const renderers = {
       note(o, r.parasiteCountNote);
       note(o, r.ageNote);
       note(o, r.confirmationNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

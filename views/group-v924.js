@@ -47,7 +47,6 @@ export const renderers = {
       note(o, r.judgementNote);
       note(o, r.uncertaintyNote);
       note(o, r.proportionalNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -64,7 +64,6 @@ export const renderers = {
       if (r.dermatitisNote) note(o, r.dermatitisNote);
       note(o, r.persistenceNote);
       note(o, r.techniqueNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

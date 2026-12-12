@@ -53,7 +53,6 @@ export const renderers = {
       note(o, r.diagnosisNote);
       note(o, r.acuteNote);
       note(o, r.treatmentNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

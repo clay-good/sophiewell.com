@@ -45,7 +45,6 @@ export const renderers = {
       note(o, r.biasNote);
       if (r.pabakNote) note(o, r.pabakNote);
       note(o, r.labelsNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

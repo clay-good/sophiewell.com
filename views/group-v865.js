@@ -86,7 +86,6 @@ export const renderers = {
       note(o, r.oximeterNote);
       note(o, r.gasNote);
       note(o, r.oxygenFirstNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -79,7 +79,6 @@ export const renderers = {
       if (r.mtttNote) note(o, r.mtttNote);
       note(o, r.emNote);
       note(o, r.treatmentNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

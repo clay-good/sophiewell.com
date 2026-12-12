@@ -58,7 +58,6 @@ export const renderers = {
       note(o, r.volumeNotLevelNote);
       note(o, r.notNutritionNote);
       note(o, r.diagnosticNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

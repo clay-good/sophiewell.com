@@ -63,7 +63,6 @@ export const renderers = {
       note(o, r.steadyStateNote);
       note(o, r.sourceOfCviNote);
       note(o, r.asymmetryNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

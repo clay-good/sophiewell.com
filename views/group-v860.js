@@ -58,7 +58,6 @@ export const renderers = {
       if (r.doubleCountNote) note(o, r.doubleCountNote);
       if (r.masseterNote) note(o, r.masseterNote);
       if (r.feverNote) note(o, r.feverNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

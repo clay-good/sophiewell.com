@@ -66,7 +66,6 @@ export const renderers = {
       if (r.clockNote) note(o, r.clockNote);
       if (r.traumaNote) note(o, r.traumaNote);
       if (r.sickleNote) note(o, r.sickleNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

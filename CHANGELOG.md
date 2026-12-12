@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Sixty more pages stated what they do not do twice: once under the answer and again in the "Decision
+  support, not a verdict" line below it. They now say it once, in that line.
+
 - Over a hundred pages said some of their text twice. The 60 pharmacy calculators printed their whole result as a list and
   then again as one paragraph. Others, like the Zulewski score, printed each field's explanation next
   to the field and again under "More detail". Each sentence is now said once.

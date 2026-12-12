@@ -43,7 +43,6 @@ export const renderers = {
       note(o, r.biasNote);
       note(o, r.floorNote);
       note(o, r.signNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

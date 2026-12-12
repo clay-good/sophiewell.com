@@ -44,7 +44,6 @@ export const renderers = {
       note(o, r.notAThresholdNote);
       note(o, r.timingNote);
       note(o, r.singleValueNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

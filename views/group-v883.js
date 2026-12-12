@@ -49,7 +49,6 @@ export const renderers = {
       if (r.jaundiceNote) note(o, r.jaundiceNote);
       note(o, r.tierNote);
       note(o, r.measurementNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

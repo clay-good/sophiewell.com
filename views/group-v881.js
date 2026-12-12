@@ -55,7 +55,6 @@ export const renderers = {
       if (r.toxicityNote) note(o, r.toxicityNote);
       note(o, r.populationNote);
       note(o, r.testingNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

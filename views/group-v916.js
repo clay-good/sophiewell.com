@@ -74,7 +74,6 @@ export const renderers = {
       note(o, r.watcherNote);
       note(o, r.structureNote);
       note(o, r.privacyNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

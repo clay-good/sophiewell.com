@@ -65,7 +65,6 @@ export const renderers = {
       note(o, r.clockNote);
       note(o, r.minimumNote);
       note(o, r.scopeOfTableNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

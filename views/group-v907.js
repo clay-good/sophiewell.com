@@ -82,7 +82,6 @@ export const renderers = {
       note(o, r.lateOnsetNote);
       note(o, r.severityNote);
       note(o, r.pediatricNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

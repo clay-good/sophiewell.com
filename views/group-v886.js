@@ -48,7 +48,6 @@ export const renderers = {
       note(o, r.exchangeRateNote);
       note(o, r.ceilingNote);
       note(o, r.cumulativeNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

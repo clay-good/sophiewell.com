@@ -74,7 +74,6 @@ export const renderers = {
       if (r.pla2rNote) note(o, r.pla2rNote);
       note(o, r.categoryDrivesNote);
       note(o, r.veryHighNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

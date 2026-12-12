@@ -64,7 +64,6 @@ export const renderers = {
       note(o, r.reverseNote);
       if (r.ageNote) note(o, r.ageNote);
       if (r.negativeNote) note(o, r.negativeNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

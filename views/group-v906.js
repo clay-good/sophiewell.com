@@ -55,7 +55,6 @@ export const renderers = {
       note(o, r.treatmentNote);
       note(o, r.coexistNote);
       note(o, r.surveillanceNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

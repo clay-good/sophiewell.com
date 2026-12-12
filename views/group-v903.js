@@ -55,7 +55,6 @@ export const renderers = {
       note(o, r.predictiveNote);
       note(o, r.whoToTestNote);
       note(o, r.techniqueNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -60,7 +60,6 @@ export const renderers = {
       if (r.comparisonNote) note(o, r.comparisonNote);
       if (r.significanceNote) note(o, r.significanceNote);
       if (r.courseNote) note(o, r.courseNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

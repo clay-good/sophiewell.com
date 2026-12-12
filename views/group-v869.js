@@ -57,7 +57,6 @@ export const renderers = {
       if (r.probableNote) note(o, r.probableNote);
       if (r.hostNote) note(o, r.hostNote);
       note(o, r.researchNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

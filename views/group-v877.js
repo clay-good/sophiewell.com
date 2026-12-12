@@ -49,7 +49,6 @@ export const renderers = {
       note(o, r.notASeverityScoreNote);
       note(o, r.dispositionNote);
       note(o, r.mechanismNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

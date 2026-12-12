@@ -93,7 +93,6 @@ export const renderers = {
       if (r.negativeTestNote) note(o, r.negativeTestNote);
       note(o, r.notATreatmentNote);
       note(o, r.serologyNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

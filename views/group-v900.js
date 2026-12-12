@@ -64,7 +64,6 @@ export const renderers = {
       note(o, r.notPressureNote);
       note(o, r.dressingNote);
       note(o, r.preventionNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

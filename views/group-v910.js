@@ -72,7 +72,6 @@ export const renderers = {
       note(o, r.referralNote);
       note(o, r.armNote);
       note(o, r.wordingNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

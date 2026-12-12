@@ -61,7 +61,6 @@ export const renderers = {
       if (r.oldThresholdNote) note(o, r.oldThresholdNote);
       if (r.singleEarNote) note(o, r.singleEarNote);
       if (r.frequencyNote) note(o, r.frequencyNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

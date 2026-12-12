@@ -55,7 +55,6 @@ export const renderers = {
       if (r.txNote) note(o, r.txNote);
       note(o, r.notSafeNote);
       note(o, r.historyNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -76,7 +76,6 @@ export const renderers = {
       note(o, r.confounderNote);
       note(o, r.notAsthmaNote);
       note(o, r.serialNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

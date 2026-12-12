@@ -75,7 +75,6 @@ export const renderers = {
       if (r.pvapNote) note(o, r.pvapNote);
       note(o, r.dailyMinimumNote);
       note(o, r.noRadiographNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

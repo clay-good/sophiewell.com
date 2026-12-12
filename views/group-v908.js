@@ -60,7 +60,6 @@ export const renderers = {
       note(o, r.cholestasisNote);
       note(o, r.signalNote);
       note(o, r.timingNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

@@ -66,7 +66,6 @@ export const renderers = {
       note(o, r.bmiNote);
       note(o, r.irreversibilityNote);
       note(o, r.refractoryMeaningNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

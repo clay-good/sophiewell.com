@@ -68,7 +68,6 @@ export const renderers = {
       note(o, r.typeMattersNote);
       note(o, r.antiplateletNote);
       if (r.urgencyNote) note(o, r.urgencyNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

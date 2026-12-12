@@ -59,7 +59,6 @@ export const renderers = {
       note(o, r.residualNote);
       note(o, r.momentNote);
       note(o, r.ignoredNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

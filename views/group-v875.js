@@ -86,7 +86,6 @@ export const renderers = {
       note(o, r.catheterOutNote);
       note(o, r.deviceRuleNote);
       note(o, r.surveillanceNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

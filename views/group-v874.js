@@ -91,7 +91,6 @@ export const renderers = {
       if (r.secondaryNote) note(o, r.secondaryNote);
       note(o, r.deviceRuleNote);
       note(o, r.surveillanceNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));
