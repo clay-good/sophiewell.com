@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `dcdc610d37931b79`
-Generated: 2026-12-12T21:29:35.860Z
+Build ID: `d139dc69239e073d`
+Generated: 2026-12-12T22:28:38.746Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -838,7 +838,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/lmwh-fondaparinux-dose-check-v1632.js` | 15929 | `95a63accbae9a8d42ce08eda5042673654f0003b1d1bf4973993bac33867feb4` |
 | `lib/lodwick-grade-v496.js` | 3715 | `8c5aee72ee779640837fa2cba4ae459aff9e50b9c76c6da64751c2077ae3f283` |
 | `lib/loe-silness-gingival-index-v722.js` | 3699 | `7989570e77f68e2ebd6a2c41b1b1fcab8bf7b85773888ea5f29f8a17ea69b1c8` |
-| `lib/long-note.js` | 32889 | `311702d06ab6ddef87746ed3434680838b97fc64d9737d144b90d8e07fae6dba` |
+| `lib/long-note.js` | 33586 | `d05ffa8fecb81574242ca758308f9a44a2c4dd895cfd9397d64dfb70180a0685` |
 | `lib/lown-ectopy-v493.js` | 3439 | `01a09f6591bd9b5920fbbde72749e59fa8f2d9d0b158f0f1e25f5a8c0fefefb4` |
 | `lib/ltbi-regimen-dosing-v1400.js` | 9990 | `4dba6faf187b6a15311c1f68999e2d5f69ff13408a7651859a1f1c71ea050e52` |
 | `lib/ltc-mrr-tracker-v1638.js` | 9389 | `4cbbe183532f9ed5c09ef67aa1d1cadc83738279139b4c9eec57e98bcc37dc3f` |

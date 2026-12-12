@@ -360,6 +360,35 @@ test('hoistIntroNote leaves no empty fold behind when it takes a wrapped paragra
   });
 });
 
+// spec-v1950: a computed note that the tile writes again in another version is
+// not put back beside the new one. `timi-stemi` opened with both: the current
+// note, and the blank-form one still saying "Age was left blank: it
+// contributed 0 points and the mortality band is withheld" over an age of 70.
+test('hoistIntroNote does not put back a note the tile has written again', async () => {
+  await withStubDom(async (doc) => {
+    const { hoistIntroNote } = await import('../../lib/long-note.js');
+    const BLANK = `${LONG} Age was left blank: it contributed 0 points and the mortality band is withheld.`;
+    const { body, live } = tileWith(doc, BLANK);
+    const handle = hoistIntroNote(body);
+    assert.ok(handle.node(), 'precondition: the blank-form note is hoisted');
+
+    // A real rebuild detaches the old children; clearing the stub's array would not.
+    for (const c of [...live.children]) c.remove();
+    const result = doc.createElement('ul');
+    result.textContent = 'TIMI-STEMI 4 of 14';
+    live.appendChild(result);
+    const current = doc.createElement('p');
+    current.setAttribute('class', 'muted');
+    current.textContent = LONG;
+    live.appendChild(current);
+    handle.recheck();
+
+    const everywhere = [...body.children, ...live.children].map((n) => n.textContent || '').join(' ');
+    assert.ok(!everywhere.includes('Age was left blank'), 'the stale version is gone');
+    assert.equal(live.children.filter((n) => (n.textContent || '').startsWith('The POSEIDON')).length, 1, 'the current one stays, once');
+  });
+});
+
 // 45 tiles write a long computed detail and then the note. Both arrive in the
 // same mutation, so there is never a moment when only one is there; the note is
 // the one appended last.

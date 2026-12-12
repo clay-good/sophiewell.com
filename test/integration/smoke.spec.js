@@ -432,6 +432,15 @@ test('spec-v1947 reset to example clears what the example does not cover', async
   await expect(page.locator('#mppr-pct')).toHaveValue('50');
 });
 
+test('spec-v1950 a note the tool wrote again is not shown in its old version too', async ({ page }) => {
+  await page.goto('/#timi-stemi', { waitUntil: 'load' });
+  await expect(page.locator('#q-results')).toContainText('30-day mortality');
+  // The blank-form note was hoisted on the first render and put back beside the
+  // current one once the example entered an age of 70.
+  await expect(page.locator('#tool-body')).not.toContainText('Age was left blank');
+  await expect(page.locator('#tool-body p', { hasText: /^Points: age 65-74/ })).toHaveCount(1);
+});
+
 test('spec-v755 ask card: one missing value is asked for in words', async ({ page }) => {
   await ask(page, 'crcl for a 72 year old woman, creatinine 1.4');
   // The weight box pre-selects lb, so the question has to say which unit it is

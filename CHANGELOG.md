@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The TIMI risk score for STEMI opened with a leftover note saying the age was blank and the mortality
+  band withheld, under an entered age and a shown band. The leftover is gone.
+
 - Sixty more pages stated what they do not do twice: once under the answer and again in the "Decision
   support, not a verdict" line below it. They now say it once, in that line.
 
