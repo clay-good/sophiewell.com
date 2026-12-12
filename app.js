@@ -6256,9 +6256,23 @@ function renderToolView(util) {
         // "wells pe, hr 110" arrived with three of the reader's criteria and
         // four more from the worked example, scoring 6 instead of 3. A partly
         // answered question stays partly answered; spec-v755 asks for the rest.
-        if (!fromQuery) {
+        //
+        // spec-v1946: and not under a link that carries state either. A link holds every field
+        // the sharer filled and leaves out what was blank or unticked, so topping it up put the
+        // example's values into exactly the fields the sharer had cleared: a Geneva link with no
+        // PaO2 opened at PaO2 < 48.7 mmHg and scored 14 where the sharer saw 10, with the
+        // example hint withheld below because the values were meant to be the sharer's own.
+        // What the example run still owes such a link is its canonical-unit reset, for a field
+        // the link sets without a `-unit` key (the inline-compute links, lib/query-compute.js).
+        //
+        // Only keys naming one of THIS tile's fields count. Moving straight from one tile to
+        // another, the first tile's queued state writer can patch its own keys onto the new
+        // route's hash, and those say nothing about what was shared here.
+        const ownHashKeys = [...hashKeys].filter((k) => body.querySelector(`#${CSS.escape(k)}`));
+        if (!fromQuery && ownHashKeys.length === 0) {
           applyExampleWhenReady(util, body, { skip: hashKeys });
         } else {
+          if (!fromQuery) resetUnitsToCanonical(ownHashKeys.filter((k) => !hashKeys.has(`${k}-unit`)));
           applyHashStateWhenReady(body);
         }
         // spec-v760: the second prefill path. A tile with no MCP adapter has no

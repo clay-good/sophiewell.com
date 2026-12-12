@@ -401,6 +401,19 @@ test('spec-v754 wells: the example never tops up a partly answered question', as
   await expect(page.locator('.example-hint')).toHaveCount(0);
 });
 
+// spec-v1946: the same rule for a shared link. A link carries what the sharer filled and leaves out
+// what was blank or unticked; topping it up from the worked example filled exactly those fields, so
+// this Geneva link (no PaO2, prior VTE unticked) opened at PaO2 < 48.7 and prior VTE ticked, scoring 14
+// where the sharer saw 8 -- with the example hint withheld, as if the values were the sharer's own.
+test('spec-v1946 a shared link opens as shared: blanks stay blank, unticked stays unticked', async ({ page }) => {
+  await page.goto('/#geneva-original&q=gv-age=85;gv-hr=110;gv-surg=1;gv-co2=low2', { waitUntil: 'load' });
+  await expect(page.locator('#gv-o2')).toHaveValue('');
+  await expect(page.locator('#gv-vte')).not.toBeChecked();
+  await expect(page.locator('#q-results')).toContainText('Original Geneva score 8');
+  await expect(page.locator('#q-results')).toContainText('Scored without a PaO2');
+  await expect(page.locator('.example-hint')).toHaveCount(0);
+});
+
 test('spec-v755 ask card: one missing value is asked for in words', async ({ page }) => {
   await ask(page, 'crcl for a 72 year old woman, creatinine 1.4');
   // The weight box pre-selects lb, so the question has to say which unit it is

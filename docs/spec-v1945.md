@@ -15,7 +15,7 @@ it, entered alongside the value itself.
 
 | sweep | driven | real |
 |---|---|---|
-| labels that say "use only if no X", "if no", "instead" (`asdas-esr`, `pd-rbl`, `ond-dose`, …) | 5 tiles | 0: the measured value wins and the answer names it |
+| labels that say "use only if no X", "if no", "instead" (the ESR field of `asdas`, `periodontitis-stage-grade`, `osha-noise-dose`, …) | 5 tiles | 0: the measured value wins and the answer names it |
 | a "cannot / not done / unknown" checkbox or select set over a filled example | 126 settings | 1 (`gap-ipf`); `who-umc-causality` already says the answers conflict, `nsofa` says why it scores no SpO2/FiO2 term |
 | required selects that open on a value (131) | read | 0: the worked example fills every required field on load and the page has no clear control, so no reader sees the default |
 

@@ -17,6 +17,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A shared link now opens exactly as it was shared. Before, any box the sender left empty or unticked
+  was filled back in from the page's example, so the person opening the link could see a different
+  answer from the sender's (a Geneva score of 14 where the sender saw 8) with no sign that some values
+  were not the sender's. A plain link with no values still opens on the example.
+
 - The GAP index for pulmonary fibrosis let "DLCO cannot be performed" override a DLCO that was
   entered: a DLCO of 40% scored the 3-point "cannot perform" term instead of 1 point, and moved the
   stage from II to III. When both are given it now asks you to clear one.

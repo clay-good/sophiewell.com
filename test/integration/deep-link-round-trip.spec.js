@@ -80,6 +80,14 @@ test('the tiles that fetch their inputs still answer their own link', async ({ p
     await page.goto('/');
     await page.goto(`/${sent.hash}`);
     const got = await read();
+    // spec-v1946: a textarea never travels in a link (app.js trackHashState keeps free text and
+    // pasted records out of a URL someone shares). Until then the worked example refilled it on
+    // arrival, so claims-pct-medicare "survived" its link by answering the EXAMPLE's claim lines
+    // in place of the sharer's. Now the link opens as shared and the tile asks for the lines; an
+    // ask is the right answer to a link that cannot carry them, and anything else still fails.
+    const lost = await page.evaluate(() => [...document.querySelectorAll('#tool-body textarea, main textarea')]
+      .some((t) => t.value.trim() === ''));
+    if (lost && /^Enter /.test(got.text)) continue;
     if (got.text !== sent.text) {
       broken.push(`${id}: the link shows "${got.text.slice(0, 60)}" where the tile showed "${sent.text.slice(0, 60)}"`);
     }
