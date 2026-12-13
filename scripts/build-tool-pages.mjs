@@ -427,7 +427,25 @@ function clampDescription(s, max = DESC_MAX) {
   if (comma > max * 0.6) return `${s.slice(0, comma).trimEnd()},…`;
   const lastSpace = cut.lastIndexOf(' ');
   const at = outsideBrackets(s, lastSpace > 100 ? lastSpace : cut.length);
-  return `${s.slice(0, at).trimEnd().replace(/[,;:([-]+$/, '').trimEnd()}…`;
+  const clamped = `${s.slice(0, at).trimEnd().replace(/[,;:([-]+$/, '').trimEnd()}…`;
+  // spec-v1971: a cut that may not fall inside brackets moves back to before them, and when the bracket holds the
+  // substance -- "PERC rule (Kline 2004): eight rule-out criteria (age >= 50, HR >= 100, ...)" -- that left 48 of
+  // 158 characters and none of the criteria. Then cut between the bracket's own items and close it: it still
+  // closes what it opens.
+  if (clamped.length < max * 0.6) {
+    let inner = -1;
+    for (const m of s.slice(0, max - 4).matchAll(/,/g)) if (depthAt(s, m.index) === 1) inner = m.index;
+    if (inner > max * 0.6) {
+      let open = inner;
+      for (let d = 0; open >= 0; open--) {
+        const ch = s[open];
+        if (ch === ')' || ch === ']') d++;
+        else if (ch === '(' || ch === '[') { if (d === 0) break; d--; }
+      }
+      if (open >= 0) return `${s.slice(0, inner).trimEnd()}, …${s[open] === '(' ? ')' : ']'}`;
+    }
+  }
+  return clamped;
 }
 
 // The visible input list, generated from the MCP field registry. Long lists

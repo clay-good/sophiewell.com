@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Search-result snippets for tools whose description is mostly a list in brackets now include the list.
+  PERC's used to stop at "eight rule-out criteria…" and now names them.
+
 - The open-data page now describes each dataset in a form search engines read, including Google Dataset
   Search: what it is, its terms, when it was read and where to download it.
 

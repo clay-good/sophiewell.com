@@ -85,3 +85,21 @@ test('every structured breadcrumb gives a URL for each step but the last', () =>
   }
   expect(bad).toEqual([]);
 });
+
+// spec-v1971: a search snippet says what the tool does. A description clamped to fit 158 characters could not
+// be cut inside brackets, so it moved back to before them -- and where the bracket held the substance, the
+// snippet kept almost nothing: "PERC rule (Kline 2004): eight rule-out criteria…" (48 characters), "DLQI
+// (Finlay 1994): ten quality-of-life questions each 0-3…". It now cuts between the bracket's own items and
+// closes it. The shortest description of any built page is now 90 characters.
+test('no built page has a search description under 60 characters', () => {
+  const pages = [];
+  const walk = (dir) => { for (const e of readdirSync(dir)) { const f = join(dir, e); if (statSync(f).isDirectory()) walk(f); else if (e === 'index.html') pages.push(f); } };
+  walk('dist');
+  const unescape = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const short = [];
+  for (const f of pages) {
+    const m = readFileSync(f, 'utf8').match(/<meta name="description" content="([^"]*)"/);
+    if (m && unescape(m[1]).length < 60) short.push(`${f}: ${unescape(m[1])}`);
+  }
+  expect(short).toEqual([]);
+});
