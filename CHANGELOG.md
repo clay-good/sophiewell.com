@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Printing a tool from the dark theme printed white text on white paper. Pages now print in the light theme,
+  and your theme comes back afterwards. Source links are a little darker so they meet the contrast minimum.
+
 - A printed tool page no longer shows buttons such as "Copy all", "Copy link" and "Copy results". The choices
   you made still print.
 

@@ -57,14 +57,24 @@ document.addEventListener('DOMContentLoaded', function () {
 // own content-visibility, not by a `display` rule a stylesheet can override.
 // Lives here rather than in app.js so the pre-rendered /tools/<id>/ pages, which
 // load only this script, get the same behavior.
+//
+// spec-v1964: and print in the light theme. The print rules set a white page, but every line colored from a
+// theme token kept the dark theme's near-white, so a page printed from the dark theme (the default) put its
+// field labels and answer values on paper at 1:1 -- white on white. Same restore-on-afterprint shape.
 (function () {
   var reopened = [];
+  var themeBeforePrint = null;
   window.addEventListener('beforeprint', function () {
     reopened = Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));
     for (var i = 0; i < reopened.length; i++) reopened[i].open = true;
+    var root = document.documentElement;
+    themeBeforePrint = root.getAttribute('data-theme');
+    root.setAttribute('data-theme', 'light');
   });
   window.addEventListener('afterprint', function () {
     for (var i = 0; i < reopened.length; i++) reopened[i].open = false;
     reopened = [];
+    if (themeBeforePrint !== null) document.documentElement.setAttribute('data-theme', themeBeforePrint);
+    themeBeforePrint = null;
   });
 })();

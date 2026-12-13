@@ -47,3 +47,21 @@ for (const theme of ['dark', 'light']) {
     });
   }
 }
+
+// spec-v1964: and on paper. Printing from the dark theme (the default) kept the dark theme's near-white text
+// on the white print page -- field labels and answer values at 1:1. theme.js now prints in the light theme and
+// restores the reader's theme afterwards; the folded citation, opened for print, also measured 4.39:1 until
+// its link took the text token. A whole-catalog sweep printing from the dark theme now finds nothing.
+for (const id of PAGES) {
+  test(`${id}, printed from the dark theme: every line of text meets AA contrast`, async ({ page }) => {
+    await page.emulateMedia({ media: 'print' });
+    await page.goto(`/#${id}`);
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await expect(page.locator('#q-results')).not.toBeEmpty();
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(measure)).toEqual([]);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
+  });
+}

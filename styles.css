@@ -1315,7 +1315,9 @@ input[type='file'] { max-width: 100%; }
    source without shouting, underline keeps them recognizable as links. */
 .tool-meta .citation-inline-link,
 .tool-meta .source-link {
-  color: var(--accent-pop-strong);
+  /* spec-v1964: the text token, as .related-link took in spec-v1959; --accent-pop-strong measured 4.39:1 on
+     this panel in the light theme, and folded citations opened for print showed it on every tool. */
+  color: var(--accent-pop-text);
   text-decoration: underline;
   text-underline-offset: 2px;
   word-break: break-word;
@@ -1325,7 +1327,7 @@ input[type='file'] { max-width: 100%; }
    atomically and `nowrap` stopped it wrapping at all. */
 .tool-meta .citation-link {
   margin-left: 2px;
-  color: var(--accent-pop-strong);
+  color: var(--accent-pop-text);
   font-weight: 600;
   text-decoration: none;
   overflow-wrap: anywhere;
