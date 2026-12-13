@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- "Copy all" pasted the words "Copy results" (and, on a few tools, other button labels) into the middle
+  of the copied result. It now copies the result only.
+
 - On 32 tools (the Ottawa COPD scale among them), after enough edits the full explanation moved back into
   the answer, where it showed twice and was read out again on every change. It now stays folded under
   "More detail".

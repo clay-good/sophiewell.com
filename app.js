@@ -5421,7 +5421,13 @@ function renderMetaBlock(util) {
   const copyAllBtn = copyButton(() => {
     const res = document.getElementById('q-results') || document.getElementById('tool-body');
     if (!res) return '';
-    let text = res.innerText || res.textContent || '';
+    // spec-v1956: buttons are controls, not part of the result. Each tool's own "Copy results" sits inside
+    // the region on a line of its own, so 2,061 tools pasted it into the middle of what they handed on:
+    // "TOTAL: 5 Copy results Contributors: ...". A line that is nothing but a button's label is dropped;
+    // the page itself is not touched.
+    const labels = new Set([...res.querySelectorAll('button')].map((b) => (b.innerText || b.textContent || '').trim()).filter(Boolean));
+    let text = (res.innerText || res.textContent || '').split('\n').filter((line) => !labels.has(line.trim())).join('\n');
+    text = text.replace(/\n{3,}/g, '\n\n').trim();
     // spec-v1897: innerText is what is RENDERED, and a closed <details> renders only its summary -- so the
     // receipt copied as the bare word "Receipt", with the dataset edition, the build and the result hash
     // left behind. views/receipt.js says the receipt is there "so it can be shown to someone else and
