@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A link to the case managers and UM nurses page, shared in a chat or social post, showed no preview image.
+  It now has one, like the other pages.
+
 - The page for case managers and UM nurses was missing from the sitemap, so search engines were never told
   about it. The sitemap now lists every page the site builds.
 

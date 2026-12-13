@@ -18,6 +18,8 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { HUBS as HUB_MAP } from './build-hub-pages.mjs';
+import { TOPICS as TOPIC_MAP } from './lib/topics.mjs';
 import { dirname, join, resolve } from 'node:path';
 import { encodePNG, makeCanvas, fillRect } from './lib/png-writer.mjs';
 import { drawText, textWidth, wrapText, GLYPH_H } from './lib/bitmap-font.mjs';
@@ -123,24 +125,32 @@ function sanitize(text) {
 
 async function ensureDir(p) { await mkdir(p, { recursive: true }); }
 
-const HUBS = [
-  { slug: 'patients',   name: 'Healthcare Tools for Patients' },
-  { slug: 'billers',    name: 'Medical Billing & Coding Tools' },
-  { slug: 'clinicians', name: 'Clinical Calculators & References' },
-  { slug: 'ems',        name: 'EMS & Field Medicine Tools' },
-  { slug: 'educators',  name: 'Healthcare Education Tools' },
-];
+// spec-v1968: the card names stay as they were, but the pages come from the maps that build them. This file
+// kept its own list of five hubs, so /for/case-managers/ shipped an og:image (/og/for/case-managers.png) that
+// was never drawn -- a broken preview wherever the page was shared. A page with no name here gets its own title.
+const HUB_NAMES = {
+  patients:   'Healthcare Tools for Patients',
+  billers:    'Medical Billing & Coding Tools',
+  clinicians: 'Clinical Calculators & References',
+  ems:        'EMS & Field Medicine Tools',
+  educators:  'Healthcare Education Tools',
+  'case-managers': 'Case Manager & UM Tools',
+};
 
-const TOPICS = [
-  { slug: 'cardiology',              name: 'Cardiology Calculators & References' },
-  { slug: 'medication-safety',       name: 'Medication Safety Tools' },
-  { slug: 'triage',                  name: 'Triage & Acute Care Tools' },
-  { slug: 'nephrology',              name: 'Nephrology Calculators' },
-  { slug: 'obstetrics-pediatrics',   name: 'Obstetrics & Pediatrics Tools' },
-  { slug: 'behavioral-health',       name: 'Behavioral Health Screeners' },
-  { slug: 'billing-and-coding',      name: 'Billing & Coding Reference' },
-  { slug: 'patient-literacy',        name: 'Patient Literacy Helpers' },
-];
+const TOPIC_NAMES = {
+  cardiology:              'Cardiology Calculators & References',
+  'medication-safety':     'Medication Safety Tools',
+  triage:                  'Triage & Acute Care Tools',
+  nephrology:              'Nephrology Calculators',
+  'obstetrics-pediatrics': 'Obstetrics & Pediatrics Tools',
+  'behavioral-health':     'Behavioral Health Screeners',
+  'billing-and-coding':    'Billing & Coding Reference',
+  'patient-literacy':      'Patient Literacy Helpers',
+};
+
+const pageTitle = (p) => String(p.title || p.label || p.slug).replace(/\s*·\s*Sophie Well$/, '');
+const HUBS = Object.values(HUB_MAP).map((h) => ({ slug: h.slug, name: HUB_NAMES[h.slug] || pageTitle(h) }));
+const TOPICS = Object.values(TOPIC_MAP).map((t) => ({ slug: t.slug, name: TOPIC_NAMES[t.slug] || pageTitle(t) }));
 
 const TAGLINE = 'FREE - NO SIGNUP - NO TRACKING';
 const FOOTER  = 'SOPHIEWELL.COM';

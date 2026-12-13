@@ -5,7 +5,7 @@
 //    grid (a bare 1fr column is never narrower than its longest word) and an open-data heading ran past the
 //    screen. A sweep of all 2,410 static pages in both modes now finds nothing.
 import { test, expect } from '@playwright/test';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'one engine; layout');
@@ -51,4 +51,18 @@ test('every built page has a skip link and loads theme.js before paint', () => {
     return !/<a class="skip-link" href="#main">/.test(h) || /<script[^>]*theme\.js[^>]*\bdefer\b/.test(h);
   });
   expect(bad).toEqual([]);
+});
+
+// spec-v1968: every built page's share image exists. build-og-images.mjs kept its own list of five hubs, so
+// /for/case-managers/ named /og/for/case-managers.png in its og:image and the card was never drawn.
+test('every built page names a share image that was built', () => {
+  const pages = [];
+  const walk = (dir) => { for (const e of readdirSync(dir)) { const f = join(dir, e); if (statSync(f).isDirectory()) walk(f); else if (e === 'index.html') pages.push(f); } };
+  walk('dist');
+  const missing = [];
+  for (const f of pages) {
+    const m = readFileSync(f, 'utf8').match(/<meta property="og:image" content="https:\/\/sophiewell\.com(\/[^"]+)"/);
+    if (m && !existsSync(join('dist', m[1]))) missing.push(`${f} -> ${m[1]}`);
+  }
+  expect(missing).toEqual([]);
 });
