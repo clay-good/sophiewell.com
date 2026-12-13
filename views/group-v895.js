@@ -63,7 +63,6 @@ export const renderers = {
       note(o, r.groupOverEgfrNote);
       note(o, r.dialysisNote);
       note(o, r.otherQuestionsNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

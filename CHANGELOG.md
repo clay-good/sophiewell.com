@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Five more tools (perioperative bridging, gadolinium and NSF, spinal epidural abscess, polyp surveillance,
+  occupational HIV PEP) printed their "what this does not do" sentences twice. They now print them once.
+
 - The lab result interpreter opened with its example value filled in but no explanation until you pressed
   "Interpret values". It now explains each value once it is entered, and the button still works.
 

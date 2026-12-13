@@ -63,7 +63,6 @@ export const renderers = {
       note(o, res.triadNote);
       if (res.feverNote) note(o, res.feverNote);
       if (res.wbcNote) note(o, res.wbcNote);
-      note(o, res.scopeNote);
       note(o, res.detail);
       note(o, res.note);
     }));

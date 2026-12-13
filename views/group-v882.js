@@ -82,7 +82,6 @@ export const renderers = {
       if (r.sizeNote) note(o, r.sizeNote);
       note(o, r.examNote);
       note(o, r.scopeOfTableNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

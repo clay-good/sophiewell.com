@@ -87,7 +87,6 @@ export const renderers = {
         // has been described, not only after.
         note(o, r.intactSkinNote);
         note(o, r.noDrugNote);
-        note(o, r.scopeNote);
         note(o, r.note);
         return;
       }
@@ -99,7 +98,6 @@ export const renderers = {
       if (r.nyNote) note(o, r.nyNote);
       note(o, r.intactSkinNote);
       note(o, r.noDrugNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));

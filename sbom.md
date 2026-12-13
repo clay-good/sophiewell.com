@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `73c165cab2c8121d`
-Generated: 2026-12-13T06:05:11.952Z
+Build ID: `9df03a86e00ffa1f`
+Generated: 2026-12-13T07:10:01.927Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -3981,7 +3981,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v858.js` | 3698 | `a0dfeea9a4608dbbfd623c2dc2be7bf72540c38c650376244aa9b5bc33d71b82` |
 | `views/group-v859.js` | 3990 | `4c187a6d23efa1a71878e693e734a9825050501c0bb6d4cf650a80f415506291` |
 | `views/group-v860.js` | 3093 | `992eed2c2db2842371d24a06b4009f2d0e79416122615141b7cc97b7660e23c8` |
-| `views/group-v861.js` | 3797 | `0b7be0aa91cdcea890aaf399bf8da70c0cb76b151e8fb176fef5094e8860cb51` |
+| `views/group-v861.js` | 3767 | `2cfcbed8c33d57806a50504ac9e7356381b41b41fe9a3cf39efa2fce4d00ff1b` |
 | `views/group-v862.js` | 3469 | `fc838258f26a38b7d9b2711244d1471d2edc33c4212ca2c415f062f88f013183` |
 | `views/group-v863.js` | 3401 | `67725dffa227ebb029591fb9ebc47db859c0855e54814d077675f24c1f84720a` |
 | `views/group-v864.js` | 4633 | `a9549dac23b54ebb1d3b2d8a4f0d333c15d587f499fcada776a1e6b387cc7d83` |
@@ -4001,23 +4001,23 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v879.js` | 4025 | `673972757d470e80ffaa8039f5091736cb19d1d967a84f8bb7ff4a57e9d32d4b` |
 | `views/group-v880.js` | 4723 | `8e376cbf7f94934f14e86ae4c3a1550c997fab3afab979d0d677df1ce3faeae3` |
 | `views/group-v881.js` | 3068 | `9b6e513f11f07f1a635011e0632c4fe61c7d7f3be7ad8969923289fb3eb80054` |
-| `views/group-v882.js` | 4739 | `7e7788f74aabcadbdc933bf3c1baec02c1eb10631b74a56784fda7bc2ba97abf` |
+| `views/group-v882.js` | 4711 | `3c3027a57e82205df016b9e07ebcba76e5b8c2e82134bbf297bd5a4668a35f0e` |
 | `views/group-v883.js` | 2651 | `297c83cbf9ff72cc5f946489c43bc1168aecf124c03fba8316d5d399f032d997` |
 | `views/group-v884.js` | 2863 | `d0426844f7506c62b040cfe2b9d0ab3f1586be4b0130976c9530bd0fb0e1dae4` |
 | `views/group-v885.js` | 4612 | `2ce4036e898a78ab510348dcade1e1db3a5ca18cff69003d6d94071923eb2968` |
 | `views/group-v886.js` | 2824 | `eb69d7aaf9dda37e9eeb055cb2f64ad5f119b6f70091f70884a9e3c8b07a2251` |
-| `views/group-v887.js` | 5373 | `08eb1c802dbbabad1ef678ae2aafc9372f5ee5b1ebbd94ea802db76bfc02a061` |
+| `views/group-v887.js` | 5315 | `ecc72a24b5bec7c5c3673c3b790997c73a7ce980d557e66f6a94e7439d3b9050` |
 | `views/group-v888.js` | 4110 | `a5a868a564124af290439cd66b6c63571d358c8a7e4a9e729123af315b7d10c1` |
 | `views/group-v889.js` | 3598 | `83817664f0eb3315d094936ed1b9086b021c52e2971cb950d48e85e00ccb6748` |
 | `views/group-v890.js` | 3689 | `8b5538566191b94744e6c7d12c6528968193a8d0d367fcb432d7687c127b9fcf` |
 | `views/group-v891.js` | 3082 | `a9550c29f52ec26a7050ed150ffabfa7fa21082903daf7c0059c34cf96e93d2c` |
 | `views/group-v892.js` | 3235 | `45c5edeaa2a3ed6adc2b6cf8001dd3520a2e027de1a98834fc9e09b8bc789e17` |
 | `views/group-v894.js` | 2741 | `04edb7724e106b41e26332ccd34c42922d22f7a69ff8dec8af0654b12f783491` |
-| `views/group-v895.js` | 3675 | `14d797f47dd529a031236ce84b1a79a7cb93e123be68d3288755693e1ec30fb0` |
+| `views/group-v895.js` | 3647 | `7cb32b1c68cd3fed49d408cc9766ec3a2ec12e41a09dad9a6f011cb9d0c356bc` |
 | `views/group-v896.js` | 2841 | `690c81fdb0b9c27047745b0bda81a5fd8f3207b610b62dcc1669f7bfe6c5f412` |
 | `views/group-v897.js` | 3747 | `ca2e7357a6a4c233c2b426c3060e2695b8e34936c6e421086d672f84e55b93c1` |
 | `views/group-v898.js` | 3739 | `bfc12ce42ef270ec572ff6bf95453159e97851102a575ab6db5ffdd8ee3b5fb8` |
-| `views/group-v899.js` | 4007 | `d413f2711727c0faf64b561a89e878767fb7cee6190057d916f792d3dd818213` |
+| `views/group-v899.js` | 3979 | `0d6033470b1abfb35021078ddd3b50a6c589e540f3341f0025c35e77644039bf` |
 | `views/group-v9.js` | 23525 | `5804d28018fcc3eb23c51abb9e3a92d0ab44cfdd40ec2861c0cd2acb3a96a809` |
 | `views/group-v900.js` | 3517 | `e4e4970252eb0ae466418e8f41c2356c5b897cb53b420feed4881cd0fa9ac863` |
 | `views/group-v901.js` | 3146 | `ef685b75056c1f312a33dc3299dc2675278ac8aef2d3663153599647b00a9c37` |

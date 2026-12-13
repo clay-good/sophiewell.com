@@ -70,7 +70,6 @@ export const renderers = {
       note(o, r.doacNote);
       if (r.resumeNote) note(o, r.resumeNote);
       note(o, r.defaultNote);
-      note(o, r.scopeNote);
       note(o, r.detail);
       note(o, r.note);
     }));
