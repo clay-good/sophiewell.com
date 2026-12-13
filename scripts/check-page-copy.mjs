@@ -324,9 +324,10 @@ async function main() {
       if (title.length > TITLE_MAX) {
         failures.push(`${id}: the title runs ${title.length} chars (max ${TITLE_MAX}): ${title}`);
       }
-      // A cut inside a bracketed list closes it: "Opioid Display Measures (High Dosage, …)" (spec-v1974). What
-      // precedes " …)" or " …]" must still be the start of the name.
-      const bracketCut = /[,;] \u2026[)\]]$/.test(title);
+      // A cut inside a bracket closes it: "Opioid Display Measures (High Dosage, …)" (spec-v1974), "pc-ASPECTS
+      // (Posterior Circulation Acute Stroke Prognosis Early …)" (spec-v1975). What precedes " …)" or " …]" must
+      // still be the start of the name.
+      const bracketCut = / \u2026[)\]]$/.test(title);
       if (title.endsWith('\u2026') || bracketCut) {
         const kept = bracketCut ? title.slice(0, -3) : title.slice(0, -1);
         if (!h1.startsWith(kept)) {

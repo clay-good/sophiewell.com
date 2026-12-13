@@ -49,10 +49,11 @@ test('a short name keeps the brand, a long one keeps itself', () => {
     'the cut never leaves a bracket open');
 });
 
-test('clampTitle backs a cut out of a bracket', () => {
+// spec-v1975: the cut either backs out of the bracket or closes it; it never leaves one open.
+test('clampTitle never leaves a bracket open', () => {
   const s = 'Name of the thing (with a long parenthetical that will not fit here)';
   const out = clampTitle(s, 40);
-  assert.ok(!out.includes('('), `expected the cut to back out of the bracket, got ${out}`);
+  assert.equal((out.match(/\(/g) || []).length, (out.match(/\)/g) || []).length, `a bracket left open: ${out}`);
   assert.ok(out.length <= 40);
 });
 
@@ -71,5 +72,13 @@ test('the app and the builder read the same module', () => {
 test('a long name whose bracket is a list keeps the list in the title', () => {
   const t = clampTitle('Opioid Display Measures (High Dosage, Multiple Providers, Initial Long Duration)');
   assert.equal(t, 'Opioid Display Measures (High Dosage, Multiple Providers, …)');
+  assert.ok(t.length <= TITLE_MAX);
+});
+
+// spec-v1975: a bracket with no list to cut at still holds the words people search for; the title cuts at its
+// last word and closes it instead of stopping at the name.
+test('a long name whose bracket spells it out keeps the bracket words in the title', () => {
+  const t = clampTitle('pc-ASPECTS (Posterior Circulation Acute Stroke Prognosis Early CT Score)');
+  assert.equal(t, 'pc-ASPECTS (Posterior Circulation Acute Stroke Prognosis Early …)');
   assert.ok(t.length <= TITLE_MAX);
 });

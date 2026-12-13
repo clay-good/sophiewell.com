@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `0842bb9fdae91a64`
-Generated: 2026-12-13T17:40:02.349Z
+Build ID: `0ca9c7ca8680cf2f`
+Generated: 2026-12-13T18:33:55.835Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1119,7 +1119,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/staleness-ledger.js` | 76507 | `c675b34556b1e4b310a37bd87f6b985d066f649ef13beab0eaf9d9aa275e7bac` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3958 | `f64bfb9cc0dc8502dae22fdc0b1608b453276db1b08caec23e659d906aab8b30` |
-| `lib/page-title.js` | 1802 | `0723e1c83cf97df02f13041e07e388dc152466ff8c32fc446eb83c1bc7b35184` |
+| `lib/page-title.js` | 2546 | `1452f076571c71d45cb07ce957197e4a55b795b634b3feb57b9bccbfc0ed2eae` |
 | `lib/pai-periapical-v1486.js` | 3234 | `9122c544dd57bbf45d7cc005c6c226f33ca37153d47064c42acde4baa30cdc38` |
 | `lib/painscore-v235.js` | 7883 | `988dc540dbfa23d698a431caf83480cfea91af6198ae8759a1bbb584ed05e663` |
 | `lib/palm-coein-v545.js` | 13316 | `8da3a972bae20d9741a8ef6c58f919a2dd252a100fdaf5ba09e15e58f985871b` |
