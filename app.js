@@ -5560,7 +5560,11 @@ const EXAMPLE_RETRY_MAX = 40;
 function valueTook(id, value) {
   const node = document.getElementById(id);
   if (!node) return false;
-  if (node.type === 'checkbox') return true;
+  // spec-v1954: a box "took" when it is in the state asked for, not merely because it exists. Read as
+  // taken on sight, a box built after a fetch (field-triage) never got its example tick: the watcher saw
+  // nothing outstanding and stood down, and the tool opened on "Closest appropriate facility" directly
+  // above "Expected: Highest-level trauma center".
+  if (node.type === 'checkbox') return node.checked === (value === '1' || value === true || value === 'true');
   if (node.tagName === 'SELECT') {
     if (!node.options.length) return false;
     if (![...node.options].some((o) => o.value === String(value))) return true;

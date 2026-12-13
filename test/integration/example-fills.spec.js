@@ -48,7 +48,14 @@ test('every documented example value is in its field when the tile opens', async
       for (const [k, v] of Object.entries(f)) {
         const n = document.getElementById(k);
         if (!n) { out.push(`${k} is not on the page`); continue; }
-        if (n.type === 'checkbox' || n.type === 'radio') continue;
+        // spec-v1954: a box is checked too. Skipped, field-triage opened with its example box unticked
+        // and a recommendation that contradicted its own "Expected" line.
+        if (n.type === 'checkbox') {
+          const want = v === '1' || v === true || v === 'true';
+          if (n.checked !== want) out.push(`${k} is ${n.checked ? '' : 'not '}ticked, example says ${want ? '' : 'not '}ticked`);
+          continue;
+        }
+        if (n.type === 'radio') continue;
         if (String(n.value) !== String(v)) out.push(`${k} holds "${n.value}", example says "${v}"`);
       }
       return out;

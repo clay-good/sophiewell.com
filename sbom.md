@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `3ec1bb6f4ff94c56`
-Generated: 2026-12-13T02:27:06.220Z
+Build ID: `1a48eb1426cc4768`
+Generated: 2026-12-13T03:33:05.936Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -27,7 +27,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 |---|---:|---|
 | `index.html` | 156821 | `06ea8bc0af71665cea1c058917e8cb0b8095797bbc62050b26762d4b68139826` |
 | `styles.css` | 87914 | `1f9a3673b22924aeca160cdf0260f0e81f3387d1f3364153ffe55ae966c3ad1a` |
-| `app.js` | 664166 | `af56e68befec1cb1dd7408ebb2abde4806e28b30589db892a26b6f2eb4b3bce9` |
+| `app.js` | 664597 | `de21c11eb4648e700b6837a00659f756ac83bb5c0f163b6e65490c218a417cc9` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3132 | `6910af0b4c65869c6a3d24d17842bb2cc88c7d23f8fb32506fcdbfeec70ce979` |
@@ -838,7 +838,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/lmwh-fondaparinux-dose-check-v1632.js` | 15929 | `95a63accbae9a8d42ce08eda5042673654f0003b1d1bf4973993bac33867feb4` |
 | `lib/lodwick-grade-v496.js` | 3715 | `8c5aee72ee779640837fa2cba4ae459aff9e50b9c76c6da64751c2077ae3f283` |
 | `lib/loe-silness-gingival-index-v722.js` | 3699 | `7989570e77f68e2ebd6a2c41b1b1fcab8bf7b85773888ea5f29f8a17ea69b1c8` |
-| `lib/long-note.js` | 33586 | `d05ffa8fecb81574242ca758308f9a44a2c4dd895cfd9397d64dfb70180a0685` |
+| `lib/long-note.js` | 34109 | `9f419e2c59c51b74f8bd6fbcc3e0671cd179a4e928d2d8854c8d26ae3415e995` |
 | `lib/lown-ectopy-v493.js` | 3439 | `01a09f6591bd9b5920fbbde72749e59fa8f2d9d0b158f0f1e25f5a8c0fefefb4` |
 | `lib/ltbi-regimen-dosing-v1400.js` | 9990 | `4dba6faf187b6a15311c1f68999e2d5f69ff13408a7651859a1f1c71ea050e52` |
 | `lib/ltc-mrr-tracker-v1638.js` | 9389 | `4cbbe183532f9ed5c09ef67aa1d1cadc83738279139b4c9eec57e98bcc37dc3f` |

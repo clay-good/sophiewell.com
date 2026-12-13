@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The trauma triage tool opened without its example ticked, so its recommendation ("Closest appropriate
+  facility") contradicted the expected answer printed under it. It now opens on the example.
+
 - After "Reset to example" on a tool filled from a health record, the page still said links aren't made
   from file values, and offered no link. With no file value left, "Copy link" is back, and the link
   carries only the example.
