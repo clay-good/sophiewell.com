@@ -168,6 +168,10 @@ Buttons dip on `:active` (`translateY(1px) scale(0.985)`). Every motion rule has
 | Proof prints (details open on `beforeprint`) | `print-details.spec.js` |
 | Native controls match theme | `theme-color-scheme.spec.js` |
 | Contrast / a11y audit | `scripts/a11y-check.mjs`, `.lighthouserc.json` |
+| Text meets AA contrast (4.5:1, 3:1 large) in both themes | `text-contrast.spec.js` |
+| WCAG 1.4.12 text spacing keeps to 320px | `text-spacing.spec.js` |
+| The browser's text-size setting is followed (`html` 106.25%), and keeps to 320px at a 24px default | `text-size-setting.spec.js` |
+| A chosen option stays visible in forced-colors (High Contrast) mode | `forced-colors-selected.spec.js` |
 | A plot is an image with a text alternative and a value table, outside the live region, within 320px | `plot-accessible.spec.js`, `test/unit/plot-geometry.test.js` |
 
 Single `<h1>` per tool (from `renderToolView`); section headings are `<h2>`/`<h3>` in

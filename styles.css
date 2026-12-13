@@ -2655,6 +2655,25 @@ a.chip,
   background: var(--accent-pop-tint);
 }
 
+/* spec-v1962: in forced-colors mode (Windows High Contrast) the system replaces every color above, so a
+   chosen option marked only by color and background was drawn exactly like the others -- a reader could not see
+   which sex, which filter, or which search suggestion was selected. The chosen segment takes the system's own
+   selection colors (it holds only text, so opting it out of forced colors is safe); the others take an outline,
+   which forced colors keeps. */
+@media (forced-colors: active) {
+  .segmented [aria-checked="true"],
+  .segmented [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .chip--filter[aria-pressed="true"],
+  .hero-search-result.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
 /* --- Stat grid -------------------------------------------- */
 /* Multi-output tiles: several labeled numbers instead of stacked paragraphs.
    The primary answer still leads (largest) above the grid. */
