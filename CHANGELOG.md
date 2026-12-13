@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- On 32 tools (the Ottawa COPD scale among them), after enough edits the full explanation moved back into
+  the answer, where it showed twice and was read out again on every change. It now stays folded under
+  "More detail".
+
 - The trauma triage tool opened without its example ticked, so its recommendation ("Closest appropriate
   facility") contradicted the expected answer printed under it. It now opens on the example.
 

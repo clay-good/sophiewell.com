@@ -441,6 +441,40 @@ test('hoistIntroNote leaves a recomputed detail alone beside a hoisted note', as
   });
 });
 
+// spec-v1955: the computed line was short when the note was hoisted, and grew long later. `ottawa-copd`
+// writes "Contributing: ..." beside its note; ticking enough boxes takes it past the length of a note. The
+// render that did it also re-appended the note, and the copy was dropped -- but the count the region was
+// expected to settle at was still the first render's, none, so the next pass read the long computed line
+// as a stranger in the note's place and put the note back in the live region for good.
+test('hoistIntroNote stands when a computed line grows long beside it', async () => {
+  await withStubDom(async (doc) => {
+    const { hoistIntroNote } = await import('../../lib/long-note.js');
+    const { body, live } = tileWith(doc, LONG);
+    const handle = hoistIntroNote(body);
+    assert.equal(body.children[1].tagName, 'DETAILS', 'precondition: the note was hoisted');
+
+    for (const c of [...live.children]) c.remove();
+    const grown = doc.createElement('p');
+    grown.setAttribute('class', 'muted');
+    grown.textContent = 'Contributing: prior coronary bypass graft (+1), prior peripheral-vascular-disease intervention (+1), '
+      + 'prior intubation for respiratory distress (+2), failed walk test (+2), acute ischemic change on the ECG (+2), '
+      + 'pulmonary congestion on the chest film (+1), and a hemoglobin under 10 g/dL (+3), nine groups in all.';
+    live.appendChild(grown);
+    const copy = doc.createElement('p');
+    copy.setAttribute('class', 'muted');
+    copy.textContent = LONG;
+    live.appendChild(copy);
+    handle.recheck();
+    // The pass the copy's removal sets off.
+    handle.recheck();
+
+    assert.ok(!handle.stopped(), 'the hoist stands');
+    assert.equal(live.children.length, 1, 'only the computed line is announced');
+    assert.ok(live.children[0].textContent.includes('nine groups'));
+    assert.equal(body.children[1].tagName, 'DETAILS', 'the note stays folded above the answer');
+  });
+});
+
 // ... but only when the note really is last. A tile that writes something
 // after it gives nothing to go on, so it is left exactly as it was.
 test('hoistIntroNote leaves a tile alone when the last long note is not last', async () => {
