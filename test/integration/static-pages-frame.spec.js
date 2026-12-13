@@ -140,3 +140,21 @@ test('every built page carries the full link-preview set, and no title names the
   }
   expect(bad).toEqual([]);
 });
+
+// spec-v1978: an unknown address answered with the home page and a 200, and that page loaded its assets by
+// relative path -- so at /tools/<typo>/ the stylesheet and app.js resolved to HTML and nothing ran. It now gets
+// a 404 page whose assets load from absolute paths.
+test('an unknown address gets a styled 404 page', async ({ page }) => {
+  const res = await page.goto(`${DIST}/tools/no-such-tool-zz/`);
+  expect(res.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Page not found');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  // The stylesheet applied: the skip link is moved off screen by styles.css, not left in the flow.
+  const skip = await page.locator('.skip-link').boundingBox();
+  expect(skip === null || skip.y < 0 || skip.x < 0).toBe(true);
+  await expect(page.locator('a[href="/tools/"]')).toBeVisible();
+});
+
+test('the Worker serves the 404 page, not the home page, for an unknown address', () => {
+  expect(readFileSync('wrangler.toml', 'utf8')).toMatch(/^not_found_handling = "404-page"$/m);
+});

@@ -80,7 +80,15 @@ const server = createServer(async (req, res) => {
     if (!filePath.startsWith(ROOT)) { res.writeHead(403); return res.end('Forbidden'); }
     let s;
     try { s = await stat(filePath); }
-    catch { res.writeHead(404, HEADERS); return res.end('Not found'); }
+    catch {
+      // spec-v1978: like production (wrangler.toml not_found_handling = "404-page"), a root with a 404.html
+      // answers an unknown address with it. The repo root has none, so the SPA dev server is unchanged.
+      try {
+        const page = await readFile(join(ROOT, '404.html'));
+        res.writeHead(404, { ...HEADERS, 'Content-Type': MIME['.html'], 'Content-Length': String(page.length) });
+        return res.end(page);
+      } catch { res.writeHead(404, HEADERS); return res.end('Not found'); }
+    }
     // Directory → index.html, matching how Cloudflare Pages serves the
     // pre-rendered /for/, /topics/, /commitments/, and /tools/<id>/ pages.
     if (s.isDirectory()) {

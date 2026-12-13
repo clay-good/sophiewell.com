@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A mistyped or out-of-date address now shows a "Page not found" page with links to search and the full list,
+  instead of a broken, unstyled copy of the home page.
+
 - Installing the site as an app now uses a real 192×192 icon, shows the full caduceus on Android (no longer
   cropped as a maskable icon), and names the app "Sophie Well".
 
