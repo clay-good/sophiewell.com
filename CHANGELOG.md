@@ -15,6 +15,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   merging past the note, since the issue was the only other place that note appeared. In a healthy
   week nothing is left open.
 
+### Added
+
+- `/.well-known/security.txt`, so a security researcher can find how to report a problem.
+
 ### Fixed
 
 - After a data refresh, the browser no longer serves a day-old copy of a dataset, which the offline cache could

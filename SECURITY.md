@@ -14,6 +14,9 @@ issue.** Email `hi@claygood.com` with:
 - Step-by-step reproduction instructions.
 - The affected commit or deployed URL where you observed the behavior.
 
+The site publishes [`/.well-known/security.txt`](https://sophiewell.com/.well-known/security.txt)
+(RFC 9116), which points back to this page.
+
 You will receive an acknowledgement within 72 hours. Confirmed issues will
 be patched on `main` and deployed to `sophiewell.com` within 7 days for
 high-severity findings, 30 days for medium-severity, and 90 days otherwise.
