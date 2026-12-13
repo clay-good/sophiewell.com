@@ -1427,7 +1427,9 @@ input[type='file'] { max-width: 100%; }
 .tool-meta .related-link {
   display: inline-block;
   font-size: 0.95rem;
-  color: var(--accent-pop-strong);
+  /* spec-v1959: the text token, not --accent-pop-strong: on the light theme's tool-meta panel that
+     measured 4.39:1, under the 4.5 AA floor, on every tool page. */
+  color: var(--accent-pop-text);
   text-decoration: underline;
   text-underline-offset: 2px;
   overflow-wrap: anywhere;
@@ -1457,7 +1459,9 @@ input[type='file'] { max-width: 100%; }
 .completeness-list { margin: var(--space-1) 0; padding-left: var(--space-3); }
 .completeness-status { font-weight: 600; }
 .completeness-ok { color: var(--text-secondary); }
-.completeness-missing { color: #b8860b; }
+/* spec-v1959: a severity text token, not a raw amber. #b8860b measured 2.61:1 on the light theme's
+   panel and 4.41:1 on the dark one, both under AA, on the line that names what is missing. */
+.completeness-missing { color: var(--sev-moderate-text); }
 #q-results li.flag,
 .denial-route li.flag {
   border-left: 3px solid #c9a227;

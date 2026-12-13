@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Two kinds of text were too faint to meet the accessibility contrast minimum: the "Related tools" links in
+  the light theme, and the amber "MISSING:" lines on checklist tools. Both now meet it, in both themes.
+
 - Five more tools (perioperative bridging, gadolinium and NSF, spinal epidural abscess, polyp surveillance,
   occupational HIV PEP) printed their "what this does not do" sentences twice. They now print them once.
 
