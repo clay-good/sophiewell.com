@@ -9,6 +9,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { HUBS } from './build-hub-pages.mjs';
+import { TOPICS } from './lib/topics.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -32,21 +34,13 @@ if (ids.length === 0) {
   process.exit(1);
 }
 
-// spec-seo §10: five audience hubs at /for/<slug>/. Kept in sync with
-// the HUBS map in scripts/build-hub-pages.mjs. Listed here (rather than
-// re-parsed) so the sitemap does not depend on the hub script having
-// run first.
-const HUB_SLUGS = ['patients', 'billers', 'clinicians', 'ems', 'educators'];
-
-// spec-seo §10: topic clusters at /topics/<slug>/. Mirrors the keys of
-// the TOPICS map in scripts/build-topic-pages.mjs. Listed here (rather
-// than re-parsed) so the sitemap does not depend on the topic script
-// having run first.
-const TOPIC_SLUGS = [
-  'cardiology', 'medication-safety', 'triage', 'nephrology',
-  'obstetrics-pediatrics', 'behavioral-health', 'billing-and-coding',
-  'patient-literacy',
-];
+// spec-seo §10: audience hubs at /for/<slug>/ and topic clusters at /topics/<slug>/.
+// spec-v1967: read from the maps that build those pages. This file used to keep its own copies "so the sitemap
+// does not depend on the hub script having run first", and the hub copy drifted: /for/case-managers/ was built
+// and linked from every hub but never listed here. Importing runs nothing (build-hub-pages.mjs builds only as
+// the entry point, spec-v937), so there is no ordering to protect.
+const HUB_SLUGS = Object.values(HUBS).map((h) => h.slug);
+const TOPIC_SLUGS = Object.values(TOPICS).map((t) => t.slug);
 
 // spec-v1030: there is no date in this file any more.
 //

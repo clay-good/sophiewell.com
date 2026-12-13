@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The page for case managers and UM nurses was missing from the sitemap, so search engines were never told
+  about it. The sitemap now lists every page the site builds.
+
 - The commitments and open-data pages gained the "Skip to content" link the other pages have. They no
   longer flash the dark theme before switching to the light one.
 
