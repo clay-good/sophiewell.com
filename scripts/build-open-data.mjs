@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { socialMeta } from './lib/social-meta.mjs';
 import { DATED_PREVENTIVE_CODES } from '../lib/preventive-codes.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -155,12 +156,7 @@ export function pageHtml(datasets) {
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="${CANONICAL}" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sophie Well" />
-    <meta property="og:url" content="${CANONICAL}" />
-    <meta property="og:title" content="${esc(TITLE)}" />
-    <meta property="og:description" content="${esc(DESCRIPTION)}" />
-    <meta property="og:locale" content="en_US" />
+${socialMeta({ url: CANONICAL, title: TITLE, description: DESCRIPTION })}
 
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>

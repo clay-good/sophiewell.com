@@ -13,6 +13,7 @@
 // Tile links resolve to the Phase 2 pre-rendered /tools/<id>/ pages so
 // internal-link equity flows to the canonical per-tool URLs.
 
+import { socialMeta } from './lib/social-meta.mjs';
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -295,6 +296,7 @@ function buildIndexHtml({ topics }) {
     <meta name="author" content="Clay Good" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="${canonical}" />
+${socialMeta({ url: canonical, title: 'Healthcare Tools by Topic · Sophie Well', description: "Browse Sophie Well's free healthcare tools by topic: cardiology, nephrology, medication safety, triage, OB/peds, behavioral health, billing, literacy." })}
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>
     <script type="application/ld+json">

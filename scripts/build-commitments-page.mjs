@@ -3,6 +3,7 @@
 // Sophie's eight posture commitments alongside the automated checks
 // enforcing each one. Pure HTML, no JS, no per-page styles.
 
+import { socialMeta } from './lib/social-meta.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -156,16 +157,7 @@ function pageHtml() {
     <link rel="canonical" href="${CANONICAL}" />
     <link rel="author" href="https://claygood.com" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sophie Well" />
-    <meta property="og:url" content="${CANONICAL}" />
-    <meta property="og:title" content="${esc(TITLE)}" />
-    <meta property="og:description" content="${esc(DESCRIPTION)}" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="${CANONICAL}" />
-    <meta property="twitter:title" content="${esc(TITLE)}" />
-    <meta property="twitter:description" content="${esc(DESCRIPTION)}" />
+${socialMeta({ url: CANONICAL, title: TITLE, description: DESCRIPTION })}
 
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>

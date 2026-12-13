@@ -119,3 +119,24 @@ test('no example value on a tool page is cut to under 40 characters', () => {
   }
   expect(short).toEqual([]);
 });
+
+// spec-v1976: a shared link is drawn from these tags. /tools/ and /topics/ had none, /commitments/ declared a
+// large-image card with no image, /open-data/ had no twitter: tags, and /tools/ named the brand twice in its
+// title. Every built page now carries the full set, once.
+test('every built page carries the full link-preview set, and no title names the brand twice', () => {
+  const pages = [];
+  const walk = (dir) => { for (const e of readdirSync(dir)) { const f = join(dir, e); if (statSync(f).isDirectory()) walk(f); else if (e === 'index.html') pages.push(f); } };
+  walk('dist');
+  const KEYS = ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'];
+  const bad = [];
+  for (const f of pages) {
+    const html = readFileSync(f, 'utf8');
+    for (const k of KEYS) {
+      const n = (html.match(new RegExp(`property="${k}" content=`, 'g')) || []).length;
+      if (n !== 1) bad.push(`${f}: ${k} x${n}`);
+    }
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+    if ((title.match(/Sophie Well/g) || []).length > 1) bad.push(`${f}: brand twice in "${title}"`);
+  }
+  expect(bad).toEqual([]);
+});

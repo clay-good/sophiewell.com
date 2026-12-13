@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
 import { tileName } from './lib/tile-name.mjs';
+import { socialMeta } from './lib/social-meta.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -140,6 +141,9 @@ ${rows.map((t) => `            <li><a href="${SITE}/tools/${t.id}/">${esc(t.name
     },
   };
 
+  // spec-v1976: the brand was named twice ("... on Sophie Well · Sophie Well").
+  const title = `All ${tiles.length} Calculators - Every Tool on Sophie Well`;
+  const description = `Every one of the ${tiles.length} free healthcare calculators, scores, and clinical references on Sophie Well, grouped by specialty. No signup, no tracking.`;
   return `<!doctype html>
 <html lang="en-US">
   <head>
@@ -149,11 +153,12 @@ ${rows.map((t) => `            <li><a href="${SITE}/tools/${t.id}/">${esc(t.name
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark light" />
-    <title>All ${tiles.length} Calculators - Every Tool on Sophie Well · Sophie Well</title>
-    <meta name="description" content="Every one of the ${tiles.length} free healthcare calculators, scores, and clinical references on Sophie Well, grouped by specialty. No signup, no tracking." />
+    <title>${title}</title>
+    <meta name="description" content="${description}" />
     <meta name="author" content="Clay Good" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="${canonical}" />
+${socialMeta({ url: canonical, title, description })}
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>
     <script type="application/ld+json">

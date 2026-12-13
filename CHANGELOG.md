@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Links to the all-tools, topics, commitments and open-data pages now show a full preview (title, description
+  and image) when shared. The all-tools page title no longer names the site twice.
+
 - Titles of long tool names whose bracket spells out the name keep those words: "pc-ASPECTS (Posterior
   Circulation Acute Stroke Prognosis Early …)" instead of "pc-ASPECTS…".
 
