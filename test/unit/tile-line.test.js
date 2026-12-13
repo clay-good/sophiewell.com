@@ -250,3 +250,9 @@ test('a row whose substance is in brackets keeps the list and closes the bracket
   assert.match(row, /\(cardiology, oncology, .*, …\)$/);
   assert.equal(cutInsideBracket('Short (a, b)', 110), null, 'no comma past 60% of the room: null');
 });
+
+// spec-v1973: a bracket may list with semicolons, and the cut keeps the separator the text used.
+test('a bracket that lists with semicolons is cut at one and keeps it', () => {
+  const s = 'A dose after initial control (CroFab maintenance; Anavip for re-emerging signs)';
+  assert.equal(cutInsideBracket(s, 72), 'A dose after initial control (CroFab maintenance; …)');
+});

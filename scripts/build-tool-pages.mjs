@@ -597,7 +597,11 @@ function clampOption(text) {
   const cut = text.slice(0, MAX_OPTION_TEXT - 1);
   const sp = cut.lastIndexOf(' ');
   const at = outsideBrackets(text, sp > 40 ? sp : cut.length);
-  return `${text.slice(0, at).trimEnd().replace(/[,;:([]+$/, '').trimEnd()}\u2026`;
+  const clamped = `${text.slice(0, at).trimEnd().replace(/[,;:([]+$/, '').trimEnd()}\u2026`;
+  // spec-v1973: the same before-the-bracket cut as spec-v1971/v1972 -- Fleischner's example read "High risk…"
+  // where the option names the risk factors.
+  if (clamped.length < MAX_OPTION_TEXT * 0.6) return cutInsideBracket(text, MAX_OPTION_TEXT) || clamped;
+  return clamped;
 }
 
 function exampleValue(field, raw, tileOptions) {

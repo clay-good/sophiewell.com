@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A tool page's Example table keeps the bracketed detail of a long option instead of stopping before it:
+  Fleischner's example now names the risk factors behind "High risk".
+
 - Tool rows on the audience and topic pages keep a bracketed list instead of stopping before it: the
   Specialty-Visit Question Generator row now names the specialties.
 

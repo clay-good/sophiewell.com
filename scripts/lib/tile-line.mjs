@@ -85,11 +85,12 @@ export function tileLine(text, { name = '' } = {}) {
 
 // spec-v1972: when a clamp may not cut inside brackets, it moves back to before them -- and where the bracket
 // holds the substance, little is left: a hub row read "The PUQE-24…", a search snippet "PERC rule (Kline 2004):
-// eight rule-out criteria…". This cuts instead at the bracket's last own comma within `max` and closes the
-// bracket, so the line still closes what it opens. Returns null when no such comma lies past 60% of `max`.
+// eight rule-out criteria…". This cuts instead at the bracket's last own comma or semicolon within `max` and closes the
+// bracket, so the line still closes what it opens. Returns null when no such separator lies past 60% of `max`.
 export function cutInsideBracket(s, max) {
   let inner = -1;
-  for (const m of s.slice(0, max - 4).matchAll(/,/g)) if (depthAt(s, m.index) === 1) inner = m.index;
+  // A comma or a semicolon: "(CroFab maintenance; Anavip for re-emerging signs)" lists with the latter.
+  for (const m of s.slice(0, max - 4).matchAll(/[,;]/g)) if (depthAt(s, m.index) === 1) inner = m.index;
   if (inner <= max * 0.6) return null;
   let open = inner;
   for (let d = 0; open >= 0; open--) {
@@ -98,7 +99,7 @@ export function cutInsideBracket(s, max) {
     else if (ch === '(' || ch === '[') { if (d === 0) break; d--; }
   }
   if (open < 0) return null;
-  return `${s.slice(0, inner).trimEnd()}, …${s[open] === '(' ? ')' : ']'}`;
+  return `${s.slice(0, inner).trimEnd()}${s[inner]} …${s[open] === '(' ? ')' : ']'}`;
 }
 
 // --- The value legend an agent-facing label carries, and a reader does not.

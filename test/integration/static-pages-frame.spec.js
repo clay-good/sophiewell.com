@@ -103,3 +103,19 @@ test('no built page has a search description under 60 characters', () => {
   }
   expect(short).toEqual([]);
 });
+
+// spec-v1973: the Example table's picked option is clamped to 72 characters by the same before-the-bracket cut,
+// so Fleischner's example read "High risk…" where the option names the risk factors. No cut example value is
+// now under 40 characters (the shortest is 49).
+test('no example value on a tool page is cut to under 40 characters', () => {
+  const short = [];
+  for (const id of readdirSync('dist/tools')) {
+    const f = join('dist/tools', id, 'index.html');
+    if (!statSync(f, { throwIfNoEntry: false })) continue;
+    for (const m of readFileSync(f, 'utf8').matchAll(/<dd>([^<]*\u2026\)?)<\/dd>/g)) {
+      const t = m[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      if (t.length < 40) short.push(`${id}: ${t}`);
+    }
+  }
+  expect(short).toEqual([]);
+});
