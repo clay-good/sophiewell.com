@@ -1543,6 +1543,10 @@ input[type='file'] { max-width: 100%; }
      way; this one did not. */
   overflow-wrap: anywhere;
 }
+/* spec-v1960: some tools write their headline as an h2, not a p, and it did not wrap a word with no break in
+   it -- "(observation/imaging)", "methylprednisolone" -- at headline size. With WCAG 1.4.12 text spacing
+   applied, that put alvarado-pas, psi and steroid-equiv past a 320px viewport. */
+#q-results > h2 { overflow-wrap: anywhere; }
 #q-results > p:last-child { margin-bottom: 0; }
 #q-results > p:first-child {
   font-size: 1.2rem;
@@ -1603,6 +1607,9 @@ input[type='file'] { max-width: 100%; }
   font-size: 0.95rem;
   font-weight: 550;
   line-height: 1.4;
+  /* spec-v1960: the pill sizes to its content (align-self: flex-start), so its narrowest width was its longest
+     word; mgfa's "oropharyngeal/respiratory-predominant" made it 279px in a 217px column (heckerling-pneumonia too). */
+  overflow-wrap: anywhere;
 }
 /* `.warn` is the codebase's abnormal-result marker, and its global rule adds a
    left bar (line 1051). Inside the pill that bar would fight the border, so the
