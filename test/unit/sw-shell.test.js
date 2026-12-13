@@ -68,6 +68,12 @@ test('sw.js precaches nothing the shell does not load', async () => {
   // The document itself, under both the names a navigation can arrive as. No
   // tag inside it references it, and precaching it is the whole point.
   const SELF = new Set(['./', './index.html']);
+  // spec-v1977: index.html links site.webmanifest, and the browser fetches the icons the manifest names when the
+  // site is installed. Those are loaded by the shell too, one step removed.
+  if (referenced.has('./site.webmanifest')) {
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'site.webmanifest'), 'utf8'));
+    for (const icon of manifest.icons || []) referenced.add('./' + icon.src.replace(/^\.?\//, ''));
+  }
   const extra = [...(await shellAssets())].filter((a) => !SELF.has(a) && !referenced.has(a));
   assert.deepEqual(
     extra,

@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Installing the site as an app now uses a real 192×192 icon, shows the full caduceus on Android (no longer
+  cropped as a maskable icon), and names the app "Sophie Well".
+
 - Links to the all-tools, topics, commitments and open-data pages now show a full preview (title, description
   and image) when shared. The all-tools page title no longer names the site twice.
 

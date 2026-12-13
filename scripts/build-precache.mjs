@@ -46,6 +46,7 @@ export const SHELL_ASSETS = [
   './favicon-16x16.png',
   './apple-touch-icon.png',
   './site.webmanifest',
+  './icon-192.png',
   './logo.png',
 ];
 

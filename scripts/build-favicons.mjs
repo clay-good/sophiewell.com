@@ -5,6 +5,7 @@
 //
 // Outputs (always written to repo root):
 //   logo.png              512x512  master (kept verbatim if already present)
+//   icon-192.png          192x192  the manifest's 192 icon (spec-v1977: it named logo.png, which is 512)
 //   favicon-16x16.png     16x16
 //   favicon-32x32.png     32x32
 //   apple-touch-icon.png  180x180
@@ -32,6 +33,7 @@ const ROOT = resolve(__dirname, '..');
 
 const TARGETS = [
   { name: 'logo.png', size: 512 },
+  { name: 'icon-192.png', size: 192 },
   { name: 'apple-touch-icon.png', size: 180 },
   { name: 'favicon-32x32.png', size: 32 },
   { name: 'favicon-16x16.png', size: 16 },

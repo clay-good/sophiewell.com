@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `0ca9c7ca8680cf2f`
-Generated: 2026-12-13T18:33:55.835Z
+Build ID: `74087b58db2c4ba3`
+Generated: 2026-12-13T19:44:45.089Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -33,7 +33,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `theme.js` | 3765 | `09b1a8c256964b2c6edab0cf85d6be6b75d1ab608a67446907aa7b2c6da1f72d` |
 | `file-origin-guard.js` | 1370 | `9c1f4691df48796f5cabeec11a7b244a38d02416fa93b9589851dc44982ee8ee` |
 | `sw.js` | 6994 | `215b6fa7b871cac7b775393d28a00c11ff3ccd1ce1b3230b378bcb8d8f881b40` |
-| `site.webmanifest` | 709 | `0e0de4da60590a12e8b27a0ae2a2f5ffdb6500b7d2b78f93631ec2f64ed3d5ce` |
+| `site.webmanifest` | 706 | `3cb8972c29ac05f77912e89e78725c06b46bb046d860896d84c21806d884d1de` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
 | `sitemap.xml` | 301748 | `e41023f58bd0bcf3375b2ed6a5f32f18b9077685dc2470e37f42e1cff74b1df5` |
 | `_headers` | 2063 | `1a500c03dd4add8641287d189c20f15afa3657931417b11ea2a51f39b501773f` |

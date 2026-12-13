@@ -83,7 +83,7 @@ async function main() {
   // optional. They used to be generated a few lines above, so "if present"
   // could never fail; now that they are checked-in artifacts, a missing one
   // means the site deploys with no icon and should stop the build instead.
-  for (const f of ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'logo.png']) {
+  for (const f of ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'logo.png']) {
     const src = join(ROOT, f);
     if (!existsSync(src)) {
       throw new Error(`build: ${f} is missing. It is a committed artifact -- run \`npm run favicons\` to regenerate the set from logo.png.`);
