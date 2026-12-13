@@ -161,6 +161,7 @@ Buttons dip on `:active` (`translateY(1px) scale(0.985)`). Every motion rule has
 | Rule | Gate |
 |---|---|
 | No horizontal scroll at 320/360px, SPA + static | `mobile-no-hscroll.spec.js`, `static-pages-mobile.spec.js` |
+| Static pages keep off the screen edges, and to 320px under text spacing and a large text size | `static-pages-frame.spec.js` |
 | Primary controls ≥44px | `mobile-touch-targets.spec.js` |
 | Skip link focuses `#main` | `skip-link.spec.js` |
 | One answer heading, no duplicate result sentence | `answer-said-once.spec.js` |

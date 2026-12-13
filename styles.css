@@ -307,6 +307,15 @@ body {
   margin: 0 auto;
   padding: var(--space-4) var(--space-3) var(--space-6);
 }
+/* spec-v1965: /commitments/ and /open-data/ render into .commitments-main, which had no rule at all: no width,
+   no padding, so on a phone every line ran flush to both screen edges, and a heading word at a large text size
+   ran past them. The same frame as a static tool page. */
+.commitments-main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-6);
+  overflow-wrap: break-word;
+}
 .tool-page .tp-breadcrumb {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -399,6 +408,9 @@ body {
   border-radius: 6px;
   color: var(--text-primary);
   text-decoration: none;
+  /* spec-v1965: "Bohan & Peter Criteria (Polymyositis/Dermatomyositis)" ran past 320px under WCAG text
+     spacing and at a large text size; a link label wraps where it must. */
+  overflow-wrap: anywhere;
 }
 .tool-page .tp-related li a:hover,
 .tool-page .tp-related li a:focus-visible {
@@ -406,7 +418,7 @@ body {
 }
 .tool-page .tp-author { margin-top: var(--space-5); }
 @media (max-width: 600px) {
-  .tool-page .tp-related ul { grid-template-columns: 1fr; }
+  .tool-page .tp-related ul { grid-template-columns: minmax(0, 1fr); } /* spec-v1965: 1fr alone is never narrower than its longest word */
 }
 
 /* spec-seo §10: audience hub pages at /for/<slug>/. Reuses .tool-page

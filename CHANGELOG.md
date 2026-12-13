@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The commitments and open-data pages had no margins on a phone, so text ran to the screen edges. They now
+  use the same layout as a tool page. Related-tool links on tool pages wrap at large text sizes.
+
 - Printing a tool from the dark theme printed white text on white paper. Pages now print in the light theme,
   and your theme comes back afterwards. Source links are a little darker so they meet the contrast minimum.
 

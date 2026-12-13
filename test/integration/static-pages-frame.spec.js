@@ -1,0 +1,37 @@
+// spec-v1965: the static pages keep to a phone screen and off its edges.
+//  - /commitments/ and /open-data/ render into .commitments-main, which had no style rule at all: on a phone
+//    every line ran flush to both screen edges.
+//  - Under WCAG 1.4.12 text spacing or a 24px browser default at 320px, a static tool page's related-tools
+//    grid (a bare 1fr column is never narrower than its longest word) and an open-data heading ran past the
+//    screen. A sweep of all 2,410 static pages in both modes now finds nothing.
+import { test, expect } from '@playwright/test';
+
+test.skip(({ browserName }) => browserName !== 'chromium', 'one engine; layout');
+
+const DIST = 'http://localhost:4174';
+const SPACING = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
+
+for (const path of ['/commitments/', '/open-data/']) {
+  test(`${path} keeps its text off the screen edges on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(DIST + path);
+    const box = await page.locator('main h1').boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(8);
+    expect(box.x + box.width).toBeLessThanOrEqual(320 - 8);
+  });
+}
+
+for (const [path, mode] of [['/tools/iim-eular-acr-2017/', 'spacing'], ['/tools/iim-eular-acr-2017/', 'large'], ['/tools/ishoo-angioedema/', 'large'], ['/open-data/', 'large']]) {
+  test(`${path} keeps to 320px with ${mode === 'spacing' ? 'WCAG text spacing' : 'a 24px browser default'}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    if (mode === 'large') {
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Page.enable');
+      await cdp.send('Page.setFontSizes', { fontSizes: { standard: 24 } });
+    }
+    await page.goto(DIST + path);
+    if (mode === 'spacing') await page.addStyleTag({ content: SPACING });
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+}
