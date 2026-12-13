@@ -52,10 +52,10 @@
   "notes": "Allele function, diplotype-to-phenotype rules, recommendations, guidelines and gene-drug pairs read from the CPIC API (CC0). The PharmGKB columns of pair_view are not kept. The edition is the newest CPIC change-log date; the check date is the fetch plus 14 days.",
   "coverage": "full",
   "sourceEdition": "2026-12-09",
-  "fetchedAt": "2026-12-12",
+  "fetchedAt": "2026-12-13",
   "contentChangedAt": "2026-12-12",
-  "expiresOn": "2026-12-26",
-  "nextExpected": "2026-12-19",
+  "expiresOn": "2026-12-27",
+  "nextExpected": "2026-12-20",
   "sourceSha256": "dd6f7ffc9659c1da134c0ddee003eaf64906862e9328bda706cae67037b9401b",
   "recordsSha256": "a109461cac294a27efc8d0717d65aebcd8b4b94f79a1acf5ac1c318e367e13e1",
   "recordBounds": {

@@ -57,7 +57,7 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (subset) | clinical | unversioned | 2028-05-29 |
 | dataset (subset) | cms-1500-fields | unversioned | 2028-05-29 |
 | dataset (subset) | concepts | unversioned | 2028-09-29 |
-| dataset (full) | cpic | 2026-12-09 | 2026-12-26 |
+| dataset (full) | cpic | 2026-12-09 | 2026-12-27 |
 | dataset (subset) | cpr-aha-numeric | 2020 guidelines | 2028-05-29 |
 | dataset (subset) | cpt-summaries | unversioned | 2028-05-29 |
 | dataset (sample) | crosswalks | unversioned | 2028-05-29 |
@@ -65,7 +65,7 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (full) | drg | FY2027 | 2028-10-01 |
 | dataset (subset) | environmental | unversioned | 2028-05-29 |
 | dataset (subset) | eob-glossary | unversioned | 2028-05-29 |
-| dataset (full) | fda-ddi-examples | 2026-05-29 | 2026-12-26 |
+| dataset (full) | fda-ddi-examples | 2026-05-29 | 2026-12-27 |
 | dataset (subset) | field-triage | 2021 guideline (MMWR 2022) | 2028-05-04 |
 | dataset (sample) | hcpcs | unversioned | 2028-05-29 |
 | dataset (sample) | hcpcs-modifiers | unversioned | 2028-05-29 |
@@ -106,5 +106,5 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (subset) | toxidromes | unversioned | 2028-05-29 |
 | dataset (subset) | tpn-rules | FDA labels read 2026-10-10; each row carries its label set id and version | 2028-10-11 |
 | dataset (subset) | ub04-fields | unversioned | 2028-05-29 |
-| dataset (full) | uspstf | A and B list read 2026-12-12 (latest release 2025-06) | 2027-02-10 |
+| dataset (full) | uspstf | A and B list read 2026-12-13 (latest release 2025-06) | 2027-02-11 |
 | dataset (subset) | vasopressor-doses | unversioned | 2028-10-10 |

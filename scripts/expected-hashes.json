@@ -81,11 +81,11 @@
   },
   "uspstf": {
     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation-topics/uspstf-a-and-b-recommendations",
-    "edition": "A and B list read 2026-12-12 (latest release 2025-06)",
-    "sha256": "6458db42aab85cc70ac6eca996dd42efac75f54c192ab7f8d1d4124056e912d7",
+    "edition": "A and B list read 2026-12-13 (latest release 2025-06)",
+    "sha256": "08201269350e513f605b2c663ea9a3426a8781f752672ff62e17333c67d60ab4",
     "etag": null,
     "lastModified": null,
-    "fetchedAt": "2026-12-12"
+    "fetchedAt": "2026-12-13"
   },
   "poverty-guidelines": {
     "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/2025/us/1",
@@ -117,14 +117,14 @@
     "sha256": "dd6f7ffc9659c1da134c0ddee003eaf64906862e9328bda706cae67037b9401b",
     "etag": null,
     "lastModified": null,
-    "fetchedAt": "2026-12-12"
+    "fetchedAt": "2026-12-13"
   },
   "fda-ddi-examples": {
     "url": "https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems",
     "edition": "2026-05-29",
-    "sha256": "08559f25abc32615fdba496df4cac18eca237cb99e32bc34c34855587942f27e",
-    "etag": "\"1797017865\"",
-    "lastModified": "Fri, 11 Dec 2026 19:37:45 GMT",
-    "fetchedAt": "2026-12-12"
+    "sha256": "a3da790cbc844f86f29b1ad972cfc7f807e81975ee62e9230e398fb16593db09",
+    "etag": "\"1797174192\"",
+    "lastModified": "Sun, 13 Dec 2026 15:03:12 GMT",
+    "fetchedAt": "2026-12-13"
   }
 }
