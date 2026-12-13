@@ -146,5 +146,10 @@ export const renderers = {
     }
 
     btn.addEventListener('click', (e) => { e.preventDefault(); compute(); });
+    // spec-v1957: and on a committed value. The button alone left the worked example (A1C 5.4), a shared
+    // link and every edit without an answer until it was pressed, under "These are example values" and an
+    // expected "A1C 5.4% within range". `change`, not `input`: it fires when a value is committed (leaving
+    // the field, picking an option), so a 25-field form is not re-read to a screen reader on every keystroke.
+    root.addEventListener('change', (e) => { if (e.target && e.target.closest && e.target.closest('input, select')) compute(); });
   },
 };

@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The lab result interpreter opened with its example value filled in but no explanation until you pressed
+  "Interpret values". It now explains each value once it is entered, and the button still works.
+
 - "Copy all" pasted the words "Copy results" (and, on a few tools, other button labels) into the middle
   of the copied result. It now copies the result only.
 

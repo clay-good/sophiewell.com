@@ -529,3 +529,15 @@ test('spec-v760: the DOM path never guesses a free-text field', async ({ page })
   await expect(page.locator('.field-provenance')).toHaveCount(0);
   await expect(page.locator('#ha-pt')).not.toHaveValue(/Klepper/);
 });
+
+// spec-v1957: lab-interpret answered only from its button, so it opened on "These are example values" with no
+// answer at all. It now also answers a committed value: the example, a shared link, a field the reader leaves.
+test('spec-v1957 lab-interpret answers its example without a click, and a committed edit', async ({ page }) => {
+  await page.goto('/#lab-interpret');
+  await expect(page.locator('#q-results')).toContainText('Hemoglobin A1C: 5.4');
+  await expect(page.locator('#q-results')).toContainText(/within range/i);
+  await page.fill('#lab-potassium', '6.8');
+  await page.locator('#lab-potassium').blur();
+  await expect(page.locator('#q-results')).toContainText('Potassium (K): 6.8');
+  await expect(page.locator('#q-results')).toContainText('Interpretation (2 values)');
+});

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `62ed7e2ab972df89`
-Generated: 2026-12-13T05:25:59.644Z
+Build ID: `73c165cab2c8121d`
+Generated: 2026-12-13T06:05:11.952Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -3769,7 +3769,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v597.js` | 3581 | `c3873fa644e242ab6b1868d840aec672023760a62994b20cc4650bb18fcdbea7` |
 | `views/group-v598.js` | 4825 | `bad7ce4cd5dd66d59255898e51e8b7ae9eb6a416b56cc9ca496092e2b0a23d08` |
 | `views/group-v599.js` | 4727 | `66be6e82f3d0a1a432f106b7d84afaf55be6450da3b9bfde7c53195f33f67607` |
-| `views/group-v6.js` | 6066 | `75700254aa03e00465d22bcbd9aed94ff37ebbabe16ed9f0ec063b57230900a2` |
+| `views/group-v6.js` | 6629 | `114fd948c95e3e1b00592cf7852ab63c7723f9859fc8ae484df06702b4ca706e` |
 | `views/group-v600.js` | 3670 | `984f955711529bf38b1899799fea7150c45914cf585231fa3b339fcf5a85706d` |
 | `views/group-v601.js` | 4116 | `3b81b692d13d76c22e4339ab30779d0579151d5982d7ee9fe8e40bf07c884a33` |
 | `views/group-v602.js` | 4055 | `1796d6b0aed0563d00ab1facefbca195f8060c3bd887c65863fdd5674797db18` |
