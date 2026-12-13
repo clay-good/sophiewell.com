@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Tool rows on the audience and topic pages keep a bracketed list instead of stopping before it: the
+  Specialty-Visit Question Generator row now names the specialties.
+
 - Search-result snippets for tools whose description is mostly a list in brackets now include the list.
   PERC's used to stop at "eight rule-out criteria…" and now names them.
 

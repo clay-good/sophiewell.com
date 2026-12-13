@@ -7,7 +7,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tileLine, fieldName, stripLegend, ledeParts } from '../../scripts/lib/tile-line.mjs';
+import { cutInsideBracket, tileLine, fieldName, stripLegend, ledeParts } from '../../scripts/lib/tile-line.mjs';
 
 test('a first sentence that fits is printed whole, with no cut mark', () => {
   const line = tileLine('Score the Wells criteria for pulmonary embolism. Higher totals move the patient into the PE-likely group.');
@@ -239,4 +239,14 @@ test('tileLine does not clamp inside a bracket', () => {
   const s = `Translate a National Drug Code between its FDA-assigned 10-digit segmentation (4-4-2, 5-3-2, or 5-4-1 across labeler, product, and package) and the 11-digit billing form.`;
   const line = tileLine(s, { name: 'NDC Converter' });
   assert.equal((line.match(/\(/g) || []).length, (line.match(/\)/g) || []).length, line);
+});
+
+// spec-v1972: the clamp may not cut inside brackets, so it moved back to before them -- and where the bracket held
+// the substance, the row kept almost nothing. Now it cuts between the bracket's own items and closes it.
+test('a row whose substance is in brackets keeps the list and closes the bracket', () => {
+  const text = 'Pick a specialty (cardiology, oncology, orthopedics, gastroenterology, dermatology, neurology, OB/GYN, psychiatry, urology, endocrinology) and get the questions to ask.';
+  const row = tileLine(text, { name: 'Specialty-Visit Question Generator' });
+  assert.ok(row.length > 66, row);
+  assert.match(row, /\(cardiology, oncology, .*, …\)$/);
+  assert.equal(cutInsideBracket('Short (a, b)', 110), null, 'no comma past 60% of the room: null');
 });

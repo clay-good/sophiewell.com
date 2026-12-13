@@ -32,7 +32,7 @@ import { splitLead } from '../lib/long-note.js';
 // The option TEXT behind an example's raw `<option value>`, read out of the
 // view that builds the select. See scripts/lib/option-labels.mjs.
 import { loadOptionLabels, loadFieldLabels, optionText, looseOptionText } from './lib/option-labels.mjs';
-import { depthAt, fieldName, outsideBrackets, stripLegend } from './lib/tile-line.mjs';
+import { cutInsideBracket, depthAt, fieldName, outsideBrackets, stripLegend } from './lib/tile-line.mjs';
 // The tab is written in lib/ because the app writes the same one; see the
 // note there for why they cannot be two rules.
 import { BRAND, TITLE_MAX, clampTitle, pageTitle } from '../lib/page-title.js';
@@ -428,22 +428,11 @@ function clampDescription(s, max = DESC_MAX) {
   const lastSpace = cut.lastIndexOf(' ');
   const at = outsideBrackets(s, lastSpace > 100 ? lastSpace : cut.length);
   const clamped = `${s.slice(0, at).trimEnd().replace(/[,;:([-]+$/, '').trimEnd()}…`;
-  // spec-v1971: a cut that may not fall inside brackets moves back to before them, and when the bracket holds the
-  // substance -- "PERC rule (Kline 2004): eight rule-out criteria (age >= 50, HR >= 100, ...)" -- that left 48 of
-  // 158 characters and none of the criteria. Then cut between the bracket's own items and close it: it still
-  // closes what it opens.
+  // spec-v1971: a cut that may not fall inside brackets moved back to before them, and where the bracket held the
+  // substance that left PERC's snippet 48 of 158 characters. Cut between the bracket's own items instead.
   if (clamped.length < max * 0.6) {
-    let inner = -1;
-    for (const m of s.slice(0, max - 4).matchAll(/,/g)) if (depthAt(s, m.index) === 1) inner = m.index;
-    if (inner > max * 0.6) {
-      let open = inner;
-      for (let d = 0; open >= 0; open--) {
-        const ch = s[open];
-        if (ch === ')' || ch === ']') d++;
-        else if (ch === '(' || ch === '[') { if (d === 0) break; d--; }
-      }
-      if (open >= 0) return `${s.slice(0, inner).trimEnd()}, …${s[open] === '(' ? ')' : ']'}`;
-    }
+    const inside = cutInsideBracket(s, max);
+    if (inside) return inside;
   }
   return clamped;
 }
