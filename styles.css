@@ -150,8 +150,11 @@ html {
      one declaration moves the whole scale together -- headings, labels, result
      lines, and the static tool pages -- without touching a single component
      rule. The 320px horizontal-scroll sweep and the touch-target sweep both
-     run against this value. */
-  font-size: 17px;
+     run against this value.
+     spec-v1961: as a percentage, 106.25% of the reader's own default -- 17px at the browser's 16px. A fixed
+     17px ignored the text-size setting in the browser: a reader who chose "Very large" (24px) still got 17px.
+     Now they get 25.5px; the whole-catalog sweep at a doubled root size found nothing clipped or scrolling. */
+  font-size: 106.25%;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
@@ -183,6 +186,9 @@ body {
 .visually-hidden {
   position: absolute !important;
   width: 1px;
+  /* spec-v1961: a hidden select behind a segmented control matched the field rule's min-width, which beats
+     width: 1px, and stood 306px wide off the edge of a 320px screen at a large text size. */
+  min-width: 0;
   height: 1px;
   margin: -1px;
   padding: 0;
@@ -942,7 +948,9 @@ body {
   background: var(--bg-secondary);
 }
 .breadcrumb-back:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.breadcrumb-trail { color: var(--text-muted); font-size: 0.95rem; }
+/* spec-v1961: a flex item is never narrower than its longest word unless told; "(Polymyositis/Dermatomyositis)"
+   ran past a 320px screen at a large text size. */
+.breadcrumb-trail { color: var(--text-muted); font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; }
 .breadcrumb-trail .bc-current { color: var(--text-primary); font-weight: 600; }
 
 /* ==========================================================
@@ -1547,6 +1555,10 @@ input[type='file'] { max-width: 100%; }
    it -- "(observation/imaging)", "methylprednisolone" -- at headline size. With WCAG 1.4.12 text spacing
    applied, that put alvarado-pas, psi and steroid-equiv past a 320px viewport. */
 #q-results > h2 { overflow-wrap: anywhere; }
+/* spec-v1961: and at a large text size, an answer line (egsys's "Precipitating/predisposing") and a letter's
+   heading (partd-redetermination-request's "Redetermination") did the same at 320px. These stretch to the
+   column, so break-word -- which breaks only a word that would overflow -- is enough. */
+#q-results li, .printable h2 { overflow-wrap: break-word; }
 #q-results > p:last-child { margin-bottom: 0; }
 #q-results > p:first-child {
   font-size: 1.2rem;
@@ -1875,7 +1887,10 @@ textarea {
   background: var(--bg-tertiary);
   color: var(--text-primary);
   border-radius: var(--radius);
-  min-width: 12rem;
+  /* spec-v1961: min() so the column still wins. A plain 12rem beat max-width: 100% (min-width wins a
+     conflict), and with the root following the reader's text-size setting a 24px default made every field
+     306px in a 258px column at 320px. */
+  min-width: min(12rem, 100%);
   max-width: 100%;
   transition: border-color 0.18s ease;
 }

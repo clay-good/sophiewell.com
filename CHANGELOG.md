@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Text now follows the text-size setting in your browser. Before, a reader who chose a larger default font
+  still got the site's fixed size. Fields, the breadcrumb and long words in answers and letters wrap to fit a
+  narrow screen at the larger size.
+
 - On a phone, five tools no longer scroll sideways for a reader who widens letter and word spacing. A long
   word in the answer's headline or its band label now wraps.
 

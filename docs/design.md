@@ -45,7 +45,7 @@ component rule — use a token.** If a value you need is missing, add a token.
 | Focus | `--focus-ring` (`#4d90fe`) | every focusable control shows `2px solid var(--focus-ring)` offset 2px |
 | Radius | `--radius` (8) `--radius-card` (14) `--radius-pill` (999) | field/button = radius; card = radius-card; chip/badge = pill |
 | Spacing | `--space-1`..`--space-7` (4/8/12/16/24/32/48) | the only spacing scale; no magic margins |
-| Type | `--font-body` (system) `--font-mono` | base 17px on `html`; everything in rem so one line moves the whole scale |
+| Type | `--font-body` (system) `--font-mono` | base 106.25% on `html` (17px at the browser default; scales with the reader's text-size setting); everything in rem so one line moves the whole scale |
 | Tints/shadow | `--tint-*` `--shadow-soft` `--shadow-strong` `--logo-glow*` | |
 
 Contrast: the teal is darker in light mode (`#0d9488`) than dark mode (`#2dd4bf`) so
