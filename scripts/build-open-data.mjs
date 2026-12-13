@@ -95,6 +95,45 @@ ${d.files.map((f) => `            <li><a href="${esc(f)}">${esc(f.split('/').pop
         </section>`;
 }
 
+// spec-v1970: what search engines read. This page had no JSON-LD at all; each dataset now carries the Dataset
+// fields Google Dataset Search reads (name, description, license, the source it is based on, the date it was
+// read, and one download per bundled file), inside a DataCatalog, with the same breadcrumb /commitments/ has.
+export function pageLd(datasets) {
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Sophie Well', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Open data', item: CANONICAL },
+    ],
+  };
+  const catalog = {
+    '@context': 'https://schema.org',
+    '@type': 'DataCatalog',
+    name: 'Sophie Well open data',
+    description: DESCRIPTION,
+    url: CANONICAL,
+    publisher: { '@type': 'Organization', name: 'Sophie Well', url: SITE },
+    dataset: datasets.map((d) => ({
+      '@type': 'Dataset',
+      name: d.name,
+      description: d.what,
+      url: `${CANONICAL}#${d.id}`,
+      isAccessibleForFree: true,
+      license: { '@type': 'CreativeWork', name: d.license },
+      isBasedOn: d.source,
+      dateModified: d.readOn,
+      version: d.edition,
+      creator: { '@type': 'Organization', name: 'Sophie Well', url: SITE },
+      distribution: d.files.map((f) => ({ '@type': 'DataDownload', contentUrl: `${SITE}${f}`, encodingFormat: 'application/json' })),
+    })),
+  };
+  // `<` escaped so no string in the data can close the script element.
+  const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+  return `    <script type="application/ld+json">${json(breadcrumb)}</script>
+    <script type="application/ld+json">${json(catalog)}</script>`;
+}
+
 export function pageHtml(datasets) {
   return `<!doctype html>
 <html lang="en-US">
@@ -125,6 +164,8 @@ export function pageHtml(datasets) {
 
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>
+
+${pageLd(datasets)}
   </head>
   <body class="commitments-page">
     <a class="skip-link" href="#main">Skip to content</a>

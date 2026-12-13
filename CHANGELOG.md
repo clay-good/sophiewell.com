@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The open-data page now describes each dataset in a form search engines read, including Google Dataset
+  Search: what it is, its terms, when it was read and where to download it.
+
 - Search engines can now use the tool pages' breadcrumb information. Each trail had a step with no link (the
   category), which Google's rules do not allow.
 

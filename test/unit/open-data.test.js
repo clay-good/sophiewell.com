@@ -52,3 +52,23 @@ test('the uspstf changelog starts at the first edition and its newest entry matc
   assert.ok(log[0].date <= m.fetchedAt, `newest changelog entry ${log[0].date} is after the manifest's ${m.fetchedAt}`);
   assert.equal(log[0].records, m.recordCount);
 });
+
+// spec-v1970: the page tells search engines what each dataset is. It carried no JSON-LD; now a DataCatalog of
+// Datasets with the fields Google Dataset Search reads, one download per bundled file.
+test('the page carries a Dataset for each dataset, with a download for each of its files', () => {
+  const ds = openDatasets();
+  const blocks = [...pageHtml(ds).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const catalog = blocks.find((b) => b['@type'] === 'DataCatalog');
+  assert.ok(catalog, 'a DataCatalog block');
+  assert.ok(blocks.some((b) => b['@type'] === 'BreadcrumbList'), 'a BreadcrumbList block');
+  assert.equal(catalog.dataset.length, ds.length);
+  for (const [i, d] of ds.entries()) {
+    const ld = catalog.dataset[i];
+    assert.equal(ld['@type'], 'Dataset');
+    assert.equal(ld.name, d.name);
+    assert.ok(ld.description.length >= 50, `${d.id}: Google wants a description of 50 characters or more`);
+    assert.ok(ld.license && ld.license.name, `${d.id}: license`);
+    assert.match(ld.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+    assert.deepEqual(ld.distribution.map((x) => x.contentUrl), d.files.map((f) => `https://sophiewell.com${f}`));
+  }
+});
