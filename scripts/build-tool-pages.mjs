@@ -768,13 +768,12 @@ ${related.map((r) => `          <li><a href="${SITE}/tools/${r.id}/">${esc(r.nam
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Sophie Well', item: `${SITE}/` },
-      // Group is a category label, not a navigable page: the home grid shows it
-      // as a non-clickable section heading and the on-page breadcrumb renders it
-      // as plain text. There is no `#g-<group>` route (it falls through to the
-      // home view), so emitting it as an `item` URL asserted a dead link. A
-      // name-only intermediate ListItem is valid schema.org and mirrors the UI.
-      { '@type': 'ListItem', position: 2, name: groupLabel },
-      { '@type': 'ListItem', position: 3, name: tile.name, item: canonical },
+      // Group is a category label, not a navigable page: the home grid shows it as a non-clickable section
+      // heading and the on-page breadcrumb renders it as plain text. There is no `#g-<group>` route, so it
+      // cannot carry an `item` URL -- and spec-v1969: a name-only middle step is valid schema.org but not valid
+      // for Google, whose breadcrumb rules require `item` on every ListItem but the last. It stays on the page
+      // as text and leaves the structured trail, which needs only two steps.
+      { '@type': 'ListItem', position: 2, name: tile.name, item: canonical },
     ],
   };
   const pageLd = {

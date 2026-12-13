@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Search engines can now use the tool pages' breadcrumb information. Each trail had a step with no link (the
+  category), which Google's rules do not allow.
+
 - A link to the case managers and UM nurses page, shared in a chat or social post, showed no preview image.
   It now has one, like the other pages.
 

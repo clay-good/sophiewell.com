@@ -66,3 +66,22 @@ test('every built page names a share image that was built', () => {
   }
   expect(missing).toEqual([]);
 });
+
+// spec-v1969: every structured breadcrumb trail gives a URL for each step but the last, which Google's breadcrumb
+// rules require ("If the breadcrumb is the last item in the breadcrumb trail, item is not required"). Every
+// tool page's trail carried its category as a name-only middle step -- 2,393 trails Google would not use.
+test('every structured breadcrumb gives a URL for each step but the last', () => {
+  const pages = [];
+  const walk = (dir) => { for (const e of readdirSync(dir)) { const f = join(dir, e); if (statSync(f).isDirectory()) walk(f); else if (e === 'index.html') pages.push(f); } };
+  walk('dist');
+  const bad = [];
+  for (const f of pages) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const ld = JSON.parse(m[1]);
+      if (ld['@type'] !== 'BreadcrumbList') continue;
+      const steps = ld.itemListElement;
+      if (steps.length < 2 || steps.some((s, i) => s.position !== i + 1 || (i < steps.length - 1 && !s.item))) bad.push(f);
+    }
+  }
+  expect(bad).toEqual([]);
+});
