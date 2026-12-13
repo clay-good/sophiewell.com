@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- After a data refresh, the browser no longer serves a day-old copy of a dataset, which the offline cache could
+  then keep until the next update.
+
 - A mistyped or out-of-date address now shows a "Page not found" page with links to search and the full list,
   instead of a broken, unstyled copy of the home page.
 

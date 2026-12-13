@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `74087b58db2c4ba3`
-Generated: 2026-12-13T19:44:45.089Z
+Build ID: `98e4d1d066c6ad19`
+Generated: 2026-12-13T21:32:33.730Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -36,7 +36,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `site.webmanifest` | 706 | `3cb8972c29ac05f77912e89e78725c06b46bb046d860896d84c21806d884d1de` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
 | `sitemap.xml` | 301748 | `e41023f58bd0bcf3375b2ed6a5f32f18b9077685dc2470e37f42e1cff74b1df5` |
-| `_headers` | 2063 | `1a500c03dd4add8641287d189c20f15afa3657931417b11ea2a51f39b501773f` |
+| `_headers` | 2608 | `2d6d0a65951f55e5be080304c00b24865607802b81c4c143375da03723074e58` |
 | `logo.png` | 63440 | `11afaf1b0d3ca68393d202e4810bf766b5b6d591b4e3ec52f41d3cacaa4616ec` |
 | `favicon.ico` | 3682 | `8dd13c4dd66de0c9ec93c2c1561e5fec1902f144b677d3581cf56b124b04a1b8` |
 | `favicon-16x16.png` | 434 | `048382388a01dabe029443f89e0e7396ff26fafa156cdd68a8e26256e3929f81` |
@@ -372,7 +372,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cystic-echinococcosis-stage-v1562.js` | 8696 | `97bd771e1baf758d51ed779d088c38e454e83fe32f06cf2c4ffc48da22a960d0` |
 | `lib/daly-v1690.js` | 8319 | `cc864eb1f4bc031772158b93a54efc6962b78ff64fedfde7eba7ca5f6e46b3f6` |
 | `lib/dantrolene-mh-vials-v1636.js` | 8464 | `5395406aa2253c80bc16a6858f6870d512c84df44cc627eb6b47f9fc65bc5569` |
-| `lib/data.js` | 6633 | `fb653a6867be3ecf87afa96bf79e2bf404f8cfb6f1f715ec3faca8b3829f472a` |
+| `lib/data.js` | 6663 | `edb3b06d592b77990a35996942251cb24c8c647e86ca029fe47af6c9a5ce1e74` |
 | `lib/dated-data.js` | 2051 | `453ea6398e1ada17f48a48a58f8f94b3cc0123262a6ce19022e012714102f6ef` |
 | `lib/days-supply-v1511.js` | 12142 | `a06939665630ac28e62bfeb69a27a78ec6e0d8c365d9b7822da6b52aac269a00` |
 | `lib/ddd-rate-v1636.js` | 3487 | `b82ce8f2da425ceb71068eefc64a28c532a5a62b2437e526c4954524891161f9` |

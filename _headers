@@ -42,6 +42,11 @@
 /app.js
   Cache-Control: public, max-age=0, must-revalidate
 
-# Data shards: cache for one day; the service worker keys them to the pack version (PACK).
+# Data shards revalidate too (spec-v1979). They were cached for a day on the reasoning that the service worker
+# keys them to the pack version (PACK) -- but the worker fills each new PACK cache with fetch(), which reads the
+# browser's HTTP cache. So after a data refresh, a reader who had fetched a shard in the previous 24 hours got
+# the OLD shard back, and the worker stored it under the NEW pack, where it stayed until the next deploy. The
+# manifest (also under /data/) could meanwhile come down fresh: new edition date, old facts. Same trade as
+# app.js above: a 304 per visit is cheaper than a wrong code or price.
 /data/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
