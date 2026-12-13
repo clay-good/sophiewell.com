@@ -5360,6 +5360,16 @@ function renderMetaBlock(util) {
       // a reset the whole form is the example again, so it says that, fresh.
       const oldHint = body && body.querySelector('.example-hint');
       if (oldHint) (oldHint._teardown || (() => oldHint.remove()))();
+      // spec-v1953: a tool filled from a health record keeps its values out of the URL and says
+      // "Links aren't made from file values." After a reset no file value is left on the page, yet
+      // that line stayed and the link never came back. Put the button back and start tracking the
+      // form in the URL, before the example lands so its values are what the link carries.
+      const rec = body && body._fromRecord;
+      if (rec) {
+        body._fromRecord = null;
+        if (rec.copyLink && rec.noLink.isConnected) rec.noLink.replaceWith(rec.copyLink);
+        trackHashState(body);
+      }
       restoreNonExampleDefaults(body, meta.example.fields || {});
       applyExample(util);
       showExampleHint(body, meta.example.fields || null);
@@ -6257,7 +6267,11 @@ function renderToolView(util) {
             if (node) dropOnEdit(node, tag);
           }
           const copyLink = [...content.querySelectorAll('.copy-row button')].find((b) => /copy link/i.test(b.textContent));
-          if (copyLink) copyLink.replaceWith(el('span', { class: 'muted', text: "Links aren't made from file values." }));
+          const noLink = el('span', { class: 'muted', text: "Links aren't made from file values." });
+          if (copyLink) copyLink.replaceWith(noLink);
+          // spec-v1953: kept so Reset to example, which takes every file value off the page, can
+          // give the reader their link back (see the reset handler).
+          body._fromRecord = { noLink, copyLink };
           setTimeout(() => hoistResults(body), 0);
           setTimeout(() => dropDuplicateNotice(content, body), 0);
           setTimeout(() => foldRestatedNote(body), 0);

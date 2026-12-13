@@ -68,6 +68,20 @@ test('opening a ready tool fills it from memory, marks each field, and keeps the
   await expect(page.locator('#q-results')).toContainText(answer);
 });
 
+// spec-v1953: Reset to example takes every file value off the page, so the page stops withholding the link.
+test('after Reset to example, a record-filled tool gives the link back, carrying only the example', async ({ page }) => {
+  await drop(page, [file('ccd-labs.xml')]);
+  await page.locator('.record-ready li[data-tool="egfr"] .record-open').click();
+  await expect(page.locator('#scr')).toHaveValue('1.1');
+  await expect(page.getByText("Links aren't made from file values.")).toBeVisible();
+  await page.locator('.example-reset').first().click();
+  await expect(page.getByText("Links aren't made from file values.")).toHaveCount(0);
+  await expect(page.locator('.copy-row button', { hasText: /copy link/i })).toHaveCount(1);
+  await expect(page).toHaveURL(/#egfr&q=.*scr%3D1\.0/);
+  // Nothing the file held reaches the URL.
+  expect(decodeURIComponent(new URL(page.url()).hash)).not.toMatch(/scr=1\.1|age=58|79\.83|165/);
+});
+
 // spec-v1871: the sentence spec-v1867 added to the panel, on the page. The lib counts a value it could not
 // read; this is the only test that the reader is ever told. The fixture is fhir-labs.json plus one
 // hemoglobin whose valueQuantity.value is an object instead of a number -- what a converter that wraps a

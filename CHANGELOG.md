@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- After "Reset to example" on a tool filled from a health record, the page still said links aren't made
+  from file values, and offered no link. With no file value left, "Copy link" is back, and the link
+  carries only the example.
+
 - A tool filled from a health record kept "from your file" next to a field after you typed your own value
   into it. The label now goes when the value changes, as it already did for values filled from a question.
 
