@@ -28,7 +28,15 @@ const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 
 // Tests that navigate to a retired id ON PURPOSE, to prove the redirect works.
 // `file:id` pairs, so listing one does not excuse the rest of the file.
-export const ALIAS_TESTS = new Set([]);
+export const ALIAS_TESTS = new Set([
+  'test/integration/unknown-tool-hash.spec.js:kings-score',
+]);
+
+// Tests that navigate to an id that is NOT a tile on purpose, to prove what an unknown id shows (spec-v1981).
+// Also `file:id` pairs: an invented id is declared where it is used, so a typo elsewhere still fails.
+export const UNKNOWN_ID_TESTS = new Set([
+  'test/integration/unknown-tool-hash.spec.js:chads-vasc',
+]);
 
 // This gate's own test file holds retired and invented ids as FIXTURES -- they
 // are the inputs that prove the rule bites, not navigation. Scanning it would
@@ -83,7 +91,7 @@ export function parseIds(appJsText) {
 }
 
 // findViolations({ files, live, retired, aliasTests }) -> [string]. Pure.
-export function findViolations({ files, live, retired, aliasTests = new Set() }) {
+export function findViolations({ files, live, retired, aliasTests = new Set(), unknownIdTests = new Set() }) {
   const out = [];
   for (const { path, text } of files) {
     for (const { id, line } of findTestTileIds(text)) {
@@ -95,6 +103,7 @@ export function findViolations({ files, live, retired, aliasTests = new Set() })
           + 'point the test at a live tile, or add it to ALIAS_TESTS if it is testing the redirect.');
         continue;
       }
+      if (unknownIdTests.has(`${path}:${id}`)) continue;
       out.push(`${path}:${line} navigates to '${id}', which is not a tile.`);
     }
   }
@@ -119,7 +128,7 @@ async function main() {
   const appJs = await readFile(join(ROOT, 'app.js'), 'utf8');
   const { live, retired } = parseIds(appJs);
   const files = await collect(join(ROOT, 'test'));
-  const violations = findViolations({ files, live, retired, aliasTests: ALIAS_TESTS });
+  const violations = findViolations({ files, live, retired, aliasTests: ALIAS_TESTS, unknownIdTests: UNKNOWN_ID_TESTS });
   if (violations.length) {
     console.error('check-test-tile-ids: FAIL - tests navigating to a tile that is not there:');
     for (const v of violations) console.error(`  ${v}`);

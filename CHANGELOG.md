@@ -21,6 +21,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A link to a tool that does not exist now says so and searches for its words, so the tool it meant is one
+  click away, instead of silently showing the home page.
+
 - After a data refresh, the browser no longer serves a day-old copy of a dataset, which the offline cache could
   then keep until the next update.
 

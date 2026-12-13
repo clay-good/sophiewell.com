@@ -6580,6 +6580,19 @@ function route() {
         });
         main.insertBefore(note, main.firstChild);
       }
+    } else if (/^[a-z0-9][a-z0-9_-]*$/i.test(id) && !document.getElementById(id)) {
+      // spec-v1981: any other unknown id -- a mistyped link, or an uncached /tools/<x>/ the service worker
+      // sent here offline -- used to show the home page with no word that the link was wrong. Say so, and
+      // search for its words, so the tool it meant is one click away.
+      const main = getMain();
+      const input = document.getElementById('hero-search');
+      if (main) {
+        main.insertBefore(el('p', { class: 'deprecation-notice', role: 'note', text: `No tool lives at #${id}. The closest matches are below.` }), main.firstChild);
+      }
+      if (input) {
+        input.value = id.replace(/[-_]+/g, ' ');
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
     }
   }
 }

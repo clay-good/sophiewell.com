@@ -61,6 +61,20 @@ test('a test that is deliberately exercising a redirect can opt out, per file an
   assert.equal(findViolations({ files: elsewhere, live, retired, aliasTests: allowed }).length, 1);
 });
 
+// spec-v1981: a test proving what an unknown id shows declares that id, per file, and only there.
+test('a test that deliberately visits an unknown id can opt out, per file and id', () => {
+  const { live, retired } = parseIds(APP);
+  const files = [{ path: 'test/integration/unknown.spec.js', text: "await page.goto('/#made-up-id');" }];
+  const allowed = new Set(['test/integration/unknown.spec.js:made-up-id']);
+  assert.deepEqual(findViolations({ files, live, retired, unknownIdTests: allowed }), []);
+  const elsewhere = [{ path: 'test/integration/other.spec.js', text: "await page.goto('/#made-up-id');" }];
+  assert.equal(findViolations({ files: elsewhere, live, retired, unknownIdTests: allowed }).length, 1);
+  // and it does not excuse a retired id: that still needs ALIAS_TESTS
+  const retiredId = [...retired.keys()][0];
+  const r = [{ path: 'test/integration/unknown.spec.js', text: `await page.goto('/#${retiredId}');` }];
+  assert.equal(findViolations({ files: r, live, retired, unknownIdTests: new Set([`test/integration/unknown.spec.js:${retiredId}`]) }).length, 1);
+});
+
 // The gate skips this file, because the ids above are fixtures rather than
 // navigation. This last case is the one that reads the real suite.
 test('a live tile passes, and the shipped suite is clean', async () => {
