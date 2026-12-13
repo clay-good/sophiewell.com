@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- A printed tool page no longer shows buttons such as "Copy all", "Copy link" and "Copy results". The choices
+  you made still print.
+
 - In Windows High Contrast mode you can now see which option is chosen in a two-way toggle such as sex, and
   which search suggestion is highlighted. Before, they looked the same as the options around them.
 

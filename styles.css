@@ -2059,6 +2059,13 @@ button:active { transform: translateY(1px) scale(0.985); }
   .site-footer {
     display: none !important;
   }
+  /* spec-v1963: a control does nothing on paper. "Copy all" and "Copy link" printed on every tool, "Copy
+     results" on 2,061, and a file picker on 83. A segmented option (role=radio) and a decision-tree option
+     show the reader's choice, so they stay. */
+  main button:not([role="radio"]):not(.tree-option),
+  main input[type="file"] {
+    display: none !important;
+  }
   @page { margin: 0.5in; }
   html, body { background: #fff; color: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { font-size: 11pt; }

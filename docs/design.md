@@ -166,6 +166,7 @@ Buttons dip on `:active` (`translateY(1px) scale(0.985)`). Every motion rule has
 | One answer heading, no duplicate result sentence | `answer-said-once.spec.js` |
 | Exactly one clinical disclaimer per tile | `one-disclaimer.spec.js` |
 | Proof prints (details open on `beforeprint`) | `print-details.spec.js` |
+| A printed page carries no buttons, only the choices made | `print-no-controls.spec.js` |
 | Native controls match theme | `theme-color-scheme.spec.js` |
 | Contrast / a11y audit | `scripts/a11y-check.mjs`, `.lighthouserc.json` |
 | Text meets AA contrast (4.5:1, 3:1 large) in both themes | `text-contrast.spec.js` |
