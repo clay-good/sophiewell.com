@@ -5,6 +5,8 @@
 //    grid (a bare 1fr column is never narrower than its longest word) and an open-data heading ran past the
 //    screen. A sweep of all 2,410 static pages in both modes now finds nothing.
 import { test, expect } from '@playwright/test';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'one engine; layout');
 
@@ -35,3 +37,18 @@ for (const [path, mode] of [['/tools/iim-eular-acr-2017/', 'spacing'], ['/tools/
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 }
+
+// spec-v1966: every built page has a skip link to #main and runs theme.js before paint. Those same two pages
+// had neither: no skip link, and theme.js deferred, which its own header says must run synchronously or the
+// page paints in the wrong theme first. A scan of all 2,412 built pages, read from disk.
+test('every built page has a skip link and loads theme.js before paint', () => {
+  const pages = [];
+  const walk = (dir) => { for (const e of readdirSync(dir)) { const f = join(dir, e); if (statSync(f).isDirectory()) walk(f); else if (e === 'index.html') pages.push(f); } };
+  walk('dist');
+  expect(pages.length).toBeGreaterThan(2000);
+  const bad = pages.filter((f) => {
+    const h = readFileSync(f, 'utf8');
+    return !/<a class="skip-link" href="#main">/.test(h) || /<script[^>]*theme\.js[^>]*\bdefer\b/.test(h);
+  });
+  expect(bad).toEqual([]);
+});

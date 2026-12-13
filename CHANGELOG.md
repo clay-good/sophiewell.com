@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The commitments and open-data pages gained the "Skip to content" link the other pages have. They no
+  longer flash the dark theme before switching to the light one.
+
 - The commitments and open-data pages had no margins on a phone, so text ran to the screen edges. They now
   use the same layout as a tool page. Related-tool links on tool pages wrap at large text sizes.
 

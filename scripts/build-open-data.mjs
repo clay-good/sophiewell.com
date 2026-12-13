@@ -124,9 +124,10 @@ export function pageHtml(datasets) {
     <meta property="og:locale" content="en_US" />
 
     <link rel="stylesheet" href="/styles.css" />
-    <script src="/theme.js" defer></script>
+    <script src="/theme.js"></script>
   </head>
   <body class="commitments-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar" role="banner">
       <div class="topbar-inner">
         <a class="topbar-home" href="/">
