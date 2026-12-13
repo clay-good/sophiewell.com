@@ -65,3 +65,11 @@ test('the app and the builder read the same module', () => {
   assert.doesNotMatch(app, /document\.title\s*=\s*[^;]*\+\s*'[^']*Sophie Well/,
     'app.js must not build a title by concatenating the brand');
 });
+
+// spec-v1974: the tab title backed out to before a bracket, so a name whose bracket lists its parts lost all of
+// them: "Opioid Display Measures…". It now keeps the bracket's first items and closes it.
+test('a long name whose bracket is a list keeps the list in the title', () => {
+  const t = clampTitle('Opioid Display Measures (High Dosage, Multiple Providers, Initial Long Duration)');
+  assert.equal(t, 'Opioid Display Measures (High Dosage, Multiple Providers, …)');
+  assert.ok(t.length <= TITLE_MAX);
+});

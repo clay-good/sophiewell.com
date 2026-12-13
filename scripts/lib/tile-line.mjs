@@ -16,7 +16,7 @@
 // then does the row end in an ellipsis -- which now means what it says.
 
 import { splitLead } from '../../lib/long-note.js';
-import { depthAt, outsideBrackets } from '../../lib/brackets.js';
+import { cutInsideBracket, depthAt, outsideBrackets } from '../../lib/brackets.js';
 
 // A sentence up to this long still reads as one line in the list. Measured
 // across the catalog: 387 of 1,564 tiles lead with a sentence this short.
@@ -83,24 +83,6 @@ export function tileLine(text, { name = '' } = {}) {
   return `${kept}…`;
 }
 
-// spec-v1972: when a clamp may not cut inside brackets, it moves back to before them -- and where the bracket
-// holds the substance, little is left: a hub row read "The PUQE-24…", a search snippet "PERC rule (Kline 2004):
-// eight rule-out criteria…". This cuts instead at the bracket's last own comma or semicolon within `max` and closes the
-// bracket, so the line still closes what it opens. Returns null when no such separator lies past 60% of `max`.
-export function cutInsideBracket(s, max) {
-  let inner = -1;
-  // A comma or a semicolon: "(CroFab maintenance; Anavip for re-emerging signs)" lists with the latter.
-  for (const m of s.slice(0, max - 4).matchAll(/[,;]/g)) if (depthAt(s, m.index) === 1) inner = m.index;
-  if (inner <= max * 0.6) return null;
-  let open = inner;
-  for (let d = 0; open >= 0; open--) {
-    const ch = s[open];
-    if (ch === ')' || ch === ']') d++;
-    else if (ch === '(' || ch === '[') { if (d === 0) break; d--; }
-  }
-  if (open < 0) return null;
-  return `${s.slice(0, inner).trimEnd()}${s[inner]} …${s[open] === '(' ? ')' : ']'}`;
-}
 
 // --- The value legend an agent-facing label carries, and a reader does not.
 //
@@ -163,7 +145,7 @@ export function stripLegend(text) {
 // Moved to lib/brackets.js and re-exported here: the browser clamps the same
 // strings (lib/page-title.js writes the tab), and a second copy of the rule is
 // a second thing to keep in step. Every existing importer keeps its import.
-export { depthAt, outsideBrackets };
+export { cutInsideBracket, depthAt, outsideBrackets };
 
 // The first occurrence that is not inside a bracket, or -1.
 function topLevelIndexOf(text, ch) {

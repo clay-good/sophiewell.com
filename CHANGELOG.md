@@ -17,6 +17,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Page and tab titles for tools with long names keep the first items of a bracketed list instead of stopping
+  before it: "Opioid Display Measures (High Dosage, Multiple Providers, …)".
+
 - A tool page's Example table keeps the bracketed detail of a long option instead of stopping before it:
   Fleischner's example now names the risk factors behind "High risk".
 

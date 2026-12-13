@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `216aafb77c1c398c`
-Generated: 2026-12-13T12:34:41.005Z
+Build ID: `0842bb9fdae91a64`
+Generated: 2026-12-13T17:40:02.349Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -193,7 +193,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/boyd-griffin-v458.js` | 3748 | `7f5f81294d8ba43ad3a72d67bc9f47c590ddaf6f4a003c713715d1336927934c` |
 | `lib/bp-categories-v843.js` | 6602 | `5ed7495b5ffb3e7061eb6fb17407ac8b52f5b508cecb60a6d5b3dda1f9ddbd1a` |
 | `lib/bpe-periodontal-v1481.js` | 4402 | `c633bd68826107e537eb99ecfd74d1a007c33e7bdf76d623fe170df1e0816585` |
-| `lib/brackets.js` | 1153 | `58e691e496e9abfb8b3f39545f18d76b69e1d755af0c6ea3db0ecbaee1e33371` |
+| `lib/brackets.js` | 2238 | `7656289ff68ef3ad3180055563ac609d14352cffa418f6a72c3e1de5bbc81bd6` |
 | `lib/brazil-lonomia-antivenom-v1556.js` | 2900 | `e97403f0158c9ddb926ec18e45b337458aedb13bd2a4fa488142181abaefe2e8` |
 | `lib/brazil-scorpion-antivenom-v1556.js` | 2777 | `7ec36d37c37b1cff7f2e1ac6382fa56c50729b94a7443f965d3ea4daf8bc01b5` |
 | `lib/brazil-snakebite-antivenom-v1556.js` | 6380 | `6dc56e0ef3de1bf0738aa0cac0ce9a35925d96acbf9a39e4826bd637c61e7482` |
@@ -1119,7 +1119,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pa/staleness-ledger.js` | 76507 | `c675b34556b1e4b310a37bd87f6b985d066f649ef13beab0eaf9d9aa275e7bac` |
 | `lib/pa/staleness.js` | 9310 | `99249cde34d35bb57ea644fced966019d1373b34f792f1ea9b42b586b94454df` |
 | `lib/paed-delirium-v1499.js` | 3958 | `f64bfb9cc0dc8502dae22fdc0b1608b453276db1b08caec23e659d906aab8b30` |
-| `lib/page-title.js` | 1458 | `575f7d045fda35d9bc5c6a04f70fd76dbf3364a987983ccde90d84fa54b12925` |
+| `lib/page-title.js` | 1802 | `0723e1c83cf97df02f13041e07e388dc152466ff8c32fc446eb83c1bc7b35184` |
 | `lib/pai-periapical-v1486.js` | 3234 | `9122c544dd57bbf45d7cc005c6c226f33ca37153d47064c42acde4baa30cdc38` |
 | `lib/painscore-v235.js` | 7883 | `988dc540dbfa23d698a431caf83480cfea91af6198ae8759a1bbb584ed05e663` |
 | `lib/palm-coein-v545.js` | 13316 | `8da3a972bae20d9741a8ef6c58f919a2dd252a100fdaf5ba09e15e58f985871b` |

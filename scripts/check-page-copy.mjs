@@ -324,8 +324,11 @@ async function main() {
       if (title.length > TITLE_MAX) {
         failures.push(`${id}: the title runs ${title.length} chars (max ${TITLE_MAX}): ${title}`);
       }
-      if (title.endsWith('\u2026')) {
-        const kept = title.slice(0, -1);
+      // A cut inside a bracketed list closes it: "Opioid Display Measures (High Dosage, …)" (spec-v1974). What
+      // precedes " …)" or " …]" must still be the start of the name.
+      const bracketCut = /[,;] \u2026[)\]]$/.test(title);
+      if (title.endsWith('\u2026') || bracketCut) {
+        const kept = bracketCut ? title.slice(0, -3) : title.slice(0, -1);
         if (!h1.startsWith(kept)) {
           failures.push(`${id}: the title cut something other than the tool name: ${title}`);
         }
