@@ -26,8 +26,18 @@ test('cambridge: probability in range', () => {
 });
 test('cambridge: risk rises with factors', () => {
   const low = cambridgeDiabetes({ age: 40, bmi: 22 }).probability;
-  const high = cambridgeDiabetes({ age: 65, bmi: 35, antihypertensive: true, familyHistory: '2', smoking: '2' }).probability;
+  const high = cambridgeDiabetes({ age: 64, bmi: 35, antihypertensive: true, familyHistory: '2', smoking: '2' }).probability;
   assert.ok(high > low);
+});
+
+// spec-v1987: derived in people aged 40 to 64 (Griffin 2000); outside that the model is not extrapolated.
+test('cambridge: an age outside 40 to 64 is refused', () => {
+  for (const age of [20, 39, 65, 90]) {
+    const r = cambridgeDiabetes({ age, bmi: 24 });
+    assert.equal(r.valid, false);
+    assert.equal(r.message, `The Cambridge Diabetes Risk Score was fitted on ages 40 to 64; ${age} is outside that range, and the model is not extrapolated.`);
+  }
+  assert.equal(cambridgeDiabetes({ age: 64, bmi: 24 }).valid, true);
 });
 
 test('lap: sex-specific base', () => {

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `28eeaefaeb3abf31`
-Generated: 2026-12-14T06:56:29.744Z
+Build ID: `2be2d3ddfa31d74d`
+Generated: 2026-12-14T07:04:45.650Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -916,7 +916,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
 | `lib/meta.js` | 3093651 | `1d1bf9205ac3ce3664a42273e63b6ebff1ceeb21ad7d270bab7b63257ea41e8d` |
-| `lib/metabolic-hepatic-v219.js` | 16691 | `1629118c2739affd884b08dd8c8a03cdf8b1ff0421c0c509fdb2d7fb251da144` |
+| `lib/metabolic-hepatic-v219.js` | 17229 | `19075df64606ae4c918dc98fe3fd688ad07b6992bb90f3111cec0dddcf2bf561` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
 | `lib/metabolic-v273.js` | 4260 | `902b7b2cde65b8f5c9e4ee32037117f8bd26affd4951fb7c87086b911deadc74` |
@@ -3384,7 +3384,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v216.js` | 8890 | `d7aa9bb6ba231409d40e9cb3dcb6bc10b16192af5b1230f9a11ffb871e32ef2b` |
 | `views/group-v217.js` | 10677 | `64c862b459daec3155d51f5ad56fdc0b87dd1907887ba643df71b6664a4f1d8c` |
 | `views/group-v218.js` | 10829 | `9b045882134b2abb7576c6a25fcc483d69b6749f3ea83e6480e224b13ef6c7a6` |
-| `views/group-v219.js` | 8996 | `8c52b01983c8954d403b3d17a3f71c1cbad79d57ad5e3dd92ed4227ca4416846` |
+| `views/group-v219.js` | 8996 | `f880d30b0fc0b6359167ba34bfb8e349cb1d15f4185cac497433b8b96c86ec71` |
 | `views/group-v22.js` | 12131 | `7e1336f5733e9497c54e7a988aec25b1cb6620185f99892dfdbe6399a7dfce02` |
 | `views/group-v220.js` | 7328 | `d7bdafaafb44b47108158400547b9a021f8b075350aa8a55e15295f09b149811` |
 | `views/group-v221.js` | 10149 | `4d5964353fc967a08a5b7ea84c07226a41b86d3b4ae7ce31abc3385c15562d54` |

@@ -21,6 +21,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Cambridge Diabetes Risk Score now says when an age is outside the 40 to 64 range it was built on,
+  instead of estimating a probability from it.
+
 - CHARGE-AF no longer estimates atrial fibrillation risk for ages its cohorts never included (it was built on
   ages 46 to 94). It now says so, as the other cardiovascular risk models already did.
 
