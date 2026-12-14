@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `f0524b7e31970074`
-Generated: 2026-12-14T11:05:27.159Z
+Build ID: `99785c09fd8670ba`
+Generated: 2026-12-14T11:13:40.686Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1305,7 +1305,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/regan-morrey-v404.js` | 3237 | `6b740bafcf5b1f9e8e306ba3b6863513bc950c73c0f6c46d00a095816929c04a` |
 | `lib/region-footing-v1093.js` | 3587 | `ab6509b0a1999202d9fb7783a94d21f6f8b34146baa1bf65d539800d8b778147` |
 | `lib/regulatory.js` | 11724 | `fdcbdc3ee6df60868cb7d7f81f5210ae33c02d26992bbe2c1968f1235cedfe59` |
-| `lib/rehab-v240.js` | 8713 | `802a547ecc4a7fca8a52765e50e0a75f6fb35b04bb84f3a7b137fa2424e66aeb` |
+| `lib/rehab-v240.js` | 8845 | `d3fed677f64ff6ebcdacab157eec917387ab6c7d751f6037ae242528d63e9ecc` |
 | `lib/reid-bronchiectasis-v450.js` | 3073 | `9809861f8d6ce7f9543cfb95473e2c325891c69181ebe4b3f463f7cdc54c2949` |
 | `lib/reimers-migration-percentage-v703.js` | 4204 | `cf404e866f093df4ce1d65cd4e9a3e0db3417efd5db841806ed02468b9a8218d` |
 | `lib/related.js` | 4698 | `9dfc547d46c29521a700c5382ff44ec8c6ab4aca66c08848e769738621f429f1` |
