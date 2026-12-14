@@ -28,7 +28,7 @@ export default [
     summary: 'Cambridge Diabetes Risk Score (Griffin 2000): a logistic probability of undiagnosed type 2 diabetes from age, sex, BMI, family history, smoking, and antihypertensive/steroid use.',
     compute: F.cambridgeDiabetes,
     fields: [
-      { dom: 'camb-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'camb-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.CAMBRIDGE_AGES.min, max: F.CAMBRIDGE_AGES.max },
       { dom: 'camb-bmi', arg: 'bmi', kind: 'number', required: true, label: 'BMI', unit: 'kg/m²', bound: 'bmi' },
       { dom: 'camb-female', arg: 'female', kind: 'bool', required: false, label: 'Female sex' },
       { dom: 'camb-htn', arg: 'antihypertensive', kind: 'bool', required: false, label: 'Antihypertensive medication' },

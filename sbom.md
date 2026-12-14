@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `d71f88b83243dab0`
-Generated: 2026-12-14T07:38:27.872Z
+Build ID: `8baf5442c53664cd`
+Generated: 2026-12-14T07:47:12.471Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1849,7 +1849,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/cardio-v104.js` | 5298 | `9b9c4175b2a439cf95af1ca89056f5a7903708971018214b49282d3c3ed51bb5` |
 | `mcp/adapters/cardio-v90.js` | 6014 | `dab6a8b11a94f42ac4431117b720c2a24c1fc83212647dcda22faf51deb9c1c9` |
 | `mcp/adapters/cardioecho-v237.js` | 3669 | `2255b2e61a0a5b7e96b6d5577a28252c9d1e88bf3315311652446e9d91627b5e` |
-| `mcp/adapters/cardiology-risk-v209.js` | 4866 | `973c34d6b3641be9eead9a248d6ccc34a2c48e0cda99074c1317b97027ad6e21` |
+| `mcp/adapters/cardiology-risk-v209.js` | 4901 | `51caf392e3628c0fc8ad17004a40577a992485b2f9fe6d2c7d01d413d410ecd4` |
 | `mcp/adapters/cardiology-risk-v214.js` | 7224 | `7b8b93d300fa2dae9052d1baadba38a3729462057038981b5ada3e7d010251b1` |
 | `mcp/adapters/cardiometab-v251.js` | 2677 | `5b45faed600b5d664db254a8f5657aaeacb9110b1990777a3ac7bce83413ed48` |
 | `mcp/adapters/carpentier-mr-v398.js` | 1564 | `52d28281e4a5dca6cd30b387c1ff62eae05688be5add4127f94f75e18c8e9b83` |
@@ -1949,7 +1949,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/cumulative-dose-limit-v1635.js` | 1934 | `0715db8913d12226f0cc197e45f857a3abd3378f08e10860ef787c5d9b9de982` |
 | `mcp/adapters/cutaneous-leishmaniasis-americas-v1563.js` | 2049 | `df57c9c9b74ffe8f59d4bb148256d8634b5eaf32842bc9e577db0c2335ed8a8e` |
 | `mcp/adapters/cvrisk-engines-v202.js` | 1633 | `5c90fe1125d4f9918aeeadb634a8857c846d50acee112437f3b7e3ace61bbb2e` |
-| `mcp/adapters/cvrisk-v103.js` | 9100 | `2736c2efae3a81ad59661b832ddddc285c528726214d1df020943dc710d208b2` |
+| `mcp/adapters/cvrisk-v103.js` | 9251 | `1ce4a5de8086b993a994d3ff299652eaa4577cc47ab9e8e04675063dcb78b617` |
 | `mcp/adapters/cyp-list-check-v1701.js` | 874 | `df827d5f07e79bafe3668c40197bf4053f8f318447664b93587a3264f815ac97` |
 | `mcp/adapters/cyp2d6-activity-score-v1640.js` | 1212 | `d2a23bd67457aa7f98b18092f35d6d6eab45ae8172f9990cb67e2754aa1b978b` |
 | `mcp/adapters/cyp2d6-phenoconversion-v1640.js` | 972 | `0a0173f3ef54243e0f729ad3f1fbb3ea4a538ba18c95bd61ceda058130f463e7` |
@@ -2446,7 +2446,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/meq-mmol-mg-v1629.js` | 1972 | `a4577a878a9ff51aa8f84afeec4e231e638273a72848ece651291a75d5d24867` |
 | `mcp/adapters/mesna-ifosfamide-schedule-v1635.js` | 1462 | `1f1ac38d558ecd59b2ac410dafb483b61be90ad2d94706bcf682ae0721673ec1` |
 | `mcp/adapters/mest-c-v528.js` | 3681 | `c55c1123d10004fb90fc801fd637e22ef9b2941f2eacafc318c9720f5bd37b4a` |
-| `mcp/adapters/metabolic-hepatic-v219.js` | 6087 | `95c231594fdb14d148688bb7dd055eac12528b5e2ddb71546495dc8661b18a73` |
+| `mcp/adapters/metabolic-hepatic-v219.js` | 6122 | `df106d78634abd12c0f81b1c020d9529f071f6e23ca85ad94ea1f64bdf4aa409` |
 | `mcp/adapters/metabolic-onc-v88.js` | 4391 | `b55d419cc148004b2208096b129276fef894c073dd8014ada98f7afe8ca2b2da` |
 | `mcp/adapters/metabolic-v269.js` | 1099 | `1ba835f5275f9dbbfd57117bbbac2e1e694b7b6d3e8b3db3375b33c1ca736920` |
 | `mcp/adapters/metabolic-v273.js` | 963 | `bf9f17b03ef0f8c83737df6adcde36ea64dae3fde05d6a411b6f035604c3e931` |

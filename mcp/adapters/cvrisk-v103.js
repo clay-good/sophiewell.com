@@ -14,7 +14,7 @@ export default [
     summary: 'SCORE2 (ESC 2021): the European 10-year fatal + non-fatal CVD risk for apparently-healthy adults 40-69, calibrated to one of four risk regions, from age, sex, smoking, systolic BP, and total / HDL cholesterol (mmol/L).',
     compute: F.score2,
     fields: [
-      { dom: 's2-age', concept: 'age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 's2-age', concept: 'age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.SCORE2_AGES.min, max: F.SCORE2_AGES.max },
       { dom: 's2-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
       { dom: 's2-smoke', arg: 'smoker', kind: 'bool', label: 'Current smoker' },
       { dom: 's2-sbp', concept: 'systolic-bp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
@@ -28,7 +28,7 @@ export default [
     summary: 'SCORE2-OP (ESC 2021): the older-persons 10-year fatal + non-fatal CVD risk for adults >= 70, region-calibrated, from age, sex, smoking, diabetes, systolic BP, and total / HDL cholesterol (mmol/L).',
     compute: F.score2Op,
     fields: [
-      { dom: 'op-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'op-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.SCORE2OP_AGES.min, bound: 'ageYears' },
       { dom: 'op-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
       { dom: 'op-smoke', arg: 'smoker', kind: 'bool', label: 'Current smoker' },
       { dom: 'op-dm', arg: 'diabetes', kind: 'bool', label: 'Diabetes mellitus' },
@@ -43,7 +43,7 @@ export default [
     summary: 'SCORE2-Diabetes (ESC 2023): the European 10-year fatal + non-fatal CVD risk for adults 40-69 with type 2 diabetes, region-calibrated, from SCORE2\'s factors plus age at diagnosis, HbA1c (mmol/mol), and eGFR.',
     compute: F.score2Diabetes,
     fields: [
-      { dom: 's2d-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: 40, max: 69 },
+      { dom: 's2d-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.SCORE2DM_AGES.min, max: F.SCORE2DM_AGES.max },
       { dom: 's2d-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
       { dom: 's2d-dx', arg: 'ageAtDiagnosis', kind: 'number', required: true, label: 'Age at type 2 diabetes diagnosis', unit: 'years', min: 0, max: 130 },
       { dom: 's2d-smoke', arg: 'smoker', kind: 'bool', label: 'Current smoker' },
@@ -60,7 +60,7 @@ export default [
     summary: 'MESA 10-year CHD risk (McClelland 2015): the Multi-Ethnic Study of Atherosclerosis engine, with and without the coronary artery calcium (Agatston) score, from age, sex, race/ethnicity, lipids, BP, diabetes, smoking, family history, and lipid/BP medication.',
     compute: F.mesaChd,
     fields: [
-      { dom: 'mesa-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'mesa-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.MESA_AGES.min, max: F.MESA_AGES.max },
       { dom: 'mesa-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
       { dom: 'mesa-race', arg: 'race', kind: 'enum', values: ['white', 'chinese', 'black', 'hispanic'], required: true, label: 'Race / ethnicity' },
       { dom: 'mesa-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mg/dL', bound: 'cholesterol' },
@@ -79,7 +79,7 @@ export default [
     summary: "Framingham general CVD risk (D'Agostino 2008): 10-year risk of a first cardiovascular event and the implied vascular age, from age, sex, total / HDL cholesterol, systolic BP (treated or not), smoking, and diabetes.",
     compute: F.framinghamCvd,
     fields: [
-      { dom: 'fr-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'fr-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.FRAMINGHAM_AGES.min, max: F.FRAMINGHAM_AGES.max },
       { dom: 'fr-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
       { dom: 'fr-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mg/dL', bound: 'cholesterol' },
       { dom: 'fr-hdl', arg: 'hdl', kind: 'number', required: true, label: 'HDL cholesterol', unit: 'mg/dL' },

@@ -27,7 +27,7 @@ export default [
     summary: 'CHARGE-AF (Alonso 2013): a 5-year incident-atrial-fibrillation risk model from age, height, weight, blood pressure, race, smoking, antihypertensive use, diabetes, heart failure, and prior MI; ≥ 5% is often used to select for AF screening.',
     compute: F.chargeAf,
     fields: [
-      { dom: 'charge-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: 18, max: 120 },
+      { dom: 'charge-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.CHARGE_AF_AGES.min, max: F.CHARGE_AF_AGES.max },
       { dom: 'charge-height', arg: 'height', kind: 'number', required: true, label: 'Height', unit: 'cm', min: 100, max: 250 },
       { dom: 'charge-weight', arg: 'weight', kind: 'number', required: true, label: 'Weight', unit: 'kg', min: 20, max: 400 },
       { dom: 'charge-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },

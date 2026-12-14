@@ -27,6 +27,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Six risk models (SCORE2, SCORE2-OP, MESA, Framingham, CHARGE-AF, Cambridge) now tell AI agents the age
+  range they accept. They refused ages outside the range they were built on, but their published input
+  description still offered any age from 0 to 130. (spec-v1989)
+
 - The Cambridge Diabetes Risk Score now says when an age is outside the 40 to 64 range it was built on,
   instead of estimating a probability from it.
 
