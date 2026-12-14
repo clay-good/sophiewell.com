@@ -10924,6 +10924,7 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 - `ipss-m-mds`
 - `poisoning-severity-score`
 - `qt-dispersion`
+- `gail-bcrat`
 - `cart-score`
 
 ### lib/nutrition-maternal-v208.js

@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:2332137b-e796-530a-8fab-d78848a56c40",
+  "serialNumber": "urn:uuid:f0524b7e-3197-5074-81c9-7ebe0c7bb712",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-14T10:49:23.637Z",
+    "timestamp": "2026-12-14T11:05:27.159Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -16,7 +16,7 @@
       "type": "application",
       "name": "sophiewell.com",
       "version": "1.0.0",
-      "description": "Sophie Well - 2398 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
+      "description": "Sophie Well - 2399 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
       "licenses": [
         {
           "license": {
@@ -62,7 +62,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5f82e373e93e646acfd2c7f39542897b1b746d9ded20aec48641bd03843037f8"
+          "content": "5bfd50740bd72ff8d1824340267f7ba52ee9efddba39f1bc011a66c03e35b910"
         }
       ],
       "properties": [
@@ -72,7 +72,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "157141"
+          "value": "157198"
         }
       ]
     },
@@ -104,7 +104,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4109eab4b8f3c30562a0803414d74a700bfd7ca6ba58747ad92ef74a255cc8d3"
+          "content": "298c40f8774e4232ed167ff892adb44a7392b0e22f67977c9415ee4c8df347a8"
         }
       ],
       "properties": [
@@ -114,7 +114,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "667246"
+          "value": "667308"
         }
       ]
     },
@@ -272,7 +272,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4a01f135d777fec5cc214388e01642db5dc358f7cca1c8917d5911805520ac12"
+          "content": "5c9639352211ab9b2598863fd0a25273bc13b6a596d928c64d56a4dab0f21de7"
         }
       ],
       "properties": [
@@ -282,7 +282,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "302381"
+          "value": "302502"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3b7a1b4c04b3ed61a99e9d94a4416736c6e50b804f8903d40fea27ba4f4ebfc3"
+          "content": "1890fe5385781642cd46a7ee76ddda4c93c4bbae7a07328346e9552afec9545a"
         }
       ],
       "properties": [
@@ -450,7 +450,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "148304"
+          "value": "148361"
         }
       ]
     },
@@ -11144,6 +11144,27 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:file:source:lib/gail-bcrat-data.js",
+      "type": "file",
+      "name": "lib/gail-bcrat-data.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f106e5ce7b3db1063f8b66c50e8df6de8417ea9e879d49ce8f5fc269f8a7a44"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "8330"
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:file:source:lib/gamma-quantile.js",
       "type": "file",
       "name": "lib/gamma-quantile.js",
@@ -18542,7 +18563,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b9927e918de69120974fc861144349d66520a69c878a87e833e60f869fc28f46"
+          "content": "248fb547e4e68db24b806de5998f900553023f06bf8221f2c5c5ebb649ebcaeb"
         }
       ],
       "properties": [
@@ -18552,7 +18573,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3100494"
+          "value": "3101849"
         }
       ]
     },
@@ -20873,7 +20894,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f6759e37c34513be999c289d06ad7679f31b1d6d1a9df669e2a8a120be05dd3b"
+          "content": "3fe60ad73ae73d9b6afb778b966d0bb16de5e0be7e5ca945f9af413e5da0472a"
         }
       ],
       "properties": [
@@ -20883,7 +20904,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "4573"
+          "value": "12089"
         }
       ]
     },
@@ -52730,7 +52751,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2ff64632d13fb6d6bac99a8803c66b9f25e4f6e2a2cea0ebe0546f9972897bfa"
+          "content": "79e9206d31b2fd8985525cf637ff23d7f40901cf7a6e70b91eeb28e7a34b51bd"
         }
       ],
       "properties": [
@@ -52740,7 +52761,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "1547"
+          "value": "3640"
         }
       ]
     },
@@ -72701,7 +72722,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "af98621e3e1b429dab556f74ed152566d1d4c50ffa61e8b722f33099a8108387"
+          "content": "573d81724f88d671db4c0c1589d71fe1352380e2dea282029bc4bf5693e20926"
         }
       ],
       "properties": [
@@ -72711,7 +72732,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3718"
+          "value": "7669"
         }
       ]
     },
@@ -99678,6 +99699,7 @@
         "urn:sophiewell:file:source:lib/gabapentinoid-renal-dose-v1632.js",
         "urn:sophiewell:file:source:lib/gadolinium-nsf-v895.js",
         "urn:sophiewell:file:source:lib/gags-v554.js",
+        "urn:sophiewell:file:source:lib/gail-bcrat-data.js",
         "urn:sophiewell:file:source:lib/gamma-quantile.js",
         "urn:sophiewell:file:source:lib/gapp-v569.js",
         "urn:sophiewell:file:source:lib/gaps-v185.js",
@@ -103272,7 +103294,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "2332137be796c30a"
+      "value": "f0524b7e31970074"
     },
     {
       "name": "sophiewell:runtimeAssetCount",
@@ -103284,7 +103306,7 @@
     },
     {
       "name": "sophiewell:sourceFileCount",
-      "value": "3998"
+      "value": "3999"
     },
     {
       "name": "sophiewell:rootLockedPackageCount",

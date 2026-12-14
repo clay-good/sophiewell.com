@@ -1038,3 +1038,5 @@ experience**.
 > v1996, PSS — [spec-v1996](spec-v1996.md), which adds `poisoning-severity-score` from the IPCS/EAPCCT chart WHO publishes — is 2397.)
 
 > v1997, QT dispersion — [spec-v1997](spec-v1997.md), which adds `qt-dispersion`, read with what the measurement literature says about it — is 2398.)
+
+> v1998, Gail model — [spec-v1998](spec-v1998.md), which adds `gail-bcrat`, checked case by case against NCI's own calculator — is 2399.)

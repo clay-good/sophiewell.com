@@ -45,7 +45,8 @@ not approximated; a wrong value in any of them carries real clinical harm.
 
 The two permanently-parked items named in [spec-v168](spec-v168.md) §2 —
 `crib-ii` (single-source matrix, primary + reproduction both 403) and
-`gail-bcrat` (binary `.rda` only) — remain parked for the same reason.
+`gail-bcrat` (binary `.rda` only) — remain parked for the same reason. (`gail-bcrat` shipped at
+[spec-v1998](spec-v1998.md): the same constants are plain text in the package's R source.)
 
 ## Status
 

@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `2332137be796c30a`
-Generated: 2026-12-14T10:49:23.637Z
+Build ID: `f0524b7e31970074`
+Generated: 2026-12-14T11:05:27.159Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -25,9 +25,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 157141 | `5f82e373e93e646acfd2c7f39542897b1b746d9ded20aec48641bd03843037f8` |
+| `index.html` | 157198 | `5bfd50740bd72ff8d1824340267f7ba52ee9efddba39f1bc011a66c03e35b910` |
 | `styles.css` | 92387 | `0b23bdadb197808bbf93c92e3e75ec520139bf759b369ca580eaec12d0aa7910` |
-| `app.js` | 667246 | `4109eab4b8f3c30562a0803414d74a700bfd7ca6ba58747ad92ef74a255cc8d3` |
+| `app.js` | 667308 | `298c40f8774e4232ed167ff892adb44a7392b0e22f67977c9415ee4c8df347a8` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3765 | `09b1a8c256964b2c6edab0cf85d6be6b75d1ab608a67446907aa7b2c6da1f72d` |
@@ -35,7 +35,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `sw.js` | 6994 | `215b6fa7b871cac7b775393d28a00c11ff3ccd1ce1b3230b378bcb8d8f881b40` |
 | `site.webmanifest` | 706 | `3cb8972c29ac05f77912e89e78725c06b46bb046d860896d84c21806d884d1de` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
-| `sitemap.xml` | 302381 | `4a01f135d777fec5cc214388e01642db5dc358f7cca1c8917d5911805520ac12` |
+| `sitemap.xml` | 302502 | `5c9639352211ab9b2598863fd0a25273bc13b6a596d928c64d56a4dab0f21de7` |
 | `_headers` | 2608 | `2d6d0a65951f55e5be080304c00b24865607802b81c4c143375da03723074e58` |
 | `logo.png` | 63440 | `11afaf1b0d3ca68393d202e4810bf766b5b6d591b4e3ec52f41d3cacaa4616ec` |
 | `favicon.ico` | 3682 | `8dd13c4dd66de0c9ec93c2c1561e5fec1902f144b677d3581cf56b124b04a1b8` |
@@ -48,7 +48,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `report-worker.mjs` | 13434 | `bcbebe960bf79e0cb2038f7ddc216dfb0753a9665f071fa32966d5d460ffc794` |
-| `report-catalog.js` | 148304 | `3b7a1b4c04b3ed61a99e9d94a4416736c6e50b804f8903d40fea27ba4f4ebfc3` |
+| `report-catalog.js` | 148361 | `1890fe5385781642cd46a7ee76ddda4c93c4bbae7a07328346e9552afec9545a` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 
 ## Source-of-truth modules (lib + views)
@@ -563,6 +563,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/gabapentinoid-renal-dose-v1632.js` | 8598 | `957c50afa73ed8de4de137860b5ed9215c8f87eb36ac51812662b9e0908b60ed` |
 | `lib/gadolinium-nsf-v895.js` | 9843 | `1b238cda2427d15feed05c36c97b49cf9e5c8e9458caf6e699c983b9a3d15558` |
 | `lib/gags-v554.js` | 9717 | `16025728cdf25220164e6a54efd23761ead7aede41982203a3735f3c98f806a1` |
+| `lib/gail-bcrat-data.js` | 8330 | `9f106e5ce7b3db1063f8b66c50e8df6de8417ea9e879d49ce8f5fc269f8a7a44` |
 | `lib/gamma-quantile.js` | 1967 | `83cd62e9b6aceb3df2e16bfe1065107ad5c4dc224bc6c95be32741a65cb2c3a5` |
 | `lib/gapp-v569.js` | 13662 | `deb0c1cd70f843ad184c3660595e5a72591d2be964c327516eb51b3eb08bb1d3` |
 | `lib/gaps-v185.js` | 29777 | `af6e561d07935a027d172f2eb793bc34d1e27c9e45599fae9f70cdffa2d9328b` |
@@ -915,7 +916,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3100494 | `b9927e918de69120974fc861144349d66520a69c878a87e833e60f869fc28f46` |
+| `lib/meta.js` | 3101849 | `248fb547e4e68db24b806de5998f900553023f06bf8221f2c5c5ebb649ebcaeb` |
 | `lib/metabolic-hepatic-v219.js` | 17229 | `19075df64606ae4c918dc98fe3fd688ad07b6992bb90f3111cec0dddcf2bf561` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1026,7 +1027,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nordland-tarnow-papilla-v1488.js` | 3451 | `520c596955943fef46c967882c520f8fe7acb43bf420fc735cc8ea99db12ad05` |
 | `lib/norwood-hairloss-v502.js` | 4547 | `4a9482a2d123c549c3af8550efc44f2360190f1bd33015cfe0ae77662d45d2d8` |
 | `lib/nottingham-grade-v649.js` | 4235 | `5349bc0ccb26201e55111d958182485a9dbfa177bbf8fc567c77e76e939c1fce` |
-| `lib/nottingham-npi-v330.js` | 4573 | `f6759e37c34513be999c289d06ad7679f31b1d6d1a9df669e2a8a120be05dd3b` |
+| `lib/nottingham-npi-v330.js` | 12089 | `3fe60ad73ae73d9b6afb778b966d0bb16de5e0be7e5ca945f9af413e5da0472a` |
 | `lib/npep-2025-v1401.js` | 8649 | `25811af4f7df670238e83abdbf22835f1dd7afed2f150e589f9d442cca061a10` |
 | `lib/nrc-medical-event-screen-v1635.js` | 11949 | `08f2ac76218125540dfeddfdc156ff0f8074c26fdced0efff4d8b1bf858a4ea0` |
 | `lib/nrt-step-schedule-v1639.js` | 8309 | `ed7b8f3a529b0a37e31bd9deb84c81eb130e841800b0f745e886105c6f2ae6c0` |
@@ -2543,7 +2544,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/nordland-tarnow-papilla-v1488.js` | 938 | `44a1c936928b3240773014875c37580e2f85f0bde0bfa7dc07955c1496296c99` |
 | `mcp/adapters/norwood-hairloss-v502.js` | 1459 | `6c28c23e2f499bdbb9767ae0d232b8146cad312e27b407716e8e65ac3a48a2d8` |
 | `mcp/adapters/nottingham-grade-v649.js` | 1603 | `e6e027f8e5cf57aae5ab0cb715406c940246c2a7397c5945273f77630128d776` |
-| `mcp/adapters/nottingham-npi-v330.js` | 1547 | `2ff64632d13fb6d6bac99a8803c66b9f25e4f6e2a2cea0ebe0546f9972897bfa` |
+| `mcp/adapters/nottingham-npi-v330.js` | 3640 | `79e9206d31b2fd8985525cf637ff23d7f40901cf7a6e70b91eeb28e7a34b51bd` |
 | `mcp/adapters/npep-2025-v1401.js` | 1461 | `ff6d34e4009e52040e6bb49c0f03cc557d0948ac3eae52add81151dc7349cc61` |
 | `mcp/adapters/nrc-medical-event-screen-v1635.js` | 2666 | `fa09501a8c52f21134a5a142c08f1757fdb812c99c51f7d5178d96652aa491cf` |
 | `mcp/adapters/nrt-step-schedule-v1639.js` | 1393 | `75838cf2c385a1256644bb66e2dba3bcfb0d351548d0b393125547c7cb39566f` |
@@ -3494,7 +3495,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v328.js` | 4568 | `5af91bb699f3f536211ed58d1f84fb576776cbed27f7c044b5734e5c4ed6e747` |
 | `views/group-v329.js` | 2976 | `779e5d9768083d201c1802060e6d4d03f3d36680c2a614863034ced68d23ed47` |
 | `views/group-v33.js` | 12411 | `7059ce27036a3450d0a57fdea72ca6c321566859b09f4cd381ed61f0711240c7` |
-| `views/group-v330.js` | 3718 | `af98621e3e1b429dab556f74ed152566d1d4c50ffa61e8b722f33099a8108387` |
+| `views/group-v330.js` | 7669 | `573d81724f88d671db4c0c1589d71fe1352380e2dea282029bc4bf5693e20926` |
 | `views/group-v331.js` | 3059 | `ef17b1e537ba64d34729d2b5c9536d08ff91d1a28fb04ecedf9db42cf4868684` |
 | `views/group-v332.js` | 3102 | `a6bf892478fd2709a90ec166d8e64a0da8afb9c30b6d6421911d9a0a2d00b6fd` |
 | `views/group-v333.js` | 3054 | `40ffa79b9aaaec75c89fe81faf4bb98e6ee4be995d51bd672a84107eba1e0ae5` |

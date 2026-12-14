@@ -27,6 +27,9 @@
 > (The original projection of 637 assumed all six; the two unshipped tiles above
 > account for the difference.)
 >
+> **Update (spec-v1998):** `gail-bcrat` shipped. Its constants are plain text in the BCRA R
+> source, and 60 cases match NCI's own calculator ([spec-v1998](spec-v1998.md)).
+>
 > Every prior spec (v4 through v140) remains in force. v141 adds no runtime
 > network call and no AI; each tile obeys the [spec-v100](spec-v100.md) §2
 > doctrine (re-binding [spec-v85](spec-v85.md) §2) and the

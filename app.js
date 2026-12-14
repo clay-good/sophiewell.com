@@ -1898,6 +1898,8 @@ const UTILITIES = [
   { id: 'montreal-ibd',           name: 'Montreal Classification (IBD Phenotype)',             group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'paris-classification',   name: 'Paris Classification (Superficial GI Lesions)',       group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'nottingham-prognostic-index', name: 'Nottingham Prognostic Index (Breast Cancer)',    group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v1998: NCI's Gail model, its constants copied by script from the BCRA R source and checked against NCI's calculator.
+  { id: 'gail-bcrat', name: 'Gail Model Breast Cancer Risk (NCI BCRAT)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'fitzpatrick-skin-type',  name: 'Fitzpatrick Skin Phototype (I-VI)',                   group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'haggitt-level',          name: 'Haggitt Level (Malignant Polyp Invasion)',           group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'kikuchi-level',          name: 'Kikuchi Level (Sessile Submucosal Invasion)',        group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
@@ -3788,11 +3790,8 @@ const UTILITIES = [
   // SCOPE: spec-v141 proposed six tiles; two are not shipped here. peds-weight-est
   // (APLS) is ALREADY LIVE from spec-v149 (Group I) -- re-adding it would
   // duplicate a live tile (spec-v85 §6.2 collision check), so it is skipped.
-  // gail-bcrat (NCI Gail/BCRAT) is DEFERRED: its race-specific incidence and
-  // competing-mortality tables ship only as binary .rda in the NCI BCRA package
-  // (not verbatim-fetchable to cross-verify per spec-v97) and a subtly-wrong
-  // cancer-risk percentage is a real harm -- parked with crib-ii. See
-  // lib/peds-growth-v141.js header and docs/spec-v141.md.
+  // gail-bcrat (NCI Gail/BCRAT) was DEFERRED here on its binary .rda tables; it
+  // shipped at spec-v1998 from the plain-text R source, checked against NCI.
   { id: 'peds-bmi-percentile',    name: 'Pediatric BMI-for-Age Percentile (CDC)',           group: 'E', audiences: ['clinicians', 'educators'], clinical: true },
   // spec-v169 (Data-Sourced Reference-Table program, spec-v168): the CDC 2000
   // stature-for-age and weight-for-age percentile companions to the BMI-for-age

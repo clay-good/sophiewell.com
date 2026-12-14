@@ -17,6 +17,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Gail model breast cancer risk (NCI Breast Cancer Risk Assessment Tool): 5-year and lifetime risk of
+  invasive breast cancer with the average for her age and race/ethnicity, using NCI's race-specific models.
+  Sixty cases, covering every race option and answer, match NCI's own calculator to the decimal. Unknown
+  answers are named. (spec-v1998)
+
 - QT dispersion: the longest minus the shortest QT across the leads of a 12-lead ECG, with the leads that
   set it. Only 100 ms or more is read as abnormal, which is the line the measurement literature draws; below
   it the result says the value cannot be told apart from normal. Leads not measured are named. (spec-v1997)
