@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `49a677ce8f44b1a4`
-Generated: 2026-12-14T12:33:27.454Z
+Build ID: `26dcfc05c9de1adc`
+Generated: 2026-12-14T13:21:11.506Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -25,9 +25,9 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 157256 | `10085ae1b5f66f03c092d8d5e7bc3083964d70b249b500420ce9f2197efdd8f8` |
+| `index.html` | 157329 | `35e3cca45ab784cea096de6a154443aebfa2117a6d17fa63899b7a4983703642` |
 | `styles.css` | 92387 | `0b23bdadb197808bbf93c92e3e75ec520139bf759b369ca580eaec12d0aa7910` |
-| `app.js` | 667579 | `29fb2800ba25b2fdb3cdbbd4c751699259c198d28a923fe420199603ede4dd28` |
+| `app.js` | 667877 | `96838606f06d784b818a0f01cc59d13da6f2c5bce242a477054efa4b62f6ace0` |
 | `report-feedback.js` | 12178 | `955e5cb542c7b13dcbb85a75ecf4ccf2dc0b2dffecd84daac1d607bd6acc7cd2` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 | `theme.js` | 3765 | `09b1a8c256964b2c6edab0cf85d6be6b75d1ab608a67446907aa7b2c6da1f72d` |
@@ -35,7 +35,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `sw.js` | 6994 | `215b6fa7b871cac7b775393d28a00c11ff3ccd1ce1b3230b378bcb8d8f881b40` |
 | `site.webmanifest` | 706 | `3cb8972c29ac05f77912e89e78725c06b46bb046d860896d84c21806d884d1de` |
 | `robots.txt` | 127 | `38fbf9c1854e72abb20e01e81dd5a31d4ea96f154c12d5db1ec3af05524dd1a1` |
-| `sitemap.xml` | 302627 | `ec03688f5ea27714cbf0d7a172a848809674077e33dd792503068854cc0c9a59` |
+| `sitemap.xml` | 302750 | `a31aab38a87e022a700b4df51272ab98dd7901e3db28d981166c73c924504602` |
 | `_headers` | 2608 | `2d6d0a65951f55e5be080304c00b24865607802b81c4c143375da03723074e58` |
 | `logo.png` | 63440 | `11afaf1b0d3ca68393d202e4810bf766b5b6d591b4e3ec52f41d3cacaa4616ec` |
 | `favicon.ico` | 3682 | `8dd13c4dd66de0c9ec93c2c1561e5fec1902f144b677d3581cf56b124b04a1b8` |
@@ -48,7 +48,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `report-worker.mjs` | 13434 | `bcbebe960bf79e0cb2038f7ddc216dfb0753a9665f071fa32966d5d460ffc794` |
-| `report-catalog.js` | 148423 | `68a0798941273f35ecb398536918adcaa2758397421cb07c6eec15894dcd9ab3` |
+| `report-catalog.js` | 148498 | `433f24ad0bc636d55f5b26fb89854c853f6368b9f902b3e4e37cf50a08dd1771` |
 | `report-policy.js` | 483 | `e2527b1784a6c8c9c1ed4ec0cf45d4fbc3b3261315fb03f720e66fbe05fa0b15` |
 
 ## Source-of-truth modules (lib + views)
@@ -364,7 +364,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cut-display.js` | 1950 | `f2d9226ac4c97667f0a171f315247faee078dbbac277afbb50a5b3d622a42e7a` |
 | `lib/cutaneous-leishmaniasis-americas-v1563.js` | 6914 | `30903542568e2a85a7c33c91a0d0637b8c6187bce27df75169f4628661b07e0a` |
 | `lib/cvrisk-engines-v202.js` | 5429 | `84cf7c6ef459d6b92c50669f38a4d123e88acf1bc5e8ec3f63fb0df10a276df0` |
-| `lib/cvrisk-v103.js` | 36814 | `f9e5e719e4d3477c9dceda91217a36fdf2e8606e8efd770dfa74af6ca5f10e06` |
+| `lib/cvrisk-v103.js` | 40151 | `5896bf502dcf5c980554ac33ee747adaffa2b315c306edde19a2ea8a618f8ab9` |
 | `lib/cyanide-antidote-dose-v1636.js` | 5358 | `37a920efd474624f1715c9e975dc8242961fcbbaeee294fa301c0f373bf321aa` |
 | `lib/cyp-list-check-v1701.js` | 9340 | `0992da1452b2e5a882f8fadfc99a6a4a8e0c7ae28d845ba463390cbb9b46b6da` |
 | `lib/cyp2d6-activity-score-v1640.js` | 5918 | `042004b3656d487d801b616cb9d72004c16cbfe882e8dc25d5fb8d6f00436534` |
@@ -916,7 +916,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/meq-mmol-mg-v1629.js` | 10502 | `76caf755e89d99d1db8bbe2810aaece5f3211e197dfa45b43446473010e4991d` |
 | `lib/mesna-ifosfamide-schedule-v1635.js` | 7411 | `fa49263b490f67155c0e089a1446f134a5d07e523195c3048e342572dcf60a26` |
 | `lib/mest-c-v528.js` | 9310 | `e33f178c339338f62c47b6a19d50d345d38be3b05d9a33e7d2703e0a99ae3a69` |
-| `lib/meta.js` | 3103008 | `5e182c10f305a9e40178fd215c3608b212ec6f41e654050c817d88f0cfeed8b9` |
+| `lib/meta.js` | 3104439 | `ca400350e16db2cd8904a9722a1b355c10f4bb6269135b87bcccb8b7d0ef44a7` |
 | `lib/metabolic-hepatic-v219.js` | 17229 | `19075df64606ae4c918dc98fe3fd688ad07b6992bb90f3111cec0dddcf2bf561` |
 | `lib/metabolic-onc-v88.js` | 25114 | `634de3c95ed5aae225861dace9da40b895031f8815414e01bee4abb7c336e8d1` |
 | `lib/metabolic-v269.js` | 4636 | `09298bce30eefb9867e122115bba1da5f5fb4a4345fef4e54fb2479605eab218` |
@@ -1618,6 +1618,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/who-anc-schedule-v1559.js` | 3768 | `6a3c7003f772597cd34647540c3fa421cab2561b7707b2508c67f738d72eccd2` |
 | `lib/who-anemia-hb-v1550.js` | 7905 | `a1e1bc1ba0a53187d90d0701caf08988da6e17b7ef2960088ac5748fcbf922ea` |
 | `lib/who-cotrimoxazole-v1554.js` | 7264 | `3e7f815f78eca992743dfcb6007b2bcf54331ce7b80c2a7a2928c61f551d5c83` |
+| `lib/who-cvd-data.js` | 7147 | `4eab02924dbb4a8096b69288b4fae4c981d252b7964392daf18ba9877b587902` |
 | `lib/who-hearing-grade-v858.js` | 8296 | `0781d6bb9deafb6ac6c516d4688ecd536b263d1fde59722b4a4a94c41b4c2e0f` |
 | `lib/who-hiv-staging-v1554.js` | 8931 | `a953a71acd18f8e8a92437b84947abfc82f97e0b7e94fee6fa52be7a73bada35` |
 | `lib/who-isup-renal-grade-v653.js` | 4141 | `fbdacd755e06fe3aec4176bb7db5d135376fb32bbcc58a2de31334c3e407937d` |
@@ -1950,7 +1951,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/cumulative-dose-limit-v1635.js` | 1934 | `0715db8913d12226f0cc197e45f857a3abd3378f08e10860ef787c5d9b9de982` |
 | `mcp/adapters/cutaneous-leishmaniasis-americas-v1563.js` | 2049 | `df57c9c9b74ffe8f59d4bb148256d8634b5eaf32842bc9e577db0c2335ed8a8e` |
 | `mcp/adapters/cvrisk-engines-v202.js` | 1633 | `5c90fe1125d4f9918aeeadb634a8857c846d50acee112437f3b7e3ace61bbb2e` |
-| `mcp/adapters/cvrisk-v103.js` | 11355 | `3e575e95192ab6051688434164828ab3cd2409eec854911f1c1edac883be0fd4` |
+| `mcp/adapters/cvrisk-v103.js` | 12759 | `187e6ee47f5cfbc3b8dcace233edb4cf25b4d62cdf752f764ecefc49fb32cf58` |
 | `mcp/adapters/cyp-list-check-v1701.js` | 874 | `df827d5f07e79bafe3668c40197bf4053f8f318447664b93587a3264f815ac97` |
 | `mcp/adapters/cyp2d6-activity-score-v1640.js` | 1212 | `d2a23bd67457aa7f98b18092f35d6d6eab45ae8172f9990cb67e2754aa1b978b` |
 | `mcp/adapters/cyp2d6-phenoconversion-v1640.js` | 972 | `0a0173f3ef54243e0f729ad3f1fbb3ea4a538ba18c95bd61ceda058130f463e7` |
@@ -3450,7 +3451,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v277.js` | 2886 | `2038466fdae7f5cb3bde842e0a2f80de4c57d05d8b6244cc096387a353214bab` |
 | `views/group-v278.js` | 5180 | `210bbeddb7ec62d32ad744266c4df4b1bb3898c569d939fb441b6e34cce92b6e` |
 | `views/group-v279.js` | 4988 | `ade808aebbdc2c77eeec852b219348d480b0d2e584f651c12bd1284ec39552df` |
-| `views/group-v28.js` | 19942 | `7cadfffc489e22dce24bfb8d5c6819701f8b1e88a3d7f8e3af4463a2db1a378f` |
+| `views/group-v28.js` | 23402 | `6e72fb1188abf4dba71cf01c9982eaf82000b0b296a976e4e01a3a0984423c22` |
 | `views/group-v280.js` | 5453 | `8187fce4417de2fceb193fb7d10d0ecddce7673c514024d74b2b1f92e05702ed` |
 | `views/group-v281.js` | 4621 | `53ac41641cf5ed15a17020f50911c158f2c465614ff4d2147fcf3fef8a45b93f` |
 | `views/group-v29.js` | 10737 | `ed226c85b1a2f5e4b58f2f430c3e6ed095a617e10e9947f7b3664999d87d5aac` |

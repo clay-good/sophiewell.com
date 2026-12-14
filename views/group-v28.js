@@ -338,4 +338,55 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // ----- spec-v2001 who-cvd-risk ------------------------------------------
+  'who-cvd-risk'(root) {
+    const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(selectField('World region', 'whocvd-region', [
+      { value: '', text: 'Not selected' },
+      { value: 'andean_latin_america', text: 'Andean Latin America (Bolivia, Ecuador, Peru)' },
+      { value: 'australasia', text: 'Australasia (Australia, New Zealand)' },
+      { value: 'caribbean', text: 'Caribbean' },
+      { value: 'central_asia', text: 'Central Asia' },
+      { value: 'central_europe', text: 'Central Europe' },
+      { value: 'central_latin_america', text: 'Central Latin America (incl. Mexico, Colombia)' },
+      { value: 'central_subsaharan_africa', text: 'Central sub-Saharan Africa' },
+      { value: 'east_asia', text: 'East Asia (China, DPR Korea, Taiwan)' },
+      { value: 'eastern_europe', text: 'Eastern Europe (incl. Russia, Ukraine)' },
+      { value: 'eastern_subsaharan_africa', text: 'Eastern sub-Saharan Africa' },
+      { value: 'high_income_asia_pacific', text: 'High-income Asia Pacific (Japan, Korea, Singapore, Brunei)' },
+      { value: 'high_income_north_america', text: 'High-income North America (USA, Canada)' },
+      { value: 'north_africa_middle_east', text: 'North Africa and Middle East' },
+      { value: 'oceania', text: 'Oceania (Pacific islands)' },
+      { value: 'south_asia', text: 'South Asia (India, Pakistan, Bangladesh, Nepal, Bhutan)' },
+      { value: 'southeast_asia', text: 'Southeast Asia' },
+      { value: 'southern_latin_america', text: 'Southern Latin America (Argentina, Chile, Uruguay)' },
+      { value: 'southern_subsaharan_africa', text: 'Southern sub-Saharan Africa' },
+      { value: 'tropical_latin_america', text: 'Tropical Latin America (Brazil, Paraguay)' },
+      { value: 'western_europe', text: 'Western Europe' },
+      { value: 'western_subsaharan_africa', text: 'Western sub-Saharan Africa' },
+    ]));
+    root.appendChild(field(`Age (years, ${M.WHO_CVD_AGES.min}-${M.WHO_CVD_AGES.max})`, 'whocvd-age', { min: M.WHO_CVD_AGES.min, max: M.WHO_CVD_AGES.max, placeholder: '60' }));
+    root.appendChild(selectField('Sex', 'whocvd-sex', SEX_OPTS));
+    segmentedFromSelect(root.querySelector('#whocvd-sex'));
+    root.appendChild(field('Systolic BP (mmHg)', 'whocvd-sbp', { ...SBP_FIELD, placeholder: '140' }));
+    root.appendChild(field('Total cholesterol (mmol/L)', 'whocvd-tc', { min: 0, max: 130, step: '0.1', placeholder: '5.0' }));
+    root.appendChild(selectField('Current smoker', 'whocvd-smoke', YN));
+    root.appendChild(selectField('Diabetes', 'whocvd-dm', YN));
+    const o = out(); root.appendChild(o);
+    const ids = ['whocvd-region', 'whocvd-age', 'whocvd-sex', 'whocvd-sbp', 'whocvd-tc', 'whocvd-smoke', 'whocvd-dm'];
+    wire(ids, () => safe(o, () => {
+      const r = M.whoCvdRisk({
+        region: selVal('whocvd-region'), age: optNum('whocvd-age'), male: selVal('whocvd-sex'), sbp: optNum('whocvd-sbp'),
+        totalChol: optNum('whocvd-tc'), smoker: selVal('whocvd-smoke'), diabetes: selVal('whocvd-dm'),
+      });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band, cls: r.abnormal ? 'warn' : null },
+        { label: '10-year CVD risk', value: `${r.risk}%` },
+      ]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
 };

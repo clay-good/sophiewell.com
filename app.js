@@ -3040,6 +3040,8 @@ const UTILITIES = [
   { id: 'mesa-chd',               name: 'MESA 10-Year CHD Risk (with coronary-artery calcium)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   // spec-v2000: the Hisayama Study score the 2022 Japan Atherosclerosis Society guideline uses (Honda 2022, open access).
   { id: 'hisayama-ascvd', name: 'Hisayama ASCVD Score (Japan, 10-year risk)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v2001: WHO's 2019 laboratory-based model, checked against the authors' Stata output and every cell of WHO's 21 printed charts.
+  { id: 'who-cvd-risk', name: 'WHO Cardiovascular Disease Risk (2019 charts, 21 regions)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'framingham-cvd',         name: 'Framingham General CVD Risk + Vascular Age (2008)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'reynolds-risk',          name: 'Reynolds Risk Score (hsCRP + family history)',     group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'non-hdl-remnant',        name: 'Non-HDL & Remnant Cholesterol',                    group: 'E', audiences: ['clinicians', 'educators', 'patients'], clinical: true },

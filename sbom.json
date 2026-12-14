@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:49a677ce-8f44-51a4-8dd6-8d1aa57b53cc",
+  "serialNumber": "urn:uuid:26dcfc05-c9de-5adc-86ae-e14de52f72ab",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-14T12:33:27.454Z",
+    "timestamp": "2026-12-14T13:21:11.506Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -16,7 +16,7 @@
       "type": "application",
       "name": "sophiewell.com",
       "version": "1.0.0",
-      "description": "Sophie Well - 2400 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
+      "description": "Sophie Well - 2401 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
       "licenses": [
         {
           "license": {
@@ -62,7 +62,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "10085ae1b5f66f03c092d8d5e7bc3083964d70b249b500420ce9f2197efdd8f8"
+          "content": "35e3cca45ab784cea096de6a154443aebfa2117a6d17fa63899b7a4983703642"
         }
       ],
       "properties": [
@@ -72,7 +72,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "157256"
+          "value": "157329"
         }
       ]
     },
@@ -104,7 +104,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "29fb2800ba25b2fdb3cdbbd4c751699259c198d28a923fe420199603ede4dd28"
+          "content": "96838606f06d784b818a0f01cc59d13da6f2c5bce242a477054efa4b62f6ace0"
         }
       ],
       "properties": [
@@ -114,7 +114,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "667579"
+          "value": "667877"
         }
       ]
     },
@@ -272,7 +272,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ec03688f5ea27714cbf0d7a172a848809674077e33dd792503068854cc0c9a59"
+          "content": "a31aab38a87e022a700b4df51272ab98dd7901e3db28d981166c73c924504602"
         }
       ],
       "properties": [
@@ -282,7 +282,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "302627"
+          "value": "302750"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "68a0798941273f35ecb398536918adcaa2758397421cb07c6eec15894dcd9ab3"
+          "content": "433f24ad0bc636d55f5b26fb89854c853f6368b9f902b3e4e37cf50a08dd1771"
         }
       ],
       "properties": [
@@ -450,7 +450,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "148423"
+          "value": "148498"
         }
       ]
     },
@@ -6971,7 +6971,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f9e5e719e4d3477c9dceda91217a36fdf2e8606e8efd770dfa74af6ca5f10e06"
+          "content": "5896bf502dcf5c980554ac33ee747adaffa2b315c306edde19a2ea8a618f8ab9"
         }
       ],
       "properties": [
@@ -6981,7 +6981,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "36814"
+          "value": "40151"
         }
       ]
     },
@@ -18563,7 +18563,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5e182c10f305a9e40178fd215c3608b212ec6f41e654050c817d88f0cfeed8b9"
+          "content": "ca400350e16db2cd8904a9722a1b355c10f4bb6269135b87bcccb8b7d0ef44a7"
         }
       ],
       "properties": [
@@ -18573,7 +18573,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3103008"
+          "value": "3104439"
         }
       ]
     },
@@ -33299,6 +33299,27 @@
       ]
     },
     {
+      "bom-ref": "urn:sophiewell:file:source:lib/who-cvd-data.js",
+      "type": "file",
+      "name": "lib/who-cvd-data.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4eab02924dbb4a8096b69288b4fae4c981d252b7964392daf18ba9877b587902"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "7147"
+        }
+      ]
+    },
+    {
       "bom-ref": "urn:sophiewell:file:source:lib/who-hearing-grade-v858.js",
       "type": "file",
       "name": "lib/who-hearing-grade-v858.js",
@@ -40277,7 +40298,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3e575e95192ab6051688434164828ab3cd2409eec854911f1c1edac883be0fd4"
+          "content": "187e6ee47f5cfbc3b8dcace233edb4cf25b4d62cdf752f764ecefc49fb32cf58"
         }
       ],
       "properties": [
@@ -40287,7 +40308,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "11355"
+          "value": "12759"
         }
       ]
     },
@@ -71777,7 +71798,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7cadfffc489e22dce24bfb8d5c6819701f8b1e88a3d7f8e3af4463a2db1a378f"
+          "content": "6e72fb1188abf4dba71cf01c9982eaf82000b0b296a976e4e01a3a0984423c22"
         }
       ],
       "properties": [
@@ -71787,7 +71808,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "19942"
+          "value": "23402"
         }
       ]
     },
@@ -100754,6 +100775,7 @@
         "urn:sophiewell:file:source:lib/who-anc-schedule-v1559.js",
         "urn:sophiewell:file:source:lib/who-anemia-hb-v1550.js",
         "urn:sophiewell:file:source:lib/who-cotrimoxazole-v1554.js",
+        "urn:sophiewell:file:source:lib/who-cvd-data.js",
         "urn:sophiewell:file:source:lib/who-hearing-grade-v858.js",
         "urn:sophiewell:file:source:lib/who-hiv-staging-v1554.js",
         "urn:sophiewell:file:source:lib/who-isup-renal-grade-v653.js",
@@ -103294,7 +103316,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "49a677ce8f44b1a4"
+      "value": "26dcfc05c9de1adc"
     },
     {
       "name": "sophiewell:runtimeAssetCount",
@@ -103306,7 +103328,7 @@
     },
     {
       "name": "sophiewell:sourceFileCount",
-      "value": "3999"
+      "value": "4000"
     },
     {
       "name": "sophiewell:rootLockedPackageCount",

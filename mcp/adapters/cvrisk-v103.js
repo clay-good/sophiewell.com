@@ -135,4 +135,18 @@ export default [
       { dom: 'his-ex', arg: 'exercise', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Regular exercise' },
     ],
   },
+  {
+    id: 'who-cvd-risk',
+    summary: 'WHO cardiovascular disease risk, laboratory-based model (Kaptoge 2019, Lancet Glob Health; the 2020 HEARTS charts): 10-year risk of fatal or non-fatal myocardial infarction or stroke from age, sex, systolic BP, total cholesterol (mmol/L), smoking and diabetes, recalibrated to one of 21 GBD world regions (2017). Ages 40-80. Risk levels <5%, 5-<10%, 10-<20%, 20-<30%, >=30%.',
+    compute: F.whoCvdRisk,
+    fields: [
+      { dom: 'whocvd-region', arg: 'region', kind: 'enum', values: F.WHO_CVD_REGIONS, required: true, label: 'World region' },
+      { dom: 'whocvd-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.WHO_CVD_AGES.min, max: F.WHO_CVD_AGES.max },
+      { dom: 'whocvd-sex', arg: 'male', kind: 'enum', values: ['1', '0'], required: true, label: 'Sex (1 = male, 0 = female)' },
+      { dom: 'whocvd-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
+      { dom: 'whocvd-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mmol/L', min: 0, exclusiveMin: true, max: 130 },
+      { dom: 'whocvd-smoke', arg: 'smoker', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Current smoker' },
+      { dom: 'whocvd-dm', arg: 'diabetes', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Diabetes' },
+    ],
+  },
 ];

@@ -1042,3 +1042,5 @@ experience**.
 > v1998, Gail model — [spec-v1998](spec-v1998.md), which adds `gail-bcrat`, checked case by case against NCI's own calculator — is 2399.)
 
 > v2000, Hisayama ASCVD score — [spec-v2000](spec-v2000.md), which adds `hisayama-ascvd`, Japan's guideline risk score — is 2400.)
+
+> v2001, WHO CVD risk — [spec-v2001](spec-v2001.md), which adds `who-cvd-risk`, reproducing all 21 of WHO's regional charts — is 2401.)

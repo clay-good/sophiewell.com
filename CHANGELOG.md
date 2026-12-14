@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- WHO cardiovascular disease risk (2019 charts): the 10-year risk of heart attack or stroke recalibrated to
+  one of 21 world regions, from age, sex, blood pressure, total cholesterol, smoking and diabetes. It
+  reproduces every cell of WHO's 21 printed regional charts. (spec-v2001)
+
 - Hisayama ASCVD score: the 10-year risk of a first heart attack or atherothrombotic stroke for Japanese adults
   aged 40 to 84, from the point score of the Hisayama Study that Japan's 2022 atherosclerosis guideline uses.
   LDL or non-HDL cholesterol can be entered; the factors that scored are named. (spec-v2000)
