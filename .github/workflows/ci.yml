@@ -170,11 +170,15 @@ jobs:
         # repository none of these packages come from. Restricting it to /etc/apt/sources.list refreshes
         # the archive libasound2t64 lives in and touches nothing else. It still fails if the Ubuntu
         # archive itself is unreachable, which is honest.
+        #
+        # spec-v1995: that restriction never worked here. ubuntu-24.04 lists its archive in deb822
+        # form under sources.list.d, so the restricted update refreshed an empty file -- and
+        # `--with-deps` runs its OWN plain `apt-get update`, which read the Microsoft list and failed
+        # on its 403 three times on 2026-12-14 (sweep-3, sweep-2, webkit). So the Microsoft lists are
+        # removed first (none of these packages come from them) and one ordinary update follows.
         run: |
-          sudo apt-get update \
-            -o Dir::Etc::sourcelist=/etc/apt/sources.list \
-            -o Dir::Etc::sourceparts=- \
-            -o APT::Get::List-Cleanup=0
+          sudo grep -lr packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
+          sudo apt-get update
           npx playwright install --with-deps chromium
       - name: Build seed data
         run: SOPHIEWELL_OFFLINE=1 node scripts/build-data.mjs
@@ -218,13 +222,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install Playwright browsers
-        # spec-v1815 / spec-v1828: see the lane above -- the apt index is refreshed first, and only the
-        # Ubuntu archive, because a third-party list answering 403 must not fail this step.
+        # spec-v1815 / spec-v1828 / spec-v1995: see the lane above -- the Microsoft apt lists are
+        # removed, because a third-party list answering 403 must not fail this step.
         run: |
-          sudo apt-get update \
-            -o Dir::Etc::sourcelist=/etc/apt/sources.list \
-            -o Dir::Etc::sourceparts=- \
-            -o APT::Get::List-Cleanup=0
+          sudo grep -lr packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
+          sudo apt-get update
           npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build seed data
         run: SOPHIEWELL_OFFLINE=1 node scripts/build-data.mjs
