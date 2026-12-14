@@ -22,7 +22,7 @@ export default [
     summary: 'fullPIERS — a logistic model for an adverse maternal outcome within 48 h of pre-eclampsia from gestational age, chest pain/dyspnea, oxygen saturation, platelets, creatinine, and AST; ≥ 30% is high risk.',
     compute: F.fullPiers,
     fields: [
-      { dom: 'fp-ga', arg: 'ga', kind: 'number', required: true, label: 'Gestational age', unit: 'weeks' },
+      { dom: 'fp-ga', arg: 'ga', kind: 'number', required: true, label: 'Gestational age', unit: 'weeks', min: 1, max: 45 },
       { dom: 'fp-chest', arg: 'chestPainDyspnea', kind: 'bool', required: false, label: 'Chest pain or dyspnea' },
       { dom: 'fp-spo2', arg: 'spo2', kind: 'number', required: true, label: 'Oxygen saturation', unit: '%', bound: 'spo2' },
       { dom: 'fp-plt', arg: 'platelets', kind: 'number', required: true, label: 'Platelet count', unit: '×10⁹/L', bound: 'platelets' },
@@ -36,7 +36,7 @@ export default [
     compute: F.miniPiers,
     fields: [
       { dom: 'mp-multip', arg: 'multiparous', kind: 'bool', required: false, label: 'Multiparous' },
-      { dom: 'mp-ga', arg: 'ga', kind: 'number', required: true, label: 'Gestational age', unit: 'weeks' },
+      { dom: 'mp-ga', arg: 'ga', kind: 'number', required: true, label: 'Gestational age', unit: 'weeks', min: 1, max: 45 },
       { dom: 'mp-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic blood pressure', unit: 'mmHg', bound: 'sbp' },
       // `lt2` is the reference category the three published coefficients are
       // measured against, and the select offers it as "Negative, trace, or 1+".

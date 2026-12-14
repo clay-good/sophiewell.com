@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `0abf2f75ef5c776d`
-Generated: 2026-12-14T04:16:31.870Z
+Build ID: `9ce24033491e475b`
+Generated: 2026-12-14T04:25:14.276Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -625,7 +625,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/hawkins-talar-v342.js` | 4647 | `e3648c7b917fb070ee79a94daa6a8d3624af39df84f6576ea5e2ee66f2d954ed` |
 | `lib/hazardous-drug-list-check-v1630.js` | 7644 | `fd5b6f4288a5ec170d4ebf6471b0781299250b93340805cc09e1b69bbecb796b` |
 | `lib/hbv-serology-v1400.js` | 10327 | `4ccdd00fa9a38be2c34a788fdd6285a193ce3f3d192118e08de45d4bd04903c0` |
-| `lib/hcc-surveillance-v281.js` | 8850 | `20baa4cf26947a8f9da43045b74dbcd9f82df1e1c868c70da3920eb5c9bf82eb` |
+| `lib/hcc-surveillance-v281.js` | 8901 | `762c7f790df41aaa290a90bc8d9571c317e200c27202ac22e09e0c53cde27e43` |
 | `lib/hcp-exposure-clock-v1655.js` | 10428 | `1b5480baccf3b6cebd0ccc2e6844b6f1fce9fbc54dba0f8baa65976ab5819d43` |
 | `lib/hcp-illness-return-date-v1655.js` | 9169 | `3f92c252a496fea0630d74c97bcffea9a8edaf5b8160948eff0da84208f53fd2` |
 | `lib/hcv-test-sequence-v1400.js` | 6441 | `9f3b1514d5b8bcda6dbe5a65918ef3f76a7ae2a8f27790aa38b9516d47057298` |
@@ -698,7 +698,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/icer-dominance-v1634.js` | 7464 | `f7c585936819529f57448a3c3579c65855ed4e87a2ffe5123f87d304d83f1537` |
 | `lib/ich-m12.js` | 2953 | `5a7cc22e75460b4072e35f80f5df7a36b44a122129eb5cb08d6bc556f38e2f4b` |
 | `lib/icrs-v338.js` | 4467 | `5e29e3d578cccf7cab83c738db4091fe8c9bb8c0c766b3e34e0ec6022499524b` |
-| `lib/id-v137.js` | 26616 | `8c68e1629784769df005e10b350557740e572a7c46575cfa295f382d3cb8273d` |
+| `lib/id-v137.js` | 26637 | `c9a0ab62ffee21e1eb5b39b3dd41f69345212af6b35b144f82fc9c81b8bcdf0a` |
 | `lib/idcrit-v99.js` | 23409 | `ddcfcf56e001acd8bd16d74c3f7a88333807137609ea8f00c75265e14bc3730c` |
 | `lib/ideberg-glenoid-v409.js` | 4070 | `b7cde0877f7d560cb68fc68b7e39b1f8867024c9bccdb1a3fedd89300faff0a9` |
 | `lib/ids-accountability-reconcile-v1635.js` | 7926 | `9a6c2aac334b8da4ff403b7ee1b5b3d011b3646cc4b182bfa2edc7b352b045db` |
@@ -833,7 +833,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/list-intake.js` | 3719 | `a407ff03fbef5ddcd9a47c93c509c141b3fe2bdb9ff2e05ee5e9e7c8b717a1c2` |
 | `lib/lithium-level-check-v1631.js` | 7046 | `a389f8771f41b062037e949ae4a448b5a4ab78de015fac0c682e90c98ac01449` |
 | `lib/live.js` | 1139 | `dfb5bf4712e2ee411d60da2a2b79329c8b9016caedc53224f4bba27f3f9785fe` |
-| `lib/liver-v196.js` | 15180 | `af293f8d20d320576e8aae6a8a1a248a90f5ea7111eba8095e8efbc670718a6b` |
+| `lib/liver-v196.js` | 15304 | `4a81f7a08c48fb3209d534846a886f39eb2008477bb5e7404f94e3f08abe9b46` |
 | `lib/liverpool-adr-causality-v1634.js` | 5692 | `36aaff1e332ac6bc05ef1c5aef7496fcb59bb52358f92e300382b637941551c4` |
 | `lib/lmwh-fondaparinux-dose-check-v1632.js` | 15929 | `95a63accbae9a8d42ce08eda5042673654f0003b1d1bf4973993bac33867feb4` |
 | `lib/lodwick-grade-v496.js` | 3715 | `8c5aee72ee779640837fa2cba4ae459aff9e50b9c76c6da64751c2077ae3f283` |
@@ -988,7 +988,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/neos-v538.js` | 9056 | `3bcd19617b026ab3f19671b6cc88d792a72e8afef8df1ccafa9f1d01e19be77b` |
 | `lib/neostigmine-reversal-dose-v1636.js` | 7794 | `f01340992ae59706a679fc87ff81116fed2cb140fc86425dc92cbb527c944383` |
 | `lib/nephro-fluids-v204.js` | 18586 | `4c5dfaa688ca1bbb71951645586d3eda8a6a2c47c12660f0920af2d74742b4b1` |
-| `lib/nephro-v127.js` | 18370 | `f9a60e614a867ce678be8f1b772507e129b17afb2f858e0d1bd71dd05fa41a5d` |
+| `lib/nephro-v127.js` | 18391 | `daae4197b73411b809b0c097f912e29c6e06ba4f63b500458c37c15729cef9dd` |
 | `lib/nephro-v92.js` | 28044 | `a08210a75ddfd8b82baddeb19afd2b03979c190c935efbd4f5f7dd2c54c7ed30` |
 | `lib/nephrology-v226.js` | 15659 | `d782355a6150bf8921f88fa1f89282bd37119411c557b03ed53b288bbdc079b2` |
 | `lib/nerot-sirveaux-v1429.js` | 4806 | `9e8a648e2fc87ea9b376aebd3d84cdfb65416fdd751934e3d9a2deb1ccc34089` |
@@ -1034,7 +1034,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nsofa-v526.js` | 11793 | `9cffb7e6ed1898a4ad285511addab87600d78d52465edd642e2fcd6e90b37e3d` |
 | `lib/ntm-pulmonary-v827.js` | 8102 | `82c3c0a8bb0b4f3f6835889604ae3cfa99146ae73b4a193d2deb389fa70560e1` |
 | `lib/nuc-med-breastfeeding-interruption-v1635.js` | 8015 | `7bed890c2ebf1edb3e129993c1d879af43e364a115d08b3969d45a8d7ddbc792` |
-| `lib/num.js` | 33304 | `b139107f1ec5256c92005ec75a1403016a8c4da3adabb044551d05790118dd01` |
+| `lib/num.js` | 34256 | `94f48fa9685aebbea1c9839453981e9ad881afbc916010ec479bc5de6af04be8` |
 | `lib/nunley-vertullo-v455.js` | 3085 | `6f287a16c80ba5d73e2bb2c15989a7aa81d8335767f0a36e8c67c3203b357439` |
 | `lib/nurse-license-training-requirements-v1397.js` | 12627 | `76373d6aa53f8e9b30a28e775b39f85a6e738ed4c6c2a2e65b006122c99cd98b` |
 | `lib/nurse-staffing-ratio-check-v1396.js` | 9772 | `2e3aad20d2fb1dff1651ddf3a00503c9b2ae6ddbce58e04dda45282962e1aca7` |
@@ -1055,7 +1055,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/nyhus-hernia-v400.js` | 4753 | `e95f3e6d388ce3f0e80744bbbe6db2cd4a072334c1cef4efde87ac9155e6f7be` |
 | `lib/nys-newborn-screen-planner-v1394.js` | 7801 | `768e7f1be941a3f622b158d57f147764994c8d6afff6e838394aabe6a2ba1e74` |
 | `lib/o-rads-v326.js` | 4404 | `92d6104c9737cad58b5bfd157d613629c1aef44e853eaee54256638ed7d64eeb` |
-| `lib/ob-v138.js` | 22390 | `bf3c6606a59851be0f912ff19e467765624febf15d5ee88bfa60285cac8a84f9` |
+| `lib/ob-v138.js` | 22973 | `1ad5ae1178ce20ff528f97d83cf887750ca05f5ad7ade2924b7dab243530d7cc` |
 | `lib/obgyn-v225.js` | 16327 | `cffcae6729ab497480ca08549dab3eeae0328ea457d0cb2cf0d091ba2916fa19` |
 | `lib/obgyn-v250.js` | 8507 | `2fea6850b4a2a0ed57e511b9b331efac4e6b2cef8e6b98840e66da0e93a1b3ed` |
 | `lib/occupational-dose-limit-check-v1635.js` | 6182 | `782eb92e7ce1d90a0c56e6f0a6394ceb6b023cfdd548778561701cbbaa7ca3b5` |
@@ -1253,7 +1253,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pulm-copd-v205.js` | 17658 | `3fee26d1381a759e9921041df89b9d70716b22c75e27ff9e28d31f62fc74184d` |
 | `lib/pulm-v114.js` | 18455 | `dfa16add429f4bf2d5eceb5457a98a2c1ebe1f01e57cac250a9ee1ccb555e4c6` |
 | `lib/pulm-v91.js` | 22975 | `29af464bfbef738b160a4b62665c6719dac15cf48ba4f9fb973bc128c9bb8682` |
-| `lib/pulmnod-v115.js` | 21560 | `461778e4e4ab4ae8b4e98ac25d490e9c6c4a587e8f79d313d3356b3866d98909` |
+| `lib/pulmnod-v115.js` | 21609 | `04f7412824ec2c51a6b126be36c507f12fad57e4f4c845529a650170b36be802` |
 | `lib/pulmonary-risk-v221.js` | 16597 | `5c142e4789935592b2e6f34eb850b2f8d63f56289e0a0da9641eab3e37862ca4` |
 | `lib/puqe24-v553.js` | 10458 | `97bff15d22021c1a21761c57fee54d19c8b70d286e7d3b52ab820105b0424b91` |
 | `lib/push-tool-v662.js` | 4843 | `0c6fa9721ac595d78e6f85f229f31092e1d6b1b11e9bc770a02b48c8195bb0c2` |
@@ -1515,7 +1515,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/tranexamic-acid-renal-dose-v1632.js` | 5900 | `ca7a9c430fad4cef812f16b0dcfbbf808ea01289c61daf1f713b221c7298a2c7` |
 | `lib/transfusion-v292.js` | 6798 | `c73a51df1f2c06c305c62fb50de82c9e63a64c5de418037aa30d6f4f1c6b0105` |
 | `lib/transplant-formulation-switch-v1633.js` | 7426 | `0e9ef9c63a49bb29fcf09a467a035861ed391f1e718eca09443be26e29a928a2` |
-| `lib/trauma-v108.js` | 24188 | `65e4201fd5f7e6a43380dae1df3d08ef0272a019cb444afdd6da56f743dc50e0` |
+| `lib/trauma-v108.js` | 24223 | `2ea50f3ac7677a147a88488129d2006c3aaf94ea1162d8dbbb2c81678673ed2a` |
 | `lib/traumaclass-v109.js` | 22977 | `da79e748f0fd00ac5b696264125a39bd0e495aa7d06102ffd0a96b7e95a3503f` |
 | `lib/traynelis-v448.js` | 2912 | `9d4abfa8bb4d994648678605ccd5e3e4749993a66f49f232310d39cd8cfd4cad` |
 | `lib/tree.js` | 5187 | `947cd24aa948c81432844601adc03446917bcb5e32ac187f66491bcd3420df08` |
@@ -2571,7 +2571,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/nyhus-hernia-v400.js` | 1407 | `6d5f792be20956e8f37f0843db29e71946ef49ada416faac5491d0ae6b54b8c0` |
 | `mcp/adapters/nys-newborn-screen-planner-v1394.js` | 2028 | `e545728f6b7613bd673e50d399793ecb7356545585790a2fafd23f16d4e63b7b` |
 | `mcp/adapters/o-rads-v326.js` | 1337 | `f3ac71d4b37e02b3359ea3eb105a7120c1443c49d99f05f8dc844a10679113d7` |
-| `mcp/adapters/ob-v138.js` | 5666 | `f265d0de5bc82dfcd534b56a197c300e42818646d4ce47790731446695828751` |
+| `mcp/adapters/ob-v138.js` | 5700 | `839bf97e9d35c8ea6dfb3a625e2bb59bedf96737fef6356cd5f5ca5acfd55ef7` |
 | `mcp/adapters/obgyn-v225.js` | 6346 | `fc6c360447416c07e8c5f62496cb9cfef05937249416ed1ed30c87c600a62fa0` |
 | `mcp/adapters/obgyn-v250.js` | 3677 | `15b01f381193c4fe5ca719d73fb8e56e44f22ad4f78737b4358da21dd78d7d25` |
 | `mcp/adapters/occupational-dose-limit-check-v1635.js` | 1269 | `5dcd1de8b3a4385827703b087d42ad5c1201aee52cab6ccd3c0be9f0fc45fe3d` |
@@ -3145,7 +3145,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v135.js` | 11789 | `b7d89d79baaf610927d39fbc14979307d9a576f4bd6509e3733f08c6198dbc8f` |
 | `views/group-v136.js` | 11767 | `cfd2d8320c8733802920adc027300a2a967e0d288d9611a7b6c996e91aeb6508` |
 | `views/group-v137.js` | 13875 | `1d8a8f732dff51537ee7a9c27217efba7dfc58114fcb8c2bcb0737182b44ab29` |
-| `views/group-v138.js` | 11651 | `89fa249ddc43fa73e11071ea72d81404773f65738e102b076da10cea2b51f9c4` |
+| `views/group-v138.js` | 11651 | `c617b0fb85665a7192e585e0387d94cff6a2e84926c9a0468ce0a420e40eb7d3` |
 | `views/group-v1389.js` | 11505 | `55b59d49e7a2f40d770e08db8980264df2e8fa13e1beb72227b8274312e90efd` |
 | `views/group-v139.js` | 12916 | `4aa5c0e09761f7dd4e664b53574cae8e6c084edb59b92f5681f19cb29200a436` |
 | `views/group-v1390.js` | 11347 | `028f5667ff6fa028c972d8457d0f33fbe02cba3efca608c0804166f9fbc6359d` |

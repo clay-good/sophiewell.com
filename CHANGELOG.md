@@ -21,6 +21,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Risk models no longer round a small or large probability to a certainty: the kidney failure risk at an eGFR
+  of 90 reads "under 0.1%", not "0%", and a 100 mm lung nodule reads "over 99.9%", not "100%". fullPIERS and
+  miniPIERS now refuse an impossible gestational age instead of answering "0% … low risk" from it.
+
 - No answer writes a number in programming notation any more: a carrier probability after 20 unaffected sons
   reads "9.537 × 10⁻⁷", not "9.537e-7", and EEG band power at its worked example reads "6.071 × 10⁻⁹".
   Thirteen tools were affected.

@@ -88,7 +88,7 @@ export const renderers = {
   // ----- 2.2 fullpiers --------------------------------------------------
   'fullpiers'(root) {
     note(root, 'fullPIERS (von Dadelszen 2011): the probability of an adverse maternal outcome within 48 h of pre-eclampsia. Enter creatinine in µmol/L. A predicted probability of 30% or more is the high-risk rule-in cut-point.');
-    root.appendChild(field('Gestational age (weeks)', 'fp-ga', { step: '0.1', min: 0, max: 45, placeholder: 'e.g. 32' }));
+    root.appendChild(field('Gestational age (weeks)', 'fp-ga', { step: '0.1', min: 1, max: 45, placeholder: 'e.g. 32' }));
     root.appendChild(checkField('Chest pain or dyspnea', 'fp-chest'));
     root.appendChild(field('Oxygen saturation, SpO₂ (%)', 'fp-spo2', { step: '1', min: 0, max: 100, placeholder: 'e.g. 96' }));
     root.appendChild(field('Platelet count (×10⁹/L)', 'fp-plt', { max: 4000, step: '1', min: 0, placeholder: 'e.g. 120' }));
