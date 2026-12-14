@@ -10303,6 +10303,7 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 ### lib/cvrisk-v103.js
 - `score2`
 - `score2-op`
+- `score2-diabetes`
 - `mesa-chd`
 - `framingham-cvd`
 - `reynolds-risk`

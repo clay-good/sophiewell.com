@@ -39,6 +39,23 @@ export default [
     ],
   },
   {
+    id: 'score2-diabetes',
+    summary: 'SCORE2-Diabetes (ESC 2023): the European 10-year fatal + non-fatal CVD risk for adults 40-69 with type 2 diabetes, region-calibrated, from SCORE2\'s factors plus age at diagnosis, HbA1c (mmol/mol), and eGFR.',
+    compute: F.score2Diabetes,
+    fields: [
+      { dom: 's2d-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: 40, max: 69 },
+      { dom: 's2d-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
+      { dom: 's2d-dx', arg: 'ageAtDiagnosis', kind: 'number', required: true, label: 'Age at type 2 diabetes diagnosis', unit: 'years', min: 0, max: 130 },
+      { dom: 's2d-smoke', arg: 'smoker', kind: 'bool', label: 'Current smoker' },
+      { dom: 's2d-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
+      { dom: 's2d-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mmol/L', min: 0, exclusiveMin: true, max: 20 },
+      { dom: 's2d-hdl', arg: 'hdl', kind: 'number', required: true, label: 'HDL cholesterol', unit: 'mmol/L', min: 0, max: 5 },
+      { dom: 's2d-a1c', arg: 'hba1c', kind: 'number', required: true, label: 'HbA1c', unit: 'mmol/mol', min: 20, max: 200 },
+      { dom: 's2d-egfr', arg: 'egfr', kind: 'number', required: true, label: 'eGFR', unit: 'mL/min/1.73m2', min: 0, exclusiveMin: true, max: 200 },
+      { dom: 's2d-region', arg: 'region', kind: 'enum', values: REGIONS, required: true, label: 'Calibration risk region' },
+    ],
+  },
+  {
     id: 'mesa-chd',
     summary: 'MESA 10-year CHD risk (McClelland 2015): the Multi-Ethnic Study of Atherosclerosis engine, with and without the coronary artery calcium (Agatston) score, from age, sex, race/ethnicity, lipids, BP, diabetes, smoking, family history, and lipid/BP medication.',
     compute: F.mesaChd,

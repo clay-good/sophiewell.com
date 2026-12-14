@@ -3027,6 +3027,8 @@ const UTILITIES = [
   // non-HDL / remnant fractions in Group E. views/group-v28.js, lib/cvrisk-v103.js.
   { id: 'score2',                 name: 'SCORE2 (ESC 2021, 10-year CVD risk, age 40-69)',   group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'score2-op',              name: 'SCORE2-OP (ESC 2021, 10-year CVD risk, age >= 70)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v1988: the type 2 diabetes model, built from the authors' calculator spreadsheet.
+  { id: 'score2-diabetes',        name: 'SCORE2-Diabetes (ESC 2023, 10-year CVD risk in type 2 diabetes)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'mesa-chd',               name: 'MESA 10-Year CHD Risk (with coronary-artery calcium)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'framingham-cvd',         name: 'Framingham General CVD Risk + Vascular Age (2008)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'reynolds-risk',          name: 'Reynolds Risk Score (hsCRP + family history)',     group: 'G', audiences: ['clinicians', 'educators'], clinical: true },

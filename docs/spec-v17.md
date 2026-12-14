@@ -141,6 +141,7 @@ when the primary source publishes per-band guidance per
 - **Formula:** SCORE2 sex-specific Cox baseline + 4 additional T2DM-specific covariate coefficients from Table 3 of the primary paper.
 - **Bands:** Same as SCORE2/SCORE2-OP by age band.
 - **Worked example:** Female, 60, T2DM diagnosed age 55, HbA1c 64 mmol/mol, eGFR 70, SBP 140, non-HDL 4.0, low-risk region → ~10% → high.
+- **Shipped at [spec-v1988](spec-v1988.md)** from the authors' calculator spreadsheet. As built it takes total and HDL cholesterol (not non-HDL), prints no risk band (the paper states none), and uses the paper's own worked examples.
 
 ### 3.2 Heart-failure mortality and disposition
 

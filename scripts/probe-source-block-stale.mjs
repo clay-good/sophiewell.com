@@ -33,11 +33,8 @@ const BLOCKED = [
     open: false, why: 'the sources disagree with each other; parked at spec-v1907' },
   { id: 'pg-sga', doi: '10.1038/sj.ejcn.1601412', expect: 'Patient-Generated Subjective Global Assessment',
     open: false, why: 'the instrument is licensed' },
-  // Open, and blocked for a different reason. Registered so the gate does not
-  // report it as news, and so the real obstacle stays written down.
-  { id: 'score2-diabetes', doi: '10.1093/eurheartj/ehad260', expect: 'SCORE2-Diabetes',
-    open: true, why: 'OPEN, but its Table 2 is rounded and does not reproduce the paper\'s own worked '
-      + 'examples; the exact component effects are in a reCAPTCHA-gated supplement (spec-v1923)' },
+  // score2-diabetes was registered here as open but blocked; it was built at spec-v1988 from the
+  // authors' calculator spreadsheet, which Europe PMC serves among the article's supplementary files.
 ];
 
 const API = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';

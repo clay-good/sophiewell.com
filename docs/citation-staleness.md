@@ -400,6 +400,7 @@ pattern (ESC). Cadence is on-publication (region recalibration).
 |---|---|---|---|---|---|
 | score2 | SCORE2 10-year cardiovascular-risk algorithm (age 40-69, four European risk regions) | 2021 ESC SCORE2 (SCORE2 working group, Eur Heart J 42(25):2439) | same | 2026-06-18 | current -- the 2021 ESC SCORE2 algorithm is the latest; Class B, review on-publication of the next ESC region recalibration. The sex-specific betas, baseline survivals, and per-region scale1/scale2 pairs are the published values |
 | score2-op | SCORE2-OP 10-year cardiovascular-risk algorithm (age >= 70, four European risk regions) | 2021 ESC SCORE2-OP (SCORE2-OP working group, Eur Heart J 42(25):2455) | same | 2026-06-18 | current -- the 2021 ESC SCORE2-OP algorithm is the latest; Class B, review on-publication of the next ESC region recalibration. The sex-specific betas, baseline survivals/means, and per-region scale1/scale2 pairs are the published values |
+| score2-diabetes | SCORE2-Diabetes 10-year cardiovascular-risk algorithm (type 2 diabetes, age 40-69, four European risk regions) | 2023 ESC SCORE2-Diabetes (SCORE2-Diabetes working group, Eur Heart J 44(28):2544) | same | 2026-12-14 | current -- the 2023 ESC SCORE2-Diabetes algorithm is the latest; coefficients from the authors' calculator spreadsheet (spec-v1988); Class B, review on-publication of the next ESC diabetes recalibration. |
 
 ## spec-v105 vascular & cardiac-surgery instruments (added 2026-06-18)
 

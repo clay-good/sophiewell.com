@@ -1028,3 +1028,5 @@ experience**.
 > v1657 (tool 11), ED Throughput — [spec-v1657](spec-v1657.md), which adds `ed-throughput-measures` from CMS's Hospital OQR Specifications Manual v20.0 (OP-18 and its three strata, OP-22), read December 8, 2026 once the owner accepted the AMA CPT license for the download, with no CPT code or descriptor reproduced — is 2392.)
 
 > v1914, ARVC arrhythmic risk — [spec-v1914](spec-v1914.md), which adds `arvc-risk` from the 2022 republication of the Cadrin-Tourigny ARVC model (the 2019 original is retracted) — is 2393.)
+
+> v1988, SCORE2-Diabetes — [spec-v1988](spec-v1988.md), which adds `score2-diabetes` from the authors' own calculator spreadsheet for the 2023 SCORE2-Diabetes model (open access, PMC10361012) — is 2394.)

@@ -17,6 +17,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- SCORE2-Diabetes: the European 10-year cardiovascular risk model for people aged 40 to 69 with type 2
+  diabetes, which adds the age at diagnosis, HbA1c and eGFR to SCORE2. Its coefficients come from the
+  authors' own calculator spreadsheet and reproduce it to twelve decimal places and the paper's worked
+  examples exactly. It prints the percentage with no risk category, because the paper states none, and it
+  refuses an HbA1c entered as a percentage instead of mmol/mol. The catalog is now 2,394 tools. (spec-v1988)
+
 - `/.well-known/security.txt`, so a security researcher can find how to report a problem.
 
 ### Fixed

@@ -144,6 +144,37 @@ export const renderers = {
     postureNote(root);
   },
 
+  // ----- spec-v1988 score2-diabetes ---------------------------------------
+  'score2-diabetes'(root) {
+    root.appendChild(field(`Age (years, ${M.SCORE2DM_AGES.min}-${M.SCORE2DM_AGES.max})`, 's2d-age', { min: M.SCORE2DM_AGES.min, max: M.SCORE2DM_AGES.max, placeholder: '60' }));
+    root.appendChild(selectField('Sex', 's2d-sex', SEX_OPTS));
+    segmentedFromSelect(root.querySelector('#s2d-sex'));
+    root.appendChild(field('Age at type 2 diabetes diagnosis (years)', 's2d-dx', { min: BOUNDS.ageYears.min, max: M.SCORE2DM_AGES.max, placeholder: '50' }));
+    root.appendChild(checkField('Current smoker', 's2d-smoke'));
+    root.appendChild(field('Systolic BP (mmHg)', 's2d-sbp', { ...SBP_FIELD, placeholder: '140' }));
+    root.appendChild(field('Total cholesterol (mmol/L)', 's2d-tc', { min: 1, max: 20, step: '0.1', placeholder: '5.5' }));
+    root.appendChild(field('HDL cholesterol (mmol/L)', 's2d-hdl', { min: 0.2, max: 5, step: '0.1', placeholder: '1.3' }));
+    root.appendChild(field('HbA1c (mmol/mol, IFCC)', 's2d-a1c', { min: 20, max: 200, placeholder: '70' }));
+    root.appendChild(field('eGFR (mL/min/1.73 m², CKD-EPI)', 's2d-egfr', { min: 1, max: BOUNDS.eGFR.max, placeholder: '60' }));
+    root.appendChild(selectField('European risk region', 's2d-region', REGION_OPTS));
+    const o = out(); root.appendChild(o);
+    const ids = ['s2d-age', 's2d-sex', 's2d-dx', 's2d-smoke', 's2d-sbp', 's2d-tc', 's2d-hdl', 's2d-a1c', 's2d-egfr', 's2d-region'];
+    wire(ids, () => safe(o, () => {
+      const r = M.score2Diabetes({
+        age: optNum('s2d-age'), male: isMale('s2d-sex'), ageAtDiagnosis: optNum('s2d-dx'), smoker: chk('s2d-smoke'),
+        sbp: optNum('s2d-sbp'), totalChol: optNum('s2d-tc'), hdl: optNum('s2d-hdl'),
+        hba1c: optNum('s2d-a1c'), egfr: optNum('s2d-egfr'), region: selVal('s2d-region'),
+      });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band },
+        { label: '10-year CVD risk', value: `${r.risk}%` },
+      ]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
+
   // ----- 2.3 mesa-chd ----------------------------------------------------
   'mesa-chd'(root) {
     root.appendChild(field(`Age (years, ${M.MESA_AGES.min}-${M.MESA_AGES.max})`, 'mesa-age', { min: M.MESA_AGES.min, max: M.MESA_AGES.max, placeholder: '60' }));
