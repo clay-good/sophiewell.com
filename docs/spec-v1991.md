@@ -32,6 +32,10 @@ negative or unknown" lists a select's answers and is not read as a range. Each c
 The likelihood ratio also had the wrong refusal. Past its 1,000,000 cap it said "Enter a likelihood ratio
 greater than 0", as if the field were blank. An entered value now gets the range it has to be in.
 
+The finder that gates this kind of refusal (`probe-entered-asked-for`, an entered value answered with the
+blank field's "Enter …" sentence) drove only ±999,999, one short of Fagan's cap. It now also drives a
+billion; run against the old library it reports the Fagan row, and against the fixed one it reports 0.
+
 One judged row from spec-v1990 is dropped: the rectal artesunate weight's refusal is a dosing rule ("none
 above 20 kg for a child under 6"), not a range sentence, and the stricter list correctly does not read it as
 one.

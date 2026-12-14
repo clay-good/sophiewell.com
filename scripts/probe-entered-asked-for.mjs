@@ -44,7 +44,10 @@ import { REGISTRY } from '../mcp/catalog.js';
 
 const i = process.argv.indexOf('--id');
 const onlyId = i > -1 ? process.argv[i + 1] : null;
-const IMPOSSIBLE = ['999999', '-999999'];
+// spec-v1991: 999999 sits just under a cap of 1,000,000, and the Fagan nomogram's likelihood ratio had
+// exactly that cap, refused past it with "Enter a likelihood ratio greater than 0" -- the blank-field
+// sentence. A billion is past every cap in the catalog.
+const IMPOSSIBLE = ['999999', '-999999', '1000000000'];
 
 const said = (e, inputs) => {
   try {
