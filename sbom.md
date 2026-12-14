@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `8ab80a04acbe0cc8`
-Generated: 2026-12-14T06:35:16.423Z
+Build ID: `11995082cd5a72f2`
+Generated: 2026-12-14T06:47:47.351Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -1253,7 +1253,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/pulm-copd-v205.js` | 17658 | `3fee26d1381a759e9921041df89b9d70716b22c75e27ff9e28d31f62fc74184d` |
 | `lib/pulm-v114.js` | 18455 | `dfa16add429f4bf2d5eceb5457a98a2c1ebe1f01e57cac250a9ee1ccb555e4c6` |
 | `lib/pulm-v91.js` | 22975 | `29af464bfbef738b160a4b62665c6719dac15cf48ba4f9fb973bc128c9bb8682` |
-| `lib/pulmnod-v115.js` | 21609 | `04f7412824ec2c51a6b126be36c507f12fad57e4f4c845529a650170b36be802` |
+| `lib/pulmnod-v115.js` | 22433 | `6762dda8b527cb431612f0df379a79884e9bff4cb72a3d3e22a8b846153e64f2` |
 | `lib/pulmonary-risk-v221.js` | 16597 | `5c142e4789935592b2e6f34eb850b2f8d63f56289e0a0da9641eab3e37862ca4` |
 | `lib/puqe24-v553.js` | 10458 | `97bff15d22021c1a21761c57fee54d19c8b70d286e7d3b52ab820105b0424b91` |
 | `lib/push-tool-v662.js` | 4843 | `0c6fa9721ac595d78e6f85f229f31092e1d6b1b11e9bc770a02b48c8195bb0c2` |

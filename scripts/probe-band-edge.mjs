@@ -57,6 +57,12 @@ const JUDGED = {
   'pc-ptsd5:all fields:same-figure': 'two different situations both score 0 -- no traumatic event reported, '
     + 'so the five symptom items are not asked, and an event reported with no symptoms -- and each reading '
     + 'says which it is. The screen is not banded on the figure there, and the gate is a different field.',
+  // spec-v1985: the turn is the mass clause, which keys on the entered SIZE, not on the probability: past 30 mm
+  // the lesion is a mass (Fleischner glossary) and the answer says so, printing the size that decides it.
+  'mayo-spn:ms-diam:same-figure': 'the answer turns at a 30 mm diameter, where the lesion becomes a mass and the '
+    + 'band adds that the model does not describe it; that clause prints the diameter, not the probability.',
+  'brock-nodule:bn-size:same-figure': 'the answer turns at a 30 mm size, where the lesion becomes a mass and the '
+    + 'band adds that the model does not describe it; that clause prints the size, not the probability.',
 };
 
 // A reading that says it cannot be read is not a band of this figure, so a change into or out of one is not

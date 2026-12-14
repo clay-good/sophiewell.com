@@ -49,3 +49,13 @@ test('spec-v1741: a value ten times past its envelope is refused, not scored', (
   assert.match(badAge.band, /age/);
   assert.equal(mayoSpn({ ...ex, age: 110 }).valid, true);
 });
+
+// spec-v1985: past 30 mm the lesion is a mass, and the answer says the model was not built for it.
+test('mayo-spn names a lesion over 30 mm as a mass outside the model', () => {
+  const big = mayoSpn({ age: 60, diameter: 100 });
+  assert.equal(big.outsidePopulation, true);
+  assert.ok(big.band.endsWith(' At 100 mm this lesion is a mass, not a nodule (over 30 mm in the Fleischner Society glossary), so it is outside what this model was built for and the figure extrapolates beyond it.'));
+  const nodule = mayoSpn({ age: 60, diameter: 30 });
+  assert.equal(nodule.outsidePopulation, false);
+  assert.doesNotMatch(nodule.band, /mass/);
+});

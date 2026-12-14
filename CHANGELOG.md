@@ -21,6 +21,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Mayo and Brock lung-nodule calculators now say when a lesion over 30 mm is a mass rather than a nodule,
+  which neither model was built for.
+
 - The kidney failure risk equation now says when an eGFR of 60 or more puts the patient outside the CKD stage 3
   to 5 population it was built on, instead of offering a near-zero risk as if it applied.
 

@@ -68,3 +68,11 @@ test('spec-v1755: brockNodule refuses a half nodule; whole counts and the worked
   assert.match(half.band, /whole number/);
   assert.equal(brockNodule({ ...ex, count: 2 }).valid, true);
 });
+
+// spec-v1985: past 30 mm the lesion is a mass, and the answer says the model was not built for it.
+test('brock-nodule names a lesion over 30 mm as a mass outside the model', () => {
+  const big = brockNodule({ age: 65, size: 45, type: 'solid', count: 1 });
+  assert.equal(big.outsidePopulation, true);
+  assert.ok(big.band.endsWith(' At 45 mm this lesion is a mass, not a nodule (over 30 mm in the Fleischner Society glossary), so it is outside what this model was built for and the figure extrapolates beyond it.'));
+  assert.equal(brockNodule({ age: 65, size: 15, type: 'solid', count: 1 }).outsidePopulation, false);
+});
