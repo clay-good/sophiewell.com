@@ -43,11 +43,16 @@ function enumExampleValues() {
 // added later, account for the rest. What still does not resolve is a select
 // whose options are computed at render time rather than named anywhere, and
 // those keep printing the raw value, as they always did.
-const MIN_RESOLVED = 863;
+//
+// spec-v1996: measured with the tool's own compute function, as the build now
+// passes it -- 2,367 resolve scoped to the tool's library, against 1,947 from
+// the old catalog-wide pool, which gave up wherever two libraries' lists covered
+// the same values.
+const MIN_RESOLVED = 2367;
 
 test('the option text still resolves for as many example values as it did', async () => {
   const labels = await loadOptionLabels();
-  const resolved = enumExampleValues().filter(({ id, field, value }) => optionText(labels.get(id), field, value));
+  const resolved = enumExampleValues().filter(({ id, field, value }) => optionText(labels.get(id), field, value, getCalculator(id).compute));
   assert.ok(
     resolved.length >= MIN_RESOLVED,
     `only ${resolved.length} enum example values resolve to option text, was ${MIN_RESOLVED}. ` +
@@ -188,4 +193,23 @@ test('a view label names the field it was read from', () => {
   assert.equal(labels.get('roi').get('roi-dob'), 'DOB');
   assert.equal(labels.get('discharge-instr').get('di-dx'), 'Diagnosis');
   assert.equal(labels.get('wallet-card').get('wc-ec'), 'Emergency contact');
+});
+
+// spec-v1996: the lib-wide fallback pool is scoped to the tool's own library.
+// It was catalog-wide, and "exactly one list covers these values" picked
+// lib/cgvhd-severity-v911.js's grades for the Poisoning Severity Score, and a
+// vitiligo grade for every Copenhagen Burnout Inventory item. A list from
+// another library may lend only a capitalization of the same word.
+test('a tool never prints another library\'s option wording', async () => {
+  const labels = await loadOptionLabels();
+  const rows = [];
+  for (const { id, field, value } of enumExampleValues()) {
+    const rec = getCalculator(id);
+    const text = optionText(labels.get(id), field, value, rec.compute);
+    if (text) rows.push([id, text]);
+  }
+  const pss = rows.filter(([id]) => id === 'poisoning-severity-score').map(([, t]) => t);
+  assert.ok(!pss.some((t) => /impairment|not involved/.test(t)), `PSS borrowed: ${pss.join('; ')}`);
+  const cbi = rows.filter(([id]) => id === 'cbi').map(([, t]) => t);
+  assert.ok(!cbi.some((t) => /pigment/.test(t)), `CBI borrowed: ${cbi.join('; ')}`);
 });

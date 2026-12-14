@@ -342,6 +342,8 @@ function bankFromArray(arr) {
 
 async function loadLibBanks() {
   const banks = [];
+  bankOwner = new Map();
+  const owners = bankOwner;
   for (const file of readdirSync(LIB).filter((f) => f.endsWith('.js'))) {
     let mod;
     try { mod = await import(pathToFileURL(join(LIB, file)).href); } catch { continue; }
@@ -350,7 +352,7 @@ async function loadLibBanks() {
       // Two entries at least: a one-entry array names nothing and would match
       // any single-value field.
       const options = bankFromArray(value);
-      if (options) { banks.push(options); continue; }
+      if (options) { owners.set(options, mod); banks.push(options); continue; }
       // An array of item records, each carrying its own option list --
       // `WAYNE_SIGNS` is `[{ key: 'pulse', text: 'Casual pulse rate', options:
       // [['over90', 'Above 90/min', 3], ...] }, ...]`. The item list is not a
@@ -361,7 +363,7 @@ async function loadLibBanks() {
         if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
         if (!Array.isArray(item.options) || item.options.length < 2) continue;
         const nested = bankFromArray(item.options);
-        if (nested) banks.push(nested);
+        if (nested) { owners.set(nested, mod); banks.push(nested); }
       }
     }
   }
@@ -379,12 +381,41 @@ async function loadLibBanks() {
   });
 }
 
-function bankText(declared, value) {
+// spec-v1996: a bank is read only from the library module the tool computes
+// with. The pool was catalog-wide, and "exactly one covering bank" is not the
+// same as "this tool's bank": the Poisoning Severity Score's grades
+// ['na','0','1','2','3'] were covered by one bank in lib/cgvhd-severity-v911.js
+// alone, so its page printed "2 - moderate, significant impairment without
+// major disability", a chronic-GVHD grade, as the PSS option picked. With
+// `compute` given, a bank counts only when its module exports that function.
+let bankOwner = new Map();
+function ownsCompute(bank, compute) {
+  const mod = bankOwner.get(bank);
+  return !!mod && Object.values(mod).includes(compute);
+}
+
+function bankText(declared, value, compute) {
   if (!libBanks) return null;
-  const covering = libBanks.filter((b) => declared.every((v) => b.has(String(v))));
-  if (covering.length !== 1) return null;
+  const all = libBanks.filter((b) => declared.every((v) => b.has(String(v))));
+  const covering = typeof compute === 'function' ? all.filter((b) => ownsCompute(b, compute)) : all;
+  if (covering.length !== 1) {
+    // No list of the tool's own: another library's label is used only when it
+    // is the same word, differently capitalized ("Male" for `male`), which
+    // carries no one else's wording.
+    if (covering.length || typeof compute !== 'function') return null;
+    const same = [...new Set(all.map((b) => b.get(String(value)))
+      .filter((t) => typeof t === 'string' && t.trim().toLowerCase() === String(value).toLowerCase())
+      .map((t) => t.trim()))];
+    return same.length === 1 ? same[0] : null;
+  }
   const text = covering[0].get(String(value));
-  return typeof text === 'string' && text.trim() ? text.trim() : null;
+  if (typeof text !== 'string' || !text.trim()) return null;
+  // The tool's own list gives the bare word as its label (`['male', 'female']`):
+  // print it as a label, capitalized, rather than as the raw token it also is.
+  // The pool used to borrow "Male" from some other library; this is the same
+  // word with no one else's wording attached.
+  const t = text.trim();
+  return t === String(value) && /^[a-z]+$/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 }
 
 /**
@@ -392,13 +423,13 @@ function bankText(declared, value) {
  * safely. `field` is an MCP registry field record; `tileOptions` is one tile's
  * entry from `loadOptionLabels()`.
  */
-export function optionText(tileOptions, field, value) {
+export function optionText(tileOptions, field, value, compute) {
   if (!field || field.kind !== 'enum') return null;
   const declared = Array.isArray(field.values) ? field.values : [];
   if (!declared.length) return null;
   const options = tileOptions?.get(field.dom);
   if (!options || !declared.every((v) => options.has(String(v)))) {
-    return bankText(declared, value);
+    return bankText(declared, value, compute);
   }
   const text = options.get(String(value));
   return typeof text === 'string' && text.trim() ? text.trim() : null;

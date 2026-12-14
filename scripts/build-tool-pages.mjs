@@ -604,7 +604,7 @@ function clampOption(text) {
   return clamped;
 }
 
-function exampleValue(field, raw, tileOptions) {
+function exampleValue(field, raw, tileOptions, compute) {
   const value = String(raw ?? '').trim();
   if (!value) return '';
   if (field.kind === 'bool' || field.kind === 'boolean') {
@@ -616,7 +616,7 @@ function exampleValue(field, raw, tileOptions) {
   if (YES_NO[value.toLowerCase()]) return YES_NO[value.toLowerCase()];
   // What the reader would have picked on screen, when the select behind this
   // field can be identified with certainty. Otherwise the raw value stands.
-  const picked = optionText(tileOptions, field, value);
+  const picked = optionText(tileOptions, field, value, compute);
   if (picked) return clampOption(picked);
   const unit = typeof field.unit === 'string' ? field.unit.trim() : '';
   const numeric = /^-?\d+(\.\d+)?$/.test(value);
@@ -683,7 +683,7 @@ function exampleRows(tileId, meta, optionLabels) {
     const field = byDom.get(dom);
     if (!field) return null; // partial join would misstate the example
     const label = shortLabel(field.label);
-    const value = exampleValue(field, raw, optionLabels?.get(tileId));
+    const value = exampleValue(field, raw, optionLabels?.get(tileId), rec.compute);
     // An empty example value is a select left on its blank default (seven
     // tiles do this, where blank means "no"). The reader types nothing there,
     // so the row is left out rather than printed as an empty cell.
