@@ -66,6 +66,8 @@ transfusion, or care-limitation order**.
 
 ### 2.2 `crash2-mortality` — CRASH-2 prognostic model (death in traumatic bleeding)
 
+> **Shipped at [spec-v1993](spec-v1993.md)** as the paper's simple model (age, SBP, GCS, country income level). The published model has no respiratory rate or injury type in its simple form, and the full model's centering cannot be checked against any figure, so it was not built.
+
 - **Citation:** Perel P, Prieto-Merino D, Shakur H, et al. Predicting early death in
   patients with traumatic bleeding: development and validation of prognostic model.
   *BMJ.* 2012;345:e5166.

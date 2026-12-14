@@ -1030,3 +1030,5 @@ experience**.
 > v1914, ARVC arrhythmic risk — [spec-v1914](spec-v1914.md), which adds `arvc-risk` from the 2022 republication of the Cadrin-Tourigny ARVC model (the 2019 original is retracted) — is 2393.)
 
 > v1988, SCORE2-Diabetes — [spec-v1988](spec-v1988.md), which adds `score2-diabetes` from the authors' own calculator spreadsheet for the 2023 SCORE2-Diabetes model (open access, PMC10361012) — is 2394.)
+
+> v1993, CRASH-2 — [spec-v1993](spec-v1993.md), which adds `crash2-mortality`, the simple model from the open-access BMJ paper's web appendix, settled against the paper's own risk chart — is 2395.)

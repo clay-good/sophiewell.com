@@ -4323,6 +4323,8 @@ const UTILITIES = [
   { id: 'tor-rule',             name: 'Termination of Resuscitation Rule (BLS / ALS)',    group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'rems',                 name: 'REMS (Rapid Emergency Medicine Score)',            group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'cart-score',           name: 'CART Score (Cardiac Arrest Risk Triage)',          group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v1993: the simple model, pinned to the paper's own chart.
+  { id: 'crash2-mortality',     name: 'CRASH-2 Prognostic Model (Death After Traumatic Bleeding)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   // spec-v208: nutrition-status assessment & maternal-neonatal risk (Frontline &
   // Bedside Decision Instruments program). lib/nutrition-maternal-v208.js, RV208.
   { id: 'ponderal-index',       name: 'Neonatal Ponderal Index (Rohrer’s Index)',        group: 'G', audiences: ['clinicians', 'educators'], clinical: true },

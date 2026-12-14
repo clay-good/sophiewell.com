@@ -35,6 +35,17 @@ export default [
     ],
   },
   {
+    id: 'crash2-mortality',
+    summary: 'CRASH-2 prognostic model (Perel 2012): the risk of death in hospital within 4 weeks after traumatic bleeding, from age, systolic BP, GCS and the country income level, with the paper\'s four chart groups.',
+    compute: F.crash2,
+    fields: [
+      { dom: 'c2-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.CRASH2_AGES.min, max: F.CRASH2_AGES.max },
+      { dom: 'c2-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic blood pressure', unit: 'mmHg', min: 20, max: F.CRASH2_SBP_MAX },
+      { dom: 'c2-gcs', arg: 'gcs', kind: 'number', required: true, label: 'Glasgow Coma Scale (3–15)', min: 3, max: 15 },
+      { dom: 'c2-income', arg: 'income', kind: 'enum', values: F.CRASH2_INCOME, required: true, label: 'Country income level (World Bank)' },
+    ],
+  },
+  {
     id: 'cart-score',
     summary: 'Cardiac Arrest Risk Triage score (Churpek 2012): a ward early-warning model from respiratory rate, heart rate, diastolic BP, and age banded to 0–57; > 20 marks markedly elevated risk of ward cardiac arrest within 48 hours.',
     compute: F.cartScore,

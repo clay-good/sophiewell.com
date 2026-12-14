@@ -126,6 +126,8 @@ function reversal(series) {
 // None of these is a defect. The one defect this probe has ever found, `bess-balance-error`, is in its
 // header; this is the honest false-positive profile of the method, and the gate is for the next row.
 const JUDGED = {
+  // spec-v1993: the U is the source's, and it is capped where the source stops.
+  'crash2-mortality': { rows: 2, why: 'The CRASH-2 model is cubic in systolic BP, and the paper\'s own chart shows the U: its cells are darker under 71 and over 190 mmHg than in the middle. The tool already stops at 200 mmHg, past which the cubic term rises steeply, so the turn is the model\'s, read and bounded.' },
   'apache2': { rows: 14, why: 'A symmetric severity score: it gives points for a vital sign or analyte that is too HIGH or too LOW, so every one of its measured fields turns once at the normal band and runs to both fences. Published that way, and spec-v1718 read these first' },
   'saps-ii': { rows: 4, why: 'A symmetric severity score: it gives points for a vital sign or analyte that is too HIGH or too LOW, so every one of its measured fields turns once at the normal band and runs to both fences. Published that way, and spec-v1718 read these first' },
   'news2': { rows: 3, why: 'A symmetric severity score: it gives points for a vital sign or analyte that is too HIGH or too LOW, so every one of its measured fields turns once at the normal band and runs to both fences. Published that way, and spec-v1718 read these first' },

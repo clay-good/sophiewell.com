@@ -98,6 +98,28 @@ export const renderers = {
     postureNote(root);
   },
 
+  // ----- 2.2 crash2-mortality (spec-v1993) ------------------------------------
+  'crash2-mortality'(root) {
+    root.appendChild(num(`Age (years, ${M.CRASH2_AGES.min}-${M.CRASH2_AGES.max})`, 'c2-age', { min: String(M.CRASH2_AGES.min), max: String(M.CRASH2_AGES.max) }));
+    root.appendChild(num('Systolic blood pressure (mmHg)', 'c2-sbp', { min: '20', max: String(M.CRASH2_SBP_MAX) }));
+    root.appendChild(num('Glasgow Coma Scale (3–15)', 'c2-gcs', { min: '3', max: '15', step: '1', inputmode: 'numeric' }));
+    root.appendChild(selectField('Country income level (World Bank)', 'c2-income', [
+      { value: '', text: 'Choose…' },
+      { value: 'high', text: 'High income' },
+      { value: 'middle', text: 'Middle income' },
+      { value: 'low', text: 'Low income' },
+    ]));
+    const o = out(); root.appendChild(o);
+    const ids = ['c2-age', 'c2-sbp', 'c2-gcs', 'c2-income'];
+    wire(ids, () => safe(o, () => {
+      const r = M.crash2({ age: val('c2-age'), sbp: val('c2-sbp'), gcs: val('c2-gcs'), income: val('c2-income') });
+      if (!r.valid) { showInvalid(o, r); return; }
+      resultRow(o, [{ text: r.band }, { label: 'Death within 4 weeks', value: `${r.risk}%` }]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
+
   // ----- 2.4 cart-score ------------------------------------------------------
   'cart-score'(root) {
     note(root, 'Cardiac Arrest Risk Triage (Churpek 2012): a vital-sign early-warning model from four ward observations — respiratory rate, heart rate, diastolic BP, and age — banded to 0–57. A score > 20 marks markedly elevated risk of ward cardiac arrest within 48 hours; it outperformed MEWS in its derivation.');
