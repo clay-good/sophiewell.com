@@ -124,7 +124,7 @@ export const renderers = {
   },
   'charge-af'(root) {
     note(root, 'CHARGE-AF (Alonso 2013): a simple 5-year incident-atrial-fibrillation risk model from routine variables — age, race, height, weight, BP, smoking, antihypertensive use, diabetes, heart failure, and prior MI. Used to select patients for AF screening.');
-    root.appendChild(num('Age (years)', 'charge-age', { max: 130, min: '18' }));
+    root.appendChild(num('Age (years)', 'charge-age', { max: 94, min: '46' }));
     root.appendChild(num('Height (cm)', 'charge-height', { min: '100' }));
     root.appendChild(num('Weight (kg)', 'charge-weight', { min: '20' }));
     root.appendChild(num('Systolic BP (mmHg)', 'charge-sbp', { max: 500, min: '20' }));

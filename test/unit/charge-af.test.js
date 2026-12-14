@@ -12,9 +12,19 @@ test('typical 65-year-old on antihypertensives (worked example)', () => {
   assert.equal(r.abnormal, false);
 });
 
-test('young healthy patient -> very low risk', () => {
-  const r = chargeAf({ age: 45, white: false, height: 175, weight: 70, sbp: 120, dbp: 75 });
-  assert.equal(r.score, 0.19);
+test('youngest age the model was fitted on, healthy -> very low risk', () => {
+  const r = chargeAf({ age: 46, white: false, height: 175, weight: 70, sbp: 120, dbp: 75 });
+  assert.equal(r.score, 0.21);
+});
+
+// spec-v1986: the cohorts were aged 46 to 94 (Alonso 2013); outside that the model is not extrapolated.
+test('an age outside 46 to 94 is refused in the words the other fitted models use', () => {
+  for (const age of [20, 45, 95]) {
+    const r = chargeAf({ age, white: true, height: 170, weight: 80, sbp: 130, dbp: 80 });
+    assert.equal(r.valid, false);
+    assert.equal(r.message, `CHARGE-AF was fitted on ages 46 to 94; ${age} is outside that range, and the model is not extrapolated.`);
+  }
+  assert.equal(chargeAf({ age: 94, white: true, height: 170, weight: 80, sbp: 130, dbp: 80 }).valid, true);
 });
 
 test('high-burden patient -> elevated risk (>= 5%)', () => {

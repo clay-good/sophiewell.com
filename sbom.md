@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `11995082cd5a72f2`
-Generated: 2026-12-14T06:47:47.351Z
+Build ID: `28eeaefaeb3abf31`
+Generated: 2026-12-14T06:56:29.744Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -252,7 +252,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cardio-v104.js` | 14365 | `581150411141a634b4314d5ccf1fe560c96ce8d5c9b8d2555c2a840a2af873f3` |
 | `lib/cardio-v90.js` | 27616 | `145ec037560f7cc8ec902a97a4c6c33b68e1d7a4d45fff4f098d39a76623ecc2` |
 | `lib/cardioecho-v237.js` | 12287 | `72c07c17e63ffe79f5103ead4967d4cbb8276e1b89dc7afa0e6907f74bd7eb20` |
-| `lib/cardiology-risk-v209.js` | 16212 | `3b50bf7ea49eb1c75f1ac9d5b542f60ae0a9cb7a04221dfe07b48ad8654e2dc7` |
+| `lib/cardiology-risk-v209.js` | 16849 | `d72a3bb6679e4476f7b7ffe24efe4544e2e6d942383b8f97fa62c7841b3021ca` |
 | `lib/cardiology-risk-v214.js` | 15776 | `fcd0083c28478e9bd2f22fc89ff95951d5e806db9fa12c5cbe19ff486cc6b5bd` |
 | `lib/cardiometab-v251.js` | 8708 | `5daa26c34dcc3ced1132f9ffe1926ceff7473dd0f6b0914d3a5f1e03fb52a820` |
 | `lib/carin-eob-reader.js` | 17555 | `2336ca5526121c1b3834c0d38fe7175077a3c1aeb47bc18382fea7acdb2b6481` |
@@ -364,7 +364,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/cut-display.js` | 1950 | `f2d9226ac4c97667f0a171f315247faee078dbbac277afbb50a5b3d622a42e7a` |
 | `lib/cutaneous-leishmaniasis-americas-v1563.js` | 6914 | `30903542568e2a85a7c33c91a0d0637b8c6187bce27df75169f4628661b07e0a` |
 | `lib/cvrisk-engines-v202.js` | 5429 | `84cf7c6ef459d6b92c50669f38a4d123e88acf1bc5e8ec3f63fb0df10a276df0` |
-| `lib/cvrisk-v103.js` | 27813 | `6d0a3dab8e412185c526c5cbdf5c770a6149914d40912138c70b64b6d28f32f0` |
+| `lib/cvrisk-v103.js` | 27820 | `f1df0a953be69cea4de39e9afef2d40c04dbb0ba225846ba3fba3a1ab7d2dd01` |
 | `lib/cyanide-antidote-dose-v1636.js` | 5358 | `37a920efd474624f1715c9e975dc8242961fcbbaeee294fa301c0f373bf321aa` |
 | `lib/cyp-list-check-v1701.js` | 9340 | `0992da1452b2e5a882f8fadfc99a6a4a8e0c7ae28d845ba463390cbb9b46b6da` |
 | `lib/cyp2d6-activity-score-v1640.js` | 5918 | `042004b3656d487d801b616cb9d72004c16cbfe882e8dc25d5fb8d6f00436534` |
@@ -3373,7 +3373,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `views/group-v206.js` | 9268 | `a55957f9f59184af61c8e686331f055f6d0e5d6cad88a67c0816af2bd579b1f5` |
 | `views/group-v207.js` | 7057 | `0d2260e2202736e5c0fe08c8b32194fde4d6c93b478a5643065f81dad13b5c8a` |
 | `views/group-v208.js` | 8105 | `083bc31b9d68dae4fb2c40549e782814f4d57b6f0fd3dfb1cc8252cd83bc4623` |
-| `views/group-v209.js` | 9075 | `12256d2727f4a26c131d9ecafc5871eb3a2403bb6e6389e393a09f9ec8bebfbc` |
+| `views/group-v209.js` | 9074 | `d9390e2d797c4b983227872833383f5cf291359bb20e48651e9c8defe1fdda3f` |
 | `views/group-v21.js` | 12712 | `44d6c6385f68131cf60fa2aa79e44019e6e183b20d5ca677a88ee9883fe323ea` |
 | `views/group-v210.js` | 3226 | `e18440003543f94caf5ff1cd27c144ddd825aac7a153f72a4d13d69ce2671b14` |
 | `views/group-v211.js` | 8346 | `7693d32edb463997f888511f808f059a5ad165056b4ae3a3ad6e6a9db4cfbf51` |
