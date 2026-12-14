@@ -419,4 +419,36 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // ----- spec-v2003 va-women-cvd ------------------------------------------
+  'va-women-cvd'(root) {
+    const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(selectField('Race/ethnicity', 'vaw-race', [
+      { value: '', text: 'Not selected' }, { value: 'white', text: 'Non-Hispanic White' },
+      { value: 'black', text: 'Black' }, { value: 'hispanic', text: 'Hispanic' },
+    ]));
+    root.appendChild(field(`Age (years, ${M.VA_WOMEN_AGES.min}-${M.VA_WOMEN_AGES.max})`, 'vaw-age', { min: M.VA_WOMEN_AGES.min, max: M.VA_WOMEN_AGES.max, placeholder: '50' }));
+    root.appendChild(field('Total cholesterol (mg/dL)', 'vaw-tc', { min: BOUNDS.cholesterol.min, max: BOUNDS.cholesterol.max, placeholder: '200' }));
+    root.appendChild(field('HDL cholesterol (mg/dL)', 'vaw-hdl', { min: 0, max: 200, placeholder: '50' }));
+    root.appendChild(field('Systolic BP (mmHg)', 'vaw-sbp', { ...SBP_FIELD, placeholder: '120' }));
+    root.appendChild(selectField('On blood-pressure medication', 'vaw-bptx', YN));
+    root.appendChild(selectField('Current smoker', 'vaw-smoke', YN));
+    root.appendChild(selectField('Diabetes', 'vaw-dm', YN));
+    root.appendChild(selectField('Major depression (episode or diagnosis)', 'vaw-dep', YN));
+    const o = out(); root.appendChild(o);
+    const ids = ['vaw-race', 'vaw-age', 'vaw-tc', 'vaw-hdl', 'vaw-sbp', 'vaw-bptx', 'vaw-smoke', 'vaw-dm', 'vaw-dep'];
+    wire(ids, () => safe(o, () => {
+      const r = M.vaWomenCvd({
+        race: selVal('vaw-race'), age: optNum('vaw-age'), totalChol: optNum('vaw-tc'), hdl: optNum('vaw-hdl'), sbp: optNum('vaw-sbp'),
+        bpTreated: selVal('vaw-bptx'), smoker: selVal('vaw-smoke'), diabetes: selVal('vaw-dm'), depression: selVal('vaw-dep'),
+      });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band },
+        { label: '10-year CVD risk', value: `${r.risk}%` },
+      ]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
 };

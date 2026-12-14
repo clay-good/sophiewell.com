@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- VA women cardiovascular disease risk score: the 10-year risk of heart attack, stroke or cardiac death
+  for women veterans aged 30 to 79, with separate models for White, Black and Hispanic women, and major
+  depression counted as a risk factor. (spec-v2003)
+
 - WHO cardiovascular disease risk without a laboratory: the same 10-year risk from age, sex, blood
   pressure, body-mass index and smoking, for clinics with no cholesterol test. It reproduces every
   cell of WHO's 21 printed non-laboratory charts. (spec-v2002)

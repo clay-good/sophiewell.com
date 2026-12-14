@@ -10928,6 +10928,7 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 - `hisayama-ascvd`
 - `who-cvd-risk`
 - `who-cvd-risk-nonlab`
+- `va-women-cvd`
 - `cart-score`
 
 ### lib/nutrition-maternal-v208.js

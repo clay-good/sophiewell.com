@@ -162,4 +162,20 @@ export default [
       { dom: 'whonl-smoke', arg: 'smoker', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Current smoker' },
     ],
   },
+  {
+    id: 'va-women-cvd',
+    summary: 'VA women cardiovascular disease risk score for women veterans and service members (Jeon-Slaughter 2021, J Am Heart Assoc). 10-year risk of a first non-fatal myocardial infarction, non-fatal stroke or cardiac death from race/ethnicity (White, Black, Hispanic), age 30-79, total and HDL cholesterol (mg/dL), systolic BP, BP treatment, smoking, diabetes and major depression.',
+    compute: F.vaWomenCvd,
+    fields: [
+      { dom: 'vaw-race', arg: 'race', kind: 'enum', values: F.VA_WOMEN_RACES, required: true, label: 'Race/ethnicity' },
+      { dom: 'vaw-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.VA_WOMEN_AGES.min, max: F.VA_WOMEN_AGES.max },
+      { dom: 'vaw-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mg/dL', bound: 'cholesterol' },
+      { dom: 'vaw-hdl', arg: 'hdl', kind: 'number', required: true, label: 'HDL cholesterol', unit: 'mg/dL', min: 0, exclusiveMin: true, max: 200 },
+      { dom: 'vaw-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
+      { dom: 'vaw-bptx', arg: 'bpTreated', kind: 'enum', values: ['no', 'yes'], required: true, label: 'On blood-pressure medication' },
+      { dom: 'vaw-smoke', arg: 'smoker', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Current smoker' },
+      { dom: 'vaw-dm', arg: 'diabetes', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Diabetes' },
+      { dom: 'vaw-dep', arg: 'depression', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Major depression' },
+    ],
+  },
 ];
