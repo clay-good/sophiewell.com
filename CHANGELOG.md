@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Globorisk: the 10-year risk of heart attack or stroke recalibrated to one of 182 countries, from age,
+  sex, blood pressure, total cholesterol, smoking and diabetes. It matches the authors' published
+  country charts to within a point. (spec-v2005)
+
 - SMART2: the 10-year risk of another heart attack, stroke or vascular death for people who already
   have atherosclerotic disease, recalibrated to nine world regions, as the 2021 ESC prevention
   guideline uses it. (spec-v2004)

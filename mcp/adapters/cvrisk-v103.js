@@ -5,6 +5,7 @@
 // enums; the continuous risk-factor labs and vitals are numbers.
 
 import * as F from '../../lib/cvrisk-v103.js';
+import { GLOBORISK_LAB } from '../../lib/globorisk-data.js';
 
 const REGIONS = ['low', 'moderate', 'high', 'very-high'];
 
@@ -198,6 +199,20 @@ export default [
       { dom: 'sm2-egfr', arg: 'egfr', kind: 'number', required: true, label: 'eGFR', unit: 'mL/min/1.73 m^2', min: 0, exclusiveMin: true, max: 200 },
       { dom: 'sm2-crp', arg: 'crp', kind: 'number', required: true, label: 'hsCRP', unit: 'mg/L', min: 0, exclusiveMin: true, max: F.SMART2_CRP_MAX },
       { dom: 'sm2-at', arg: 'antithrombotic', kind: 'enum', values: ['no', 'yes'], required: true, label: 'On an antiplatelet or anticoagulant' },
+    ],
+  },
+  {
+    id: 'globorisk',
+    summary: 'Globorisk national cardiovascular risk, laboratory-based (Hajifathalian 2015 and Ueda 2017, Lancet Diabetes Endocrinol). 10-year risk of fatal or non-fatal cardiovascular disease from age 40-80, sex, systolic BP, total cholesterol (mmol/L), smoking and diabetes, recalibrated to one of 182 countries (2015 baseline, as the published country charts).',
+    compute: (args) => F.globoriskRisk(args, GLOBORISK_LAB),
+    fields: [
+      { dom: 'glob-country', arg: 'country', kind: 'enum', values: F.GLOBORISK_ISOS, required: true, label: 'Country (ISO 3166-1 alpha-3)' },
+      { dom: 'glob-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.GLOBORISK_AGES.min, max: F.GLOBORISK_AGES.max },
+      { dom: 'glob-sex', arg: 'male', kind: 'enum', values: ['1', '0'], required: true, label: 'Sex (1 = male, 0 = female)' },
+      { dom: 'glob-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
+      { dom: 'glob-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mmol/L', min: 0, exclusiveMin: true, max: 130 },
+      { dom: 'glob-smoke', arg: 'smoker', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Current smoker' },
+      { dom: 'glob-dm', arg: 'diabetes', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Diabetes' },
     ],
   },
 ];

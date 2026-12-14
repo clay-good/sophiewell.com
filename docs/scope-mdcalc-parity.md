@@ -1050,3 +1050,5 @@ experience**.
 > v2003, VA women CVD risk — [spec-v2003](spec-v2003.md), which adds `va-women-cvd`, the race-stratified score for women veterans — is 2403.)
 
 > v2004, SMART2 — [spec-v2004](spec-v2004.md), which adds `smart2`, the recurrent-event model for established atherosclerotic disease — is 2404.)
+
+> v2005, Globorisk — [spec-v2005](spec-v2005.md), which adds `globorisk`, national risk for 182 countries — is 2405.)

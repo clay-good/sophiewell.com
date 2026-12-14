@@ -499,4 +499,37 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // ----- spec-v2005 globorisk ---------------------------------------------
+  // The country rates and means (lib/globorisk-data.js, ~430 KB) load only when this tool opens.
+  'globorisk'(root) {
+    const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(selectField('Country', 'glob-country', [{ value: '', text: 'Not selected' }, ...M.GLOBORISK_COUNTRIES.map(([value, text]) => ({ value, text }))]));
+    root.appendChild(field(`Age (years, ${M.GLOBORISK_AGES.min}-${M.GLOBORISK_AGES.max})`, 'glob-age', { min: M.GLOBORISK_AGES.min, max: M.GLOBORISK_AGES.max, placeholder: '55' }));
+    root.appendChild(selectField('Sex', 'glob-sex', SEX_OPTS));
+    segmentedFromSelect(root.querySelector('#glob-sex'));
+    root.appendChild(field('Systolic BP (mmHg)', 'glob-sbp', { ...SBP_FIELD, placeholder: '140' }));
+    root.appendChild(field('Total cholesterol (mmol/L)', 'glob-tc', { min: 0, max: 130, step: '0.1', placeholder: '5.0' }));
+    root.appendChild(selectField('Current smoker', 'glob-smoke', YN));
+    root.appendChild(selectField('Diabetes', 'glob-dm', YN));
+    const o = out(); root.appendChild(o);
+    let data = null;
+    const ids = ['glob-country', 'glob-age', 'glob-sex', 'glob-sbp', 'glob-tc', 'glob-smoke', 'glob-dm'];
+    const run = () => safe(o, () => {
+      const r = M.globoriskRisk({
+        country: selVal('glob-country'), age: optNum('glob-age'), male: selVal('glob-sex'), sbp: optNum('glob-sbp'),
+        totalChol: optNum('glob-tc'), smoker: selVal('glob-smoke'), diabetes: selVal('glob-dm'),
+      }, data);
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band, cls: r.abnormal ? 'warn' : null },
+        { label: '10-year CVD risk', value: `${r.risk}%` },
+      ]);
+      note(o, r.note);
+    });
+    wire(ids, run);
+    import('../lib/globorisk-data.js').then((m) => { data = m.GLOBORISK_LAB; run(); })
+      .catch(() => { clear(o); o.appendChild(el('p', { class: 'muted', text: 'The country data could not be loaded. Check the connection and reload the page.' })); });
+    postureNote(root);
+  },
 };

@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:92b9710c-a8fc-584f-82f2-a9b44f3f7dcc",
+  "serialNumber": "urn:uuid:488dc897-5e1c-53c1-804c-03b3caff0fb7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-14T14:31:38.541Z",
+    "timestamp": "2026-12-14T23:55:46.427Z",
     "tools": [
       {
         "name": "scripts/build-sbom.mjs",
@@ -16,7 +16,7 @@
       "type": "application",
       "name": "sophiewell.com",
       "version": "1.0.0",
-      "description": "Sophie Well - 2404 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
+      "description": "Sophie Well - 2405 deterministic healthcare calculators. Free, client-side calculation, no accounts, no telemetry, no AI.",
       "licenses": [
         {
           "license": {
@@ -62,7 +62,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "64b38ddc02cbaf453e65dfda1a66e2a7196d7d4ffdb9faf52491be4ff135a488"
+          "content": "8480c9750541d597eb4669a1f95cbaaf18fcfb5755ecbe3a89087ec3d33916d5"
         }
       ],
       "properties": [
@@ -72,7 +72,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "157571"
+          "value": "157648"
         }
       ]
     },
@@ -104,7 +104,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2a8e3c458a69d3a9562d77f99fdb21ab92825e8a4c86b364682f6b128728e99b"
+          "content": "7f1f12809ba04d3d6154a7bb6b089305fdb4cb9ef2ad0e7d06964436db94773a"
         }
       ],
       "properties": [
@@ -114,7 +114,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "668745"
+          "value": "669014"
         }
       ]
     },
@@ -272,7 +272,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8ec76988ad62ad094f5198259c77e6ff31975d7b6bb57134723816d272b25421"
+          "content": "b67f32f156ac6840e44bab048f6f8c12f1c74b3377b28984c79db740519148ab"
         }
       ],
       "properties": [
@@ -282,7 +282,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "303120"
+          "value": "303240"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "44d1061c93331c49a7cda048e849f8058dec1a7a3ffb55b6ad01fbfa219f21c7"
+          "content": "00efcbef32ebd7eda4c96cba6b679da6546b066e34c2f870131915cd631f3a9d"
         }
       ],
       "properties": [
@@ -450,7 +450,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "148747"
+          "value": "148823"
         }
       ]
     },
@@ -6971,7 +6971,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1184d7739603a29583f6ae285517a70643e0bb90721d665b5b6c2d6a7bbce7f1"
+          "content": "c75b1e6d8ba20defcc1bf6b10bae54b5d62b90bb3978810835b4e6e885f20812"
         }
       ],
       "properties": [
@@ -6981,7 +6981,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "52341"
+          "value": "56363"
         }
       ]
     },
@@ -11686,6 +11686,48 @@
         {
           "name": "sophiewell:bytes",
           "value": "16654"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:file:source:lib/globorisk-countries.js",
+      "type": "file",
+      "name": "lib/globorisk-countries.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e21ac204a3585e8c7836bf8cb896140b9f378a3a05e3485fbf3aa6249b3dd7c2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "4685"
+        }
+      ]
+    },
+    {
+      "bom-ref": "urn:sophiewell:file:source:lib/globorisk-data.js",
+      "type": "file",
+      "name": "lib/globorisk-data.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f1308284e2249cf4952cdb0d10f38f20376c938ac92897c78281dbb88b378ae6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sophiewell:scope",
+          "value": "source"
+        },
+        {
+          "name": "sophiewell:bytes",
+          "value": "432886"
         }
       ]
     },
@@ -18563,7 +18605,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dd6b1f73a8ffdc1b6cd475b2a99e342d21f8fe355551ed40a31f03bd2c794816"
+          "content": "1b9a5237859d5eaca90d40509317ff24973751e6f2a31c3d86af226e22ca6e2d"
         }
       ],
       "properties": [
@@ -18573,7 +18615,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "3108378"
+          "value": "3109855"
         }
       ]
     },
@@ -40298,7 +40340,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "86788d54626c54148e1197dd82e21c5d14f08227fe297b444acefc43de9b821c"
+          "content": "dd0fc4615a33c75b401c296622992abab6d7f3c81618ad71ec51c992e45d02f4"
         }
       ],
       "properties": [
@@ -40308,7 +40350,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "18224"
+          "value": "19702"
         }
       ]
     },
@@ -71798,7 +71840,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cab9e69cb052c11ece352220525892bdedf6d95da3f6e4115aded865ea267d35"
+          "content": "9c6486603c1b2a207ff5ac41fd0d3c687a6ef19f9ae200c812077e45bcfa9a5e"
         }
       ],
       "properties": [
@@ -71808,7 +71850,7 @@
         },
         {
           "name": "sophiewell:bytes",
-          "value": "30587"
+          "value": "32777"
         }
       ]
     },
@@ -99746,6 +99788,8 @@
         "urn:sophiewell:file:source:lib/gli-2012-data.js",
         "urn:sophiewell:file:source:lib/glickman-furcation-v725.js",
         "urn:sophiewell:file:source:lib/global-ards-v570.js",
+        "urn:sophiewell:file:source:lib/globorisk-countries.js",
+        "urn:sophiewell:file:source:lib/globorisk-data.js",
         "urn:sophiewell:file:source:lib/glogau-photoaging-v475.js",
         "urn:sophiewell:file:source:lib/glp1-titration-check-v1632.js",
         "urn:sophiewell:file:source:lib/glucarpidase-dose-v1635.js",
@@ -103316,7 +103360,7 @@
   "properties": [
     {
       "name": "sophiewell:buildId",
-      "value": "92b9710ca8fc484f"
+      "value": "488dc8975e1c83c1"
     },
     {
       "name": "sophiewell:runtimeAssetCount",
@@ -103328,7 +103372,7 @@
     },
     {
       "name": "sophiewell:sourceFileCount",
-      "value": "4000"
+      "value": "4002"
     },
     {
       "name": "sophiewell:rootLockedPackageCount",

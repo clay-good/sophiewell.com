@@ -3048,6 +3048,8 @@ const UTILITIES = [
   { id: 'va-women-cvd', name: 'VA Women Cardiovascular Disease Risk Score (Veterans, 10-year)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   // spec-v2004: the ESC's recurrent-event model for people who already have atherosclerotic disease.
   { id: 'smart2', name: 'SMART2 Recurrent Cardiovascular Risk (established ASCVD, 9 regions)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v2005: Globorisk recalibrated to 182 countries; the country data loads only when the tool opens.
+  { id: 'globorisk', name: 'Globorisk National CVD Risk (182 countries, laboratory-based)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'framingham-cvd',         name: 'Framingham General CVD Risk + Vascular Age (2008)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'reynolds-risk',          name: 'Reynolds Risk Score (hsCRP + family history)',     group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'non-hdl-remnant',        name: 'Non-HDL & Remnant Cholesterol',                    group: 'E', audiences: ['clinicians', 'educators', 'patients'], clinical: true },
