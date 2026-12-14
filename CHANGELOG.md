@@ -17,6 +17,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Poisoning Severity Score (IPCS/EAPCCT): grade the worst sign in each of 12 organ systems, with the
+  published chart's examples on every option, and the tool gives the case's grade and the systems that set it.
+  Systems not assessed are named, and the grade is shown as a minimum while they could still raise it.
+  (spec-v1996)
+
 - IPSS-M, the molecular prognostic score for myelodysplastic syndromes: blood counts, marrow blasts,
   cytogenetics, TP53 and 31 genes. Genes that were not tested are filled in the way the authors' own code
   does it, and the result shows how far they could move the score. The gene weights come from the authors'

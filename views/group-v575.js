@@ -85,4 +85,30 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // spec-v1996: the IPCS/EAPCCT Poisoning Severity Score.
+  'poisoning-severity-score'(root) {
+    note(root, 'Grade each organ system by the worst sign seen over the course; the case takes the highest grade. Grade observed signs only, never the amount taken or a drug level. Examples on each option are from the IPCS/EAPCCT chart, shortened.');
+    root.appendChild(select('Did the patient die of the poisoning?', 'pss-died', [['', 'Choose…'], ['no', 'No'], ['yes', 'Yes']]));
+    heading(root, 'Worst sign in each organ system');
+    const ids = ['pss-died'];
+    for (const [key, label, ex] of M.PSS_SYSTEMS) {
+      const id = `pss-${key}`;
+      ids.push(id);
+      root.appendChild(select(label, id, [
+        ['na', 'Not assessed'], ['0', 'None (0)'],
+        ['1', `Minor (1): ${ex[0]}`], ['2', `Moderate (2): ${ex[1]}`], ['3', `Severe (3): ${ex[2]}`],
+      ]));
+    }
+    const o = out(); root.appendChild(o);
+    wire(ids, () => safe(o, () => {
+      const input = { died: val('pss-died') };
+      for (const [key] of M.PSS_SYSTEMS) input[key] = val(`pss-${key}`);
+      const r = M.poisoningSeverity(input);
+      if (!r.valid) { note(o, r.message); return; }
+      resultRow(o, [{ text: r.bandText }, { label: 'Poisoning Severity Score', value: `${r.grade} (${r.gradeName})` }]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
 };

@@ -1034,3 +1034,5 @@ experience**.
 > v1993, CRASH-2 — [spec-v1993](spec-v1993.md), which adds `crash2-mortality`, the simple model from the open-access BMJ paper's web appendix, settled against the paper's own risk chart — is 2395.)
 
 > v1994, IPSS-M — [spec-v1994](spec-v1994.md), which adds `ipss-m-mds` from the weights in the authors' own MIT-licensed reference code, held to that code's pinned test patients — is 2396.)
+
+> v1996, PSS — [spec-v1996](spec-v1996.md), which adds `poisoning-severity-score` from the IPCS/EAPCCT chart WHO publishes — is 2397.)

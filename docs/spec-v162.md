@@ -64,6 +64,8 @@ request: `toe-pressure-index` variants, `corrected-retic` (already live as
 `bronchodilator-response`/`esas-r`/`uas7`/`poisoning-severity-score` (the
 [spec-v157](spec-v157.md) §3 Wave-3 list, still open).
 
+> `poisoning-severity-score` shipped at [spec-v1996](spec-v1996.md).
+
 ## 4. Program doctrine (binds v163–v167)
 
 Identical to [spec-v150](spec-v150.md) §3 / [spec-v157](spec-v157.md) §4: per-spec

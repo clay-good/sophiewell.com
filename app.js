@@ -2220,6 +2220,8 @@ const UTILITIES = [
   { id: 'mapi-asthma',              name: 'Modified Asthma Predictive Index (mAPI)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'compera-2',                name: 'COMPERA 2.0 Four-Stratum PAH Risk', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'peradeniya-op',            name: 'POP Scale (Organophosphate Poisoning Severity)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v1996: the IPCS/EAPCCT chart WHO publishes; parked by spec-v162, not blocked.
+  { id: 'poisoning-severity-score', name: 'Poisoning Severity Score (PSS, IPCS/EAPCCT)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'ablett-tetanus',           name: 'Ablett Classification (Tetanus Severity)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'magic-gvhd',               name: 'MAGIC Acute GVHD Staging and Grading', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'nancy-index',              name: 'Nancy Histological Index (Ulcerative Colitis)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },

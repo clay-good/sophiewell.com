@@ -66,4 +66,16 @@ export default [
       },
     ],
   },
+  {
+    id: 'poisoning-severity-score',
+    summary: 'Poisoning Severity Score (Persson 1998, IPCS/EAPCCT): grade the worst sign seen in each of 12 organ systems (0 none, 1 minor, 2 moderate, 3 severe, by the chart\'s examples) and the case takes the highest; death is graded 4. Systems not assessed are named, and below grade 3 the result is a floor. Grades observed signs only, never dose or drug level. Chart examples per system and grade: ' + P.PSS_SYSTEMS.map(([, label, ex]) => `${label}: 1 ${ex[0]}; 2 ${ex[1]}; 3 ${ex[2]}`).join('. ') + '.',
+    compute: P.poisoningSeverity,
+    fields: [
+      { dom: 'pss-died', arg: 'died', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Died of the poisoning' },
+      ...P.PSS_SYSTEMS.map(([key, label]) => ({
+        dom: `pss-${key}`, arg: key, kind: 'enum', values: P.PSS_SYSTEM_VALUES,
+        label: `${label}, worst grade (na not assessed)`,
+      })),
+    ],
+  },
 ];
