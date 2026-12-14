@@ -46,3 +46,11 @@ test('guards: pre-test outside (0,100), blank LR, spec=100', () => {
   assert.equal(faganPostTest({ mode: 'sensspec', pretest: 20, sens: 90, spec: 100 }).valid, false);
   assert.equal(faganPostTest({}).valid, false);
 });
+
+test('spec-v1991: a likelihood ratio past the cap is refused for being past it, not for being blank', () => {
+  const r = faganPostTest({ mode: 'lr', pretest: 20, lr: 2e6 });
+  assert.equal(r.valid, false);
+  assert.equal(r.message, 'The likelihood ratio must be greater than 0 and at most 1000000. Check the value entered.');
+  assert.equal(faganPostTest({ mode: 'lr', pretest: 20, lr: '' }).message, 'Enter a likelihood ratio greater than 0.');
+  assert.equal(faganPostTest({ mode: 'lr', pretest: 20, lr: 1e6 }).valid, true);
+});

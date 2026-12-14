@@ -28,7 +28,21 @@ export const RANGE_SENTENCE = new RegExp([
   // least as long as the circumferential extent (C)" -- a sibling comparison in `prague-barrett` -- reads as
   // a range refusal. `a number` stands alone because the sentence it comes from ends there: "must be a
   // number.", from `num()` on a non-finite value.
-  'must be (?:between|from|no more|greater than|less than)',
+  'must be (?:between|from|no more)',
+  // spec-v1991: "greater than", "less than" and "above" need a NUMBER after them, for the same reason as
+  // "at least" below: "Total protein must be greater than albumin" compares two fields. Before this, "must be
+  // greater than" matched without a number, and "must each be greater than 0", "a GFR greater than 0" and
+  // "must be above 1" did not match at all.
+  '(?:greater|less) than -?[\\d.,]',
+  'must (?:each )?be above -?[\\d.,]',
+  // "platelets K must be positive" (a RangeError in lib/clinical-v4.js) and "Enter age, eGFR, and urine ACR
+  // (all positive)." (lib/nephro-v127.js). Not "AQP4-IgG status must be positive, negative or unknown", which
+  // lists the answers a select offers.
+  'must (?:each )?be positive(?!,)',
+  '\\(all positive\\)',
+  // A model's fitted population (spec-v1408, lib/cvrisk-v103.js fittedAgeFault) is a range the tool states.
+  'was fitted on',
+  'derived in patients aged',
   'must be at (?:most|least) -?[\\d.,]',
   'must be a number',
   'between -?[\\d.,]+ and -?[\\d.,]+',

@@ -14,7 +14,7 @@ export default [
     fields: [
       { dom: 'fagan-mode', arg: 'mode', kind: 'enum', values: ['lr', 'sensspec'], required: true, label: 'Input mode' },
       { dom: 'fagan-pretest', arg: 'pretest', kind: 'number', min: 0, max: 100, exclusiveMin: true, exclusiveMax: true, required: true, label: 'Pre-test probability (0-100, exclusive)', unit: '%' },
-      { dom: 'fagan-lr', arg: 'lr', kind: 'number', required: false, label: 'Likelihood ratio (likelihood-ratio mode)' },
+      { dom: 'fagan-lr', arg: 'lr', kind: 'number', required: false, label: 'Likelihood ratio (likelihood-ratio mode)', min: 0, exclusiveMin: true, max: 1e6 },
       { dom: 'fagan-sens', arg: 'sens', kind: 'number', required: false, label: 'Sensitivity (sens/spec mode)', unit: '%' },
       { dom: 'fagan-spec', arg: 'spec', kind: 'number', required: false, label: 'Specificity (sens/spec mode)', unit: '%' },
     ],

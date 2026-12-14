@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `cc7b9189b4be87e9`
-Generated: 2026-12-14T07:59:13.340Z
+Build ID: `2c2a30675e2aff92`
+Generated: 2026-12-14T08:09:08.619Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -449,7 +449,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/e-faced-v571.js` | 9872 | `b5a087604b9557e227a264e501d496566de9d6a7a9fe25b39e53fd8108737443` |
 | `lib/eat-sleep-console-v884.js` | 8499 | `cd6cde5c6890361af9303b274ac15995a7d017f28acec6228762dceb05933e11` |
 | `lib/eaton-littler-v438.js` | 3535 | `b9a87fb8ec59bdee2c88304a9311400ba8e5a1a60244b99ca4aa6bcf04cb3601` |
-| `lib/ebm-v163.js` | 14428 | `dc911e1572e96919b2d75ffce3e44a0a8809b42478132e7d643df82a7f6d862e` |
+| `lib/ebm-v163.js` | 14714 | `03a611bf0b6916c5a22e05dafe9e7c9e6c27a1c20ee3029e5428e16f8c2c8b65` |
 | `lib/ebmt-score-v584.js` | 12269 | `f0723f4f251cdd845c26cc7d9c7abad9853607913a9c7030003d4e9412c352c5` |
 | `lib/echo-v158.js` | 16739 | `ac67a98b0f965c28979c791404b8492156711a574537c4c90ae5b3253ade6e18` |
 | `lib/eckardt-v519.js` | 6397 | `747cca98ef4bbaab5a3aed5780cd808e444fc5d3d8959e68b820f946070343e0` |
@@ -1949,7 +1949,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/cumulative-dose-limit-v1635.js` | 1934 | `0715db8913d12226f0cc197e45f857a3abd3378f08e10860ef787c5d9b9de982` |
 | `mcp/adapters/cutaneous-leishmaniasis-americas-v1563.js` | 2049 | `df57c9c9b74ffe8f59d4bb148256d8634b5eaf32842bc9e577db0c2335ed8a8e` |
 | `mcp/adapters/cvrisk-engines-v202.js` | 1633 | `5c90fe1125d4f9918aeeadb634a8857c846d50acee112437f3b7e3ace61bbb2e` |
-| `mcp/adapters/cvrisk-v103.js` | 9251 | `1ce4a5de8086b993a994d3ff299652eaa4577cc47ab9e8e04675063dcb78b617` |
+| `mcp/adapters/cvrisk-v103.js` | 9284 | `7eda93de3c9bb33a0aa11db6d72e90ac0805341eabf71a8bc257db22edb9c7df` |
 | `mcp/adapters/cyp-list-check-v1701.js` | 874 | `df827d5f07e79bafe3668c40197bf4053f8f318447664b93587a3264f815ac97` |
 | `mcp/adapters/cyp2d6-activity-score-v1640.js` | 1212 | `d2a23bd67457aa7f98b18092f35d6d6eab45ae8172f9990cb67e2754aa1b978b` |
 | `mcp/adapters/cyp2d6-phenoconversion-v1640.js` | 972 | `0a0173f3ef54243e0f729ad3f1fbb3ea4a538ba18c95bd61ceda058130f463e7` |
@@ -2024,7 +2024,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/e-faced-v571.js` | 4721 | `b5d7efc3be624a7bdc66c2d270d6f5f98dd5b34d5b18a52e76054a434cd789f8` |
 | `mcp/adapters/eat-sleep-console-v884.js` | 2876 | `5dff6660ad02a95ff12e87cf8281f4304940064e7b6c116d401504ea3a077250` |
 | `mcp/adapters/eaton-littler-v438.js` | 1235 | `bfb496ad576a3d505ed2aa301bf40584a0043f6ac3ebc8ac951af8f71127477e` |
-| `mcp/adapters/ebm-v163.js` | 2588 | `fb56ee2ffa397ecf624eb105310d140df315d456dcad26431c2e98a6775380fd` |
+| `mcp/adapters/ebm-v163.js` | 2626 | `c53b9f15e826a4f9a11fd36643acd70c9a7ed7f86f0a92048f929bb57cfdecd7` |
 | `mcp/adapters/ebmt-score-v584.js` | 6554 | `8d62ba99a69d10627fe52c8a462cb06425c49742edcc0dac60e6d44f8ebe7b33` |
 | `mcp/adapters/echo-v158.js` | 3914 | `96644861eb20274505c5c540ef4e36332fb9a7324bb59d882bccaf7d1af8cf8e` |
 | `mcp/adapters/eckardt-v519.js` | 2326 | `6df42d63e564ad296a356056df599fbc2e868ed378a3ed460fb3507be3c85ebe` |
@@ -2673,7 +2673,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/periodontitis-stage-grade-v1480.js` | 2464 | `c3cb0c8152584d741d5623e73e0976885d4035dc2ad79d4dc38855612231221c` |
 | `mcp/adapters/periop-bridging-v899.js` | 1776 | `91fd1b33a7232b434662c76f24b909b034cd7e0748005fb4a2e2c3a96bb393d2` |
 | `mcp/adapters/periop-frailty-v203.js` | 4870 | `8b1984a4df003bd19829ea73eb929762079e9dae3d67d2714b30948967fe74b3` |
-| `mcp/adapters/periop-v97.js` | 6798 | `09305702c0d6c2719941458541f7d312de768654b8ff4b8b3641d055a5bc7767` |
+| `mcp/adapters/periop-v97.js` | 6801 | `4b41b33ea69d19c45a3432e027a07e0ad055dc7adb8abf3bc56a94c0327f31c5` |
 | `mcp/adapters/peritoneal-cancer-index-v654.js` | 1540 | `46c4cf8ae1b91ff72e34b4e95d48dee28e220bccec13dfc70d268f3fe7fb1f48` |
 | `mcp/adapters/pertussis-case-def-v868.js` | 2591 | `5bf1da67b161c1cdef8144a63bb00c31f413009a2fa929eacf3a98418bd27b9e` |
 | `mcp/adapters/pfdi20-v775.js` | 2313 | `f404b5890da7570b4764877400bede73226e4b012d8ecccc49b164f21384dcf9` |

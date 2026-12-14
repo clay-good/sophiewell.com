@@ -27,6 +27,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Fagan nomogram refused a likelihood ratio over 1,000,000 with "Enter a likelihood ratio greater than
+  0", as if the field were empty; it now says the ratio must be at most 1,000,000. POSPOM, Reynolds and Fagan
+  now tell AI agents the range they accept. (spec-v1991)
+
 - 53 inputs in 44 tools (age on TRISS and EuroSCORE II, bilirubin on MELD-Na, platelets on FIB-4, among
   others) told AI agents that 0 was an acceptable value and then refused it. Their published ranges now say
   the value must be above 0, and the check that should have caught this recognizes "must be greater than 0"

@@ -94,7 +94,7 @@ export default [
     summary: 'Reynolds Risk Score (Ridker 2007/2008): 10-year cardiovascular risk adding high-sensitivity CRP and family history of premature MI to age, sex, BP, lipids, and smoking (with HbA1c for diabetic women).',
     compute: F.reynoldsRisk,
     fields: [
-      { dom: 'rr-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'rr-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.REYNOLDS_AGES.female.min, bound: 'ageYears' },
       { dom: 'rr-sex', arg: 'male', kind: 'bool', label: 'Male sex' },
       { dom: 'rr-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
       { dom: 'rr-tc', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mg/dL', bound: 'cholesterol' },

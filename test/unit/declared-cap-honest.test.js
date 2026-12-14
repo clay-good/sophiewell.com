@@ -23,6 +23,7 @@ import assert from 'node:assert/strict';
 import { REGISTRY } from '../../mcp/catalog.js';
 import { META } from '../../lib/meta.js';
 import { fieldRange } from '../../mcp/fields.js';
+import { RANGE_SENTENCE as RANGE } from '../../scripts/lib/range-sentence.mjs';
 
 const JUDGED = {
   'dhi:dhi-yes:max': 'the two answer counts share a budget of 25, so 25 is reachable only when the other is 0',
@@ -33,17 +34,16 @@ const JUDGED = {
   'wasting-classify:wc-muac:min': 'the declaration is the union of the units the field accepts: 8 cm through 250 mm',
   'newborn-temperature-who:nt2-temp:max': 'the union of the units the field accepts: 25 °C through 110 °F',
   'newborn-hypoglycemia-who:nh-glu:max': 'the union of the units the field accepts: 0.1 mmol/L through 900 mg/dL',
-  // spec-v1990: three found when the sentence list learned "greater than 0" and "above 1".
+  // spec-v1990: found when the sentence list learned "greater than 0". (A third, the rectal artesunate weight,
+  // was judged at spec-v1990 and dropped at spec-v1991: its refusal is a dosing rule, not a range sentence.)
   'caffeine-citrate-dose:cf-weight:max': 'the union of the units the field accepts: 20 kg, 44 lb or 20,000 g for an infant',
-  'rectal-artesunate-prereferral:ras-weight:max': 'WHO gives no suppository dose above 20 kg for a child under 6; the cap depends on the age entered beside it',
   'lymphocyte-doubling-time:ldt-alc1:max': 'the later count must exceed the earlier one, so the earlier count cannot sit at the ceiling the two share',
 };
 
-// The sentence shapes every library in lib/ refuses an out-of-range value with.
-// spec-v1785: the `computed: true` sentence shape. When those twelve call sites stopped saying "must be
-// between X and Y" about a number nobody entered, every row vanished from this report -- not fixed, just
-// unrecognised. A finder's sentence list is part of its reach, and a better message must not silence it.
-const RANGE = /plausible range|must be (?:between|at most|at least|from|no more|a number|positive)|(?:greater than|above|less than) -?[\d.]+|was fitted on|derived in patients aged|all positive|between -?[\d.,]+ and -?[\d.,]+|outside -?[\d.,]+ to|no more than|beyond (?:a plausible|recorded)|works out to [-\d.,]+, which is outside the range this tool reports/i;
+// The sentence shapes every library in lib/ refuses an out-of-range value with: the one shared list
+// (scripts/lib/range-sentence.mjs). spec-v1785: a finder's sentence list is part of its reach, and a better
+// message must not silence it. spec-v1991: this file kept its own copy after spec-v1794 made the shared one,
+// and the copy had no "greater than 0", so 53 fields that declared a floor of 0 and refused 0 passed unseen.
 
 // A thrown range message is a refusal too, and reading only returned ones hid four of the offenders: the
 // A-a gradient, its suite and the P/F ratio all throw "fio2 must be between 0.21 and 1" rather than

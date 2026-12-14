@@ -26,6 +26,14 @@ const OUT_OF_RANGE = [
   'A hearing threshold is outside a plausible range of -10 to 130 dB.',
   'Enter a pre-test probability between 0 and 100% (exclusive).',
   'Enter the arterial oxygen tension in mmHg between 10 and 200.',
+  // spec-v1991: shapes the list did not carry, each found refusing a declared edge
+  'platelets K must be positive',
+  'Enter age, eGFR, and urine ACR (all positive).',
+  'The dilution factor per step must be above 1.',
+  'Age, LDH, ULN, and WBC must each be greater than 0.',
+  'Enter a target AUC and a GFR greater than 0.',
+  'SCORE2 was fitted on ages 40 to 69; 70 is outside that range, and the model is not extrapolated.',
+  'POSPOM was derived in patients aged 18 years or older; 0 is outside that range, and the model is not extrapolated.',
 ];
 
 // Refusals that are NOT about range. Reading one as a cap invents a bound the tool does not have.
@@ -41,6 +49,12 @@ const SOMETHING_ELSE = [
   'Choose the analyte.',
   'A reduction of 100% is a stop, not a taper. Enter a percent below 100.',
   'Enter the start date as YYYY-MM-DD.',
+  // spec-v1991: a comparison with a sibling field, which names no number
+  'Total protein must be greater than albumin (globulin = total protein - albumin).',
+  'The upper end of the target range must be above the lower end.',
+  'The first level must be above the second: the model reads the fall between them.',
+  // spec-v1991: a list of the answers a select offers, not a range
+  'AQP4-IgG status must be positive, negative or unknown.',
   '',
 ];
 
