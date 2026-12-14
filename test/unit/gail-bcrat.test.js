@@ -41,6 +41,8 @@ test('refuses where the model does not apply, and asks for each answer', () => {
   assert.equal(gailBcrat({ ...base, age: 34 }).valid, false);
   assert.equal(gailBcrat({ ...base, age: 86 }).valid, false);
   assert.equal(gailBcrat({ ...base, age: '' }).valid, false);
+  assert.match(gailBcrat({ ...base, age: 39.5 }).band, /whole years/);
+  assert.match(gailBcrat({ ...base, age: 86 }).band, /must be between 35 and 85/);
   for (const k of ['priorBreastCancer', 'geneticRisk', 'race', 'biopsy', 'menarche', 'firstBirth', 'relatives']) {
     assert.equal(gailBcrat({ ...base, [k]: '' }).valid, false, k);
   }
