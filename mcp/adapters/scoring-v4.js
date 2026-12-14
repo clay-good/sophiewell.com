@@ -824,7 +824,7 @@ export default [
       { dom: 'ml-pt', arg: 'patientPtSec', kind: 'number', required: true, label: 'Patient prothrombin time', unit: 'sec' },
       { dom: 'ml-ctrl', arg: 'controlPtSec', kind: 'number', required: true, label: 'Control prothrombin time', unit: 'sec' },
       { dom: 'ml-bili', arg: 'bilirubinMgDl', kind: 'number', required: true, label: 'Bilirubin (Maddrey)', unit: 'mg/dL', bound: 'bilirubin' },
-      { dom: 'ml-age', arg: 'ageYears', kind: 'number', required: true, label: 'Age (Lille)', unit: 'years', bound: 'ageYears' },
+      { dom: 'ml-age', arg: 'ageYears', kind: 'number', required: true, label: 'Age (Lille)', unit: 'years', bound: 'ageYears', exclusiveMin: true },
       { dom: 'ml-alb', arg: 'albuminGDl', kind: 'number', required: true, label: 'Albumin (Lille)', unit: 'g/dL', bound: 'albumin' },
       { dom: 'ml-cr', arg: 'creatinineMgDl', kind: 'number', required: true, label: 'Creatinine (Lille)', unit: 'mg/dL', bound: 'scr' },
       { dom: 'ml-b0', arg: 'bilirubinDay0MgDl', kind: 'number', required: true, label: 'Bilirubin day 0 (Lille)', unit: 'mg/dL', bound: 'bilirubin' },

@@ -27,6 +27,11 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- 53 inputs in 44 tools (age on TRISS and EuroSCORE II, bilirubin on MELD-Na, platelets on FIB-4, among
+  others) told AI agents that 0 was an acceptable value and then refused it. Their published ranges now say
+  the value must be above 0, and the check that should have caught this recognizes "must be greater than 0"
+  refusals. (spec-v1990)
+
 - Six risk models (SCORE2, SCORE2-OP, MESA, Framingham, CHARGE-AF, Cambridge) now tell AI agents the age
   range they accept. They refused ages outside the range they were built on, but their published input
   description still offered any age from 0 to 130. (spec-v1989)

@@ -17,7 +17,7 @@ export default [
       { dom: 'kob-neut', arg: 'neutrophil', kind: 'number', unit: '%', required: true, label: 'Neutrophil percentage (%)', max: 100 },
       { dom: 'kob-crp', arg: 'crp', kind: 'number', unit: 'mg/dL', required: true, label: 'CRP (mg/dL)' },
       { dom: 'kob-age', arg: 'ageMonths', kind: 'number', unit: 'months', required: true, label: 'Age (months)', max: 300 },
-      { dom: 'kob-plt', arg: 'platelets', kind: 'number', unit: 'x10^3/uL', required: true, label: 'Platelet count (x10^3/uL)', bound: 'platelets' },
+      { dom: 'kob-plt', arg: 'platelets', kind: 'number', unit: 'x10^3/uL', required: true, label: 'Platelet count (x10^3/uL)', bound: 'platelets', exclusiveMin: true },
     ],
   },
 ];

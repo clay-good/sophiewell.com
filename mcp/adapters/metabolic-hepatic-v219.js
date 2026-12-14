@@ -14,7 +14,7 @@ export default [
     summary: 'ADA diabetes risk test: age, BMI, male sex, gestational-diabetes history, first-degree relative, hypertension, and physical inactivity give a score where ≥ 5 flags a patient to screen for diabetes/prediabetes.',
     compute: F.adaDiabetesRisk,
     fields: [
-      { dom: 'ada-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'ada-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears', exclusiveMin: true },
       { dom: 'ada-bmi', arg: 'bmi', kind: 'number', required: true, label: 'BMI', unit: 'kg/m²', bound: 'bmi' },
       { dom: 'ada-male', arg: 'male', kind: 'bool', required: false, label: 'Male sex' },
       { dom: 'ada-gdm', arg: 'gdm', kind: 'bool', required: false, label: 'History of gestational diabetes' },

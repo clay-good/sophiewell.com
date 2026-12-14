@@ -15,7 +15,7 @@ export default [
     summary: 'PLASMIC score (Bendapudi 2017): 0-7 pretest probability of severe ADAMTS13 deficiency (acquired TTP) — platelet < 30, hemolysis, no active cancer, no transplant, MCV < 90, INR < 1.5, creatinine < 2.0; 0-4 low, 5 intermediate, 6-7 high.',
     compute: F.plasmicTtp,
     fields: [
-      { dom: 'pl-plt', arg: 'platelet', kind: 'number', required: true, label: 'Platelet count', unit: '×10⁹/L', bound: 'platelets' },
+      { dom: 'pl-plt', arg: 'platelet', kind: 'number', required: true, label: 'Platelet count', unit: '×10⁹/L', bound: 'platelets', exclusiveMin: true },
       { dom: 'pl-hem', arg: 'hemolysis', kind: 'enum', values: YN, required: true, label: 'Hemolysis sign (retic > 2.5%, undetectable haptoglobin, or indirect bilirubin > 2.0)' },
       { dom: 'pl-ca', arg: 'activeCancer', kind: 'enum', values: YN, required: true, label: 'Active cancer in the past year' },
       { dom: 'pl-tx', arg: 'transplant', kind: 'enum', values: YN, required: true, label: 'Prior solid-organ or stem-cell transplant' },

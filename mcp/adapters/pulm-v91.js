@@ -13,7 +13,7 @@ export default [
     compute: P.goldSpirometry,
     fields: [
       { dom: 'gs-pct', arg: 'fev1Pct', kind: 'number', label: 'FEV1', unit: '% predicted' },
-      { dom: 'gs-ratio', arg: 'ratio', kind: 'number', min: 0, max: 1, label: 'FEV1/FVC ratio (0-1) — leave blank to compute from volumes' },
+      { dom: 'gs-ratio', arg: 'ratio', kind: 'number', min: 0, max: 1, label: 'FEV1/FVC ratio (0-1) — leave blank to compute from volumes', exclusiveMin: true },
       { dom: 'gs-fev1', arg: 'fev1L', kind: 'number', label: 'FEV1 (optional, to compute the ratio)', unit: 'L' },
       { dom: 'gs-fvc', arg: 'fvcL', kind: 'number', label: 'FVC (optional, to compute the ratio)', unit: 'L' },
     ],

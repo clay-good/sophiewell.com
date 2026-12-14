@@ -86,7 +86,7 @@ export default [
     summary: 'POSPOM (Le Manach 2016): the Preoperative Score to predict PostOperative Mortality — age band + procedure category + comorbidity points map to predicted in-hospital mortality.',
     compute: P.pospom,
     fields: [
-      { dom: 'pospom-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'pospom-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears', exclusiveMin: true },
       { dom: 'pospom-surg', arg: 'surgery', kind: 'enum', values: POSPOM_SURGERY, required: true, label: 'Planned surgery category' },
       ...POSPOM_COMORB_FIELDS,
     ],

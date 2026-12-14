@@ -65,8 +65,8 @@ export default [
     summary: 'Barnhart minimal serial-hCG rise: compares the observed rise (repeat − initial)/initial against the minimal expected rise scaled from the 53%-over-48-h anchor for a potentially viable IUP.',
     compute: F.barnhartHcg,
     fields: [
-      { dom: 'bh-init', arg: 'initial', kind: 'number', required: true, label: 'Initial hCG', unit: 'mIU/mL', bound: 'hcg' },
-      { dom: 'bh-rep', arg: 'repeat', kind: 'number', required: true, label: 'Repeat hCG', unit: 'mIU/mL', bound: 'hcg' },
+      { dom: 'bh-init', arg: 'initial', kind: 'number', required: true, label: 'Initial hCG', unit: 'mIU/mL', bound: 'hcg', exclusiveMin: true },
+      { dom: 'bh-rep', arg: 'repeat', kind: 'number', required: true, label: 'Repeat hCG', unit: 'mIU/mL', bound: 'hcg', exclusiveMin: true },
       { dom: 'bh-hrs', arg: 'hours', kind: 'number', required: true, label: 'Interval', unit: 'hours' },
     ],
   },

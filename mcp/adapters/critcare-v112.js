@@ -54,7 +54,7 @@ export default [
     summary: 'Lactate clearance: (initial - repeat) / initial x 100; a clearance >= 10% is the cited favorable early-resuscitation range.',
     compute: F.lactateClearance,
     fields: [
-      { dom: 'la-init', arg: 'initial', kind: 'number', required: true, label: 'Initial lactate', unit: 'mmol/L', bound: 'lactate' },
+      { dom: 'la-init', arg: 'initial', kind: 'number', required: true, label: 'Initial lactate', unit: 'mmol/L', bound: 'lactate', exclusiveMin: true },
       { dom: 'la-rep', arg: 'repeat', kind: 'number', required: true, label: 'Repeat lactate', unit: 'mmol/L', bound: 'lactate' },
     ],
   },

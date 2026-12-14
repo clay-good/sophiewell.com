@@ -70,7 +70,7 @@ export default [
     summary: 'The original (objective) Geneva score for PE pretest probability: age, prior VTE, recent surgery, heart rate, arterial blood gas, and chest-film findings (Wicki 2001).',
     compute: F.genevaOriginal,
     fields: [
-      { dom: 'gv-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
+      { dom: 'gv-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears', exclusiveMin: true },
       { dom: 'gv-hr', arg: 'heartRate', kind: 'number', required: false, label: 'Heart rate', unit: 'bpm', bound: 'hr' },
       { dom: 'gv-vte', arg: 'priorVte', kind: 'bool', required: false, label: 'Previous DVT or PE' },
       { dom: 'gv-surg', arg: 'recentSurgery', kind: 'bool', required: false, label: 'Surgery within 4 weeks' },
