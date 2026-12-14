@@ -41,3 +41,18 @@ test('the fitted ranges reach the schema', () => {
   assert.equal(schemaAge('cambridge-diabetes-risk', 'camb-age').maximum, 64);
   assert.equal(schemaAge('score2-op', 'op-age').minimum, 70);
 });
+
+// spec-v1992: Reynolds' range depends on sex, so the schema's minimum is the lowest either sex accepts and
+// the description states the rest. Hold the description to what the library does at each edge.
+test('the Reynolds age description is the range the library enforces for each sex', () => {
+  const e = REGISTRY.get('reynolds-risk');
+  assert.equal(e.inputSchema.properties['rr-age'].description, 'Age (women 45 and over; men 50 to under 80) (years)');
+  const ok = (age, sex) => computeCalculator({ id: 'reynolds-risk', inputs: { ...META['reynolds-risk'].example.fields, 'rr-age': String(age), 'rr-sex': sex } }).valid !== false;
+  assert.equal(ok(44, '0'), false);
+  assert.equal(ok(45, '0'), true);
+  assert.equal(ok(95, '0'), true);
+  assert.equal(ok(49, '1'), false);
+  assert.equal(ok(50, '1'), true);
+  assert.equal(ok(79, '1'), true);
+  assert.equal(ok(80, '1'), false);
+});

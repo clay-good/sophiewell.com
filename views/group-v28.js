@@ -246,7 +246,7 @@ export const renderers = {
 
   // ----- 2.5 reynolds-risk -----------------------------------------------
   'reynolds-risk'(root) {
-    root.appendChild(field(`Age (years, ${M.REYNOLDS_AGES.female.min} and over in women, ${M.REYNOLDS_AGES.male.min} in men)`, 'rr-age', { min: BOUNDS.ageYears.min, max: BOUNDS.ageYears.max, placeholder: '55' }));
+    root.appendChild(field(`Age (years, ${M.REYNOLDS_AGES.female.min} and over in women, ${M.REYNOLDS_AGES.male.min} to under ${M.REYNOLDS_AGES.male.below} in men)`, 'rr-age', { min: BOUNDS.ageYears.min, max: BOUNDS.ageYears.max, placeholder: '55' }));
     root.appendChild(selectField('Sex', 'rr-sex', SEX_OPTS));
     root.appendChild(field('Systolic BP (mmHg)', 'rr-sbp', { ...SBP_FIELD, placeholder: '125' }));
     root.appendChild(field('Total cholesterol (mg/dL)', 'rr-tc', { min: 50, max: 600, placeholder: '200' }));

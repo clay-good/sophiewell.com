@@ -27,6 +27,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The Reynolds Risk Score now says its full age rule on the page and to AI agents: women 45 and over, men 50 to
+  under 80. The men's upper limit was enforced but never stated. (spec-v1992)
+
 - The Fagan nomogram refused a likelihood ratio over 1,000,000 with "Enter a likelihood ratio greater than
   0", as if the field were empty; it now says the ratio must be at most 1,000,000. POSPOM, Reynolds and Fagan
   now tell AI agents the range they accept. (spec-v1991)
