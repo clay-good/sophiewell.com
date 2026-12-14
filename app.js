@@ -3038,6 +3038,8 @@ const UTILITIES = [
   // spec-v1988: the type 2 diabetes model, built from the authors' calculator spreadsheet.
   { id: 'score2-diabetes',        name: 'SCORE2-Diabetes (ESC 2023, 10-year CVD risk in type 2 diabetes)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'mesa-chd',               name: 'MESA 10-Year CHD Risk (with coronary-artery calcium)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v2000: the Hisayama Study score the 2022 Japan Atherosclerosis Society guideline uses (Honda 2022, open access).
+  { id: 'hisayama-ascvd', name: 'Hisayama ASCVD Score (Japan, 10-year risk)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'framingham-cvd',         name: 'Framingham General CVD Risk + Vascular Age (2008)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'reynolds-risk',          name: 'Reynolds Risk Score (hsCRP + family history)',     group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'non-hdl-remnant',        name: 'Non-HDL & Remnant Cholesterol',                    group: 'E', audiences: ['clinicians', 'educators', 'patients'], clinical: true },

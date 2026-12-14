@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Hisayama ASCVD score: the 10-year risk of a first heart attack or atherothrombotic stroke for Japanese adults
+  aged 40 to 84, from the point score of the Hisayama Study that Japan's 2022 atherosclerosis guideline uses.
+  LDL or non-HDL cholesterol can be entered; the factors that scored are named. (spec-v2000)
+
 - Gail model breast cancer risk (NCI Breast Cancer Risk Assessment Tool): 5-year and lifetime risk of
   invasive breast cancer with the average for her age and race/ethnicity, using NCI's race-specific models.
   Sixty cases, covering every race option and answer, match NCI's own calculator to the decimal. Unknown

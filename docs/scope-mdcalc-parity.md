@@ -1040,3 +1040,5 @@ experience**.
 > v1997, QT dispersion — [spec-v1997](spec-v1997.md), which adds `qt-dispersion`, read with what the measurement literature says about it — is 2398.)
 
 > v1998, Gail model — [spec-v1998](spec-v1998.md), which adds `gail-bcrat`, checked case by case against NCI's own calculator — is 2399.)
+
+> v2000, Hisayama ASCVD score — [spec-v2000](spec-v2000.md), which adds `hisayama-ascvd`, Japan's guideline risk score — is 2400.)

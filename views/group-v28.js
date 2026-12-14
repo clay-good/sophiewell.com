@@ -301,4 +301,41 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // ----- spec-v2000 hisayama-ascvd ----------------------------------------
+  'hisayama-ascvd'(root) {
+    const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(field(`Age (years, ${M.HISAYAMA_AGES.min}-${M.HISAYAMA_AGES.max})`, 'his-age', { min: M.HISAYAMA_AGES.min, max: M.HISAYAMA_AGES.max, placeholder: '65' }));
+    root.appendChild(selectField('Sex', 'his-sex', SEX_OPTS));
+    segmentedFromSelect(root.querySelector('#his-sex'));
+    root.appendChild(field('Systolic BP (mmHg)', 'his-sbp', { ...SBP_FIELD, placeholder: '135' }));
+    root.appendChild(field('HDL cholesterol (mg/dL)', 'his-hdl', { min: 5, max: 200, placeholder: '50' }));
+    root.appendChild(selectField('Cholesterol entered as', 'his-lipid-type', [
+      { value: 'ldl', text: 'LDL cholesterol' },
+      { value: 'non-hdl', text: 'Non-HDL cholesterol' },
+    ]));
+    root.appendChild(field('LDL or non-HDL cholesterol (mg/dL)', 'his-chol', { min: 1, max: 600, placeholder: '130' }));
+    root.appendChild(selectField('Diabetes', 'his-dm', YN));
+    root.appendChild(selectField('Proteinuria (dipstick 1+ or more)', 'his-prot', YN));
+    root.appendChild(selectField('Current smoker', 'his-smoke', YN));
+    root.appendChild(selectField('Regular exercise', 'his-ex', YN));
+    const o = out(); root.appendChild(o);
+    const ids = ['his-age', 'his-sex', 'his-sbp', 'his-hdl', 'his-lipid-type', 'his-chol', 'his-dm', 'his-prot', 'his-smoke', 'his-ex'];
+    wire(ids, () => safe(o, () => {
+      const r = M.hisayamaAscvd({
+        age: optNum('his-age'), male: selVal('his-sex'), sbp: optNum('his-sbp'), hdl: optNum('his-hdl'),
+        lipidType: selVal('his-lipid-type'), chol: optNum('his-chol'), diabetes: selVal('his-dm'),
+        proteinuria: selVal('his-prot'), smoker: selVal('his-smoke'), exercise: selVal('his-ex'),
+      });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band, cls: r.abnormal ? 'warn' : null },
+        { label: '10-year ASCVD risk', value: `${r.risk}%` },
+        { label: 'Total points', value: `${r.total}` },
+      ]);
+      note(o, r.detail);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
 };

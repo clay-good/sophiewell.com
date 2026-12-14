@@ -118,4 +118,21 @@ export default [
       { dom: 'nh-ldl', arg: 'ldl', kind: 'number', label: 'LDL cholesterol (optional, for remnant)' },
     ],
   },
+  {
+    id: 'hisayama-ascvd',
+    summary: 'Hisayama ASCVD score (Honda 2022, J Atheroscler Thromb; Japanese adults 40-84 without CVD): 10-year risk of a first coronary heart disease or atherothrombotic brain infarction from the published point score (sex, systolic BP, diabetes, HDL, LDL or non-HDL cholesterol, proteinuria, smoking, regular exercise, age) and its formula 1 - 0.9696^exp(points x 0.144 - 2.4767). Bands: low < 2%, middle 2% to < 10%, high >= 10%. Cholesterol in mg/dL.',
+    compute: F.hisayamaAscvd,
+    fields: [
+      { dom: 'his-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: F.HISAYAMA_AGES.min, max: F.HISAYAMA_AGES.max },
+      { dom: 'his-sex', arg: 'male', kind: 'enum', values: ['1', '0'], required: true, label: 'Sex (1 = male, 0 = female)' },
+      { dom: 'his-sbp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
+      { dom: 'his-hdl', arg: 'hdl', kind: 'number', required: true, label: 'HDL cholesterol', unit: 'mg/dL', min: 0, max: 200 },
+      { dom: 'his-lipid-type', arg: 'lipidType', kind: 'enum', values: F.HISAYAMA_LIPID_TYPES, required: true, label: 'Cholesterol entered as' },
+      { dom: 'his-chol', arg: 'chol', kind: 'number', required: true, label: 'LDL or non-HDL cholesterol', unit: 'mg/dL', bound: 'cholesterol' },
+      { dom: 'his-dm', arg: 'diabetes', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Diabetes' },
+      { dom: 'his-prot', arg: 'proteinuria', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Proteinuria' },
+      { dom: 'his-smoke', arg: 'smoker', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Current smoker' },
+      { dom: 'his-ex', arg: 'exercise', kind: 'enum', values: ['no', 'yes'], required: true, label: 'Regular exercise' },
+    ],
+  },
 ];
