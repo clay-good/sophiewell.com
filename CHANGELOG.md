@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- SMART2: the 10-year risk of another heart attack, stroke or vascular death for people who already
+  have atherosclerotic disease, recalibrated to nine world regions, as the 2021 ESC prevention
+  guideline uses it. (spec-v2004)
+
 - VA women cardiovascular disease risk score: the 10-year risk of heart attack, stroke or cardiac death
   for women veterans aged 30 to 79, with separate models for White, Black and Hispanic women, and major
   depression counted as a risk factor. (spec-v2003)

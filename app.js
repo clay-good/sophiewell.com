@@ -3046,6 +3046,8 @@ const UTILITIES = [
   { id: 'who-cvd-risk-nonlab', name: 'WHO Cardiovascular Disease Risk, Non-Laboratory (BMI, 21 regions)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   // spec-v2003: race-stratified 10-year CVD risk for women veterans (Jeon-Slaughter 2021), with major depression as a factor.
   { id: 'va-women-cvd', name: 'VA Women Cardiovascular Disease Risk Score (Veterans, 10-year)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v2004: the ESC's recurrent-event model for people who already have atherosclerotic disease.
+  { id: 'smart2', name: 'SMART2 Recurrent Cardiovascular Risk (established ASCVD, 9 regions)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'framingham-cvd',         name: 'Framingham General CVD Risk + Vascular Age (2008)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'reynolds-risk',          name: 'Reynolds Risk Score (hsCRP + family history)',     group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'non-hdl-remnant',        name: 'Non-HDL & Remnant Cholesterol',                    group: 'E', audiences: ['clinicians', 'educators', 'patients'], clinical: true },

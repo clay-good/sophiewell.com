@@ -1048,3 +1048,5 @@ experience**.
 > v2002, WHO CVD risk without a laboratory — [spec-v2002](spec-v2002.md), which adds `who-cvd-risk-nonlab`, reproducing all 21 of WHO's non-laboratory charts — is 2402.)
 
 > v2003, VA women CVD risk — [spec-v2003](spec-v2003.md), which adds `va-women-cvd`, the race-stratified score for women veterans — is 2403.)
+
+> v2004, SMART2 — [spec-v2004](spec-v2004.md), which adds `smart2`, the recurrent-event model for established atherosclerotic disease — is 2404.)

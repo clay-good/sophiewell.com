@@ -451,4 +451,52 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // ----- spec-v2004 smart2 ------------------------------------------------
+  'smart2'(root) {
+    const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(selectField('Risk region', 'sm2-region', [
+      { value: '', text: 'Not selected' },
+      { value: 'europe_low', text: 'Europe, low risk (e.g. France, Spain, Netherlands, UK)' },
+      { value: 'europe_moderate', text: 'Europe, moderate risk (e.g. Germany, Italy, Sweden)' },
+      { value: 'europe_high', text: 'Europe, high risk (e.g. Poland, Czechia, Hungary, Turkey)' },
+      { value: 'europe_very_high', text: 'Europe, very high risk (e.g. Russia, Ukraine, Romania, Egypt)' },
+      { value: 'north_america', text: 'North America' },
+      { value: 'latin_america', text: 'Latin America' },
+      { value: 'asia', text: 'Asia (outside Japan)' },
+      { value: 'japan', text: 'Japan' },
+      { value: 'australia', text: 'Australia' },
+    ]));
+    root.appendChild(field(`Age (years, ${M.SMART2_AGES.min}-${M.SMART2_AGES.max})`, 'sm2-age', { min: M.SMART2_AGES.min, max: M.SMART2_AGES.max, placeholder: '65' }));
+    root.appendChild(selectField('Sex', 'sm2-sex', SEX_OPTS));
+    segmentedFromSelect(root.querySelector('#sm2-sex'));
+    root.appendChild(selectField('Coronary artery disease', 'sm2-cad', YN));
+    root.appendChild(selectField('Cerebrovascular disease', 'sm2-cevd', YN));
+    root.appendChild(selectField('Peripheral artery disease', 'sm2-pad', YN));
+    root.appendChild(selectField('Abdominal aortic aneurysm', 'sm2-aaa', YN));
+    root.appendChild(field('Years since the first of these diagnoses', 'sm2-years', { min: 0, max: M.SMART2_AGES.max, step: '0.5', placeholder: '5' }));
+    root.appendChild(selectField('Current smoker', 'sm2-smoke', YN));
+    root.appendChild(selectField('Diabetes', 'sm2-dm', YN));
+    root.appendChild(field('Systolic BP (mmHg)', 'sm2-sbp', { ...SBP_FIELD, placeholder: '140' }));
+    root.appendChild(field('Non-HDL cholesterol (mmol/L)', 'sm2-nonhdl', { min: 0, max: 130, step: '0.1', placeholder: '3.0' }));
+    root.appendChild(field('eGFR (mL/min/1.73 m²)', 'sm2-egfr', { min: 0, max: 200, placeholder: '80' }));
+    root.appendChild(field('hsCRP (mg/L)', 'sm2-crp', { min: 0, max: BOUNDS.crp.max, step: '0.1', placeholder: '2' }));
+    root.appendChild(selectField('On an antiplatelet or anticoagulant', 'sm2-at', YN));
+    const o = out(); root.appendChild(o);
+    const ids = ['sm2-region', 'sm2-age', 'sm2-sex', 'sm2-cad', 'sm2-cevd', 'sm2-pad', 'sm2-aaa', 'sm2-years', 'sm2-smoke', 'sm2-dm', 'sm2-sbp', 'sm2-nonhdl', 'sm2-egfr', 'sm2-crp', 'sm2-at'];
+    wire(ids, () => safe(o, () => {
+      const r = M.smart2Risk({
+        region: selVal('sm2-region'), age: optNum('sm2-age'), male: selVal('sm2-sex'), cad: selVal('sm2-cad'), cevd: selVal('sm2-cevd'),
+        pad: selVal('sm2-pad'), aaa: selVal('sm2-aaa'), years: optNum('sm2-years'), smoker: selVal('sm2-smoke'), diabetes: selVal('sm2-dm'),
+        sbp: optNum('sm2-sbp'), nonHdl: optNum('sm2-nonhdl'), egfr: optNum('sm2-egfr'), crp: optNum('sm2-crp'), antithrombotic: selVal('sm2-at'),
+      });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band },
+        { label: '10-year recurrent-event risk', value: `${r.risk}%` },
+      ]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
 };
