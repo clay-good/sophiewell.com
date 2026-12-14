@@ -238,4 +238,28 @@ export const renderers = {
     }));
     postureNote(root);
   },
+
+  // ----- spec-v1997 qt-dispersion ----------------------------------------
+  'qt-dispersion'(root) {
+    note(root, 'Enter the QT interval measured in each lead you could read. Leave a lead blank if its T wave end cannot be found; the result then names it.');
+    const ids = [];
+    for (const lead of M.QTD_LEADS) {
+      const id = `qtd-${lead.toLowerCase()}`;
+      ids.push(id);
+      root.appendChild(field(`QT in lead ${lead} (ms)`, id, { min: 200, max: 800, placeholder: 'e.g. 400' }));
+    }
+    const o = out(); root.appendChild(o);
+    wire(ids, () => safe(o, () => {
+      const input = {};
+      for (const lead of M.QTD_LEADS) input[`qt${lead}`] = optNum(`qtd-${lead.toLowerCase()}`);
+      const r = M.qtDispersion(input);
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band, cls: r.abnormal ? 'warn' : null },
+        { label: 'QT dispersion', value: `${r.qtd} ms` },
+      ]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
 };

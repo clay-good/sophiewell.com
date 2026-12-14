@@ -40,3 +40,9 @@ test('refuses without the outcome or a single graded system', () => {
   assert.match(poisoningSeverity({ died: 'no' }).message, /at least one organ system/);
   assert.match(poisoningSeverity({ died: 'no', ...all('na') }).message, /at least one organ system/);
 });
+
+test('one system not assessed reads in the singular', () => {
+  const { liver, ...rest } = { died: 'no', ...all('1') };
+  assert.equal(liver, '1');
+  assert.match(poisoningSeverity(rest).bandText, /Not assessed: liver, which could raise it\.$/);
+});

@@ -1036,3 +1036,5 @@ experience**.
 > v1994, IPSS-M — [spec-v1994](spec-v1994.md), which adds `ipss-m-mds` from the weights in the authors' own MIT-licensed reference code, held to that code's pinned test patients — is 2396.)
 
 > v1996, PSS — [spec-v1996](spec-v1996.md), which adds `poisoning-severity-score` from the IPCS/EAPCCT chart WHO publishes — is 2397.)
+
+> v1997, QT dispersion — [spec-v1997](spec-v1997.md), which adds `qt-dispersion`, read with what the measurement literature says about it — is 2398.)

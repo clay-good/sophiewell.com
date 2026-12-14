@@ -1795,6 +1795,8 @@ const UTILITIES = [
   { id: 'pwv-carotid-femoral', name: 'Carotid-Femoral Pulse Wave Velocity', group: 'E', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'lvh-criteria',           name: 'ECG LVH Voltage Criteria (Sokolow-Lyon, Cornell)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'atrial-enlargement',     name: 'ECG Atrial Enlargement Criteria (left and right)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v1997: built with what the measurement literature says about it (Malik 2000, Kors 1998).
+  { id: 'qt-dispersion',          name: 'QT Dispersion (12-lead ECG)', group: 'E', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'timi-stemi',             name: 'TIMI Risk Score for STEMI (Morrow)',               group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'duke-treadmill',         name: 'Duke Treadmill Score (exercise-test prognosis)',   group: 'E', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'cardiac-power-output',   name: 'Cardiac Power Output (CPO)',                        group: 'E', audiences: ['clinicians', 'educators'], clinical: true },

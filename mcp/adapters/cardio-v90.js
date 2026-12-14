@@ -91,4 +91,12 @@ export default [
       { dom: 'av-avti', arg: 'avVti', kind: 'number', required: true, label: 'Aortic-valve VTI', unit: 'cm' },
     ],
   },
+  {
+    id: 'qt-dispersion',
+    summary: 'QT dispersion: the longest minus the shortest QT across the measurable leads of a 12-lead ECG, with the leads that set it. Only 100 ms or more is read (Malik 2000: the grossly abnormal range that may have practical value); below that, the measurement error (about 29 ms over 12 leads, Kors 1998) and the reported normal spread (10 to 71 ms) do not separate it from normal. Leads not measured are named and make the value a floor.',
+    compute: C.qtDispersion,
+    fields: C.QTD_LEADS.map((lead) => ({
+      dom: `qtd-${lead.toLowerCase()}`, arg: `qt${lead}`, kind: 'number', label: `QT in lead ${lead}`, unit: 'ms', bound: 'qtMs',
+    })),
+  },
 ];

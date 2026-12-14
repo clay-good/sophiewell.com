@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- QT dispersion: the longest minus the shortest QT across the leads of a 12-lead ECG, with the leads that
+  set it. Only 100 ms or more is read as abnormal, which is the line the measurement literature draws; below
+  it the result says the value cannot be told apart from normal. Leads not measured are named. (spec-v1997)
+
 - Poisoning Severity Score (IPCS/EAPCCT): grade the worst sign in each of 12 organ systems, with the
   published chart's examples on every option, and the tool gives the case's grade and the systems that set it.
   Systems not assessed are named, and the grade is shown as a minimum while they could still raise it.
