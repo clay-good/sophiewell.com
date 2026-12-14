@@ -1044,3 +1044,5 @@ experience**.
 > v2000, Hisayama ASCVD score — [spec-v2000](spec-v2000.md), which adds `hisayama-ascvd`, Japan's guideline risk score — is 2400.)
 
 > v2001, WHO CVD risk — [spec-v2001](spec-v2001.md), which adds `who-cvd-risk`, reproducing all 21 of WHO's regional charts — is 2401.)
+
+> v2002, WHO CVD risk without a laboratory — [spec-v2002](spec-v2002.md), which adds `who-cvd-risk-nonlab`, reproducing all 21 of WHO's non-laboratory charts — is 2402.)

@@ -17,6 +17,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- WHO cardiovascular disease risk without a laboratory: the same 10-year risk from age, sex, blood
+  pressure, body-mass index and smoking, for clinics with no cholesterol test. It reproduces every
+  cell of WHO's 21 printed non-laboratory charts. (spec-v2002)
+
 - WHO cardiovascular disease risk (2019 charts): the 10-year risk of heart attack or stroke recalibrated to
   one of 21 world regions, from age, sex, blood pressure, total cholesterol, smoking and diabetes. It
   reproduces every cell of WHO's 21 printed regional charts. (spec-v2001)

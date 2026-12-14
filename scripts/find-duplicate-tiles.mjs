@@ -398,6 +398,7 @@ export const RULED = new Map(Object.entries({
   'sirdah-index|srivastava-index': 'DISTINCT -- two red-cell index formulas with different cutoffs.',
   'tx-emergency-detention-clock|tx-emergency-detention-criteria': 'DISTINCT -- the deadlines against the criteria checklist.',
   'acr-eular-2010-ra|acr-eular-boolean': 'DISTINCT -- classification against remission.',
+  'who-cvd-risk|who-cvd-risk-nonlab': 'DISTINCT -- WHO prints two charts per region: cholesterol and diabetes against BMI, for clinics without a laboratory.',
   'allen-ferguson|slic-score': 'DISTINCT -- mechanism classes against SLIC points.',
   'clif-c-aclf|nacseld-aclf': 'DISTINCT -- two ACLF definitions with different organ-failure criteria.',
   'dapsa|mda-psoriatic': 'DISTINCT -- a continuous activity score against a seven-item state.',

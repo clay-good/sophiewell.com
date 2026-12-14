@@ -16,8 +16,8 @@ The paper's abstract example (a 60-year-old male smoker, SBP 140, cholesterol 5:
 to 30% in central Asia") is read off the chart cells, so it matches at the cells' midpoints (11.4% and 29.7%),
 not at the exact values.
 
-Only the laboratory-based model ships. The non-laboratory charts were not in WHO's text copy, so that model has
-one check, not two.
+Only the laboratory-based model shipped here. The non-laboratory model followed in [spec-v2002](spec-v2002.md),
+once its charts were read from the PDF itself.
 
 ## Proof
 

@@ -86,6 +86,32 @@ function wire(ids, run) {
   run();
 }
 
+// spec-v2001/v2002: the 21 GBD regions of WHO's 2019 charts, shared by both WHO tiles.
+const WHO_REGION_OPTS = [
+  { value: '', text: 'Not selected' },
+  { value: 'andean_latin_america', text: 'Andean Latin America (Bolivia, Ecuador, Peru)' },
+  { value: 'australasia', text: 'Australasia (Australia, New Zealand)' },
+  { value: 'caribbean', text: 'Caribbean' },
+  { value: 'central_asia', text: 'Central Asia' },
+  { value: 'central_europe', text: 'Central Europe' },
+  { value: 'central_latin_america', text: 'Central Latin America (incl. Mexico, Colombia)' },
+  { value: 'central_subsaharan_africa', text: 'Central sub-Saharan Africa' },
+  { value: 'east_asia', text: 'East Asia (China, DPR Korea, Taiwan)' },
+  { value: 'eastern_europe', text: 'Eastern Europe (incl. Russia, Ukraine)' },
+  { value: 'eastern_subsaharan_africa', text: 'Eastern sub-Saharan Africa' },
+  { value: 'high_income_asia_pacific', text: 'High-income Asia Pacific (Japan, Korea, Singapore, Brunei)' },
+  { value: 'high_income_north_america', text: 'High-income North America (USA, Canada)' },
+  { value: 'north_africa_middle_east', text: 'North Africa and Middle East' },
+  { value: 'oceania', text: 'Oceania (Pacific islands)' },
+  { value: 'south_asia', text: 'South Asia (India, Pakistan, Bangladesh, Nepal, Bhutan)' },
+  { value: 'southeast_asia', text: 'Southeast Asia' },
+  { value: 'southern_latin_america', text: 'Southern Latin America (Argentina, Chile, Uruguay)' },
+  { value: 'southern_subsaharan_africa', text: 'Southern sub-Saharan Africa' },
+  { value: 'tropical_latin_america', text: 'Tropical Latin America (Brazil, Paraguay)' },
+  { value: 'western_europe', text: 'Western Europe' },
+  { value: 'western_subsaharan_africa', text: 'Western sub-Saharan Africa' },
+];
+
 export const renderers = {
   // ----- 2.1 score2 ------------------------------------------------------
   score2(root) {
@@ -342,30 +368,7 @@ export const renderers = {
   // ----- spec-v2001 who-cvd-risk ------------------------------------------
   'who-cvd-risk'(root) {
     const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
-    root.appendChild(selectField('World region', 'whocvd-region', [
-      { value: '', text: 'Not selected' },
-      { value: 'andean_latin_america', text: 'Andean Latin America (Bolivia, Ecuador, Peru)' },
-      { value: 'australasia', text: 'Australasia (Australia, New Zealand)' },
-      { value: 'caribbean', text: 'Caribbean' },
-      { value: 'central_asia', text: 'Central Asia' },
-      { value: 'central_europe', text: 'Central Europe' },
-      { value: 'central_latin_america', text: 'Central Latin America (incl. Mexico, Colombia)' },
-      { value: 'central_subsaharan_africa', text: 'Central sub-Saharan Africa' },
-      { value: 'east_asia', text: 'East Asia (China, DPR Korea, Taiwan)' },
-      { value: 'eastern_europe', text: 'Eastern Europe (incl. Russia, Ukraine)' },
-      { value: 'eastern_subsaharan_africa', text: 'Eastern sub-Saharan Africa' },
-      { value: 'high_income_asia_pacific', text: 'High-income Asia Pacific (Japan, Korea, Singapore, Brunei)' },
-      { value: 'high_income_north_america', text: 'High-income North America (USA, Canada)' },
-      { value: 'north_africa_middle_east', text: 'North Africa and Middle East' },
-      { value: 'oceania', text: 'Oceania (Pacific islands)' },
-      { value: 'south_asia', text: 'South Asia (India, Pakistan, Bangladesh, Nepal, Bhutan)' },
-      { value: 'southeast_asia', text: 'Southeast Asia' },
-      { value: 'southern_latin_america', text: 'Southern Latin America (Argentina, Chile, Uruguay)' },
-      { value: 'southern_subsaharan_africa', text: 'Southern sub-Saharan Africa' },
-      { value: 'tropical_latin_america', text: 'Tropical Latin America (Brazil, Paraguay)' },
-      { value: 'western_europe', text: 'Western Europe' },
-      { value: 'western_subsaharan_africa', text: 'Western sub-Saharan Africa' },
-    ]));
+    root.appendChild(selectField('World region', 'whocvd-region', WHO_REGION_OPTS));
     root.appendChild(field(`Age (years, ${M.WHO_CVD_AGES.min}-${M.WHO_CVD_AGES.max})`, 'whocvd-age', { min: M.WHO_CVD_AGES.min, max: M.WHO_CVD_AGES.max, placeholder: '60' }));
     root.appendChild(selectField('Sex', 'whocvd-sex', SEX_OPTS));
     segmentedFromSelect(root.querySelector('#whocvd-sex'));
@@ -379,6 +382,33 @@ export const renderers = {
       const r = M.whoCvdRisk({
         region: selVal('whocvd-region'), age: optNum('whocvd-age'), male: selVal('whocvd-sex'), sbp: optNum('whocvd-sbp'),
         totalChol: optNum('whocvd-tc'), smoker: selVal('whocvd-smoke'), diabetes: selVal('whocvd-dm'),
+      });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
+      resultRow(o, [
+        { text: r.band, cls: r.abnormal ? 'warn' : null },
+        { label: '10-year CVD risk', value: `${r.risk}%` },
+      ]);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
+
+  // ----- spec-v2002 who-cvd-risk-nonlab -----------------------------------
+  'who-cvd-risk-nonlab'(root) {
+    const YN = [{ value: '', text: 'Not selected' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(selectField('World region', 'whonl-region', WHO_REGION_OPTS));
+    root.appendChild(field(`Age (years, ${M.WHO_CVD_AGES.min}-${M.WHO_CVD_AGES.max})`, 'whonl-age', { min: M.WHO_CVD_AGES.min, max: M.WHO_CVD_AGES.max, placeholder: '60' }));
+    root.appendChild(selectField('Sex', 'whonl-sex', SEX_OPTS));
+    segmentedFromSelect(root.querySelector('#whonl-sex'));
+    root.appendChild(field('Systolic BP (mmHg)', 'whonl-sbp', { ...SBP_FIELD, placeholder: '140' }));
+    root.appendChild(field('Body-mass index (kg/m²)', 'whonl-bmi', { min: BOUNDS.bmi.min, max: BOUNDS.bmi.max, step: '0.1', placeholder: '25' }));
+    root.appendChild(selectField('Current smoker', 'whonl-smoke', YN));
+    const o = out(); root.appendChild(o);
+    const ids = ['whonl-region', 'whonl-age', 'whonl-sex', 'whonl-sbp', 'whonl-bmi', 'whonl-smoke'];
+    wire(ids, () => safe(o, () => {
+      const r = M.whoCvdRiskNonLab({
+        region: selVal('whonl-region'), age: optNum('whonl-age'), male: selVal('whonl-sex'), sbp: optNum('whonl-sbp'),
+        bmi: optNum('whonl-bmi'), smoker: selVal('whonl-smoke'),
       });
       if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
       resultRow(o, [
