@@ -33,6 +33,9 @@ const BLOCKED = [
     open: false, why: 'the sources disagree with each other; parked at spec-v1907' },
   { id: 'pg-sga', doi: '10.1038/sj.ejcn.1601412', expect: 'Patient-Generated Subjective Global Assessment',
     open: false, why: 'the instrument is licensed' },
+  // spec-v1993: CAHP was held in check-spec-status alone, lumped with CRASH-2, which turned out to be open.
+  { id: 'cahp-score', doi: '10.1093/eurheartj/ehv556', expect: 'Cardiac Arrest Hospital Prognosis',
+    open: false, why: 'Eur Heart J 2016 has no open copy, and its publisher answers automated readers with a bot check' },
   // score2-diabetes was registered here as open but blocked; it was built at spec-v1988 from the
   // authors' calculator spreadsheet, which Europe PMC serves among the article's supplementary files.
 ];
