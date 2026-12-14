@@ -53,3 +53,13 @@ test('the top of each envelope still computes', () => {
   assert.equal(kfre({ age: 130, egfr: 30, acr: 300 }).valid, true);
   assert.equal(kfre({ age: 60, egfr: 30, acr: 30000 }).valid, true);
 });
+
+// spec-v1984: outside CKD G3-G5 the answer says so instead of reading as an all-clear.
+test('kfre names an eGFR of 60 or more as outside the population it was derived in', () => {
+  const out = kfre({ age: 60, egfr: 90, acr: 30 });
+  assert.equal(out.outsidePopulation, true);
+  assert.ok(out.band.endsWith(' An eGFR of 60 or more is outside CKD G3-G5, the population the equation was derived in, so this figure extrapolates beyond its evidence.'));
+  const inside = kfre({ age: 60, egfr: 45, acr: 300 });
+  assert.equal(inside.outsidePopulation, false);
+  assert.doesNotMatch(inside.band, /outside/);
+});

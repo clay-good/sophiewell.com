@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `9ce24033491e475b`
-Generated: 2026-12-14T04:25:14.276Z
+Build ID: `8ab80a04acbe0cc8`
+Generated: 2026-12-14T06:35:16.423Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -988,7 +988,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/neos-v538.js` | 9056 | `3bcd19617b026ab3f19671b6cc88d792a72e8afef8df1ccafa9f1d01e19be77b` |
 | `lib/neostigmine-reversal-dose-v1636.js` | 7794 | `f01340992ae59706a679fc87ff81116fed2cb140fc86425dc92cbb527c944383` |
 | `lib/nephro-fluids-v204.js` | 18586 | `4c5dfaa688ca1bbb71951645586d3eda8a6a2c47c12660f0920af2d74742b4b1` |
-| `lib/nephro-v127.js` | 18391 | `daae4197b73411b809b0c097f912e29c6e06ba4f63b500458c37c15729cef9dd` |
+| `lib/nephro-v127.js` | 18815 | `c420f5d64912e5a9963447ac1eacfe691ecfca74bc6249c694dc7634351b554c` |
 | `lib/nephro-v92.js` | 28044 | `a08210a75ddfd8b82baddeb19afd2b03979c190c935efbd4f5f7dd2c54c7ed30` |
 | `lib/nephrology-v226.js` | 15659 | `d782355a6150bf8921f88fa1f89282bd37119411c557b03ed53b288bbdc079b2` |
 | `lib/nerot-sirveaux-v1429.js` | 4806 | `9e8a648e2fc87ea9b376aebd3d84cdfb65416fdd751934e3d9a2deb1ccc34089` |

@@ -21,6 +21,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The kidney failure risk equation now says when an eGFR of 60 or more puts the patient outside the CKD stage 3
+  to 5 population it was built on, instead of offering a near-zero risk as if it applied.
+
 - Risk models no longer round a small or large probability to a certainty: the kidney failure risk at an eGFR
   of 90 reads "under 0.1%", not "0%", and a 100 mm lung nodule reads "over 99.9%", not "100%". fullPIERS and
   miniPIERS now refuse an impossible gestational age instead of answering "0% … low risk" from it.
