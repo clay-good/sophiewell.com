@@ -17,6 +17,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- IPSS-M, the molecular prognostic score for myelodysplastic syndromes: blood counts, marrow blasts,
+  cytogenetics, TP53 and 31 genes. Genes that were not tested are filled in the way the authors' own code
+  does it, and the result shows how far they could move the score. The gene weights come from the authors'
+  MIT-licensed reference code, and the tool reproduces every score that code's own tests check.
+  (spec-v1994)
+
 - CRASH-2 prognostic model: the risk of death in hospital within 4 weeks after traumatic bleeding, from age,
   blood pressure, GCS and the country's income level, with the four risk groups of the paper's own chart. The
   paper's printed formula leaves age unscaled and gives one term the wrong sign; both were settled by

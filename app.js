@@ -1837,6 +1837,8 @@ const UTILITIES = [
   // with the malignancy-prognosis layer. views/group-v20.js, lib/hemonc-v94.js.
   { id: 'hscore-hlh',             name: 'HScore (reactive hemophagocytic syndrome)',        group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'ipss-r-mds',             name: 'Revised IPSS-R (myelodysplastic syndromes)',       group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
+  // spec-v1994: the authors' own MIT-licensed R package carries the gene weights.
+  { id: 'ipss-m-mds',             name: 'IPSS-M (Molecular IPSS, myelodysplastic syndromes)', group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'flipi',                  name: 'FLIPI + IPI Lymphoma Prognostic Indices',          group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'mascc',                  name: 'MASCC Risk Index (febrile neutropenia)',           group: 'G', audiences: ['clinicians', 'educators'], clinical: true },
   { id: 'sokal-cml',              name: 'Sokal / ELTS Risk Scores (CML)',                   group: 'G', audiences: ['clinicians', 'educators'], clinical: true },

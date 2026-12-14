@@ -103,6 +103,56 @@ export const renderers = {
   },
 
   // ----- 2.4 mysec-pm --------------------------------------------------------
+  // ----- spec-v1994 ipss-m-mds ----------------------------------------------
+  'ipss-m-mds'(root) {
+    const R = M.IPSSM_RANGES;
+    root.appendChild(num(`Hemoglobin (g/dL, ${R.hb[0]}-${R.hb[1]})`, 'ipm-hb', { min: String(R.hb[0]), max: String(R.hb[1]) }));
+    root.appendChild(num('Platelets (×10⁹/L)', 'ipm-plt', { max: String(R.plt[1]) }));
+    root.appendChild(num(`Bone-marrow blasts (%, ${R.blasts[0]}-${R.blasts[1]})`, 'ipm-blasts', { max: String(R.blasts[1]) }));
+    root.appendChild(selectField('IPSS-R cytogenetic risk group', 'ipm-cyto', [
+      { value: '', text: 'Choose…' },
+      { value: 'very-good', text: 'Very good' }, { value: 'good', text: 'Good' },
+      { value: 'intermediate', text: 'Intermediate' }, { value: 'poor', text: 'Poor' }, { value: 'very-poor', text: 'Very poor' },
+    ]));
+    const FLAG = [{ value: 'unknown', text: 'Not known' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+    root.appendChild(selectField('Deletion 5q', 'ipm-del5q', FLAG));
+    root.appendChild(selectField('Deletion 7q or monosomy 7', 'ipm-del7q', FLAG));
+    root.appendChild(selectField('Complex karyotype', 'ipm-complex', FLAG));
+    root.appendChild(selectField('Deletion 17p or monosomy 17', 'ipm-del17p', FLAG));
+    root.appendChild(selectField('TP53 mutations', 'ipm-tp53', [
+      { value: 'unknown', text: 'Not tested' }, { value: '0', text: 'None' }, { value: '1', text: 'One' }, { value: '2+', text: 'Two or more' },
+    ]));
+    root.appendChild(num('TP53 maximum variant allele frequency (%, if mutated)', 'ipm-vaf', { max: '100' }));
+    root.appendChild(selectField('TP53 loss of heterozygosity', 'ipm-loh', FLAG));
+    const geneIds = [];
+    for (const [arg, , label] of M.IPSSM_GENES) {
+      const id = `ipm-${arg.toLowerCase()}`;
+      geneIds.push([id, arg]);
+      root.appendChild(selectField(label, id, [{ value: 'unknown', text: 'Not tested' }, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }]));
+    }
+    root.appendChild(num(`Other residual genes mutated (of ${M.IPSSM_RESIDUAL_COUNTED.join(', ')})`, 'ipm-resmut', { max: '12', step: '1', inputmode: 'numeric' }));
+    root.appendChild(num('Other residual genes not tested (of the same 12)', 'ipm-resnt', { max: '12', step: '1', inputmode: 'numeric' }));
+    const o = out(); root.appendChild(o);
+    const ids = ['ipm-hb', 'ipm-plt', 'ipm-blasts', 'ipm-cyto', 'ipm-del5q', 'ipm-del7q', 'ipm-complex', 'ipm-del17p',
+      'ipm-tp53', 'ipm-vaf', 'ipm-loh', ...geneIds.map(([id]) => id), 'ipm-resmut', 'ipm-resnt'];
+    wire(ids, () => safe(o, () => {
+      const input = {
+        hb: val('ipm-hb'), plt: val('ipm-plt'), blasts: val('ipm-blasts'), cyto: val('ipm-cyto'),
+        del5q: val('ipm-del5q'), del7q: val('ipm-del7q'), complex: val('ipm-complex'), del17p: val('ipm-del17p'),
+        tp53: val('ipm-tp53'), tp53Vaf: val('ipm-vaf'), tp53Loh: val('ipm-loh'),
+        residualMutated: val('ipm-resmut'), residualNotTested: val('ipm-resnt'),
+      };
+      for (const [id, arg] of geneIds) input[arg] = val(id);
+      const r = M.ipssmMds(input);
+      if (!r.valid) { note(o, r.band); return; }
+      const rows = [{ text: r.band, cls: r.abnormal ? 'warn' : null }];
+      if (r.range) rows.push({ text: r.range });
+      resultRow(o, rows);
+      note(o, r.note);
+    }));
+    postureNote(root);
+  },
+
   'mysec-pm'(root) {
     note(root, 'MYSEC-PM (Passamonti 2017): dedicated model for post-PV / post-ET (secondary) myelofibrosis. 0.15·age + weighted items; low < 11, int-1 ≥ 11 to < 14, int-2 ≥ 14 to < 16, high ≥ 16.');
     root.appendChild(num('Age (years)', 'mysec-age'));

@@ -200,6 +200,7 @@ export function candidatePairs(corpus, floor = 0.55, meta = META) {
 // corpus and so no longer match; they stay as the record of what was removed and why.
 // claim that someone opened both adapters.
 export const RULED = new Map(Object.entries({
+  'ipss-m-mds|ipss-r-mds': 'DISTINCT -- IPSS-R scores clinical values and karyotype; IPSS-M (spec-v1994) is a different model that adds TP53 allelic state and 31 genes, with its own weights and six categories.',
   'forrest|forrest-classification': 'RETIRED in spec-v914 -- one instrument, one input, same six classes.',
   'gbs|glasgow-blatchford': 'RETIRED in spec-v914 -- the same Blatchford 2000 score; the survivor takes urea in either unit.',
   'osi-oxygenation|oxygenation-index': 'RETIRED in spec-v914 -- the survivor returns the same OSI and the same band, and an OI besides.',

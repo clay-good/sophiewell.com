@@ -153,6 +153,8 @@ specifically defers:
 
 #### 3.3.1 `ipss-m-mds` — IPSS-Molecular (MDS)
 
+> **Shipped at [spec-v1994](spec-v1994.md)**, from the weights in the authors' MIT-licensed R package. Category survival estimates are not shown.
+
 - **Citation:** Bernard E, Tuechler H, Greenberg PL, et al. *Molecular International Prognostic Scoring System for Myelodysplastic Syndromes.* NEJM Evid 2022;1(7):EVIDoa2200008.
 - **Group:** Clinical Scoring & Risk (`G`).
 - **Specialties:** `hematology`, `oncology`.

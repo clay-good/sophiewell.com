@@ -71,12 +71,12 @@ test('spec-v1924: the registry covers every blocked tool, and says why', () => {
   const src = spawnSync(process.execPath, ['-e',
     'process.stdout.write(require("fs").readFileSync("scripts/probe-source-block-stale.mjs","utf8"))'],
   { encoding: 'utf8' }).stdout || '';
-  for (const id of ['garvan-fracture', 'ukpds-risk', 'advance-cvd', 'seattle-hf', 'ipss-m-mds',
+  for (const id of ['garvan-fracture', 'ukpds-risk', 'advance-cvd', 'seattle-hf',
     'p-mods', 'balad-2', 'pg-sga', 'cahp-score']) {
     assert.ok(src.includes(`id: '${id}'`), `${id} is blocked but not in the registry`);
   }
   // Every entry carries a reason: a block with no stated cause is the thing
   // spec-v1913 found twice -- a row nobody could check.
   const whys = [...src.matchAll(/why: '([^']{20,})/g)].length + [...src.matchAll(/why: '[^']*'\s*\+/g)].length;
-  assert.ok(whys >= 9, `only ${whys} blocks state a reason; each one must`);
+  assert.ok(whys >= 8, `only ${whys} blocks state a reason; each one must`);
 });

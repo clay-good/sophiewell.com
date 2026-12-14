@@ -10921,6 +10921,7 @@ Each id below is live in `mcp/catalog.js`. The gate parses this list.
 - `tor-rule`
 - `rems`
 - `crash2-mortality`
+- `ipss-m-mds`
 - `cart-score`
 
 ### lib/nutrition-maternal-v208.js

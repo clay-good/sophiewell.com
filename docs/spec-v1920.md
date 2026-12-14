@@ -13,7 +13,7 @@ recalibrating it is not restating it.
 | absence | what the open corpus holds |
 |---|---|
 | `score2-diabetes` | The 2023 original is not in PMC. Of 10 open papers naming it alongside a linear predictor or regression coefficients, none prints them. PMC13123577 **recalibrates the linear predictor** without ever stating it. |
-| `ipss-m-mds` | Needs the per-gene weights. No open paper reprints them; PMC12313991 builds **its own** Asian model instead of restating IPSS-M. |
+| `ipss-m-mds` | **Built at [spec-v1994](spec-v1994.md)** from the authors' MIT-licensed R package. Was: needs the per-gene weights. No open paper reprints them; PMC12313991 builds **its own** Asian model instead of restating IPSS-M. |
 | `p-mods` | Of 13 papers titled for pediatric multiple organ dysfunction, **none is open access** — including the PMC-indexed ones. |
 | `westgard-multirule-three-level` | The open corpus carries the rule **names** as QC labels (PMC9195605 lists `1:3s/2of3:2s/3:1s/6:X`) without defining their semantics across three control levels. |
 

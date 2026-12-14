@@ -25,8 +25,7 @@ const BLOCKED = [
     open: false, why: 'zero open hits for the model stated with a linear predictor' },
   { id: 'seattle-hf', doi: '10.1161/CIRCULATIONAHA.105.584102', expect: 'Seattle Heart Failure Model',
     open: false, why: 'deferred in lib/cvrisk-engines-v202.js since before spec-v1915' },
-  { id: 'ipss-m-mds', doi: '10.1056/EVIDoa2200008', expect: 'Molecular International Prognostic Scoring System',
-    open: false, why: 'needs the per-gene weights; no open paper reprints them' },
+  // ipss-m-mds was here as blocked; spec-v1994 built it from the authors' MIT-licensed R package, which carries the weights no paper reprints.
   { id: 'p-mods', doi: '10.1177/0272989x9901900408', expect: 'pediatric multiple organ dysfunction',
     open: false, why: 'of 13 papers titled for pediatric MODS, none is open access' },
   { id: 'balad-2', doi: '10.1016/j.cgh.2015.12.042', expect: 'GALAD and BALAD-2',
