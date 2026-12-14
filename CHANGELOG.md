@@ -21,6 +21,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- No answer writes a number in programming notation any more: a carrier probability after 20 unaffected sons
+  reads "9.537 × 10⁻⁷", not "9.537e-7", and EEG band power at its worked example reads "6.071 × 10⁻⁹".
+  Thirteen tools were affected.
+
+- The PUQE-24 page description and topic row now say what the score measures instead of stopping at its name.
+
 - A link to a tool that does not exist now says so and searches for its words, so the tool it meant is one
   click away, instead of silently showing the home page.
 

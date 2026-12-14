@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { r1, r2, r3, num, fmt, gradeFault, inputFault, measured } from '../../lib/num.js';
+import { r1, r2, r3, num, fmt, plainNum, gradeFault, inputFault, measured } from '../../lib/num.js';
 import { boundsAdvisory, BOUNDS } from '../../lib/bounds.js';
 
 test('r1/r2/r3 round to 1/2/3 decimals (behavior unchanged from the pre-v53 copies)', () => {
@@ -170,4 +170,26 @@ test('spec-v1785: a computed value says where it came from, and its label stays 
 
   // In range, it still returns the value either way.
   assert.equal(num('the cardiac output', 5.2, { min: 0, max: 30, computed: true }), 5.2);
+});
+
+// spec-v1982: never the engine's exponent notation in a sentence.
+test('plainNum() writes a tiny or huge figure as × 10 to a power, and leaves everything else as String() does', () => {
+  assert.equal(plainNum(9.537e-7), '9.537 × 10⁻⁷');
+  assert.equal(plainNum(-2e-8), '-2 × 10⁻⁸');
+  assert.equal(plainNum(1e-11), '1 × 10⁻¹¹');
+  assert.equal(plainNum(1e21), '1 × 10²¹');
+  for (const v of [0, 0.000001, 1.5, 123456, -4, null, undefined, 'a 1e-7 string', NaN]) assert.equal(plainNum(v), String(v));
+  assert.equal(fmt(9.537e-7, { unit: 'mg' }), '9.537 × 10⁻⁷ mg');
+  assert.equal(fmt(0.25), '0.25');
+});
+
+test('x-linked-bayes-risk after 20 unaffected sons prints its table without exponent notation', async () => {
+  const { REGISTRY } = await import('../../mcp/catalog.js');
+  const e = REGISTRY.get('x-linked-bayes-risk');
+  const { META } = await import('../../lib/meta.js');
+  const r = e.compute(e.toArgs({ ...META['x-linked-bayes-risk'].example.fields, 'xl-sons': '20' }));
+  assert.equal(r.posterior, 9.537e-7); // the figure itself stays a number
+  const text = [r.band, ...r.notes].join(' ');
+  assert.doesNotMatch(text, /\de-\d/);
+  assert.match(text, /9\.537 × 10⁻⁷/);
 });

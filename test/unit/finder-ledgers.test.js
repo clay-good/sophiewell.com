@@ -716,6 +716,20 @@ const FINDERS = [
     minReach: 4500,
     minJudged: 60,
   },
+  {
+    // spec-v1982. The engine writes a number under one millionth as "9.537e-7", and 13 tools put that into
+    // a sentence: "Carrier probability 9.537e-7" after 20 unaffected sons, "theta 6.071e-9" at
+    // eeg-band-power's own worked example. The house form is "9.537 × 10⁻⁷" (`plainNum` in lib/num.js).
+    // Negative-tested by restoring lib/bayes-table.js: x-linked-bayes-risk reports 2 rows.
+    probe: 'probe-exponent-notation.mjs',
+    what: 'a figure printed in JavaScript exponent notation',
+    fix: 'Interpolate it through `plainNum()` from lib/num.js, or `fmt()`, which calls it (docs/spec-v1982.md)',
+    informational: ['probe-exponent-notation:'],
+    isFinding: (l) => /^[a-z0-9-]+\t/.test(l),
+    reach: /probe-exponent-notation: (\d+) answers read/,
+    minReach: 450000, // 511,379 today
+    minJudged: 0,
+  },
 ];
 
 // spec-v1911: both streams from one run. A finder prints its findings on stdout and its reach -- how much
