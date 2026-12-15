@@ -4,12 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lvWallStress } from '../../lib/specialtymath-v186.js';
 
-test('tile example: worked wall stress', () => {
-  // σ = 1.36·120·2.5/(2·1.0) = 1.36·150 = 204 g/cm²; dyn = 1.33322·150 = 200
+// spec-v2021: Grossman 1975 equation 3 is σ = P·Ri / [2h(1 + h/2Ri)]; the old expectation (204) omitted the
+// (1 + h/2Ri) term. 120·2.5 / (2·1·1.2) = 125 mmHg -> 1.36·125 = 170 g/cm²; 1.33322·125 = 166.7.
+test('spec-v2021 tile example: Grossman equation 3, with the (1 + h/2r) term', () => {
   const r = lvWallStress({ p: 120, r: 2.5, h: 1.0 });
   assert.equal(r.valid, true);
-  assert.equal(r.gcm2, 204);
-  assert.equal(r.dyn, 200);
+  assert.equal(r.gcm2, 170);
+  assert.equal(r.dyn, 166.7);
 });
 
 test('a thicker wall lowers wall stress', () => {

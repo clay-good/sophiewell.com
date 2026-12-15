@@ -192,7 +192,7 @@ export const renderers = {
         { text: r.band, cls: r.risk === 'high' ? 'warn' : null },
         { label: 'Duke treadmill score', value: fmt(r.score, { fallback: '--' }) },
         { label: 'Risk band', value: r.risk },
-        { label: 'Cited 5-year survival', value: `${r.survival}%` },
+        { label: 'Cited 4-year survival', value: `${r.survival}%` },
       ]);
       note(o, r.note);
     }));

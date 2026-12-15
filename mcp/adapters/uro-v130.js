@@ -19,7 +19,7 @@ export default [
   },
   {
     id: 'psa-density',
-    summary: 'PSA density (Benson 1992): serum PSA divided by prostate volume (ng/mL/cc); above 0.15 raises suspicion for clinically significant cancer.',
+    summary: 'PSA density (Benson 1992): serum PSA divided by prostate volume (ng/mL/cc); 0.15 or more raises suspicion for clinically significant cancer (cutoff: Bazinet 1994).',
     compute: F.psaDensity,
     fields: [
       { dom: 'psad-psa', arg: 'psa', kind: 'number', required: true, label: 'Serum PSA', unit: 'ng/mL' },
@@ -28,7 +28,7 @@ export default [
   },
   {
     id: 'psa-velocity',
-    summary: 'PSA velocity (Carter 1992): the annualized rate of PSA rise between two measurements (ng/mL/yr); above 0.75 ng/mL/yr raises suspicion for cancer.',
+    summary: 'PSA velocity (Carter 1992): the annualized rate of PSA rise between two measurements (ng/mL/yr); 0.75 ng/mL/yr or more raises suspicion for cancer.',
     compute: F.psaVelocity,
     fields: [
       { dom: 'psav-psa1', arg: 'psa1', kind: 'number', required: true, label: 'Earlier PSA', unit: 'ng/mL' },

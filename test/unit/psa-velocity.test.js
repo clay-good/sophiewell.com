@@ -29,3 +29,14 @@ test('blank field -> valid:false; scalar -> valid:false', () => {
   assert.equal(psaVelocity({ psa1: 3, psa2: 4.5 }).valid, false);
   assert.equal(psaVelocity(7).valid, false);
 });
+
+// spec-v2021: Carter 1992 (PMC3461837, Table 4) used "0.75 ug/L or greater per year", so 0.75 itself flags.
+test('spec-v2021 a velocity of exactly 0.75 ng/mL/yr is flagged; 0.74 is not', () => {
+  const at = psaVelocity({ psa1: 3, psa2: 3.75, months: 12 });
+  assert.equal(at.velocity, 0.75);
+  assert.equal(at.abnormal, true);
+  assert.match(at.band, /at or above 0\.75/);
+  const below = psaVelocity({ psa1: 3, psa2: 3.74, months: 12 });
+  assert.equal(below.abnormal, false);
+  assert.match(below.band, /below 0\.75/);
+});

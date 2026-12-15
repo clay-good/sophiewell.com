@@ -89,7 +89,7 @@ export const renderers = {
 
   // ----- 2.2 psa-density ------------------------------------------------
   'psa-density'(root) {
-    note(root, 'PSA density (Benson 1992): serum PSA (ng/mL) ÷ prostate volume (cc). A density above 0.15 ng/mL/cc raises suspicion for clinically significant cancer and helps refine biopsy decisions in the PSA gray zone.');
+    note(root, 'PSA density (Benson 1992): serum PSA (ng/mL) ÷ prostate volume (cc). A density of 0.15 ng/mL/cc or more raises suspicion for clinically significant cancer and helps refine biopsy decisions in the PSA gray zone (cutoff: Bazinet 1994).');
     root.appendChild(field('Serum PSA (ng/mL)', 'psad-psa', { step: '0.1', min: 0, placeholder: 'e.g. 6.0' }));
     root.appendChild(field('Prostate volume (cc)', 'psad-vol', { step: '0.1', min: 0, placeholder: 'e.g. 30' }));
     const o = out(); root.appendChild(o);
@@ -104,7 +104,7 @@ export const renderers = {
 
   // ----- 2.3 psa-velocity -----------------------------------------------
   'psa-velocity'(root) {
-    note(root, 'PSA velocity (Carter 1992): the rate of PSA rise. This is the two-point bedside approximation (later − earlier PSA ÷ interval in years); the validated method averages consecutive yearly rates over ≥3 measurements spanning ≥18 months. Above 0.75 ng/mL/yr raises suspicion (≈0.35–0.4 when baseline PSA < 4).');
+    note(root, 'PSA velocity (Carter 1992): the rate of PSA rise. This is the two-point bedside approximation (later − earlier PSA ÷ interval in years); the validated method averages consecutive yearly rates over ≥3 measurements spanning ≥18 months. 0.75 ng/mL/yr or more raises suspicion (≈0.35–0.4 when baseline PSA < 4).');
     root.appendChild(field('Earlier PSA (ng/mL)', 'psav-psa1', { step: '0.1', min: 0, placeholder: 'e.g. 3.0' }));
     root.appendChild(field('Later PSA (ng/mL)', 'psav-psa2', { step: '0.1', min: 0, placeholder: 'e.g. 4.5' }));
     root.appendChild(field('Interval (months)', 'psav-mo', { step: '1', min: 0, placeholder: 'e.g. 12' }));

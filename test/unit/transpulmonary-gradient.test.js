@@ -29,3 +29,13 @@ test('a PCWP or PA diastolic above the mean PA pressure is refused; a negative D
   assert.equal(pressureGradients({ mpap: 40, padp: 50, pcwp: 20 }).valid, false);
   assert.equal(pressureGradients({ mpap: 40, padp: 15, pcwp: 20 }).dpg, -5);
 });
+
+// spec-v2021: IpcPH / CpcPH need mPAP > 20 mmHg (2022 ESC/ERS guideline, Table 5).
+test('spec-v2021 PCWP above 15 with a mean PA pressure of 20 or less names no post-capillary PH', () => {
+  const r = pressureGradients({ mpap: 18, padp: 14, pcwp: 16 });
+  assert.equal(r.valid, true);
+  assert.doesNotMatch(r.band, /isolated post-capillary/);
+  assert.match(r.band, /not pulmonary hypertension/);
+  assert.equal(r.abnormal, false);
+  assert.match(pressureGradients({ mpap: 21, padp: 18, pcwp: 16 }).band, /isolated post-capillary pattern/);
+});

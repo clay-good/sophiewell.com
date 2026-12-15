@@ -12,11 +12,21 @@ test('density above 0.15 is flagged', () => {
   assert.match(r.band, /raising suspicion/);
 });
 
-test('density at/below 0.15 is not flagged (threshold flip)', () => {
+// spec-v2021: Bazinet 1994 (Urology 43:44, PMID 7506853), the source of the 0.15 cutoff, set biopsy at 0.15
+// "below which" cancers were missed -- so exactly 0.15 is on the biopsy side. This test used to assert the
+// opposite.
+test('spec-v2021 a density of exactly 0.15 is flagged; just below it is not', () => {
   const r = psaDensity({ psa: 6, volume: 40 });
   assert.equal(r.density, 0.15); // 6/40 = 0.15
-  assert.equal(r.abnormal, false);
-  assert.match(r.band, /lower-suspicion/);
+  assert.equal(r.abnormal, true);
+  assert.match(r.band, /at or above 0\.15/);
+  const below = psaDensity({ psa: 5.99, volume: 40 });
+  assert.equal(below.abnormal, false);
+  assert.match(below.band, /below 0\.15, the conventional lower-suspicion range/);
+  // printed at the digits that keep its side: 0.14999 does not print as 0.15
+  const edge = psaDensity({ psa: 4.4997, volume: 30 });
+  assert.equal(edge.abnormal, false);
+  assert.notEqual(edge.density, 0.15);
 });
 
 test('blank field -> valid:false; scalar -> valid:false; zero volume guarded', () => {

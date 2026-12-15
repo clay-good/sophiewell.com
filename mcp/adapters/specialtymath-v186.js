@@ -29,7 +29,7 @@ export default [
   },
   {
     id: 'lv-wall-stress',
-    summary: 'Left-ventricular meridional wall stress (Laplace): pressure × radius ÷ (2 × wall thickness), the afterload term behind wall-thinning geometry.',
+    summary: 'Left-ventricular meridional wall stress (Grossman 1975): pressure × radius ÷ [2 × wall thickness × (1 + thickness ÷ 2·radius)], the afterload term behind wall-thinning geometry.',
     compute: F.lvWallStress,
     fields: [
       { dom: 'lvws-p', arg: 'p', kind: 'number', required: true, label: 'LV pressure', unit: 'mmHg', min: 0, exclusiveMin: true, max: 400 },
