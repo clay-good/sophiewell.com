@@ -12,7 +12,7 @@ test('taco-trali: the published feature lists', () => {
 test('taco-trali: the entry criteria gate everything, and the missing one is named', () => {
   assert.equal(t({ raisedNatriureticPeptide: true }).direction, 'gate-not-met');
   assert.match(t({ withinSixHours: true, raisedNatriureticPeptide: true }).band, /hypoxemia with infiltrates is not recorded/);
-  assert.match(t({ newHypoxemiaWithInfiltrates: true }).band, /six-hour window is not recorded/);
+  assert.match(t({ newHypoxemiaWithInfiltrates: true }).band, /time of onset is not recorded/);
   assert.match(t({}).band, /neither is recorded/);
   assert.equal(t({}).abnormal, false);
 });
@@ -65,4 +65,17 @@ test('taco-trali: the documented example', () => {
   const r = t({ ...gate, raisedNatriureticPeptide: true, positiveFluidBalance: true });
   assert.equal(r.direction, 'overload');
   assert.equal(r.overload.length, 2);
+});
+
+// spec-v2018: the ISBT/IHN/AABB TACO definition (2018, web version March 2019, "TACO reporting
+// criteria") runs "during or up to 12 hours after transfusion"; TRALI (Vlaar 2019) stops at 6.
+// An event at 6 to 12 hours read "Neither definition is reached".
+test('taco-trali: onset 6 to 12 hours keeps circulatory overload open and closes lung injury', () => {
+  const r = t({ onsetSixToTwelveHours: true, newHypoxemiaWithInfiltrates: true, positiveFluidBalance: true });
+  assert.equal(r.direction, 'overload-window-only');
+  assert.equal(r.abnormal, true);
+  assert.match(r.band, /inside the 12-hour window for circulatory overload/);
+  assert.doesNotMatch(r.band, /Neither definition/);
+  assert.match(t({ onsetSixToTwelveHours: true, newHypoxemiaWithInfiltrates: true }).band, /No feature pointing to circulatory overload is recorded yet/);
+  assert.match(r.note, /up to 12 hours/);
 });
