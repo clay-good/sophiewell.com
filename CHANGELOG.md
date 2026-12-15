@@ -4,6 +4,12 @@ All notable changes to sophiewell.com are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### Fixed
+
+- Pharmacy dosing audit of 33 tools against current FDA labels. Alligation no longer mixes a strength per
+  mL with quantities in grams, and an infusion rate-escalation schedule that runs past midnight now gives
+  the date of each later time. (spec-v2006)
+
 ### Changed
 
 - Data freshness is now recorded in the repository instead of in a GitHub issue that never closed. The
