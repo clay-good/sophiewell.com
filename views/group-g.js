@@ -474,7 +474,8 @@ export const renderers = {
     for (const [l, id] of components) {
       root.appendChild(el('p', {}, [
         el('label', { for: id, text: l }), el('br'),
-        el('select', { id }, [0, 1, 2].map((n) => el('option', { value: String(n), text: String(n) }))),
+        // spec-v2009: a "not graded" first option, so a troponin not yet back is not scored 0.
+        el('select', { id }, [el('option', { value: '', text: '— choose —' }), ...[0, 1, 2].map((n) => el('option', { value: String(n), text: String(n) }))]),
       ]));
     }
     const o = out(); root.appendChild(o);
@@ -482,10 +483,11 @@ export const renderers = {
     if (deriv) root.appendChild(deriv);
     const run = () => safe(o, () => {
       const inputs = {
-        history: nv('h-hist'), ekg: nv('h-ekg'), age: nv('h-age'),
-        riskFactors: nv('h-rf'), troponin: nv('h-trop'),
+        history: nvOrNull('h-hist'), ekg: nvOrNull('h-ekg'), age: nvOrNull('h-age'),
+        riskFactors: nvOrNull('h-rf'), troponin: nvOrNull('h-trop'),
       };
-      const r = S4.heart(inputs);
+      let r;
+      try { r = S4.heart(inputs); } catch (err) { if (deriv) clearDerivationSteps(deriv); throw err; }
       o.appendChild(el('h2', { text: `HEART ${r.score}` }));
       const heartLine = el('p', { text: r.band });
       const hs = heartSeverity(r.score);
@@ -501,7 +503,7 @@ export const renderers = {
     const items = [
       ['Age >= 50', 'pc-age'], ['HR >= 100', 'pc-hr'], ['SaO2 < 95%', 'pc-sao2'],
       ['Hemoptysis', 'pc-hemo'], ['Estrogen use', 'pc-estrogen'],
-      ['Prior VTE', 'pc-vte'], ['Recent surgery / trauma', 'pc-surg'],
+      ['Prior VTE', 'pc-vte'], ['Surgery or trauma within 4 weeks', 'pc-surg'],
       ['Unilateral leg swelling', 'pc-leg'],
     ];
     for (const [l, id] of items) root.appendChild(checkbox(l, id));
@@ -1801,7 +1803,7 @@ export const renderers = {
   // spec-v12 §3.5.1 wave 12-5: Canadian CT Head Rule (Stiell 2001).
   // spec-v12 §3.5.2 wave 12-5: Canadian C-Spine Rule (Stiell 2001).
   ccsr(root) {
-    root.appendChild(el('p', { class: 'muted', text: 'Apply only to alert (GCS 15) stable trauma patients with neck pain or visible injury above the clavicles, non-ambulatory, or with dangerous mechanism (Stiell 2001 §Methods). Ships side by side with the existing NEXUS + Canadian C-Spine tile.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Apply only to alert (GCS 15) stable trauma patients with neck pain or visible injury above the clavicles, non-ambulatory, or with dangerous mechanism (Stiell 2001 §Methods).' }));
     root.appendChild(el('h2', { text: 'Step 1: any high-risk factor? (yes -> image)' }));
     const high = [
       ['Age >= 65', 'cs-h1'],
@@ -1891,7 +1893,7 @@ export const renderers = {
 
   // spec-v12 §3.5.4 wave 12-5: Ottawa Ankle Rules (Stiell 1992).
   'ottawa-ankle'(root) {
-    root.appendChild(el('p', { class: 'muted', text: 'Rule for patients >= 18 with ankle or midfoot injury within 10 days. Pediatric Plint 1999 variant deferred to a future spec.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Rule for patients >= 18 with ankle or midfoot injury within 10 days. It is not the pediatric version.' }));
     root.appendChild(el('h2', { text: 'Malleolar zone' }));
     root.appendChild(checkbox('Pain in malleolar zone', 'oa-mp'));
     const ankle = [

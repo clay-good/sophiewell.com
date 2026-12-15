@@ -1016,12 +1016,11 @@ test('heart components sum equals heart().score (high 10)', () => {
   assert.equal(r.score, 10);
 });
 
-test('heart components clamp out-of-range values to 0-2', () => {
+// spec-v2009: each HEART element is graded 0, 1 or 2 (Six 2008); a 5 used to be
+// clamped to 2 without a word. It is refused now.
+test('heart refuses an element outside 0-2 instead of clamping it', () => {
   const inputs = { history: 5, ekg: -1, age: 1, riskFactors: 99, troponin: 2 };
-  // clamps: 2 + 0 + 1 + 2 + 2 = 7
-  const r = heart(inputs);
-  assert.equal(sumComponents(META.heart, inputs), r.score);
-  assert.equal(r.score, 7);
+  assert.throws(() => heart(inputs), /History must be graded 0, 1 or 2/);
 });
 
 // --- Wave 48-1c: NEWS2 (context-aware callback) -------------------------

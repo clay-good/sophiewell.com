@@ -481,6 +481,8 @@ export const renderers = {
     root.appendChild(field('PaO2 (mmHg)', 'pao2'));
     root.appendChild(field('FiO2 (0-1)', 'fio2', { min: 0, max: 1 }));
     const o = out(); root.appendChild(o);
+    // spec-v2009: the category is the Berlin oxygenation band only; the ratio alone is not the diagnosis.
+    root.appendChild(el('p', { class: 'muted', text: 'The ARDS label is the Berlin oxygenation band. The Berlin Definition also needs PEEP or CPAP of at least 5 cmH2O, onset within 1 week, bilateral opacities on imaging, and respiratory failure not fully explained by heart failure or fluid overload.' }));
     const run = () => safe(o, () => {
       // spec-v1037: read as zero, a blank PaO2 gave "P/F ratio: 0 (Severe ARDS
       // (Berlin))" -- the most severe category the Berlin definition has, from a
