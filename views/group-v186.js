@@ -109,7 +109,7 @@ export const renderers = {
 
   // ----- 2.3 lv-wall-stress --------------------------------------------------
   'lv-wall-stress'(root) {
-    note(root, 'LV meridional wall stress (Grossman 1975; Laplace): σ = P·r/(2·h); with 1 mmHg = 1.36 g/cm². Relates pressure and cavity size to afterload and the hypertrophy pattern.');
+    note(root, 'LV meridional wall stress (Grossman 1975): σ = P·r/[2·h·(1 + h/2r)]; with 1 mmHg = 1.36 g/cm². Relates pressure and cavity size to afterload and the hypertrophy pattern.');
     root.appendChild(num('LV pressure (mmHg) — systolic or end-systolic', 'lvws-p'));
     root.appendChild(num('LV internal radius (cm)', 'lvws-r'));
     root.appendChild(num('Wall thickness (cm)', 'lvws-h'));
