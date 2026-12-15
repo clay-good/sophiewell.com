@@ -35,6 +35,18 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   of 9, the CHA2DS2-VASc work panel agrees with the result, BAP-65 thresholds read as the source writes
   them, and CRUSADE, Zwolle and Ottawa heart failure bands quote their sources' figures. (spec-v2008)
 
+- Billing and operations audit of 37 tools against CMS manuals, eCFR and the Federal Register. DRG and APC
+  payments apply the wage index to the labor-related share only. Bilateral and assistant-at-surgery
+  indicators pay as the fee schedule defines them, and an NP or PA assistant (modifier AS) is paid 13.6%.
+  Medicare timely filing is one calendar year, the COBRA disability extension ends at the earlier date,
+  and concurrent hydration gets no code. (spec-v2013)
+
+- Pediatrics and obstetrics audit of 40 tools. The pediatric endotracheal tube size uses the PALS fixed
+  sizes under age 2 instead of giving a newborn a 4.0 mm tube. Pregnancy redating follows ACOG Committee
+  Opinion 700's five gestational-age windows. PECARN head injury refuses adults, and the early-onset
+  sepsis calculator refuses infants born before 34 weeks. An incomplete BIND or Pediatric Trauma Score is
+  refused instead of scoring the blank as 0. (spec-v2010)
+
 - The deployed site no longer includes the repository's internal design documents. Every documentation
   link already pointed to GitHub. (spec-v2015)
 
