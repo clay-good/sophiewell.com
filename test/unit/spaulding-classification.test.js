@@ -33,3 +33,12 @@ test('an unknown category is invalid', () => {
   assert.equal(spauldingClassification({}).valid, false);
   assert.equal(spauldingClassification({ category: 'sterile' }).valid, false);
 });
+
+// spec-v2033: the citation linked a Wikipedia article. The CDC disinfection and sterilization
+// guideline states the three categories and what each requires.
+test('spaulding: cites the CDC guideline, not an encyclopedia', async () => {
+  const { META } = await import('../../lib/meta.js');
+  const url = META['spaulding-classification'].citationUrl;
+  assert.doesNotMatch(url, /wikipedia/);
+  assert.match(url, /^https:\/\/www\.cdc\.gov\/infection-control\/hcp\/disinfection-sterilization\//);
+});
