@@ -113,5 +113,5 @@ test('melanoma T: the category follows the thickness rounded to 0.1 mm', () => {
   assert.equal(melanomaTStage({ breslow: 1.05 }).tCategory, 'T2a');
   assert.equal(melanomaTStage({ breslow: 2.04, ulceration: true }).tCategory, 'T2b');
   assert.equal(melanomaTStage({ breslow: 4.04 }).tCategory, 'T3a');
-  assert.match(melanomaTStage({ breslow: 0.75 }).band, /^T1b — Breslow 0.8 mm/);
+  assert.match(melanomaTStage({ breslow: 0.75 }).band, /^T1b \u2014 Breslow 0.8 mm/);
 });

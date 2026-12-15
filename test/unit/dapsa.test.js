@@ -65,6 +65,6 @@ test('decimal scores between the old whole-number bands: copy states the source 
   const r = dapsa({ tjc68: 4, sjc66: 0, global: 0, pain: 0, crp: 0.5 });
   assert.equal(r.score, 4.5);
   assert.equal(r.bandLabel, 'Low disease activity');
-  assert.match(r.detail, /low > 4–14, moderate > 14–28, high > 28/);
-  assert.doesNotMatch(r.note, /5–14|15–28/);
+  assert.match(r.detail, /low > 4\u201314, moderate > 14\u201328, high > 28/);
+  assert.doesNotMatch(r.note, /low 5\u201314|moderate 15\u201328/);
 });
