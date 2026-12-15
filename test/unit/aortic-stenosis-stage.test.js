@@ -162,3 +162,18 @@ test('spec-v1098: a symptomatic patient with no valve area is told the stage can
   assert.equal(as({ peakVelocity: 3.4 }).stage, 'B');
   assert.doesNotMatch(as({ peakVelocity: 3.4 }).band, /was not entered/);
 });
+
+// spec-v2028: 2020 ACC/AHA Table 17 (ACC "Guidelines Made Simple" reprint): stage A is a velocity under
+// 2 m/s; mild stage B is a velocity of 2.0 to 2.9 m/s OR a mean gradient under 20 mmHg.
+test('a mean gradient under 20 with no velocity is not staged A', () => {
+  const r = as({ meanGradient: 15 });
+  assert.equal(r.valid, true);
+  assert.equal(r.stage, null);
+  assert.doesNotMatch(r.band, /velocity below 2\.0 m\/s, the at-risk/);
+  assert.match(r.pending, /^Enter the peak aortic velocity/);
+  assert.equal(as({ meanGradient: 15, peakVelocity: 1.8 }).stage, 'A');
+});
+
+test('a negative indexed valve area is refused', () => {
+  assert.equal(as({ peakVelocity: 3.4, indexedValveArea: -1 }).valid, false);
+});
