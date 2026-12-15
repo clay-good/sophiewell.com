@@ -13,7 +13,7 @@ export default [
     compute: F.eosCalculator,
     fields: [
       { dom: 'eos-inc', arg: 'incidence', kind: 'enum', values: ['0.5', '0.6', '0.4', '0.3'], label: 'EOS baseline incidence (per 1,000)' },
-      { dom: 'eos-ga', arg: 'ga', kind: 'number', label: 'Gestational age (weeks)' },
+      { dom: 'eos-ga', arg: 'ga', kind: 'number', label: 'Gestational age (weeks)', min: 34, max: 43 },
       { dom: 'eos-temp', arg: 'tempF', kind: 'number', label: 'Maximum maternal temperature (°F)', min: 90, max: 110 },
       { dom: 'eos-rom', arg: 'rom', kind: 'number', label: 'Duration of ROM (hours)' },
       { dom: 'eos-gbs', arg: 'gbs', kind: 'enum', values: ['negative', 'positive', 'unknown'], label: 'Maternal GBS status' },
