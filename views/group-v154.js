@@ -113,17 +113,18 @@ const PPS_SELFCARE = [
   { value: 'mainly', text: 'Mainly assistance' },
   { value: 'total', text: 'Total care' },
 ];
+// spec-v2022: intake and conscious level are the patient's state, not the table cell's wording.
 const PPS_INTAKE = [
   { value: 'normal', text: 'Normal' },
-  { value: 'reduced', text: 'Normal or reduced' },
+  { value: 'reduced', text: 'Reduced' },
   { value: 'minimal', text: 'Minimal to sips' },
   { value: 'mouth-care', text: 'Mouth care only' },
 ];
 const PPS_CONSCIOUS = [
   { value: 'full', text: 'Full' },
-  { value: 'confusion', text: 'Full or confusion' },
-  { value: 'drowsy', text: 'Full or drowsy +/- confusion' },
-  { value: 'coma', text: 'Drowsy or coma +/- confusion' },
+  { value: 'confusion', text: 'Confusion' },
+  { value: 'drowsy', text: 'Drowsy (with or without confusion)' },
+  { value: 'coma', text: 'Coma' },
 ];
 
 export const renderers = {

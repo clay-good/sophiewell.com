@@ -20,3 +20,12 @@ test('zero-denominator interval/weight -> null fallback', () => {
 test('impossible (negative volume) throws RangeError', () => {
   assert.throws(() => urineOutput({ volumeMl: -5, intervalHr: 4, weightKg: 60 }), RangeError);
 });
+
+// spec-v2022: KDIGO 2012 Table 2 -- Stage 1 is <0.5 for 6-12 h, Stage 2 for 12 h or more. The band said
+// "Stage 1/2 if sustained 6-12 h".
+test('0.3-0.5 mL/kg/hr names Stage 1 at 6-12 h and Stage 2 at 12 h or more (spec-v2022)', () => {
+  const r = urineOutput({ volumeMl: 96, intervalHr: 4, weightKg: 60 });
+  assert.equal(r.rate, 0.4);
+  assert.match(r.band, /Stage 1 if it lasts 6-12 h; Stage 2 if 12 h or more/);
+  assert.doesNotMatch(r.band, /Stage 1\/2/);
+});

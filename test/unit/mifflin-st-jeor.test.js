@@ -41,3 +41,13 @@ test('sex is asked, not assumed male (spec fix)', () => {
   assert.equal(r.valid, false);
   assert.match(r.message, /sex/i);
 });
+
+// spec-v2022: Mifflin 1990 (PMID 2305711, abstract) fitted subjects "aged 19-78 y". A child got an adult REE.
+test('a child is refused and pointed to Schofield; 19 is answered (spec-v2022)', () => {
+  const kid = mifflinStJeor({ weight: 12, height: 85, age: 2, sex: 'male' });
+  assert.equal(kid.valid, false);
+  assert.match(kid.message, /fitted on adults aged 19 to 78; 2 is below that range/);
+  assert.match(kid.message, /Schofield/);
+  assert.equal(mifflinStJeor({ weight: 60, height: 170, age: 18, sex: 'female' }).valid, false);
+  assert.equal(mifflinStJeor({ weight: 60, height: 170, age: 19, sex: 'female' }).valid, true);
+});

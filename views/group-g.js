@@ -4722,25 +4722,26 @@ export const renderers = {
   },
 
   // spec-v33 §2.3: POSS (Pasero 2009). Single 5-level ordinal.
+  // spec-v2022: the control was a slider parked at 1, so an unassessed patient read "POSS 1 - acceptable; opioid
+  // dosing may proceed" -- spec-v1079's slider pattern on an opioid-sedation scale. Now a select that starts blank.
   poss(root) {
     const labels = ['S - sleep, easy to arouse', '1 - awake and alert', '2 - slightly drowsy, easily aroused', '3 - frequently drowsy, drifts off mid-conversation', '4 - somnolent, minimal or no response to physical stimulation'];
-    const wrap = el('p');
-    wrap.appendChild(el('label', { for: 'po-lvl', text: 'Sedation level (0=S, 1, 2, 3, 4)' }));
-    wrap.appendChild(el('br'));
-    const inp = el('input', { id: 'po-lvl', type: 'range', min: '0', max: '4', value: '1' });
-    const tag = el('output', { id: 'po-lvl-v', text: labels[1] });
-    inp.addEventListener('input', () => { tag.textContent = labels[Number(inp.value)]; });
-    wrap.appendChild(inp);
-    wrap.appendChild(document.createTextNode(' '));
-    wrap.appendChild(tag);
-    root.appendChild(wrap);
+    root.appendChild(el('p', {}, [
+      el('label', { for: 'po-lvl', text: 'Sedation level' }), el('br'),
+      el('select', { id: 'po-lvl' }, [
+        el('option', { value: '', text: 'Choose a level' }),
+        ...labels.map((t, i) => el('option', { value: String(i), text: t })),
+      ]),
+    ]));
     const o = out(); root.appendChild(o);
     const run = () => safe(o, () => {
-      const r = S4.poss({ level: nv('po-lvl') });
+      const level = nvOrNull('po-lvl');
+      if (level === null) { o.appendChild(el('p', { text: 'Choose the sedation level to see the action.' })); return; }
+      const r = S4.poss({ level });
       o.appendChild(el('h2', { text: `POSS ${r.label} - ${r.acceptable ? 'acceptable' : 'unacceptable'}` }));
       o.appendChild(el('p', { text: r.text }));
     });
-    inp.addEventListener('input', run);
+    document.getElementById('po-lvl').addEventListener('change', run);
     run();
   },
 

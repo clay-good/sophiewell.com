@@ -184,7 +184,7 @@ const COVERAGE = {
   crosswalks: { ...SAMPLE('Example place-of-service, modifier, revenue, CARC and RARC rows, not the full code lists.'), sourceEdition: 'unversioned' },
   'no-surprises': { ...SAMPLE('Four example No Surprises Act scenarios, not the rule text.'), sourceEdition: 'unversioned' },
   clinical: { ...SUBSET('Common adult lab ranges, PALS vital-sign bands, ASA and Mallampati classes, with original notes.'), sourceEdition: 'unversioned' },
-  'field-triage': { ...SUBSET('The four steps of the CDC field triage guideline, summarized in original prose.'), sourceEdition: '2021 guideline (MMWR 2022)' },
+  'field-triage': { ...SUBSET('The Red and Yellow criteria of the 2021 national field triage guideline, summarized in original prose.'), sourceEdition: '2021 guideline (J Trauma Acute Care Surg 2022)' },
   'mci-triage': { ...SUBSET('The START and JumpSTART decision steps.'), sourceEdition: 'unversioned' },
   'prehospital-meds': { ...SUBSET('Standard prehospital medications and reference doses from FDA labeling.'), sourceEdition: 'unversioned' },
   'aha-reference': { ...SUBSET('Numeric resuscitation facts only (doses, intervals, energies); no AHA flowcharts.'), sourceEdition: '2020 guidelines' },
@@ -819,47 +819,57 @@ const datasets = [
     },
   },
 
-  // ----- Field Medicine: CDC Field Triage Guidelines -----------------------
+  // ----- Field Medicine: National Field Triage Guideline (2021) -----------
+  // spec-v2022: the criteria were the 2011 CDC scheme (GCS <= 13, falls > 20 ft adult, motorcycle > 20 mph) under a
+  // 2021 citation, and the sourceUrl was a cholera-vaccine MMWR. Rewritten from the 2021 guideline's Red and Yellow
+  // criteria figure (Newgard 2022, J Trauma Acute Care Surg 93(2):e49, PMID 35475939; read via the Montana DPHHS
+  // reproduction of the figure, FieldTriageGuidelines2021.pdf, 2026-12-15).
   {
     id: 'field-triage',
-    sourceUrl: 'https://www.cdc.gov/mmwr/volumes/71/rr/rr7102a1.htm',
-    agency: 'CDC',
+    sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/35475939/',
+    agency: 'ACS Committee on Trauma (National Expert Panel on Field Triage)',
     status: 'public-domain',
     cadence: 'as-published',
     async build() {
       const folder = join(DATA, 'field-triage');
       await ensureDir(folder);
       const data = {
-        edition: 'CDC Field Triage Guidelines for Injured Patients (current edition)',
+        edition: 'National Guideline for the Field Triage of Injured Patients, 2021 (ACS Committee on Trauma)',
         steps: [
-          { step: 1, name: 'Vitals and consciousness', criteria: [
-            { id: 'gcs-le-13', label: 'GCS <= 13' },
-            { id: 'sbp-lt-110-adult-or-shock-pediatric', label: 'SBP < 110 mmHg adult, or pediatric shock index abnormal' },
-            { id: 'rr-lt-10-or-gt-29-or-respiratory-distress', label: 'RR < 10 or > 29, or respiratory distress / need for ventilatory support' },
-          ], action: 'If any criterion: transport to highest-level trauma center.' },
-          { step: 2, name: 'Anatomy of injury', criteria: [
-            { id: 'penetrating-head-neck-torso', label: 'Penetrating injuries to head, neck, torso, or proximal extremities' },
-            { id: 'amputation-proximal-wrist-ankle', label: 'Amputation proximal to wrist or ankle' },
+          { step: 1, name: 'Red criteria: mental status and vital signs', criteria: [
+            { id: 'cannot-follow-commands', label: 'Unable to follow commands (motor GCS < 6)' },
+            { id: 'rr-lt-10-or-gt-29-or-respiratory-distress', label: 'RR < 10 or > 29/min, respiratory distress, or needs respiratory support' },
+            { id: 'spo2-lt-90-room-air', label: 'Room-air SpO2 < 90%' },
+            { id: 'sbp-age-0-9', label: 'Age 0-9: SBP < 70 + (2 x age in years) mmHg' },
+            { id: 'sbp-age-10-64', label: 'Age 10-64: SBP < 90 mmHg, or HR > SBP' },
+            { id: 'sbp-age-65-plus', label: 'Age 65 or older: SBP < 110 mmHg, or HR > SBP' },
+          ], action: 'Any red criterion: highest-level trauma center available.' },
+          { step: 2, name: 'Red criteria: injury patterns', criteria: [
+            { id: 'penetrating-head-neck-torso', label: 'Penetrating injury to head, neck, torso, or proximal extremities' },
+            { id: 'open-or-depressed-skull', label: 'Skull deformity or suspected skull fracture' },
+            { id: 'paralysis', label: 'Suspected spinal injury with new motor or sensory loss' },
+            { id: 'chest-wall-instability', label: 'Chest wall instability, deformity, or suspected flail chest' },
             { id: 'pelvic-fracture-suspected', label: 'Suspected pelvic fracture' },
-            { id: 'long-bone-fractures-multi', label: 'Two or more proximal long-bone fractures' },
+            { id: 'long-bone-fractures-multi', label: 'Suspected fracture of two or more proximal long bones' },
             { id: 'crushed-degloved', label: 'Crushed, degloved, mangled, or pulseless extremity' },
-            { id: 'chest-wall-instability', label: 'Chest wall instability or deformity (flail chest)' },
-            { id: 'open-or-depressed-skull', label: 'Open or depressed skull fracture' },
-            { id: 'paralysis', label: 'Paralysis or suspected spinal cord injury' },
-          ], action: 'If any criterion: transport to highest-level trauma center.' },
-          { step: 3, name: 'Mechanism of injury', criteria: [
-            { id: 'fall-adult-gt-20-or-pediatric-gt-10', label: 'Falls: adult > 20 ft, pediatric > 10 ft or 2-3x height' },
-            { id: 'mvc-high-risk', label: 'High-risk auto crash: intrusion > 12 in occupant site / > 18 in any site, ejection, death same compartment, telemetry consistent with high risk' },
-            { id: 'auto-vs-ped-bicyclist-thrown-impact-gt-20', label: 'Auto vs pedestrian/bicyclist thrown, run over, or impact > 20 mph' },
-            { id: 'motorcycle-crash-gt-20mph', label: 'Motorcycle crash > 20 mph' },
-          ], action: 'Consider transport to a trauma center; agency-protocol decision.' },
-          { step: 4, name: 'Special considerations', criteria: [
-            { id: 'older-adult', label: 'Older adult: SBP < 110 may indicate shock; low-impact mechanisms still high risk' },
-            { id: 'pediatric', label: 'Children should be triaged preferentially to pediatric-capable centers' },
-            { id: 'anticoagulant-use', label: 'On anticoagulant or with bleeding disorder' },
+            { id: 'amputation-proximal-wrist-ankle', label: 'Amputation proximal to wrist or ankle' },
+            { id: 'active-bleeding-tourniquet-packing', label: 'Active bleeding needing a tourniquet or wound packing with continuous pressure' },
+          ], action: 'Any red criterion: highest-level trauma center available.' },
+          { step: 3, name: 'Yellow criteria: mechanism of injury', criteria: [
+            { id: 'mvc-high-risk', label: 'High-risk auto crash: ejection; intrusion > 12 in at an occupant site or > 18 in any site; extrication needed; death in the passenger compartment; child 0-9 unrestrained or in an unsecured seat; telemetry consistent with severe injury' },
+            { id: 'rider-separated-significant-impact', label: 'Rider separated from vehicle with significant impact (motorcycle, ATV, horse)' },
+            { id: 'ped-bicyclist-thrown-run-over-impact', label: 'Pedestrian or bicycle rider thrown, run over, or with significant impact' },
+            { id: 'fall-gt-10-ft', label: 'Fall from height > 10 ft (all ages)' },
+          ], action: 'Yellow criterion, no red: a trauma center (need not be the highest level).' },
+          { step: 4, name: 'Yellow criteria: EMS judgment', criteria: [
+            { id: 'low-level-fall-head-impact', label: 'Low-level fall with significant head impact, age 5 or younger or 65 or older' },
+            { id: 'anticoagulant-use', label: 'Anticoagulant use' },
+            { id: 'child-abuse-suspected', label: 'Suspected child abuse' },
+            { id: 'special-healthcare-needs', label: 'Special, high-resource healthcare needs' },
             { id: 'pregnancy-gt-20wk', label: 'Pregnancy > 20 weeks' },
-            { id: 'burns', label: 'Burns: with or without trauma; trauma centers for combined' },
-          ], action: 'Use clinical judgment; consult medical control.' },
+            { id: 'burns', label: 'Burns with trauma' },
+            { id: 'pediatric', label: 'Child: triage preferentially to a pediatric-capable center' },
+          ], action: 'Consider these risk factors. If concerned, take to a trauma center.' },
         ],
       };
       await writeIfChanged(join(folder, 'guidelines.json'), JSON.stringify(data, null, 2) + '\n');
@@ -867,7 +877,7 @@ const datasets = [
         dataset: 'field-triage', sourceUrl: this.sourceUrl, agency: this.agency, status: this.status,
         cadence: this.cadence,
         recordCount: data.steps.length, files: ['guidelines.json'],
-        notes: 'CDC public-domain Field Triage Guidelines, summarized in original prose by the project author.',
+        notes: 'Red and Yellow criteria of the 2021 national field triage guideline, summarized in original prose by the project author.',
       };
       await writeManifest(folder, manifest);
       return { id: this.id, recordCount: data.steps.length, shardCount: 1 };

@@ -79,13 +79,13 @@ const ACTIVITY = [
   { value: 'extra', text: 'Extra active (hard daily/physical job) × 1.9' },
 ];
 
-function anthroFields(root, prefix) {
+function anthroFields(root, prefix, ageMin = 0) {
   // spec-v184 §4.4: weight kg|lb and height cm|in toggles (canonical first, so
   // the documented example reproduces byte-identically). unitNumOpt returns the
   // canonical unit; a blank field still falls back rather than computing zero.
   root.appendChild(unitField('Weight', `${prefix}-wt`, WEIGHT_UNITS, { placeholder: 'e.g. 70' }));
   root.appendChild(unitField('Height', `${prefix}-ht`, HEIGHT_UNITS, { placeholder: 'e.g. 175' }));
-  root.appendChild(numField('Age (years)', `${prefix}-age`, { min: 0, max: 130, placeholder: 'e.g. 40' }));
+  root.appendChild(numField('Age (years)', `${prefix}-age`, { min: ageMin, max: 130, placeholder: 'e.g. 40' }));
   root.appendChild(selectField('Sex', `${prefix}-sex`, SEX));
   segmentedFromSelect(root.querySelector(`#${prefix}-sex`));
 }
@@ -93,8 +93,8 @@ function anthroFields(root, prefix) {
 export const renderers = {
   // ----- 2.1 mifflin-st-jeor -------------------------------------------------
   'mifflin-st-jeor'(root) {
-    note(root, 'Mifflin-St Jeor (1990): the first-line predictive resting energy expenditure equation for adults. REE = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(yr) + s, where s = +5 (male) / −161 (female). Add an activity factor for total daily expenditure (TDEE = REE × factor).');
-    anthroFields(root, 'msj');
+    note(root, 'Mifflin-St Jeor (1990): the first-line predictive resting energy expenditure equation for adults (fitted on ages 19 to 78). REE = 10 × weight(kg) + 6.25 × height(cm) − 5 × age(yr) + s, where s = +5 (male) / −161 (female). Add an activity factor for total daily expenditure (TDEE = REE × factor).');
+    anthroFields(root, 'msj', 19);
     root.appendChild(selectField('Activity factor (optional — for TDEE)', 'msj-act', ACTIVITY));
     const o = out(); root.appendChild(o);
     wire(['msj-wt', 'msj-wt-unit', 'msj-ht', 'msj-ht-unit', 'msj-age', 'msj-sex', 'msj-act'], () => safe(o, () => {

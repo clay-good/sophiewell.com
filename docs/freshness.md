@@ -66,7 +66,7 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (subset) | environmental | unversioned | 2028-05-29 |
 | dataset (subset) | eob-glossary | unversioned | 2028-05-29 |
 | dataset (full) | fda-ddi-examples | 2026-05-29 | 2026-12-26 |
-| dataset (subset) | field-triage | 2021 guideline (MMWR 2022) | 2028-05-04 |
+| dataset (subset) | field-triage | 2021 guideline (J Trauma Acute Care Surg 2022) | 2028-12-15 |
 | dataset (sample) | hcpcs | unversioned | 2028-05-29 |
 | dataset (sample) | hcpcs-modifiers | unversioned | 2028-05-29 |
 | dataset (sample) | icd10-pcs | unversioned | 2028-05-29 |
