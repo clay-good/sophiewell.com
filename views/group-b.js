@@ -698,10 +698,10 @@ export const renderers = {
 
   // ----- 2.6 anesthesia-units -----------------------------------------------
   'anesthesia-units'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Anesthesia is the one fee that does NOT use the RVU formula: payment = (base + time + modifying units) x the anesthesia conversion factor, where one time unit = 15 minutes. Enter the ASA base units (not shipped), the time, the CF, and the medical-direction modifier (which sets the concurrency percentage). This is the rule\'s math, not a payment guarantee.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Anesthesia is the one fee that does NOT use the RVU formula: payment = (base + time units) x the anesthesia conversion factor, where one time unit = 15 minutes. Medicare pays base and time units only; add modifying units only for a payer that recognizes them. Enter the base units (not shipped), the time, the CF, and the medical-direction modifier (which sets the concurrency percentage). This is the rule\'s math, not a payment guarantee.' }));
     root.appendChild(field('Base units (from the ASA Relative Value Guide)', 'an-base', { type: 'number', inputmode: 'decimal', placeholder: '5' }));
     root.appendChild(field('Anesthesia time (minutes)', 'an-time', { type: 'number', inputmode: 'numeric', placeholder: '60' }));
-    root.appendChild(field('Modifying units (physical status / qualifying circumstances)', 'an-mod', { type: 'number', inputmode: 'decimal', placeholder: '0' }));
+    root.appendChild(field('Modifying units (physical status / qualifying circumstances; not paid by Medicare)', 'an-mod', { type: 'number', inputmode: 'decimal', placeholder: '0' }));
     const anCf = Bill.conversionFactorFor(new Date().getUTCFullYear(), Em.ANESTHESIA_CF_BY_YEAR);
     root.appendChild(moneyField(`Anesthesia conversion factor ($ per unit; CY${anCf.year} national, non-qualifying APM: ${anCf.cf})`, 'an-cf', String(anCf.cf)));
     root.appendChild(selectField('Medical-direction modifier', 'an-dir', [

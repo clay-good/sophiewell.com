@@ -242,3 +242,12 @@ test('anesthesia base and modifying units are whole; time stays in minutes', () 
   assert.throws(() => anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, modifyingUnits: 1.5, conversionFactor: 22, medicalDirection: 'aa' }), /whole number/);
   assert.equal(anesthesiaUnits({ baseUnits: 5, timeMinutes: 67, conversionFactor: 22, medicalDirection: 'aa' }).totalUnits, 9.5);
 });
+
+// spec-v2013: Pub. 100-04 Ch. 12 50.A: Medicare pays "allowable base and time units" times the CF. Modifying units
+// were summed in with no word that Medicare does not pay them.
+test('anesthesia-units: modifying units carry a note that Medicare does not pay them', () => {
+  const withMod = anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, modifyingUnits: 1, conversionFactor: 22, medicalDirection: 'aa' });
+  assert.match(withMod.note, /Medicare pays base and time units only/);
+  const without = anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, conversionFactor: 22, medicalDirection: 'aa' });
+  assert.doesNotMatch(without.note, /Medicare pays base and time units only/);
+});
