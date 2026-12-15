@@ -74,7 +74,9 @@
   --sev-high-text: #fb923c;
   --sev-high-bg: rgba(251, 146, 60, 0.14);
   --sev-high-border: rgba(251, 146, 60, 0.40);
-  --sev-critical-text: #f87171;
+  /* spec-v2014: #f87171 measured 3.86:1 on the chip as it renders in the answer card (its own red tint over
+     the teal answer tint over the card), under AA. The measurement above missed the answer tint. */
+  --sev-critical-text: #fca5a5;
   --sev-critical-bg: rgba(248, 113, 113, 0.16);
   --sev-critical-border: rgba(248, 113, 113, 0.45);
 }
@@ -91,6 +93,9 @@
   --border-light: #b8b8bc;
   --accent: #0a0a0a;
   --accent-hover: #2a2a2a;
+  /* spec-v2014: #4d90fe measured 2.84:1 on the light card and 2.50:1 on a light field, under the 3:1 a focus
+     indicator needs (WCAG 1.4.11). This blue is 4.70:1 and 4.15:1; the dark theme keeps #4d90fe (5.58:1). */
+  --focus-ring: #2563eb;
 
   --logo-glow: rgba(0, 0, 0, 0.18);
   --logo-glow-hover: rgba(0, 0, 0, 0.32);
@@ -117,8 +122,9 @@
      Measured on the chip as it actually renders -- its own translucent tint
      composited over the tinted answer card, not the token colour alone. Read
      that way the first three were 4.45, 4.12 and 4.10 against the 4.5 AA floor
-     for normal text; these are 6.17, 5.27 and 5.78. Critical was already over
-     (4.99) and is unchanged. */
+     for normal text; these are 6.17, 5.27 and 5.78. Critical read 4.99 without
+     the answer tint under it; with it, #b91c1c is 4.47, so it takes #991b1b
+     (5.75) -- spec-v2014. */
   --sev-low-text: #115e59;
   --sev-low-bg: rgba(13, 148, 136, 0.10);
   --sev-low-border: rgba(13, 148, 136, 0.35);
@@ -128,7 +134,7 @@
   --sev-high-text: #9a3412;
   --sev-high-bg: rgba(194, 65, 12, 0.10);
   --sev-high-border: rgba(194, 65, 12, 0.30);
-  --sev-critical-text: #b91c1c;
+  --sev-critical-text: #991b1b;
   --sev-critical-bg: rgba(185, 28, 28, 0.10);
   --sev-critical-border: rgba(185, 28, 28, 0.30);
 }
@@ -240,7 +246,6 @@ body {
   filter: drop-shadow(0 0 14px var(--logo-glow-hover));
 }
 .topbar-brand { flex: 0 0 auto; }
-.topbar-spacer { flex: 0 0 auto; width: 56px; }
 
 /* Theme toggle */
 .topbar-theme-toggle {
@@ -348,7 +353,7 @@ body {
   display: inline-block;
   padding: 10px 16px;
   background: var(--bg-tertiary);
-  border: 1px solid var(--border-primary);
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text-primary);
   text-decoration: none;
@@ -404,7 +409,7 @@ body {
   display: block;
   padding: var(--space-2) var(--space-3);
   background: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
+  border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text-primary);
   text-decoration: none;
@@ -454,7 +459,7 @@ body {
   font-size: 1.1rem;
   margin: 0 0 var(--space-3);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--border-primary);
+  border-bottom: 1px solid var(--border);
 }
 .hub-page .hub-tile-list {
   list-style: none;
@@ -468,7 +473,7 @@ body {
   display: block;
   padding: var(--space-3);
   background: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text-primary);
   text-decoration: none;
@@ -501,7 +506,7 @@ body {
   margin-top: var(--space-6);
   padding: var(--space-4);
   background: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 .hub-page .hub-other h2 { font-size: 1rem; margin: 0 0 var(--space-2); }
@@ -761,8 +766,6 @@ body {
   cursor: pointer;
   padding: 8px 14px;
   font: inherit;
-  color: var(--text, inherit);
-  background: var(--bg, #fff);
   border: 1px solid var(--border);
   border-radius: 6px;
 }
@@ -789,7 +792,7 @@ body {
   border-radius: var(--radius-card);
 }
 .pa-finding[data-severity="flag"] {
-  border-left-color: #c9a227;
+  border-left-color: var(--sev-moderate-text);
 }
 .pa-finding[data-severity="info"] {
   border-left-color: #4d8fcc;
@@ -807,7 +810,7 @@ body {
   word-break: break-all;
 }
 .pa-finding-hash {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 .pa-findings-panel {
@@ -845,9 +848,9 @@ body {
   border-left-width: 4px;
   border-radius: var(--radius-card);
 }
-.pa-rule[data-status="block"] { border-left-color: #d44d4d; }
-.pa-rule[data-status="flag"]  { border-left-color: #c9a227; }
-.pa-rule[data-status="pass"]  { border-left-color: #3fa56b; }
+.pa-rule[data-status="block"] { border-left-color: var(--sev-critical-text); }
+.pa-rule[data-status="flag"]  { border-left-color: var(--sev-moderate-text); }
+.pa-rule[data-status="pass"]  { border-left-color: var(--sev-low-text); }
 .pa-rule[data-status="error"] { border-left-color: #7a4fa0; }
 .pa-rule-head { margin: 0; font-weight: 600; }
 .pa-rule-id {
@@ -855,7 +858,7 @@ body {
   padding: 1px 6px;
   background: var(--bg-tertiary);
   border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 .pa-rule-status {
@@ -903,10 +906,12 @@ body {
   margin: 10px 0;
   background: var(--bg-secondary);
 }
-.lab-result[data-flag="within-range"]        { border-left-color: #4caf50; }
-.lab-result[data-flag="borderline"]          { border-left-color: #ffb74d; }
-.lab-result[data-flag="flagged-mild"]        { border-left-color: #ff9800; }
-.lab-result[data-flag="flagged-significant"] { border-left-color: #e53935; }
+/* spec-v2014: severity tokens, not raw hex: the amber and orange bars measured 1.57:1 and 1.96:1 on the light
+   card. The band word beside each stays the signal; the tokens track the theme. */
+.lab-result[data-flag="within-range"]        { border-left-color: var(--sev-low-text); }
+.lab-result[data-flag="borderline"]          { border-left-color: var(--sev-moderate-text); }
+.lab-result[data-flag="flagged-mild"]        { border-left-color: var(--sev-high-text); }
+.lab-result[data-flag="flagged-significant"] { border-left-color: var(--sev-critical-text); }
 .lab-result-head { font-size: 1.0rem; margin-bottom: 4px; }
 .lab-result-band {
   display: inline-block;
@@ -977,7 +982,6 @@ body {
   max-width: 1100px;
   animation: fadeInUp 0.5s ease-out;
 }
-.content.is-empty { display: none; }
 
 .tool-title-row {
   display: flex;
@@ -1139,18 +1143,17 @@ main h1 {
 .all-tools-mark { display: block; }
 .credit-heart { color: #ff5d6c; transition: transform 0.2s ease; }
 .credit-badge:hover .credit-heart { transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) {
+  .all-tools-badge:hover,
+  .credit-badge:hover,
+  .gh-badge:hover,
+  .credit-badge:hover .credit-heart { transform: none; }
+}
 .gh-badge-mark { display: block; color: var(--text-primary); }
 
 /* ==========================================================
    TOOL VIEW CHROME
    ========================================================== */
-.back-link a {
-  color: var(--text-secondary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.back-link a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-
 .clinical-notice {
   margin: 0 0 var(--space-4);
   padding: var(--space-3) var(--space-4);
@@ -1229,14 +1232,6 @@ main h1 {
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
-.tool-input,
-.tool-output { margin-bottom: var(--space-4); }
-.tool-sources {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
-}
-.tool-sources h2 { font-size: 0.95rem; margin: 0 0 var(--space-2); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; }
 .muted { color: var(--text-muted); }
 
 /* spec-v1501: local-file intake and explicit column confirmation. */
@@ -1426,7 +1421,9 @@ input[type='file'] { max-width: 100%; }
 .copy-btn[data-copied='1'] {
   background: var(--accent-pop-tint);
   border-color: var(--accent-pop);
-  color: var(--accent-pop-strong);
+  /* spec-v2014: the teal text on the teal tint over this panel measured 3.96:1 light and 4.33:1 dark. The
+     tint and border carry the flash; the word stays in the text color. */
+  color: var(--text-primary);
 }
 
 /* spec-v61 §2 A2: related-tool links. The list wraps within the tile column
@@ -1486,7 +1483,7 @@ input[type='file'] { max-width: 100%; }
 .completeness-missing { color: var(--sev-moderate-text); }
 #q-results li.flag,
 .denial-route li.flag {
-  border-left: 3px solid #c9a227;
+  border-left: 3px solid var(--sev-moderate-text);
   padding-left: var(--space-2);
   font-weight: 600;
 }
@@ -1518,14 +1515,6 @@ input[type='file'] { max-width: 100%; }
   background: var(--text-primary); color: var(--bg-primary); border-radius: 3px;
   z-index: 150;
 }
-
-/* Doc view (changelog, stability) */
-.doc-body h2 { font-size: 1.25rem; margin: var(--space-4) 0 var(--space-2); }
-.doc-body h3 { font-size: 1.05rem; margin: var(--space-3) 0 var(--space-2); }
-.doc-body h4 { font-size: 1rem; margin: var(--space-3) 0 var(--space-1); }
-.doc-body p  { margin: 0 0 var(--space-3); max-width: 70ch; color: var(--text-secondary); }
-.doc-body ul { margin: 0 0 var(--space-3); padding-left: var(--space-5); color: var(--text-secondary); }
-.doc-body li { margin-bottom: var(--space-1); }
 
 /* Tool widgets */
 .notice {
@@ -1752,6 +1741,12 @@ input[aria-invalid="true"] {
   cursor: pointer;
 }
 .ask-form .ask-go:hover { background: var(--accent-pop-strong); }
+/* spec-v2014: the page color on the light teal (#0d9488) is 3.74:1, under AA for this 17px label. In the light
+   theme the button rests on the darker step (5.47:1) and darkens again on hover (7.58:1). */
+[data-theme="light"] .ask-form .ask-go,
+[data-theme="light"] .ti-ask { background: var(--accent-pop-strong); }
+[data-theme="light"] .ask-form .ask-go:hover,
+[data-theme="light"] .ti-ask:hover { background: var(--accent-pop-text); }
 .ask-form .ask-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* While the card is asking for a required value, there is no answer yet -- and
@@ -1817,22 +1812,6 @@ input[aria-invalid="true"] {
   overflow-wrap: anywhere;
 }
 
-.result-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--space-3);
-}
-.result-list li {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--border);
-}
-.result-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: var(--space-4);
-  margin-bottom: var(--space-3);
-  background: var(--bg-tertiary);
-}
 /* Preformatted output blocks (SBAR handoff, generated templates, derivation
    formulas) wrap instead of overflowing on narrow screens. A bare <pre>
    defaults to white-space: pre and would force the page to scroll sideways
@@ -1843,7 +1822,7 @@ pre {
   overflow-wrap: anywhere;
 }
 .sbar-output {
-  font-family: var(--mono, ui-monospace, monospace);
+  font-family: var(--font-mono);
   font-size: 0.95rem;
   padding: var(--space-3);
   background: var(--bg-tertiary);
@@ -1862,7 +1841,7 @@ pre {
   margin-bottom: var(--space-3);
 }
 .table-scroll:focus-visible {
-  outline: 2px solid var(--accent, #2563eb);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .lookup-table {
@@ -2025,21 +2004,9 @@ button:active { transform: translateY(1px) scale(0.985); }
 }
 
 /* Animations */
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%      { transform: translateY(-10px); }
 }
 
 /* Responsive */
@@ -2047,7 +2014,6 @@ button:active { transform: translateY(1px) scale(0.985); }
   .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
   .topbar .topbar-brand { font-size: 1rem; gap: 10px; }
   .topbar .topbar-brand img { width: 28px; height: 28px; }
-  .topbar-spacer { display: none; }
     .container { padding: 12px; }
   .home-view { padding: 4px 4px 16px; }
           .site-footer { margin: 32px auto 24px; }
@@ -2062,12 +2028,10 @@ button:active { transform: translateY(1px) scale(0.985); }
    v4 shared printable-template renderer (lib/print.js). */
 @media print {
   .topbar,
-  .back-link,
   .breadcrumb,
   .report-trigger,
   #print-btn,
   #docx-btn,
-  #decode-btn,
   textarea,
   .footer-badges,
   .site-footer {
@@ -2084,7 +2048,7 @@ button:active { transform: translateY(1px) scale(0.985); }
   html, body { background: #fff; color: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { font-size: 11pt; }
   .container, .content { max-width: 100%; padding: 0; background: #fff; color: #000; border: 0; }
-  .decode-summary, section, .printable-section { page-break-inside: avoid; }
+  section, .printable-section { page-break-inside: avoid; }
   .printable h1 { font-size: 14pt; margin: 0 0 12pt; }
   .printable h2 { font-size: 12pt; margin: 12pt 0 6pt; }
   .printable p, .printable li { font-size: 11pt; line-height: 1.35; }
@@ -2098,17 +2062,6 @@ button:active { transform: translateY(1px) scale(0.985); }
   *::before,
   *::after { animation: none !important; transition: none !important; }
 }
-
-/* The worked example, stated above the fields. This is the first thing a
-   cold reader needs: what the answer looks like. Kept to one line. */
-.tool-example-lede {
-  margin: 0 0 var(--space-3);
-  font-size: 1.05rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-.tool-example-lede .tel-label { font-weight: 600; }
-.tool-example-lede .tel-hint { font-size: 0.95rem; }
 
 /* Collapsed proof region inside the References block: citation, per-source
    interpretation bands, recommended next step, dataset stamp. Closed by
@@ -2359,7 +2312,7 @@ button:active { transform: translateY(1px) scale(0.985); }
 }
 .tile-derivation pre.tile-derivation-formula {
   white-space: pre-wrap;
-  font-family: var(--mono, ui-monospace, monospace);
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.55;
   margin: var(--space-2) 0 0;
@@ -2592,7 +2545,7 @@ a.chip,
 /* Filter chip: a toggle. State lives in aria-pressed so it is announced, not
    inferred from color. */
 .chip--filter[aria-pressed="true"] {
-  color: var(--accent-pop-strong);
+  color: var(--accent-pop-text); /* spec-v2014: -strong on the tint is 4.45:1 light */
   background: var(--accent-pop-tint);
   border-color: var(--accent-pop);
 }
@@ -2623,7 +2576,7 @@ a.chip,
 }
 
 /* Input chip: one dropped file or token, with a remove control. */
-.chip--input { background: var(--bg-tertiary); color: var(--text-primary); }
+.chip--input { background: var(--bg-tertiary); color: var(--text-primary); cursor: default; } /* only its remove button acts */
 .chip--input .chip-remove {
   display: inline-flex;
   align-items: center;
