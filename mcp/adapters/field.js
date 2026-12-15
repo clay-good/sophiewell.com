@@ -76,7 +76,7 @@ export default [
   },
   {
     id: 'peds-ett',
-    summary: 'Pediatric endotracheal-tube size and insertion depth: uncuffed internal diameter = age/4 + 4 mm (cuffed = age/4 + 3.5), depth at the lip = 3 x tube size.',
+    summary: 'Pediatric endotracheal-tube size and insertion depth: from age 2, uncuffed internal diameter = age/4 + 4 mm (cuffed = age/4 + 3.5); under 2, the AHA PALS fixed sizes (uncuffed 3.5 mm under 1 year, 4.0 mm from 1 to 2; cuffed 3.0 and 3.5 mm). Depth at the lip = 3 x tube size.',
     compute: F.pediatricEtt,
     fields: [
       { dom: 'pet-age', arg: 'ageYears', kind: 'number', required: true, label: 'Patient age', unit: 'years', max: 18 },
