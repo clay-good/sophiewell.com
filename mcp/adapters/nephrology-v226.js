@@ -43,7 +43,7 @@ export default [
   },
   {
     id: 'furosemide-stress-test',
-    summary: 'Furosemide stress test (Chawla 2013): 1.0 mg/kg (loop-naive) or 1.5 mg/kg (prior loop) IV furosemide; a 2-hour urine output ≤ 200 mL predicts progression to stage 3 AKI.',
+    summary: 'Furosemide stress test (Chawla 2013): 1.0 mg/kg (loop-naive) or 1.5 mg/kg (prior loop) IV furosemide; a 2-hour urine output below 200 mL predicts progression to AKIN stage 3 AKI.',
     compute: F.furosemideStressTest,
     fields: [
       { dom: 'fst-wt', arg: 'weight', kind: 'number', required: true, label: 'Weight', unit: 'kg', min: 0.2 },
