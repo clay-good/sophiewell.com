@@ -48,3 +48,18 @@ test('spec-v1755: atlas-cdi refuses a half-step item; whole points and the worke
   assert.equal(atlasCdi({ ...ex, leukocyte: 2 }).score, 7);
   assert.equal(atlasCdi(ex).score, 6);
 });
+
+// spec-v2019: Miller 2013 (BMC Infect Dis 13:148), Table 1: antibiotics scores 0 or 2 only, and a
+// blank item is not a 0 -- an empty form answered "predicted CDI cure ~100%".
+test('ATLAS refuses a blank item and a 1-point antibiotics answer', () => {
+  assert.equal(atlasCdi({}).valid, false);
+  assert.match(atlasCdi({ age: 0, antibiotics: 0, leukocyte: 0, albumin: 0 }).message, /serum creatinine/);
+  assert.equal(atlasCdi({ age: 0, antibiotics: 1, leukocyte: 0, albumin: 0, creatinine: 0 }).valid, false);
+  assert.equal(atlasCdi({ age: 0, antibiotics: 0, leukocyte: 0, albumin: 0, creatinine: 0 }).score, 0);
+});
+
+test('INCREMENT-CPE says which strata and which item it leaves out', () => {
+  const r = incrementCpe({ charlson: true });
+  assert.match(r.note, /Lancet Infect Dis 2017/);
+  assert.match(r.note, /inappropriate empirical and early targeted therapy/);
+});

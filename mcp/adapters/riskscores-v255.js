@@ -25,10 +25,10 @@ export default [
   },
   {
     id: 'pen-fast',
-    summary: 'PEN-FAST penicillin-allergy rule (Trubiano 2020): reaction within five years (+2), anaphylaxis/angioedema or severe cutaneous reaction (+2), treatment required (+1); total 0-5 and < 3 is low risk.',
+    summary: 'PEN-FAST penicillin-allergy rule (Trubiano 2020): reaction 5 or fewer years ago or timing unknown (+2), anaphylaxis/angioedema or severe cutaneous reaction (+2), treatment required (+1); total 0-5 and < 3 is low risk.',
     compute: F.penFast,
     fields: [
-      { dom: 'pf-recent', arg: 'recent', kind: 'bool', required: true, label: 'Reaction within the last five years' },
+      { dom: 'pf-recent', arg: 'recent', kind: 'bool', required: true, label: 'Reaction 5 or fewer years ago, or timing unknown' },
       { dom: 'pf-anaph', arg: 'anaphylaxis', kind: 'bool', required: true, label: 'Anaphylaxis/angioedema OR severe cutaneous reaction' },
       { dom: 'pf-treat', arg: 'treatment', kind: 'bool', required: false, label: 'Treatment required for the reaction' },
     ],

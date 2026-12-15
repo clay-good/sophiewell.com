@@ -41,9 +41,11 @@ test('lyme-two-tier: an IgM-only second tier counts only inside the 30 day windo
   const late = l({ firstTier: 'positive', secondTier: 'igm-only', daysSinceOnset: 60 });
   assert.match(late.igmNote, /outside the 30-day window/);
   assert.match(late.igmNote, /false positive/);
-  // With no day count it is unreadable, not positive.
+  // With no day count it is unreadable: neither positive nor negative (spec-v2019; it used to say "Negative").
   const unknown = l({ firstTier: 'positive', secondTier: 'igm-only' });
-  assert.equal(unknown.result, 'negative-second-tier');
+  assert.equal(unknown.result, 'igm-needs-onset');
+  assert.equal(unknown.bandLabel, 'Days since onset needed');
+  assert.doesNotMatch(unknown.band, /Negative/);
   assert.match(unknown.igmNote, /cannot be read without them/);
 });
 

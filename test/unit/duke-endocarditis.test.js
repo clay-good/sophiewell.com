@@ -35,3 +35,20 @@ test('1 major alone -> rejected (does not reach possible)', () => {
   assert.equal(r.verdict, 'rejected');
   assert.match(r.band, /Rejected/);
 });
+
+// spec-v2019: the 2023 Duke-ISCVID has seven minor criteria (Fowler 2023, Table 2, II.A-G) and
+// pathologic criteria that make IE definite on their own (Table 1, I.A). The tool had five and none.
+test('the two minor criteria the 2023 update added are counted', () => {
+  const r = dukeEndocarditis({ minor: ['fever', 'imaging-minor', 'exam'] });
+  assert.equal(r.minorCount, 3);
+  assert.equal(r.verdict, 'possible');
+  const all = dukeEndocarditis({ minor: ['predisposition', 'fever', 'vascular', 'imaging-minor', 'exam'] });
+  assert.equal(all.verdict, 'definite');
+});
+
+test('a pathologic criterion alone is definite', () => {
+  const r = dukeEndocarditis({ pathologic: true });
+  assert.equal(r.verdict, 'definite');
+  assert.match(r.band, /Pathologic criterion met: Definite/);
+  assert.equal(dukeEndocarditis({}).verdict, 'rejected');
+});

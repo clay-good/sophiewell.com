@@ -81,6 +81,8 @@ function wire(ids, run) {
 export const renderers = {
   // ----- 2.1 duke-endocarditis -------------------------------------------
   'duke-endocarditis'(root) {
+    root.appendChild(el('p', { class: 'muted', text: 'Pathologic criterion:' }));
+    root.appendChild(checkField('Organism or active endocarditis found in a vegetation, cardiac tissue, explanted prosthesis, graft, device or embolus', 'duke-path'));
     root.appendChild(el('p', { class: 'muted', text: 'Major criteria met:' }));
     const majIds = [];
     for (const c of M.DUKE_MAJOR_CRITERIA) {
@@ -96,11 +98,11 @@ export const renderers = {
       minIds.push({ id, key: c.key });
     }
     const o = out(); root.appendChild(o);
-    const ids = [...majIds.map((m) => m.id), ...minIds.map((m) => m.id)];
+    const ids = ['duke-path', ...majIds.map((m) => m.id), ...minIds.map((m) => m.id)];
     wire(ids, () => safe(o, () => {
       const major = majIds.filter((m) => chk(m.id)).map((m) => m.key);
       const minor = minIds.filter((m) => chk(m.id)).map((m) => m.key);
-      const r = M.dukeEndocarditis({ major, minor });
+      const r = M.dukeEndocarditis({ major, minor, pathologic: chk('duke-path') });
       resultRow(o, [
         { text: r.band, cls: r.verdict === 'definite' ? 'warn' : null },
         { label: 'Major criteria', value: String(r.majorCount) },

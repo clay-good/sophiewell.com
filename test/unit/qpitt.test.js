@@ -105,3 +105,11 @@ test('the scope note refuses diagnosis and antibiotic selection', () => {
   assert.match(r.note, /NOT a reason to withhold or narrow empiric therapy/);
   assert.match(r.note, /not a sepsis screening tool/);
 });
+
+// spec-v2019: the 3/9/22/45/70% 28-day ladder is from the S. aureus cohort (Battle 2022, J Infect
+// 84:131-135, abstract), not the Gram-negative derivation (14-day mortality; Battle 2019, abstract).
+test('the mortality figure names the cohort it came from', () => {
+  const r = qPitt({ hypothermia: 'no', hypotension: 'yes', respiratory: 'no', alteredMentalStatus: 'no', cardiacArrest: 'no' });
+  assert.match(r.bandText, /Predicted 28-day mortality 9 percent in the S\. aureus bloodstream-infection cohort/);
+  assert.match(r.note, /S\. aureus bloodstream-infection cohort/);
+});
