@@ -61,3 +61,10 @@ test('pef-zones: the documented example', () => {
   assert.equal(r.percent, 60);
   assert.equal(r.zone, 'yellow');
 });
+
+// spec-v2028: the note printed a literal backslash escape ("patient’s") to the reader.
+test('the note prints an apostrophe, not a backslash escape', () => {
+  const r = p({ currentPef: 400, personalBest: 500 });
+  assert.doesNotMatch(r.note, /\\u2019/);
+  assert.match(r.note, /patient’s personal best/);
+});
