@@ -41,7 +41,7 @@ export default [
   },
   {
     id: 'std-ktv',
-    summary: 'Standard (weekly) Kt/V via the Leypoldt / Daugirdas equilibrated conversion from single-pool Kt/V, session length, and weekly frequency, against the >= 2.1/week adequacy target.',
+    summary: 'Standard (weekly) Kt/V via the Leypoldt / Daugirdas equilibrated conversion from single-pool Kt/V, session length, and weekly frequency, against the KDOQI 2015 target of 2.3/week and minimum of 2.1/week.',
     compute: F.stdKtv,
     fields: [
       { dom: 'sk-sp', arg: 'spKtv', kind: 'number', required: true, label: 'Single-pool Kt/V' },

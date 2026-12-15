@@ -96,7 +96,7 @@ export const renderers = {
 
   // ----- 2.4 std-ktv ----------------------------------------------------
   'std-ktv'(root) {
-    note(root, 'Standard Kt/V (Leypoldt 2003, FHN fixed-volume form): the weekly, frequency-normalized dialysis dose. eKt/V = spKt/V × time / (time + 35); stdKt/V normalizes per-session dose over the week so schedules can be compared on one axis. KDOQI 2015 weekly target ≥ 2.1.');
+    note(root, 'Standard Kt/V (Leypoldt 2003, FHN fixed-volume form): the weekly, frequency-normalized dialysis dose. eKt/V = spKt/V × time / (time + 35); stdKt/V normalizes per-session dose over the week so schedules can be compared on one axis. KDOQI 2015: target 2.3/week, minimum 2.1/week.');
     root.appendChild(field('Single-pool Kt/V per session', 'sk-sp', { step: '0.01', min: 0, placeholder: 'e.g. 1.4' }));
     root.appendChild(field('Session time (minutes)', 'sk-min', { step: '1', min: 0, placeholder: 'e.g. 240' }));
     root.appendChild(field('Sessions per week', 'sk-n', { step: '1', min: 0, placeholder: 'e.g. 3' }));

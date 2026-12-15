@@ -11,14 +11,22 @@ test('thrice-weekly worked example: spKt/V 1.4, 240 min, 3/wk -> 2.18 (adequate)
   assert.equal(r.std, 2.18);
   assert.equal(r.ekt, 1.22);
   assert.equal(r.abnormal, false);
-  assert.match(r.band, /meets the >= 2.1\/week/);
+  // spec-v2029: KDOQI 2015 guideline 3.3 (reprinted, Indian J Nephrol 2021, PMC8240937): "Target
+  // standard Kt/V of 2.3 per week, with a minimum of 2.1". 2.1 is the floor, not the target.
+  assert.match(r.band, /meets the 2\.1\/week minimum but is below the 2\.3\/week target/);
 });
 
 test('boundary companion: spKt/V 1.2, 240 min, 3/wk -> 2.00 (below target)', () => {
   const r = stdKtv({ spKtv: 1.2, minutes: 240, sessions: 3 });
   assert.equal(r.std, 2);
   assert.equal(r.abnormal, true);
-  assert.match(r.band, /below the >= 2.1\/week/);
+  assert.match(r.band, /below the 2\.1\/week minimum/);
+});
+
+test('spec-v2029: at or above 2.3 meets the KDOQI target', () => {
+  const r = stdKtv({ spKtv: 1.0, minutes: 180, sessions: 6 });
+  assert.ok(r.std >= 2.3);
+  assert.match(r.band, /meets the KDOQI 2015 target of 2\.3\/week/);
 });
 
 test('more frequent schedule raises the weekly standard Kt/V', () => {

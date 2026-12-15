@@ -15,8 +15,8 @@ import { vitaminDLevel } from '../../lib/vitamin-d-level-v881.js';
 test('whitespace is blank, not 0, and impossible zeros are refused', () => {
   assert.equal(cuffLeak({ inspiredMl: ' ', expiredCuffDownMl: '400' }).valid, false);
   assert.equal(cuffLeak({ inspiredMl: '0', expiredCuffDownMl: '0' }).valid, false);
-  assert.equal(dkaResolution({ glucoseMgDl: ' ', bicarbonate: 20, venousPh: 7.35 }).bandLabel, 'Glucose not entered');
-  assert.equal(dkaResolution({ glucoseMgDl: 0, bicarbonate: 20, venousPh: 7.35 }).valid, false);
+  assert.match(dkaResolution({ betaHydroxybutyrate: 0.3, glucoseMgDl: ' ', bicarbonate: 20, venousPh: 7.35 }).glucoseNote, /not part of the definition/);
+  assert.equal(dkaResolution({ betaHydroxybutyrate: 0.3, glucoseMgDl: 0, bicarbonate: 20, venousPh: 7.35 }).valid, false);
 });
 
 test('cuff leak: a 109.96 mL leak is under 110 and printed under it', () => {

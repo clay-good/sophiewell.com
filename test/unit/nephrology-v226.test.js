@@ -27,10 +27,18 @@ test('epvs: Duarte formula', () => {
   assert.equal(r.value, 4.62);
 });
 
-test('fst: progression at <= 200', () => {
+test('fst: progression below 200', () => {
   const r = furosemideStressTest({ weight: 70, urineOutput2h: 150 });
   assert.equal(r.dose, 70);
   assert.equal(r.progression, true);
+});
+// spec-v2029: Chawla 2013 (Crit Care 17:R207, abstract): "a urine volume of less than 200mls".
+test('fst: exactly 200 mL is not below 200, so it does not predict progression', () => {
+  const r = furosemideStressTest({ weight: 70, urineOutput2h: 200 });
+  assert.equal(r.progression, false);
+  assert.match(r.band, /200 mL is 200 or more/);
+  assert.equal(furosemideStressTest({ weight: 70, urineOutput2h: 199.9 }).progression, true);
+  assert.match(furosemideStressTest({ weight: 70, urineOutput2h: 150 }).band, /AKIN stage 3/);
 });
 test('fst: prior exposure uses 1.5 mg/kg', () => {
   const r = furosemideStressTest({ weight: 70, urineOutput2h: 300, priorExposure: true });

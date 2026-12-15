@@ -1611,7 +1611,7 @@ export const renderers = {
         el('select', { id }, opts.map(([v, t]) => el('option', { value: v, text: t }))),
       ]));
     }
-    root.appendChild(checkbox('Use pre-endoscopy variant (Vreeburg 1999 / NICE CG141; omits endoscopic dx and stigmata)', 'rk-pre'));
+    root.appendChild(checkbox('Use the pre-endoscopy score (omits endoscopic diagnosis and stigmata)', 'rk-pre'));
     const o = out(); root.appendChild(o);
     const deriv = renderDerivation(META.rockall);
     if (deriv) root.appendChild(deriv);
