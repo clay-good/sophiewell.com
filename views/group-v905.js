@@ -46,7 +46,6 @@ export const renderers = {
       if (r.missingNote) note(o, r.missingNote);
       if (r.overlapNote) note(o, r.overlapNote);
       note(o, r.glucoseNote);
-      note(o, r.ketoneNote);
       note(o, r.note);
     }));
 
