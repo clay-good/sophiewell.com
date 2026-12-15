@@ -57,3 +57,19 @@ test('gold-spirometry: impossible or conflicting ratio inputs are refused', () =
   assert.equal(goldSpirometry({ fev1Pct: 45, ratio: 0.5, fev1L: 1.5, fvcL: 3 }).grade, 3, 'agreeing inputs answer');
   assert.equal(goldSpirometry({ fev1Pct: 45, fev1L: 1.5, fvcL: 3 }).grade, 3, 'volumes alone answer');
 });
+
+// spec-v2028
+test('a negative FEV1 % predicted is refused, not graded GOLD 4', () => {
+  const r = goldSpirometry({ ratio: 0.6, fev1Pct: -5 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /FEV1 % predicted must be at least 0/);
+});
+test('a negative FEV1 or FVC in liters is refused, not dropped', () => {
+  assert.equal(goldSpirometry({ ratio: 0.6, fev1Pct: 45, fev1L: -1, fvcL: 3 }).valid, false);
+  assert.equal(goldSpirometry({ ratio: 0.6, fev1Pct: 45, fev1L: 1.8, fvcL: -3 }).valid, false);
+});
+test('79.96% predicted is GOLD 2 and is not printed as 80%', () => {
+  const r = goldSpirometry({ ratio: 0.6, fev1Pct: 79.96 });
+  assert.equal(r.grade, 2);
+  assert.equal(r.fev1Pct, 79.96);
+});
