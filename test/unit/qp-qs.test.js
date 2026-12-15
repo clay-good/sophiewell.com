@@ -34,3 +34,16 @@ test('guards: equal PvO2 and PaO2 is undefined; blanks fall back', () => {
   assert.equal(qpQs({ sao2: 95, mvo2: 60 }).valid, false);
   assert.equal(qpQs({}).valid, false);
 });
+
+// spec-v2021: both Fick differences are positive in any circulation; a reversed pair was read as a shunt.
+test('spec-v2021 a PA saturation above the pulmonary-vein one, or a mixed-venous at or above arterial, is refused', () => {
+  const pa = qpQs({ sao2: 95, mvo2: 60, pvo2: 98, pao2: 99 });
+  assert.equal(pa.valid, false);
+  assert.match(pa.message, /blood gains oxygen in the lungs/);
+  const mv = qpQs({ sao2: 70, mvo2: 75, pvo2: 98, pao2: 80 });
+  assert.equal(mv.valid, false);
+  assert.match(mv.message, /must be lower/);
+  assert.equal(qpQs({ sao2: 70, mvo2: 70, pvo2: 98, pao2: 80 }).valid, false);
+  // a real right-to-left reading still answers
+  assert.match(qpQs({ sao2: 85, mvo2: 60, pvo2: 98, pao2: 60 }).band, /net right-to-left shunt/);
+});

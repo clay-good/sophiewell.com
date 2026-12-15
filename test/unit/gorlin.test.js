@@ -36,3 +36,14 @@ test('guards: gradient / period must be > 0; valve required; blanks fall back', 
   assert.equal(gorlin({ co: 5, hr: 70, period: 0.33, grad: 40 }).valid, false);
   assert.equal(gorlin({}).valid, false);
 });
+
+// spec-v2021: 2020 ACC/AHA valve guideline section 6.1 -- "a mitral valve area <=1.5 cm2 is considered severe".
+test('spec-v2021 a mitral area of 1.0-1.5 is told the current guideline calls it severe', () => {
+  const r = gorlin({ valve: 'mitral', co: 5, hr: 70, period: 0.5, grad: 10 });
+  assert.equal(r.area, 1.2);
+  assert.match(r.detail, /1\.5 cm² or less as severe mitral stenosis/);
+  const big = gorlin({ valve: 'mitral', co: 5, hr: 70, period: 0.5, grad: 4 });
+  assert.ok(big.area > 1.5);
+  assert.doesNotMatch(big.detail, /ACC\/AHA/);
+  assert.doesNotMatch(gorlin({ valve: 'aortic', co: 5, hr: 70, period: 0.3, grad: 40 }).detail, /ACC\/AHA/);
+});
