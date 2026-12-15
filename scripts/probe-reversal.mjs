@@ -145,7 +145,6 @@ const JUDGED = {
   'refeeding-risk': { rows: 2, why: 'A BANDED criterion whose own label states the bands: points are earned inside a range, so the count turns at the range\'s edge. The label is the source' },
   'erez-dic': { rows: 1, why: 'A BANDED criterion whose own label states the bands: points are earned inside a range, so the count turns at the range\'s edge. The label is the source' },
   'arc-hbr': { rows: 1, why: 'A BANDED criterion whose own label states the bands: points are earned inside a range, so the count turns at the range\'s edge. The label is the source' },
-  'mcisaac': { rows: 1, why: 'A BANDED criterion whose own label states the bands: points are earned inside a range, so the count turns at the range\'s edge. The label is the source' },
   'kings-college-nonapap': { rows: 1, why: 'A BANDED criterion whose own label states the bands: points are earned inside a range, so the count turns at the range\'s edge. The label is the source' },
   'predicted-spirometry': { rows: 3, why: 'A published formula with a squared, logarithmic or reciprocal term in this input, so the turn is the formula\'s and not a missed cap; and the lung function it predicts really does peak in the early twenties' },
   'palbi': { rows: 2, why: 'A published formula with a squared, logarithmic or reciprocal term in this input, so the turn is the formula\'s and not a missed cap; PALBI is quadratic in log platelets as published' },
