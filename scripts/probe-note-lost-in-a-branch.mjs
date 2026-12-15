@@ -87,9 +87,9 @@ const JUDGED = {
   'aat-deficiency|aat-level': 'A limit of the method: the owning configuration is the tile ASKING for input '
     + '("Enter a serum level or a genotype"), not disclosing about this field. With a genotype and no level '
     + 'its bandLabel is "Nothing to interpret yet"',
-  'pertussis-case-def|pcd-lab': 'The band names the absence in the definition\'s own words: "Probable '
-    + 'pertussis: the clinical criteria are met, with neither laboratory confirmation nor an epidemiologic '
-    + 'link" -- which is what probable MEANS in this definition',
+  'pertussis-case-def|pcd-lab': 'The band names the absence: "Probable pertussis: the clinical criteria '
+    + 'are met, with no positive culture or PCR" -- a positive culture or PCR is what would move it to '
+    + 'confirmed (spec-v2033)',
   'newborn-hypoglycemia-who|nh-unit': 'A limit of the method: the owning configuration names the WEIGHT as '
     + 'not entered, not the unit. The band carries the unit it read the glucose in ("glucose 4.8 mmol/L '
     + '(2.6 or more)"), so a value entered in mg/dL is visibly not the one being judged',

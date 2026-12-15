@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pertussisCaseDefinition as p, SYMPTOMS, LAB_RESULTS } from '../../lib/pertussis-case-def-v868.js';
 
-const clinical = { age: 'older', coughWeeks: 3, paroxysms: true };
+const clinical = { coughWeeks: 3, paroxysms: true };
 
 test('pertussis-case-def: the four accepted signs and the three lab options', () => {
   assert.deepEqual(SYMPTOMS.map((s) => s.key), ['paroxysms', 'whoop', 'postTussiveVomiting', 'apnea']);
@@ -13,27 +13,35 @@ test('pertussis-case-def: clinical criteria alone are probable', () => {
   const r = p(clinical);
   assert.equal(r.classification, 'probable');
   assert.equal(r.clinical, true);
-  // Any one of the three age-independent signs satisfies it.
+  // Any one of the signs satisfies it.
   for (const key of ['paroxysms', 'whoop', 'postTussiveVomiting']) {
-    assert.equal(p({ age: 'older', coughWeeks: 2, [key]: true }).classification, 'probable', key);
+    assert.equal(p({ coughWeeks: 2, [key]: true }).classification, 'probable', key);
   }
 });
 
-test('pertussis-case-def: the three confirmation routes', () => {
+test('pertussis-case-def: culture or PCR confirms with a cough illness of any duration (2020)', () => {
+  // spec-v2033: the 2020 definition, "Confirmed: Acute cough illness of any duration, with
+  // isolation of B. pertussis from a clinical specimen OR PCR positive for B. pertussis".
+  for (const lab of ['culture', 'pcr']) {
+    const r = p({ coughWeeks: 1, lab });
+    assert.equal(r.classification, 'confirmed', lab);
+    assert.equal(r.clinical, false);
+    // ...but it does need a cough illness.
+    assert.equal(p({ coughWeeks: 0, lab }).classification, 'not-met', lab);
+  }
   assert.equal(p({ ...clinical, lab: 'pcr' }).classification, 'confirmed');
-  assert.equal(p({ ...clinical, epiLink: true }).classification, 'confirmed');
-  // Culture takes a cough illness of ANY duration and does not need the clinical criteria.
-  const culture = p({ age: 'older', coughWeeks: 1, lab: 'culture' });
-  assert.equal(culture.classification, 'confirmed');
-  assert.equal(culture.clinical, false);
-  // ...but it does need a cough illness.
-  assert.equal(p({ age: 'older', coughWeeks: 0, lab: 'culture' }).classification, 'not-met');
 });
 
-test('pertussis-case-def: PCR and an epidemiologic link do not confirm on their own', () => {
-  // Both routes are conjunctive with the clinical criteria.
-  assert.equal(p({ age: 'older', coughWeeks: 1, lab: 'pcr' }).classification, 'not-met');
-  assert.equal(p({ age: 'older', coughWeeks: 3, epiLink: true }).classification, 'not-met');
+test('pertussis-case-def: an epidemiologic link makes a case probable, not confirmed (2020)', () => {
+  // spec-v2033: in 2020 the link sits under Probable: a cough of any duration with one of the
+  // four signs and contact with a laboratory-confirmed case. It confirmed under 2014.
+  assert.equal(p({ ...clinical, epiLink: true }).classification, 'probable');
+  const short = p({ coughWeeks: 1, whoop: true, epiLink: true });
+  assert.equal(short.classification, 'probable');
+  assert.match(short.band, /contact with a laboratory-confirmed case/);
+  // The link needs a sign and a cough.
+  assert.equal(p({ coughWeeks: 3, epiLink: true }).classification, 'not-met');
+  assert.equal(p({ coughWeeks: 0, whoop: true, epiLink: true }).classification, 'not-met');
 });
 
 test('pertussis-case-def: a more likely diagnosis defeats the clinical criteria', () => {
@@ -44,19 +52,16 @@ test('pertussis-case-def: a more likely diagnosis defeats the clinical criteria'
   assert.equal(p({ ...clinical, moreLikelyDiagnosis: true, lab: 'culture' }).classification, 'confirmed');
 });
 
-test('pertussis-case-def: apnea counts only under one year', () => {
-  assert.equal(p({ age: 'infant', coughWeeks: 2, apnea: true }).classification, 'probable');
-  const older = p({ age: 'older', coughWeeks: 2, apnea: true });
-  assert.equal(older.classification, 'not-met');
-  assert.equal(older.apneaDiscounted, true);
-  assert.match(older.apneaNote, /only in an infant under one year/);
-  assert.match(older.apneaNote, /remains a reason to escalate care/);
-  assert.equal(p({ age: 'infant', coughWeeks: 2, apnea: true }).apneaNote, null);
+test('pertussis-case-def: apnea counts at any age (2020)', () => {
+  // spec-v2033: the 2020 clinical criteria list "Apnea (with or without cyanosis)" with no age;
+  // the under-one-year limit was the 2014 wording.
+  assert.equal(p({ coughWeeks: 2, apnea: true }).classification, 'probable');
+  assert.equal(p({ age: 'older', coughWeeks: 2, apnea: true }).classification, 'probable');
 });
 
 test('pertussis-case-def: two weeks is the clinical floor', () => {
-  assert.equal(p({ age: 'older', coughWeeks: 1.9, paroxysms: true }).classification, 'not-met');
-  assert.equal(p({ age: 'older', coughWeeks: 2, paroxysms: true }).classification, 'probable');
+  assert.equal(p({ coughWeeks: 1.9, paroxysms: true }).classification, 'not-met');
+  assert.equal(p({ coughWeeks: 2, paroxysms: true }).classification, 'probable');
 });
 
 test('pertussis-case-def: it is a surveillance definition, not a treatment threshold', () => {
@@ -83,16 +88,14 @@ test('pertussis-case-def: an out-of-range cough duration is rejected', () => {
 });
 
 test('pertussis-case-def: the result echoes what it was read from', () => {
-  // Otherwise a classification stands alone with no sign of which duration or age branch
-  // produced it.
-  assert.match(p({ age: 'older', coughWeeks: 3, lab: 'none' }).readNote, /3 weeks, at one year and older, with no positive test/);
-  assert.match(p({ age: 'infant', coughWeeks: 1, lab: 'culture' }).readNote, /1 week, in an infant under one year, with a positive culture/);
+  assert.match(p({ coughWeeks: 3, lab: 'none' }).readNote, /3 weeks, with no positive test/);
+  assert.match(p({ coughWeeks: 1, lab: 'culture' }).readNote, /1 week, with a positive culture/);
   assert.match(p({ coughWeeks: 5, lab: 'pcr', epiLink: true }).readNote, /a positive PCR and an epidemiologic link/);
   assert.match(p({}).readNote, /no stated duration/);
 });
 
 test('pertussis-case-def: the documented example', () => {
-  const r = p({ age: 'older', coughWeeks: '3', paroxysms: true, lab: 'none' });
+  const r = p({ coughWeeks: '3', paroxysms: true, lab: 'none' });
   assert.equal(r.classification, 'probable');
   assert.match(r.band, /^Probable pertussis/);
   assert.match(r.countedNote, /paroxysms of coughing/);

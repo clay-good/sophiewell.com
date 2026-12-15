@@ -47,15 +47,11 @@ export const renderers = {
     note(root, 'A surveillance classification. Treatment and post-exposure prophylaxis are decided on clinical suspicion and do not wait for it.');
 
     root.appendChild(el('h2', { text: 'Cough illness' }));
-    selectField(root, 'Age group', 'pcd-age', [
-      { value: 'older', text: 'One year and older' },
-      { value: 'infant', text: 'Infant under one year' },
-    ]);
     numField(root, 'Duration of the cough illness, in weeks', 'pcd-coughweeks', { min: '0', max: '104', step: '1' });
 
     root.appendChild(el('h2', { text: 'Accepted signs' }));
     for (const s of P.SYMPTOMS) {
-      checkField(root, s.text, domId(s.key), s.infantOnly ? 'Counts only in an infant under one year.' : null);
+      checkField(root, s.text, domId(s.key));
     }
     checkField(root, 'A more likely diagnosis has been made', 'pcd-morelikelydiagnosis', 'The clinical criteria begin by excluding one.');
 
@@ -70,12 +66,11 @@ export const renderers = {
     ]);
     checkField(root, 'Epidemiologic link to a laboratory-confirmed case', 'pcd-epilink');
 
-    const ids = ['pcd-age', 'pcd-coughweeks', 'pcd-lab', 'pcd-epilink', 'pcd-morelikelydiagnosis']
+    const ids = ['pcd-coughweeks', 'pcd-lab', 'pcd-epilink', 'pcd-morelikelydiagnosis']
       .concat(P.SYMPTOMS.map((s) => domId(s.key)));
     const o = out(); root.appendChild(o);
     wire(ids, () => safe(o, () => {
       const args = {
-        age: val('pcd-age'),
         coughWeeks: val('pcd-coughweeks'),
         lab: val('pcd-lab'),
         epiLink: checked('pcd-epilink'),
@@ -88,8 +83,6 @@ export const renderers = {
       note(o, r.readNote);
       note(o, r.countedNote);
       if (r.shortfallNote) note(o, r.shortfallNote);
-      if (r.apneaNote) note(o, r.apneaNote);
-      if (r.infantNote) note(o, r.infantNote);
       if (r.negativeTestNote) note(o, r.negativeTestNote);
       note(o, r.notATreatmentNote);
       note(o, r.serologyNote);

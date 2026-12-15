@@ -31,3 +31,16 @@ test('otu: zero below 0.5 ATA', () => {
   const r = oxygenToxicityUnits({ po2: 0.4, time: 100 });
   assert.equal(r.score, 0);
 });
+
+// spec-v2033: the OTU tile linked PMC6881196, which prints neither its equation (that paper proposes
+// a power equation to REPLACE the unit pulmonary toxic dose) nor its 615 limit. Hamilton RW, SPUMS J
+// 1997;27(1):43-47 prints both: Equation 1, and "A single exposure of 615 units was found to cause a
+// 4% decrement in vital capacity", with the Repex table (850 OTU on day 1).
+test('otu: cites the paper that prints its equation and its 615 limit', async () => {
+  const { META } = await import('../../lib/meta.js');
+  const m = META['oxygen-toxicity-units'];
+  assert.doesNotMatch(m.citationUrl, /PMC6881196/);
+  assert.match(m.citationUrl, /Hamilton_SPUMSJ\.27\.1\.43-47/);
+  assert.match(m.citation, /Hamilton RW/);
+  assert.match(oxygenToxicityUnits({ po2: 1.4, time: 30 }).note, /850 OTU on the first day/);
+});
