@@ -86,7 +86,7 @@ test('MVA by PHT: 221 ms is 0.995 cm^2, severe, not "1 cm^2, moderate"', () => {
   const r = mitralValveAreaPht({ pht: 221 });
   assert.equal(r.score, 0.995);
   assert.match(r.band, /severe mitral stenosis/);
-  assert.match(mitralValveAreaPht({ pht: 220 }).band, /1 cm\^2 — moderate/);
+  assert.match(mitralValveAreaPht({ pht: 220 }).band, /^Mitral valve area 1 cm\^2 .+moderate/);
 });
 
 test('aortic DVI: 0.254 is moderate and 0.504 is mild, not rounded onto the cut', () => {
