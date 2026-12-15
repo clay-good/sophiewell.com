@@ -59,3 +59,11 @@ test('invalid: no sections answered, and out-of-range values', () => {
   assert.equal(oswestryDisabilityIndex({ pain: '-1' }).valid, false);
   assert.equal(oswestryDisabilityIndex({ pain: '2.5' }).valid, false);
 });
+
+// spec-v2033: the refusal listed `section.text`, a property the sections do not have, so it named
+// nothing: "Unrecognized: , ." The sections carry `label`.
+test('ODI: a refused section is named in the refusal', () => {
+  const r = oswestryDisabilityIndex({ pain: 7, sitting: 2.5 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /Unrecognized: Pain intensity, Sitting\./);
+});
