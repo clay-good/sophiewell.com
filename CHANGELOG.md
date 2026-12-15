@@ -52,6 +52,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Every page loads about 333 KB (gzipped) less. The prior-authorization linter's rule set now loads the
+  first time a packet is dropped on it, not on every page, and still works offline. (spec-v2025)
+
 - Data freshness is now recorded in the repository instead of in a GitHub issue that never closed. The
   weekly refresh rewrites `docs/freshness.md`, a table of every dataset and dated value with its
   edition and the date it lapses, inside the same pull request that updates the data, and `npm run
