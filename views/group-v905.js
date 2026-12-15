@@ -1,8 +1,8 @@
 // spec-v905 §2: renderer for dka-resolution — the criteria for resolution of diabetic
 // ketoacidosis (Clinical Scoring & Risk, Group G).
 //
-// The resolution-is-not-the-glucose sentence prints on every result, because the glucose is the
-// number that falls first and the one an infusion gets stopped on.
+// spec-v2029: the 2024 consensus definition (blood ketone with pH or bicarbonate); the anion gap
+// field is gone because the consensus says not to use it.
 
 import { el, clear } from '../lib/dom.js';
 import * as D from '../lib/dka-resolution-v905.js';
@@ -25,31 +25,28 @@ function wire(ids, run) {
 
 export const renderers = {
   'dka-resolution'(root) {
-    note(root, 'A glucose below 200 is one of four conditions, not the answer. Two of the other three are needed with it.');
+    note(root, 'A blood ketone below 0.6 mmol/L, with a venous pH of 7.3 or more or a bicarbonate of 18 or more. The anion gap is no longer used.');
 
     root.appendChild(el('h2', { text: 'The values' }));
-    numField(root, 'Glucose, mg/dL', 'dr-glucosemgdl', { min: '0', max: '3000', step: '1' });
-    numField(root, 'Serum bicarbonate, mEq/L', 'dr-bicarbonate', { min: '0', max: '75', step: '0.1' });
+    numField(root, 'Blood beta-hydroxybutyrate, mmol/L', 'dr-bhb', { min: '0', max: '30', step: '0.1' });
     numField(root, 'Venous pH', 'dr-venousph', { min: '6.3', max: '8', step: '0.01' });
-    numField(root, 'Anion gap, mEq/L', 'dr-aniongap', { min: '0', max: '60', step: '0.1' });
+    numField(root, 'Serum bicarbonate, mmol/L', 'dr-bicarbonate', { min: '0', max: '75', step: '0.1' });
+    numField(root, 'Glucose, mg/dL', 'dr-glucosemgdl', { min: '0', max: '3000', step: '1' });
 
     const o = out(); root.appendChild(o);
-    wire(['dr-glucosemgdl', 'dr-bicarbonate', 'dr-venousph', 'dr-aniongap'], () => safe(o, () => {
+    wire(['dr-bhb', 'dr-venousph', 'dr-bicarbonate', 'dr-glucosemgdl'], () => safe(o, () => {
       const r = D.dkaResolution({
-        glucoseMgDl: val('dr-glucosemgdl'),
-        bicarbonate: val('dr-bicarbonate'),
+        betaHydroxybutyrate: val('dr-bhb'),
         venousPh: val('dr-venousph'),
-        anionGap: val('dr-aniongap'),
+        bicarbonate: val('dr-bicarbonate'),
+        glucoseMgDl: val('dr-glucosemgdl'),
       });
       if (!r.valid) { note(o, r.message); return; }
       resultRow(o, [{ text: r.band, cls: r.abnormal ? 'warn' : null }]);
-      note(o, r.metNote);
       if (r.missingNote) note(o, r.missingNote);
       if (r.overlapNote) note(o, r.overlapNote);
-      note(o, r.notGlucoseNote);
-      note(o, r.twoOfThreeNote);
+      note(o, r.glucoseNote);
       note(o, r.ketoneNote);
-      note(o, r.detail);
       note(o, r.note);
     }));
 

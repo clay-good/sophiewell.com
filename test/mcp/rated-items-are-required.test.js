@@ -39,7 +39,6 @@ import { ENUM_RATED_ANSWERS_EMPTY } from './enum-rated-items-ledger.js';
 const COUNTS_NOT_GRADES = {
   'pbac-hmb': 'counts of soiled pads, tampons and clots: none counted yet is the normal state of a chart that is still being filled in, and the browser reads a blank the same way',
   'isgps-dge': 'days of NGT / postoperative days, on a form that tells the reader on screen to "leave an entry at 0 if it does not apply"',
-  'dka-resolution': 'reports enteredCount: 0 and resolved: false -- it says how many of the four resolution criteria it actually had',
 };
 
 test('spec-v1073: an instrument built only of rated items does not answer an empty call', () => {

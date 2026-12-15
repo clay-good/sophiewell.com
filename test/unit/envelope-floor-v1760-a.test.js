@@ -90,7 +90,7 @@ test('arc-risk-scores: a creatinine below 0.1 mg/dL is refused', () => {
 });
 
 test('dka-resolution: a bicarbonate below 1 is refused; a blank stays allowed', () => {
-  const b = { glucoseMgDl: 180, venousPh: 7.35, anionGap: 10 };
+  const b = { betaHydroxybutyrate: 0.3, glucoseMgDl: 180, venousPh: 7.35 };
   assert.ok(refused(dkaResolution({ ...b, bicarbonate: 0.5 }))); // spec-v1765: bound widened (source in lib/bounds.js)
   assert.equal(dkaResolution({ ...b, bicarbonate: 18 }).valid, true);
   assert.equal(dkaResolution(b).valid, true);
