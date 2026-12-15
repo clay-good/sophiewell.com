@@ -39,7 +39,7 @@ test('Fisher: blood in the ventricles beside a thick clot is grade 3, the highes
 
 test('doses and indices at a line are printed on the side they were judged', () => {
   assert.match(elementalIronIngested({ tablets: 20, mgPerTablet: 325, saltType: 'ferrous-sulfate', weightKg: 65.1 }).band, /19\.97 mg\/kg/);
-  assert.match(effectiveOsmolality({ sodium: 151, glucose: 324.5 }).band, /320\.03/);
+  assert.match(effectiveOsmolality({ sodium: 145.5, glucose: 162.5 }).band, /300\.03/); // spec-v2029: the line moved to 300
   assert.equal(effectiveOsmolality({ sodium: 125, glucose: 90 }).abnormal, true);
   assert.match(freeAndrogenIndex({ sex: 'female', testosterone: 2.016, shbg: 40 }).band, /^FAI 5\.04/);
   assert.equal(cobbAngle({ angle: 24.5 }).category, 'mild');

@@ -12,7 +12,7 @@ test('normal case: Na 140, glucose 90 -> 285 mOsm/kg (normal)', () => {
   assert.equal(r.abnormal, false);
 });
 
-test('HHS case: Na 140, glucose 900 -> 330 mOsm/kg (markedly elevated, > 320)', () => {
+test('HHS case: Na 140, glucose 900 -> 330 mOsm/kg (above the 300 HHS criterion)', () => {
   const r = effectiveOsmolality({ sodium: '140', glucose: '900' });
   assert.equal(r.osmolality, 330);
   assert.equal(r.tier, 'markedly-elevated');
@@ -28,7 +28,10 @@ test('urea is excluded (formula is 2*Na + glucose/18 only)', () => {
   assert.equal(a.osmolality, 2 * 138 + 180 / 18); // 286
 });
 
-test('band edges: <275 low, 275-295 normal, 295-320 elevated, >320 markedly', () => {
+// spec-v2029: the 2024 ADA/EASD/JBDS consensus (Diabetes Care 2024;47(8):1257-1275, Figure 2B) sets
+// the HHS criterion at an effective osmolality > 300 mOsm/kg; the 2009 figure was 320. A 310 read
+// "elevated" with no mention of HHS before.
+test('band edges: <275 low, 275-295 normal, 295-300 elevated, >300 the HHS criterion', () => {
   // spec-v1234: this used a glucose of 0 to reach the low band cleanly. A serum
   // glucose of 0 is outside BOUNDS.glucose (5-2000, "beyond recorded survivable
   // extremes") and is now refused, so the band is reached with a hypoglycaemic
@@ -37,6 +40,10 @@ test('band edges: <275 low, 275-295 normal, 295-320 elevated, >320 markedly', ()
   assert.equal(effectiveOsmolality({ sodium: '140', glucose: '90' }).tier, 'normal');    // 285
   assert.equal(effectiveOsmolality({ sodium: '145', glucose: '180' }).tier, 'elevated'); // 300
   assert.equal(effectiveOsmolality({ sodium: '150', glucose: '400' }).tier, 'markedly-elevated'); // 322.2
+  const r310 = effectiveOsmolality({ sodium: '145', glucose: '360' }); // 310
+  assert.equal(r310.tier, 'markedly-elevated');
+  assert.match(r310.band, /above 300, the HHS osmolality criterion/);
+  assert.equal(effectiveOsmolality({ sodium: '145.5', glucose: '162.5' }).tier, 'markedly-elevated'); // 300.03
 });
 
 test('inputs are validated', () => {
