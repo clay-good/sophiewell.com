@@ -178,8 +178,28 @@ test('pregnancyDiscordance: 10-day diff in T1 IS discordant', () => {
   const r = pregnancyDiscordance({ lmpGaDays: 60, usGaDays: 70 });
   assert.equal(r.discordant, true);
 });
-test('pregnancyDiscordance: 10-day diff in T2 not discordant (limit 14)', () => {
+// spec-v2010: ACOG Committee Opinion 700 Table 1 -- at 16 0/7 to 21 6/7 weeks the threshold is more than
+// 10 days (the old expectation said 14, a trimester-wide figure ACOG does not use there).
+test('pregnancyDiscordance: 10-day diff at 17 weeks not discordant (limit 10)', () => {
   const r = pregnancyDiscordance({ lmpGaDays: 120, usGaDays: 130 });
   assert.equal(r.discordant, false);
+  assert.equal(r.redateThreshold, 10);
   assert.equal(r.trimester, 2);
+});
+test('pregnancyDiscordance: the ACOG Table 1 row for each gestational age', () => {
+  const at = (d) => pregnancyDiscordance({ lmpGaDays: d, usGaDays: d }).redateThreshold;
+  assert.equal(at(62), 5);   // 8 6/7 weeks
+  assert.equal(at(63), 7);   // 9 0/7
+  assert.equal(at(97), 7);   // 13 6/7
+  assert.equal(at(111), 7);  // 15 6/7
+  assert.equal(at(112), 10); // 16 0/7
+  assert.equal(at(153), 10); // 21 6/7
+  assert.equal(at(154), 14); // 22 0/7
+  assert.equal(at(195), 14); // 27 6/7
+  assert.equal(at(196), 21); // 28 0/7
+});
+test('pregnancyDiscordance: a 6-day gap before 9 weeks supports redating; 12 days at 15 weeks too', () => {
+  assert.equal(pregnancyDiscordance({ lmpGaDays: 56, usGaDays: 62 }).discordant, true);
+  assert.equal(pregnancyDiscordance({ lmpGaDays: 56, usGaDays: 61 }).discordant, false);
+  assert.equal(pregnancyDiscordance({ lmpGaDays: 105, usGaDays: 117 }).discordant, true);
 });
