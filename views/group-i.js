@@ -178,7 +178,7 @@ export const renderers = {
         canWalk: checked('st-walk'),
         isBreathing: checked('st-breath'),
         breathsAfterReposition: repo === 'yes' ? true : repo === 'no' ? false : undefined,
-        respiratoryRate: nv('st-rr') || 0,
+        respiratoryRate: nvOrNull('st-rr'),
         hasRadialPulseAndCapRefillUnder2s: checked('st-perf'),
         followsCommands: checked('st-cmd'),
       });
@@ -196,7 +196,7 @@ export const renderers = {
     noticeBlock(root);
     root.appendChild(checkbox('Child can walk', 'js-walk'));
     root.appendChild(checkbox('Child is breathing (before any maneuver)', 'js-breath'));
-    root.appendChild(selectField('After 5 rescue breaths, breathing returned?', 'js-rescue', [
+    root.appendChild(selectField('If not breathing: breathing after airway positioning (or 5 rescue breaths, if a pulse is felt)?', 'js-rescue', [
       { value: 'na',   text: 'Not applicable (was breathing)' },
       { value: 'yes',  text: 'Yes (breathing returned)' },
       { value: 'no',   text: 'No (apnea persists)' },
@@ -211,7 +211,7 @@ export const renderers = {
         canWalk: checked('js-walk'),
         isBreathing: checked('js-breath'),
         breathsAfterRescue: re === 'yes' ? true : re === 'no' ? false : undefined,
-        respiratoryRate: nv('js-rr') || 0,
+        respiratoryRate: nvOrNull('js-rr'),
         palpablePulse: checked('js-pulse'),
         avpuAppropriate: checked('js-avpu'),
       });

@@ -56,7 +56,7 @@ export default [
     fields: [
       { dom: 'js-walk', arg: 'canWalk', kind: 'bool', label: 'Child can walk' },
       { dom: 'js-breath', arg: 'isBreathing', kind: 'bool', label: 'Child is breathing (before any maneuver)' },
-      { dom: 'js-rescue', arg: 'breathsAfterRescue', kind: 'enum', values: ['na', 'yes', 'no'], label: 'After 5 rescue breaths, breathing returned?', to: (v) => (v === 'yes' ? true : v === 'no' ? false : undefined) },
+      { dom: 'js-rescue', arg: 'breathsAfterRescue', kind: 'enum', values: ['na', 'yes', 'no'], label: 'If not breathing: breathing after airway positioning (or 5 rescue breaths, if a pulse is felt)?', to: (v) => (v === 'yes' ? true : v === 'no' ? false : undefined) },
       { dom: 'js-rr', arg: 'respiratoryRate', kind: 'number', label: 'Respiratory rate', unit: 'breaths/min' },
       { dom: 'js-pulse', arg: 'palpablePulse', kind: 'bool', label: 'Palpable peripheral pulse' },
       { dom: 'js-avpu', arg: 'avpuAppropriate', kind: 'bool', label: 'AVPU appropriate (A, V, or appropriate P)' },

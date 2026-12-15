@@ -254,3 +254,21 @@ test('selectEmsChecklist: unknown id returns null', async () => {
   const bank = JSON.parse(await readFile(join(ROOT_field, 'data', 'workflow', 'ems-runtypes.json'), 'utf8'));
   assert.equal(selectEmsChecklist(bank, 'nope'), null);
 });
+
+// spec-v2022: CHEMM START / JumpSTART algorithm charts. Expectant only after the airway is positioned and apnea
+// persists; an unanswered repositioning question is not a black tag. A blank respiratory rate is not 0.
+test('startTriage: not breathing, repositioning unanswered -> asks, no black tag (spec-v2022)', () => {
+  assert.throws(() => startTriage({ canWalk: false, isBreathing: false }), /position the airway/);
+});
+test('startTriage: breathing with a blank rate -> asks for it, no Delayed tag (spec-v2022)', () => {
+  const base = { canWalk: false, isBreathing: true, hasRadialPulseAndCapRefillUnder2s: true, followsCommands: true };
+  assert.throws(() => startTriage({ ...base, respiratoryRate: null }), /Enter the respiratory rate/);
+  assert.throws(() => startTriage({ ...base, respiratoryRate: '' }), /Enter the respiratory rate/);
+});
+test('jumpStartTriage: apnea with the rescue question unanswered -> asks (spec-v2022)', () => {
+  assert.throws(() => jumpStartTriage({ canWalk: false, isBreathing: false }), /position the airway/);
+  assert.match(jumpStartTriage({ canWalk: false, isBreathing: false, breathsAfterRescue: true }).category, /Immediate/);
+});
+test('jumpStartTriage: breathing with a blank rate -> asks, no Immediate tag (spec-v2022)', () => {
+  assert.throws(() => jumpStartTriage({ canWalk: false, isBreathing: true, respiratoryRate: null, palpablePulse: true, avpuAppropriate: true }), /Enter the respiratory rate/);
+});
