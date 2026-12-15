@@ -251,3 +251,11 @@ test('anesthesia-units: modifying units carry a note that Medicare does not pay 
   const without = anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, conversionFactor: 22, medicalDirection: 'aa' });
   assert.doesNotMatch(without.note, /Medicare pays base and time units only/);
 });
+
+// spec-v2013: the office branch printed "Moderate-to-high MDM" whatever the level.
+test('em-mdm-2023: the office note names the level reached', () => {
+  const sf = emMdm2023({ setting: 'office', problems: 2, data: 2, risk: 2 });
+  assert.match(sf.note, /^Straightforward MDM -> new 99202 \/ established 99212/);
+  assert.doesNotMatch(sf.note, /Moderate-to-high|tile/);
+  assert.match(emMdm2023({ setting: 'office', problems: 5, data: 5, risk: 2 }).note, /^High MDM -> new 99205/);
+});
