@@ -59,3 +59,17 @@ test('pecarn age <2 LOC boundary: 3 sec is not intermediate; 5 sec is', () => {
     notActingNormally: false, severeHeadache: false });
   assert.equal(b.tier, 'intermediate');
 });
+
+// spec-v2010: Kuppermann 2009 enrolled patients younger than 18 years; an adult was answered "very low risk".
+test('pecarn refuses age 18 and over, answers at 17', () => {
+  const base = { gcs15: true, palpableSkullFx: false, basalSkullFxSigns: false, ams: false, locSec: 0,
+    vomiting: false, severeMechanism: false, occipitalParietalTemporalHematoma: false,
+    notActingNormally: false, severeHeadache: false };
+  for (const ageYears of [18, 45]) {
+    const r = pecarnHead({ ...base, ageYears });
+    assert.equal(r.valid, false);
+    assert.equal(r.tier, null);
+    assert.match(r.band, /younger than 18/);
+  }
+  assert.equal(pecarnHead({ ...base, ageYears: 17 }).tier, 'very-low');
+});
