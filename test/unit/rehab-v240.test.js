@@ -57,3 +57,14 @@ test('spec-v1755: a half-step QuickDASH item is refused; whole items and the wor
   assert.equal(quickDash({ ...ex, i1: 3 }).valid, true);
   assert.equal(quickDash(ex).score, 25);
 });
+
+// spec-v2028: Enright and Sherrill fitted the equations on adults aged 40 to 80 (PMID 9817683 abstract).
+test('six-minute-walk-predicted: ages outside 40 to 80 are refused, not extrapolated', () => {
+  for (const age of [20, 39, 81, 100]) {
+    const r = sixMinuteWalkPredicted({ sex: 'male', height: 180, age, weight: 75 });
+    assert.equal(r.valid, false, `age ${age}`);
+    assert.match(r.message, /between 40 and 80/);
+  }
+  assert.equal(sixMinuteWalkPredicted({ sex: 'male', height: 180, age: 40, weight: 75 }).valid, true);
+  assert.equal(sixMinuteWalkPredicted({ sex: 'female', height: 160, age: 80, weight: 60 }).valid, true);
+});
