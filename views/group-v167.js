@@ -80,7 +80,7 @@ export const renderers = {
 
   // ----- 2.2 cerebroplacental-ratio ------------------------------------------
   'cerebroplacental-ratio'(root) {
-    note(root, 'Cerebroplacental ratio (Gramellini 1992): CPR = MCA-PI / UA-PI. A CPR below 1 (or below the gestational-age centile) indicates cerebral redistribution ("brain-sparing") and is associated with adverse outcome.');
+    note(root, 'Cerebroplacental ratio (Gramellini 1992): CPR = MCA-PI / UA-PI. In fetuses at 30 to 41 weeks, a CPR below 1.08 indicates cerebral redistribution ("brain-sparing") and is associated with adverse outcome.');
     root.appendChild(num('MCA pulsatility index (MCA-PI)', 'cpr-mca', { min: '0' }));
     root.appendChild(num('Umbilical-artery pulsatility index (UA-PI)', 'cpr-ua', { min: '0' }));
     const o = out(); root.appendChild(o);
