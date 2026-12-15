@@ -1803,7 +1803,7 @@ export const renderers = {
   // spec-v12 §3.5.1 wave 12-5: Canadian CT Head Rule (Stiell 2001).
   // spec-v12 §3.5.2 wave 12-5: Canadian C-Spine Rule (Stiell 2001).
   ccsr(root) {
-    root.appendChild(el('p', { class: 'muted', text: 'Apply only to alert (GCS 15) stable trauma patients with neck pain or visible injury above the clavicles, non-ambulatory, or with dangerous mechanism (Stiell 2001 §Methods). Ships side by side with the existing NEXUS + Canadian C-Spine tile.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Apply only to alert (GCS 15) stable trauma patients with neck pain or visible injury above the clavicles, non-ambulatory, or with dangerous mechanism (Stiell 2001 §Methods).' }));
     root.appendChild(el('h2', { text: 'Step 1: any high-risk factor? (yes -> image)' }));
     const high = [
       ['Age >= 65', 'cs-h1'],
@@ -1893,7 +1893,7 @@ export const renderers = {
 
   // spec-v12 §3.5.4 wave 12-5: Ottawa Ankle Rules (Stiell 1992).
   'ottawa-ankle'(root) {
-    root.appendChild(el('p', { class: 'muted', text: 'Rule for patients >= 18 with ankle or midfoot injury within 10 days. Pediatric Plint 1999 variant deferred to a future spec.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Rule for patients >= 18 with ankle or midfoot injury within 10 days. It is not the pediatric version.' }));
     root.appendChild(el('h2', { text: 'Malleolar zone' }));
     root.appendChild(checkbox('Pain in malleolar zone', 'oa-mp'));
     const ankle = [

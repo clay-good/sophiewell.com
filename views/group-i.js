@@ -396,6 +396,12 @@ export const renderers = {
     }
     const o = el('div', { id: 'q-results', 'aria-live': 'polite' });
     root.appendChild(o);
+    // spec-v2009: a static explanation, so it sits outside the live region rather
+    // than being re-announced with every checkbox.
+    root.appendChild(el('p', { class: 'muted', text:
+      'Canadian C-Spine Rule: if any high-risk factor (age >=65, dangerous mechanism, paresthesias in extremities) -> imaging. ' +
+      'Otherwise check low-risk factors that allow safe range-of-motion testing (simple rear-end MVC, sitting in ED, ambulatory at any time, delayed onset of neck pain, absence of midline tenderness). ' +
+      'If a low-risk factor is present and the patient can actively rotate the neck 45 degrees left and right, imaging is not needed.' }));
     const run = () => {
       clear(o);
       const r = nexusCspine({
@@ -406,10 +412,6 @@ export const renderers = {
         noDistractingInjury: document.getElementById('nx-distract').checked,
       });
       o.appendChild(el('h2', { text: r.band }));
-      o.appendChild(el('p', { class: 'muted', text:
-        'Canadian C-Spine Rule: if any high-risk factor (age >=65, dangerous mechanism, paresthesias in extremities) -> imaging. ' +
-        'Otherwise check low-risk factors that allow safe range-of-motion testing (simple rear-end MVC, sitting in ED, ambulatory at any time, delayed onset of neck pain, absence of midline tenderness). ' +
-        'If a low-risk factor is present and the patient can actively rotate the neck 45 degrees left and right, imaging is not needed.' }));
     };
     items.forEach(([, id]) => document.getElementById(id).addEventListener('change', run));
     run();
