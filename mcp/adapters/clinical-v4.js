@@ -96,16 +96,20 @@ export default [
     id: 'bw-bsa-suite',
     summary: 'Body-weight panel: ideal body weight (Devine), adjusted body weight (IBW + 0.4 x excess, the rule on the tobramycin label), percent of ideal body weight, and BSA by Mosteller and Du Bois.',
     compute: (a) => {
-      const ibw = F.ibwDevine({ heightInches: a.heightInches, sex: a.sex });
-      if (ibw == null) return null;
+      // spec-v2032: under 60 in the Devine weight is not defined; the body-surface areas still are.
+      const short = a.heightInches != null && a.heightInches < F.DEVINE_MIN_IN && (a.sex === 'M' || a.sex === 'F');
+      const ibw = short ? null : F.ibwDevine({ heightInches: a.heightInches, sex: a.sex });
+      if (ibw == null && !short) return null;
       // spec-v1760: a value below the floor lib/bounds.js declares answered; no finder had driven a floor. A blank weight stays allowed.
       { const f = a.actualKg == null ? null : boundsAdvisory('weightKg', a.actualKg); if (f) throw new RangeError(f); }
-      const adjusted = F.adjBW({ ibw, actualKg: a.actualKg });
+      const adjusted = short ? null : F.adjBW({ ibw, actualKg: a.actualKg });
       const heightCm = a.heightInches == null ? null : a.heightInches * 2.54;
       const bsaMosteller = heightCm == null ? null : C.bsaMosteller({ weightKg: a.actualKg, heightCm });
       const bsaDuBois = heightCm == null ? null : C.bsaDuBois({ weightKg: a.actualKg, heightCm });
-      const percentOfIbw = a.actualKg == null ? null : Math.round((a.actualKg / ibw) * 100);
-      return { ibw, adjusted, percentOfIbw, bsaMosteller, bsaDuBois };
+      const percentOfIbw = a.actualKg == null || short ? null : Math.round((a.actualKg / ibw) * 100);
+      return short
+        ? { ibw, adjusted, percentOfIbw, bsaMosteller, bsaDuBois, note: F.DEVINE_SHORT }
+        : { ibw, adjusted, percentOfIbw, bsaMosteller, bsaDuBois };
     },
     fields: [
       { dom: 'bw-hin', arg: 'heightInches', kind: 'number', required: true, label: 'Height', unit: 'inches', min: 17.71653544, max: 98.42519682 },

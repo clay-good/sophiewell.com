@@ -688,20 +688,24 @@ export const renderers = {
       // inline-compute templates promise an answer to -- was met with "Enter a
       // weight to calculate." Each row now waits for its own inputs.
       if (needValues(o, [['a height', heightIn]])) return;
-      const ibw = V4.ibwDevine({ heightInches: heightIn, sex });
+      // spec-v2032: under 60 in there is no Devine weight; the body-surface areas are still given.
+      const short = heightIn < V4.DEVINE_MIN_IN;
+      const ibw = short ? null : V4.ibwDevine({ heightInches: heightIn, sex });
       const heightCm = heightIn * 2.54;
       // spec-v1760: a value below the floor lib/bounds.js declares answered; no finder had driven a floor. A blank weight stays allowed.
       { const f = weightKg != null ? boundsAdvisory('weightKg', weightKg) : null; if (f) throw new RangeError(f); }
-      const rows = [{ text: `IBW (Devine): ${ibw.toFixed(1)} kg` }];
+      const rows = [{ text: short ? V4.DEVINE_SHORT : `IBW (Devine): ${ibw.toFixed(1)} kg` }];
       if (weightKg != null) {
-        rows.push({ text: `AdjBW (IBW + 0.4 × excess): ${V4.adjBW({ ibw, actualKg: weightKg }).toFixed(1)} kg` });
-        rows.push({ text: `Percent of ideal body weight: ${Math.round((weightKg / ibw) * 100)}%` });
+        if (!short) {
+          rows.push({ text: `AdjBW (IBW + 0.4 × excess): ${V4.adjBW({ ibw, actualKg: weightKg }).toFixed(1)} kg` });
+          rows.push({ text: `Percent of ideal body weight: ${Math.round((weightKg / ibw) * 100)}%` });
+        }
         rows.push({ text: `BSA Mosteller: ${C.bsaMosteller({ weightKg, heightCm }).toFixed(2)} m^2` });
         rows.push({ text: `BSA Du Bois: ${C.bsaDuBois({ weightKg, heightCm }).toFixed(2)} m^2` });
       }
       resultRow(o, rows);
       if (weightKg == null) {
-        o.appendChild(el('p', { class: 'muted', text: 'Enter a weight for the adjusted body weight and the two body-surface-area estimates.' }));
+        o.appendChild(el('p', { class: 'muted', text: short ? 'Enter a weight for the two body-surface-area estimates.' : 'Enter a weight for the adjusted body weight and the two body-surface-area estimates.' }));
       }
     });
     ['bw-hin', 'bw-kg', 'bw-kg-unit', 'bw-sex'].forEach((id) => document.getElementById(id).addEventListener(id === 'bw-sex' ? 'change' : 'input', run));
