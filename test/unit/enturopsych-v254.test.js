@@ -23,7 +23,7 @@ test('rsi: a partial form is refused, not read as within normal limits', () => {
 });
 
 test('lund-mackay: sums sinuses + OMC', () => {
-  const r = lundMackay({ maxR: 2, aethR: 1, omcR: true, maxL: 1 }); // 2+1+2+1
+  const r = lundMackay({ maxR: 2, aethR: 1, pethR: 0, sphR: 0, frontR: 0, omcR: true, maxL: 1, aethL: 0, pethL: 0, sphL: 0, frontL: 0 }); // 2+1+2+1
   assert.equal(r.score, 6);
 });
 
@@ -57,4 +57,15 @@ test('spec-v1755: a half-step RSI item is refused; whole items and the worked ex
   assert.match(r.message, /whole number/);
   assert.equal(refluxSymptomIndex({ ...ex, clearing: 4 }).score, 16);
   assert.equal(refluxSymptomIndex(ex).score, 15);
+});
+
+// spec-v2020: a blank sinus and an off-scale grade were read as 0; an empty form printed 0 of 24.
+test('lund-mackay: an ungraded sinus is asked for, an off-scale grade refused', () => {
+  assert.equal(lundMackay({}).valid, false);
+  const part = lundMackay({ maxR: 2, aethR: 1, omcR: true, maxL: 1 });
+  assert.equal(part.valid, false);
+  assert.match(part.message, /right posterior ethmoid/);
+  const zeros = { maxR: 0, aethR: 0, pethR: 0, sphR: 0, frontR: 0, maxL: 0, aethL: 0, pethL: 0, sphL: 0, frontL: 0 };
+  assert.equal(lundMackay({ ...zeros, maxR: 3 }).valid, false);
+  assert.equal(lundMackay(zeros).score, 0);
 });
