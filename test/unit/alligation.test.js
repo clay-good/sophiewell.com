@@ -65,6 +65,20 @@ test('medial: several lots mixed give sum(strength × quantity) ÷ sum(quantity)
   assert.match(alligation({ mode: 'medial', strengthUnit: 'percent', quantityUnit: 'g', lots: '10, 100\n120, 5' }).message, /cannot be above 100/);
 });
 
+// spec-v2006: mg/mL times grams is not milligrams. 25 g of 50 mg/mL with 75 g of 10 mg/mL was answered as
+// "100 g at 20 mg/mL", true only when both liquids weigh 1 g per mL.
+test('the quantity unit must be what the strength is per', () => {
+  const byWeight = alligation({ mode: 'two', strengthUnit: 'mg-ml', quantityUnit: 'g', higher: 50, lower: 10, target: 20, total: 100 });
+  assert.equal(byWeight.valid, false);
+  assert.match(byWeight.message, /mg\/mL is per milliliter, so the quantities must be in mL/);
+  assert.equal(alligation({ mode: 'medial', strengthUnit: 'mg-ml', quantityUnit: 'g', lots: '10, 100\n20, 300' }).valid, false);
+  assert.match(alligation({ mode: 'two', strengthUnit: 'mg-g', quantityUnit: 'mL', higher: 50, lower: 10, target: 20, total: 100 }).message, /mg\/g is per gram, so the quantities must be in g/);
+  // The matching pairs still answer, and a percent (w/w, w/v or v/v) takes either quantity.
+  assert.equal(alligation({ mode: 'two', strengthUnit: 'mg-ml', quantityUnit: 'mL', higher: 50, lower: 10, target: 20, total: 100 }).higherQty, 25);
+  assert.equal(alligation({ mode: 'two', strengthUnit: 'mg-g', quantityUnit: 'g', higher: 50, lower: 10, target: 20, total: 100 }).higherQty, 25);
+  assert.equal(two({ higher: 70, lower: 20, target: 30, total: 500, quantityUnit: 'mL' }).valid, true);
+});
+
 test('a weight result does not carry the volume warning; a volume result does', () => {
   assert.doesNotMatch(two({ higher: 70, lower: 20, target: 30, total: 500 }).notes.join(' '), /alcohol/);
   assert.match(alligation({ mode: 'two', strengthUnit: 'percent', quantityUnit: 'mL', higher: 70, lower: 20, target: 30, total: 500 }).notes.join(' '), /alcohol and water do not/);
