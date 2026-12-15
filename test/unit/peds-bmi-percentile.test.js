@@ -60,3 +60,15 @@ test('spec-v1746 a BMI of -999999 is told its range; a blank is still asked for'
   assert.equal(blank.message, 'Enter BMI, or both weight (kg) and height (cm).');
   assert.equal(pedsBmiPercentile({ sex: 'male', ageYears: 16, bmi: 30 }).valid, true);
 });
+
+// spec-v2010: just under a band cutoff the rounded percentile contradicted the band beside it.
+test('a percentile just under a cutoff is not printed as the cutoff', () => {
+  const over = pedsBmiPercentile({ sex: 'male', ageYears: 10, bmi: 21.9 });
+  assert.match(over.band, /overweight/);
+  assert.doesNotMatch(over.band, /: 95th percentile/);
+  assert.match(over.band, /94\.\dth percentile/);
+  const healthy = pedsBmiPercentile({ sex: 'male', ageYears: 10, bmi: 19.3 });
+  assert.match(healthy.band, /84\.\dth percentile .*healthy weight/);
+  const under = pedsBmiPercentile({ sex: 'male', ageYears: 10, bmi: 14.2 });
+  assert.match(under.band, /4\.\dth percentile .*underweight/);
+});
