@@ -127,3 +127,15 @@ test('baux/revised: invalid without inputs', () => {
   assert.equal(bauxScore({}).valid, false);
   assert.equal(revisedBaux({ age: 40 }).valid, false);
 });
+
+// spec-v2008: Stiell 2017 (PMID 27976497) validated an admission threshold of
+// OHFRS > 1. A score of 1 is below it, not above it, and using the threshold
+// raised admissions (57.2% -> 77.6%) rather than lowering them.
+test('ohfrs: a score of 1 is below the > 1 threshold, and the note keeps the admission trade-off', () => {
+  const r = ottawaHf({ strokeTia: true });
+  assert.equal(r.score, 1);
+  assert.doesNotMatch(r.band, /above the > 1/);
+  assert.match(r.band, /below the > 1 admission threshold/);
+  assert.doesNotMatch(r.note, /fewer patients/);
+  assert.match(r.note, /57\.2% to 77\.6%/);
+});
