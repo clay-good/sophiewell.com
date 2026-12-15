@@ -42,7 +42,7 @@ component rule — use a token.** If a value you need is missing, add a token.
 | Lines | `--border` `--border-light` | light = hover/focus border |
 | Sober accent | `--accent` `--accent-hover` | monochrome chrome + focus; stays calm |
 | Live accent | `--accent-pop` `--accent-pop-strong` `--accent-pop-tint` `--accent-pop-glow` | the teal; the answer, source links, hovers, success |
-| Focus | `--focus-ring` (`#4d90fe`) | every focusable control shows `2px solid var(--focus-ring)` offset 2px |
+| Focus | `--focus-ring` (`#4d90fe` dark, `#2563eb` light) | every focusable control shows `2px solid var(--focus-ring)` offset 2px; the ring keeps 3:1 against the card and the field in both themes |
 | Radius | `--radius` (8) `--radius-card` (14) `--radius-pill` (999) | field/button = radius; card = radius-card; chip/badge = pill |
 | Spacing | `--space-1`..`--space-7` (4/8/12/16/24/32/48) | the only spacing scale; no magic margins |
 | Type | `--font-body` (system) `--font-mono` | base 106.25% on `html` (17px at the browser default; scales with the reader's text-size setting); everything in rem so one line moves the whole scale |
@@ -95,7 +95,6 @@ These exist today and are the canonical building blocks. Reuse before you add.
 | Clinical notice | `.clinical-notice` | the "math aid, not a decision" line; one per tile |
 | Callout | `.notice`, `.warn`, `.denial-route`, `.completeness` | structured guidance; left accent bar for flags |
 | Meta block | `.tool-meta` | example, citations, interpretation/action bands, source stamp |
-| Result card / list | `.result-card`, `.result-list` | grouped secondary outputs |
 | Suggestion chip | `.hero-chip` | tappable example queries on the home box; pill, teal hover lift |
 | Badge pill | `.all-tools-badge` `.credit-badge` `.gh-badge` | footer/nav pills |
 | Related-tool chips | `.related-list` / `.related-link` | curated graph links, wrap at 320px |
@@ -119,11 +118,11 @@ allowed. Build these as shared classes in `styles.css`, tokens only.
 | Chip | Purpose | Where | Status |
 |---|---|---|---|
 | **Suggestion chip** | prefill an example | home box, "try:" rows | shipped (`.hero-chip`) — make the base class reusable |
-| **Filter chip** (toggle) | filter a catalog/list by one facet; multi-select | `/tools` specialty filter, long result lists | **new** `.chip--filter`, `aria-pressed` |
+| **Filter chip** (toggle) | filter a catalog/list by one facet; multi-select | `/tools` specialty filter, long result lists | **new**: the `.chip--filter` class and its `aria-pressed` state are in `styles.css`; no view uses it yet |
 | **Segmented control** | pick one of 2–4 mutually exclusive options | binary/short enums (sex M/F, formula variant) in place of a `<select>` | shipped `.segmented` + `segmentedFromSelect()`; the `<select>` stays as the value model |
 | **Status / severity chip** | name a result band at a glance (low / moderate / high / critical) | beside the answer value when a tile outputs a band | shipped `.chip--status` + `statusChip()`, or `severity` + `severityLabel` on the band item a shared renderer takes. Severity is authored from the compute's own band, never inferred from a value against a printed range. The token follows the tier's **rank in its own instrument**, so a four-tier scale spends all four and its own levels stay apart; the label always states the authored word. A tier that is a **category** and not a severity gets no chip -- a device class, a diagnostic certainty, a scale that is abnormal in both directions, or one whose top tier is the good outcome |
 | **Input chip** (removable) | one dropped/added file or token, with a remove ✕ | file reader after drop; multi-file lists | shipped `.chip--input`, rendered by `dropzone()` |
-| **Assist chip** | a suggested next action (e.g. "open related calculator") | under the answer card | **new**, sparingly; curated only |
+| **Assist chip** | a suggested next action (e.g. "open related calculator") | under the answer card | **new**, sparingly; curated only. The `.chip--assist` class is in `styles.css`; no view uses it yet |
 
 Rules: chips are pills (`--radius-pill`), ≥44px tap height, teal on hover/active,
 focus ring always. A **status chip never signals by color alone** — it carries a word.
@@ -140,6 +139,9 @@ announced.
 | **Disclosure card** | collapsed proof (citations, derivation, receipt) | shipped; keep `<details>` open-on-print |
 
 ### States (new, shared)
+`.skeleton`, `.progress`, `.empty-state` and `.field-error` are defined in `styles.css`; as of spec-v2014 no view
+uses them (the file readers report progress as status text).
+
 - **Skeleton / progress.** Synchronous calculators need none (the answer is instant).
   The **file reader** parses in a worker, so it gets a determinate progress or
   skeleton state while parsing — never a spinner with no end.
