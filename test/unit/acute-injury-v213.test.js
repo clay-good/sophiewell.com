@@ -139,3 +139,12 @@ test('ohfrs: a score of 1 is below the > 1 threshold, and the note keeps the adm
   assert.doesNotMatch(r.note, /fewer patients/);
   assert.match(r.note, /57\.2% to 77\.6%/);
 });
+
+// spec-v2028: Light's criteria read the unrounded ratio (Light 1972: an LDH ratio greater than 0.6).
+test('lightCriteria: pleural LDH 242 over serum 403 (0.6005) meets the LDH-ratio criterion', () => {
+  const r = lightCriteria({ pleuralProtein: 2, serumProtein: 7, pleuralLdh: 242, serumLdh: 403, serumLdhUln: 400 });
+  assert.equal(r.exudate, true);
+  assert.equal(r.ldhRatio, 0.6005);
+  const edge = lightCriteria({ pleuralProtein: 3, serumProtein: 6, pleuralLdh: 120, serumLdh: 200, serumLdhUln: 250 });
+  assert.equal(edge.exudate, false, 'exactly 0.5 and exactly 0.6 are not above the cuts');
+});
