@@ -77,7 +77,7 @@ export const renderers = {
     postureNote(root);
   },
   'deurenberg-body-fat'(root) {
-    note(root, 'Deurenberg body-fat % (Br J Nutr 1991) = 1.20 x BMI + 0.23 x age - 10.8 x sex - 5.4 (male = 1, female = 0). Categories per ACE. A BMI-based estimate, not a measured composition.');
+    note(root, 'Deurenberg body-fat % (Br J Nutr 1991) = 1.20 x BMI + 0.23 x age - 10.8 x sex - 5.4 for adults; 1.51 x BMI - 0.70 x age - 3.6 x sex + 1.4 at ages 7 to 15 (male = 1, female = 0). Adult categories per ACE. A BMI-based estimate, not a measured composition.');
     root.appendChild(num('BMI (kg/m^2)', 'db-bmi', { max: 80, min: '0' }));
     root.appendChild(num('Age (years)', 'db-age', { max: 130, min: '0' }));
     root.appendChild(select('Sex', 'db-sex', [['male', 'Male'], ['female', 'Female']]));

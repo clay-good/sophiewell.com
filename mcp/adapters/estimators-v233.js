@@ -36,11 +36,11 @@ export default [
   },
   {
     id: 'deurenberg-body-fat',
-    summary: 'Deurenberg body-fat % estimate (Br J Nutr 1991) = 1.20 × BMI + 0.23 × age - 10.8 × sex - 5.4 (male = 1, female = 0), with the ACE body-fat category; a BMI-based estimate, not a measured composition.',
+    summary: 'Deurenberg body-fat % estimate (Br J Nutr 1991) = 1.20 × BMI + 0.23 × age - 10.8 × sex - 5.4 for adults, 1.51 × BMI - 0.70 × age - 3.6 × sex + 1.4 at age 7-15 (male = 1, female = 0), with the ACE body-fat category for adults; a BMI-based estimate, not a measured composition.',
     compute: F.deurenberg,
     fields: [
       { dom: 'db-bmi', arg: 'bmi', kind: 'number', required: true, label: 'BMI', unit: 'kg/m^2' },
-      { dom: 'db-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: 2, max: 130 },
+      { dom: 'db-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: 7, max: 130 },
       { dom: 'db-sex', arg: 'sex', kind: 'enum', values: ['male', 'female'], required: true, label: 'Sex' },
     ],
   },
