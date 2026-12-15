@@ -19,7 +19,7 @@ export default [
     fields: [
       { dom: 'msj-wt', arg: 'weight', kind: 'number', required: true, label: 'Weight', unit: 'kg', bound: 'weightKg' },
       { dom: 'msj-ht', arg: 'height', kind: 'number', required: true, label: 'Height', unit: 'cm', bound: 'heightM', boundScale: 100 },
-      { dom: 'msj-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'yr', bound: 'ageYears' },
+      { dom: 'msj-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'yr', min: 19, max: 130 },
       { dom: 'msj-sex', arg: 'sex', kind: 'enum', values: SEX, required: true, label: 'Sex' },
       { dom: 'msj-act', arg: 'activity', kind: 'enum', values: ACTIVITY, required: false, label: 'Activity factor (optional, for TDEE)' },
     ],
