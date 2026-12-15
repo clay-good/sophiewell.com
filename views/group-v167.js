@@ -134,7 +134,7 @@ export const renderers = {
 
   // ----- 2.5 pure-tone-average -----------------------------------------------
   'pure-tone-average'(root) {
-    note(root, 'Pure-tone average: 3FA = mean(500, 1000, 2000 Hz); 4FA adds 4000 Hz. Severity (dB HL): normal ≤25, mild 26–40, moderate 41–55, moderately severe 56–70, severe 71–90, profound >90.');
+    note(root, 'Pure-tone average: 3FA = mean(500, 1000, 2000 Hz); 4FA adds 4000 Hz. Severity (dB HL): normal ≤15, slight 16–25, mild 26–40, moderate 41–55, moderately severe 56–70, severe 71–90, profound >90.');
     root.appendChild(num('500 Hz threshold (dB HL)', 'pta-500'));
     root.appendChild(num('1000 Hz threshold (dB HL)', 'pta-1000'));
     root.appendChild(num('2000 Hz threshold (dB HL)', 'pta-2000'));
