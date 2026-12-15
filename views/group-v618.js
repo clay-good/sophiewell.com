@@ -68,7 +68,7 @@ export const renderers = {
 
     heading(root, 'Which EREFS score is being reported');
     note(root, M.VARIANT_NOTE);
-    heading(root, 'Two things this tile deliberately does not assert');
+    heading(root, 'Two things this tool deliberately does not assert');
     note(root, M.RINGS_NOTE);
     note(root, M.EXUDATE_BOUNDARY_NOTE);
     note(root, M.NO_BANDS_NOTE);

@@ -62,7 +62,7 @@ function note(root, text) { if (text) root.appendChild(el('p', { class: 'muted',
 // The spec-v100 §2 clause-5 high-stakes second-check caveat, rendered in the
 // output of each dosing tile.
 function secondCheck(root) {
-  root.appendChild(el('p', { class: 'muted', text: 'High-stakes dose: this tile computes the figure, but confirm it against your institutional protocol and an independent second check before administration. The indication, timing, and route stay with the clinician, poison center, and local protocol.' }));
+  root.appendChild(el('p', { class: 'muted', text: 'High-stakes dose: this tool computes the figure, but confirm it against your institutional protocol and an independent second check before administration. The indication, timing, and route stay with the clinician, poison center, and local protocol.' }));
 }
 function postureNote(root) {
   root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The recommendation is the cited rule’s, computed from the inputs you entered. The dialysis modality, duration, and prescription stay with the nephrology and toxicology team and local protocol.' }));

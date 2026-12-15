@@ -46,7 +46,7 @@ test('ipmn-fukuoka: the same measurement lands in either tier', () => {
 
 test('ipmn-fukuoka: the jaundice has to be attributable to the cyst', () => {
   assert.match(i({ obstructiveJaundice: true }).jaundiceNote, /attributable to the cyst/);
-  assert.match(i({ obstructiveJaundice: true }).jaundiceNote, /this tile cannot make/);
+  assert.match(i({ obstructiveJaundice: true }).jaundiceNote, /this tool cannot make/);
   assert.equal(i({ mainDuctTenMmOrMore: true }).jaundiceNote, null);
 });
 

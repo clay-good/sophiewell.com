@@ -221,7 +221,7 @@ export const renderers = {
         { label: 'Cerebral perfusion pressure (CPP)', value: fmt(r.cpp), units: 'mmHg', cls: r.critical ? 'flag' : null },
         { text: r.negative ? 'Negative CPP: ICP exceeds MAP - critical, no forward cerebral perfusion.' : r.band, cls: r.critical ? 'warn' : null },
       ], { stats: true });
-      o.appendChild(el('p', { class: 'muted', text: 'Planning estimate - verify against the monitor and local protocol. Optimal CPP may be individualized by autoregulation (PRx) where measured; this tile computes the standard CPP and BTF target band only.' }));
+      o.appendChild(el('p', { class: 'muted', text: 'Planning estimate - verify against the monitor and local protocol. Optimal CPP may be individualized by autoregulation (PRx) where measured; this tool computes the standard CPP and BTF target band only.' }));
     });
     ['cpp-map', 'cpp-sbp', 'cpp-dbp', 'cpp-icp'].forEach((id) => document.getElementById(id).addEventListener('input', run));
   },

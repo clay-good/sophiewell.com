@@ -53,7 +53,7 @@ function safe(o, fn) { clear(o); try { fn(); } catch (err) { o.appendChild(el('p
 function note(root, text) { if (text) root.appendChild(el('p', { class: 'muted', text })); }
 function showInvalid(o, r) { note(o, r.message || 'Enter the required values.'); }
 function postureNote(root) {
-  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The score and severity band are the cited index’s, computed from the bounded exam and patient inputs you entered — the tile takes your read, it does not parse a photograph or chart on its own. The management decision — start, change, or escalate therapy (for example, biologic eligibility) — stays with the clinician and local protocol.' }));
+  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The score and severity band are the cited index’s, computed from the bounded exam and patient inputs you entered — this tool takes your read, it does not parse a photograph or chart on its own. The management decision — start, change, or escalate therapy (for example, biologic eligibility) — stays with the clinician and local protocol.' }));
 }
 function wire(ids, run) {
   for (const id of ids) { const n = document.getElementById(id); if (n) { n.addEventListener('input', run); n.addEventListener('change', run); } }

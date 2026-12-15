@@ -176,7 +176,7 @@
       "severity": "block",
       "status": "pass",
       "description": "Each extracted CPT code is well-formed (5 digits) and not on the bundled deleted-codes list",
-      "citation": "ships an empty deleted-codes table; the rule is a format-strict pass and expands as payer-overlay waves populate the table per §5.3.",
+      "citation": "ships an empty deleted-codes table; the rule is a format-strict pass.",
       "evidence": "1 code(s) format-valid; none on the bundled deleted list.",
       "note": null,
       "remediation": null
@@ -206,7 +206,7 @@
       "severity": "block",
       "status": "pass",
       "description": "Each extracted ICD-10-CM code is well-formed and not on the bundled deleted-codes list",
-      "citation": "ships an empty deleted-codes table; CMS ICD-10-CM annual updates populate it via the maintainer refresh script.",
+      "citation": "ships an empty deleted-codes table; CMS ICD-10-CM annual updates populate it.",
       "evidence": "1 code(s) format-valid; none on the bundled deleted list.",
       "note": null,
       "remediation": null
@@ -216,7 +216,7 @@
       "severity": "flag",
       "status": "pass",
       "description": "No bundled NCCI procedure-to-procedure (PTP) edit-pair conflict among the extracted CPT codes",
-      "citation": "ships an empty NCCI PTP-pairs table per §5.3; populated to ~5,000 high-volume pairs by a later wave.",
+      "citation": "ships an empty NCCI PTP-pairs table.",
       "evidence": "Fewer than 2 distinct CPT codes; rule vacuously satisfied.",
       "note": null,
       "remediation": null
@@ -2346,7 +2346,7 @@
       "severity": "info",
       "status": "pass",
       "description": "Blue Cross NC genetic or molecular test request: specific test and clinical purpose documented",
-      "citation": "Blue Cross NC applies prior authorization to selected genetic and laboratory codes, with scope varying by product and code. This informational check uses the repo's exact molecular-pathology ranges and asks the request to identify both the test and its clinical purpose; it does not treat every 81xxx code as genetic testing. <https://www.bcbsnc.com/providers/policies-guidelines-codes/cpt-service-codes> <https://www.bcbsnc.com/providers/provider-news/2024/changes-in-prior-authorizations-for-blue-cross-nc-medicare-advantage-members-effective-01-01-2025>",
+      "citation": "Blue Cross NC applies prior authorization to selected genetic and laboratory codes, with scope varying by product and code. This informational check uses its own exact molecular-pathology ranges and asks the request to identify both the test and its clinical purpose; it does not treat every 81xxx code as genetic testing. <https://www.bcbsnc.com/providers/policies-guidelines-codes/cpt-service-codes> <https://www.bcbsnc.com/providers/provider-news/2024/changes-in-prior-authorizations-for-blue-cross-nc-medicare-advantage-members-effective-01-01-2025>",
       "evidence": "Not a Blue Cross Blue Shield of North Carolina packet; rule vacuously satisfied.",
       "note": null,
       "remediation": null
@@ -8406,7 +8406,7 @@
       "severity": "info",
       "status": "pass",
       "description": "UnitedHealthcare prior authorization: member-specific requirement lookup documented",
-      "citation": "UnitedHealthcare directs providers to check requirements by member in the Provider Portal for the most accurate result and a Decision ID. Requirements also vary by plan and state. Informational; this repository does not bundle a member-specific requirement service. <https://www.uhcprovider.com/en/prior-auth-advance-notification/adv-notification-plan-reqs.html>",
+      "citation": "UnitedHealthcare directs providers to check requirements by member in the Provider Portal for the most accurate result and a Decision ID. Requirements also vary by plan and state. Informational; this tool does not bundle a member-specific requirement service. <https://www.uhcprovider.com/en/prior-auth-advance-notification/adv-notification-plan-reqs.html>",
       "evidence": "Not a UnitedHealthcare packet; rule vacuously satisfied.",
       "note": null,
       "remediation": null

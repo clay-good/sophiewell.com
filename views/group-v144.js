@@ -38,7 +38,7 @@ function safe(o, fn) { clear(o); try { fn(); } catch (err) { o.appendChild(el('p
 function note(root, text) { if (text) root.appendChild(el('p', { class: 'muted', text })); }
 function showInvalid(o, r) { note(o, r.message || 'Enter the required values.'); }
 function postureNote(root) {
-  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The class is the cited system’s, computed from the findings you entered — the tile takes your read of the imaging, it does not interpret a radiograph. The management decision — fixation, coverage, referral — stays with the care team and local protocol.' }));
+  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The class is the cited system’s, computed from the findings you entered — this tool takes your read of the imaging, it does not interpret a radiograph. The management decision — fixation, coverage, referral — stays with the care team and local protocol.' }));
 }
 function wire(ids, run) {
   for (const id of ids) { const n = document.getElementById(id); if (n) { n.addEventListener('input', run); n.addEventListener('change', run); } }

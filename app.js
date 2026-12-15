@@ -6596,7 +6596,7 @@ function route() {
         const note = el('p', {
           class: 'deprecation-notice',
           role: 'note',
-          'aria-label': 'Removed tile',
+          'aria-label': 'Removed tool',
           text: REMOVED_V29_IDS.get(id),
         });
         main.insertBefore(note, main.firstChild);

@@ -355,7 +355,7 @@ async function processFiles(fileList, resultsList, statusNode, findingsPanel) {
   }
   const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
   if (totalBytes > MAX_TOTAL_BYTES) {
-    statusNode.textContent = 'Packet exceeds 200 MB ceiling (spec-v52 §4.3). Drop a smaller set.';
+    statusNode.textContent = 'Packet exceeds 200 MB ceiling. Drop a smaller set.';
     return;
   }
   statusNode.textContent = 'Hashing ' + files.length + ' file' + (files.length === 1 ? '' : 's') + '...';
@@ -366,7 +366,7 @@ async function processFiles(fileList, resultsList, statusNode, findingsPanel) {
     i += 1;
     statusNode.textContent = 'Hashing ' + i + ' of ' + files.length + ': ' + file.name;
     if (file.size > MAX_FILE_BYTES) {
-      resultsList.appendChild(renderFinding(file, { error: 'File exceeds 50 MB per-file ceiling (spec-v52 §4.3).' }));
+      resultsList.appendChild(renderFinding(file, { error: 'File exceeds 50 MB per-file ceiling.' }));
       continue;
     }
     let buf;
