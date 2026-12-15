@@ -41,3 +41,11 @@ test('ADD-RS >= 2 ignores D-dimer (does not rule out)', () => {
   const r = addRs({ predisposing: true, pain: true, dDimer: 100 });
   assert.match(r.dDimerNote, /does not rule out/);
 });
+
+// spec-v2028
+test('a negative D-dimer is refused, not read as below 500 and ruled out', () => {
+  const r = addRs({ pain: true, dDimer: -5 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /D-dimer in ng\/mL must be at least 0/);
+  assert.match(addRs({ pain: true, dDimer: 0 }).dDimerNote, /ruled out/);
+});

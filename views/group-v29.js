@@ -127,6 +127,7 @@ export const renderers = {
         predisposing: chk('add-pre'), pain: chk('add-pain'), exam: chk('add-exam'),
         dDimer: optNum('add-dd'),
       });
+      if (!r.valid) { o.appendChild(el('p', { class: 'muted', text: r.message })); return; }
       resultRow(o, [
         { text: r.band, cls: r.risk === 'high' ? 'warn' : null },
         { label: 'ADD-RS total (0-3)', value: String(r.total) },
