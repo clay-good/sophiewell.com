@@ -57,7 +57,7 @@ export const renderers = {
         { text: r.bandLabel },
         { label: 'Score', value: `${r.total} of ${r.max}` },
         { label: 'High risk at', value: `${r.threshold} or more` },
-        { label: 'Predicted 28-day mortality', value: `${r.predictedMortalityPercent}%${r.mortalityFigureLumped ? ' (source lumps 4 and 5)' : ''}` },
+        { label: 'Predicted 28-day mortality (S. aureus cohort)', value: `${r.predictedMortalityPercent}%${r.mortalityFigureLumped ? ' (source lumps 4 and 5)' : ''}` },
       ]);
       note(o, r.bandText);
       note(o, r.note);
