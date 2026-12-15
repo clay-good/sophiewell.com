@@ -105,3 +105,14 @@ test('ilae: a seizure-free or auras-only box with seizure days, or 0 days with n
   assert.equal(ilaeOutcome({ aurasOnly: true, seizureDays: 0, baselineDays: 50 }).ilaeClass, 2);
   assert.equal(ilaeOutcome({ seizureFree: true, seizureDays: 0, baselineDays: 50 }).ilaeClass, 1);
 });
+
+// spec-v2030: Gao Q, et al. Crit Care 2016;20:46 (PMC4768332) derived END-IT in convulsive status
+// epilepticus, outcome modified Rankin 3-6 three months after discharge. The agent summary said
+// "autoimmune-encephalitis status epilepticus", and the note gave no outcome or time point.
+test('end-it: the agent summary and note name convulsive SE and the three-month outcome', async () => {
+  const { default: adapters } = await import('../../mcp/adapters/neurology-v224.js');
+  const a = adapters.find((x) => x.id === 'end-it-score');
+  assert.doesNotMatch(a.summary, /autoimmune/);
+  assert.match(a.summary, /convulsive status epilepticus/);
+  assert.match(endIt({}).note, /three months after discharge/);
+});
