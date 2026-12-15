@@ -113,8 +113,10 @@ test('polyp-surveillance: the ranges are checked', () => {
   assert.equal(p({ adenomaCount: 201 }).valid, false);
   assert.equal(p({ largestSizeMm: 201 }).valid, false);
   assert.equal(p({ adenomaCount: 'abc' }).adenomaCount, null);
-  // Adenomatous histology with no count selects nothing rather than guessing.
-  assert.equal(p({ ...exam, histology: 'tubular-adenoma' }).interval, null);
+  // Adenomatous histology with no count selects nothing rather than guessing (spec-v2029: and with
+  // no size either, it asks for the size first).
+  assert.equal(p({ ...exam, histology: 'tubular-adenoma', largestSizeMm: 6 }).interval, null);
+  assert.equal(p({ ...exam, histology: 'tubular-adenoma' }).valid, false);
 });
 
 test('polyp-surveillance: the documented example', () => {
@@ -129,4 +131,20 @@ test('spec-v1755: a fractional adenoma count is refused; whole counts and the wo
   assert.match(x.message, /whole number/);
   assert.equal(p({ ...exam, histology: 'tubular-adenoma', adenomaCount: '2', largestSizeMm: '12' }).interval, '3 years');
   assert.equal(p({ ...exam, histology: 'tubular-adenoma', adenomaCount: '1', largestSizeMm: '12' }).interval, '3 years');
+});
+
+// spec-v2029: USMSTF 2020 (Gupta S, et al, Gastroenterology 2020;158:1131-1153): any adenoma of
+// 10 mm or more is a 3-year interval. One tubular adenoma with the size left blank had answered
+// "7 to 10 years" -- the longest adenoma interval -- for a lesion that could be 12 mm.
+test('polyp-surveillance: a tubular adenoma with no size asks for it', () => {
+  const base = { completeToCecum: true, adequatePreparation: true, histology: 'tubular-adenoma', adenomaCount: 1 };
+  const r = p(base);
+  assert.equal(r.valid, false);
+  assert.match(r.message, /^Enter the size of the largest adenoma in mm/);
+  assert.equal(p({ ...base, largestSizeMm: 6 }).interval, '7 to 10 years');
+  assert.equal(p({ ...base, largestSizeMm: 12 }).interval, '3 years');
+  // Where something else decides, the size is not asked for.
+  assert.equal(p({ ...base, adenomaCount: 12 }).interval, '1 year');
+  assert.equal(p({ ...base, highGradeDysplasia: true }).interval, '3 years');
+  assert.equal(p({ ...base, histology: 'villous' }).interval, '3 years');
 });
