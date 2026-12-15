@@ -18,12 +18,20 @@ test('iim: below threshold', () => {
 });
 
 test('pmr: >= 4 classifies', () => {
-  const r = pmrEularAcr({ stiffness: true, absentRfAcpa: true });
+  const r = pmrEularAcr({ entry: true, stiffness: true, absentRfAcpa: true });
   assert.equal(r.score, 4);
   assert.equal(r.abnormal, true);
 });
 test('pmr: below threshold', () => {
-  assert.equal(pmrEularAcr({ hip: true }).abnormal, false);
+  assert.equal(pmrEularAcr({ entry: true, hip: true }).abnormal, false);
+});
+// spec-v2017: Dasgupta 2012 scores only patients aged >= 50 with bilateral shoulder aching and an
+// abnormal CRP and/or ESR; without them a score of 4 classified PMR.
+test('pmr: entry criteria not confirmed is not scored', () => {
+  const r = pmrEularAcr({ stiffness: true, absentRfAcpa: true });
+  assert.equal(r.valid, false);
+  assert.equal(r.abnormal, undefined);
+  assert.match(r.message, /aged 50 or older with bilateral shoulder aching and an abnormal CRP/);
 });
 
 test('bohan: dermatomyositis definite', () => {
