@@ -42,3 +42,13 @@ test('out-of-range pressures -> invalid', () => {
   assert.equal(compartmentDeltaPressure({ diastolic: 401, compartment: 10 }).valid, false); // spec-v1766: past the dbp envelope (400)
   assert.equal(compartmentDeltaPressure({ diastolic: 70, compartment: -5 }).valid, false);
 });
+
+// spec-v2016: the difference was rounded to one decimal BEFORE the < 30 test, so 70 - 40.04 = 29.96 printed
+// as 30.0 and read "above the published fasciotomy threshold; continue serial monitoring".
+test('a delta just under 30 stays below the fasciotomy threshold', () => {
+  const r = compartmentDeltaPressure({ diastolic: 70, compartment: 40.04 });
+  assert.equal(r.belowThreshold, true);
+  assert.ok(r.delta < 30, `printed ${r.delta}`);
+  assert.match(r.band, /\(< 30\)/);
+  assert.equal(compartmentDeltaPressure({ diastolic: 70, compartment: 40 }).belowThreshold, false, 'exactly 30 is not below');
+});
