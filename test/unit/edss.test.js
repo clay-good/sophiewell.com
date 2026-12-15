@@ -41,3 +41,17 @@ test('missing ambulation or an FS grade falls back', () => {
   assert.equal(edss({ ambulation: 'unrestricted', pyramidal: 1 }).valid, false); // FS grades incomplete
   assert.equal(edss({}).valid, false);
 });
+
+// spec-v2030: Kurtzke 1983 (Table 1 as reprinted in PMC8408077): 3.5 is one FS grade 3 with one or two
+// grade 2, OR two grade 3 (others 0 or 1), OR five grade 2; 4.0 is one grade 4 "or combinations of
+// lesser grades exceeding limits of previous steps". The tile capped every such combination at 3.5.
+test('combinations past the 3.5 limits step to 4.0', () => {
+  const run = (g) => edss({ ...FS0, ...g, ambulation: 'unrestricted' }).fsStep;
+  assert.equal(run({ pyramidal: 3, cerebellar: 2, sensory: 2 }), 3.5); // one 3 + two 2
+  assert.equal(run({ pyramidal: 3, cerebellar: 3 }), 3.5); // two 3, others 0/1
+  assert.equal(run({ pyramidal: 2, cerebellar: 2, brainstem: 2, sensory: 2, visual: 2 }), 3.5); // five 2
+  assert.equal(run({ pyramidal: 3, cerebellar: 2, sensory: 2, brainstem: 2 }), 4.0); // one 3 + three 2
+  assert.equal(run({ pyramidal: 3, cerebellar: 3, sensory: 2 }), 4.0); // two 3 + a 2
+  assert.equal(run({ pyramidal: 3, cerebellar: 3, sensory: 3 }), 4.0); // three 3
+  assert.equal(run({ pyramidal: 2, cerebellar: 2, brainstem: 2, sensory: 2, visual: 2, cerebral: 2 }), 4.0); // six 2
+});

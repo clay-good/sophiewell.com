@@ -30,7 +30,7 @@ export default [
   },
   {
     id: 'end-it-score',
-    summary: 'END-IT score (Gao 2016): encephalitis, nonconvulsive status epilepticus, diazepam resistance, imaging findings, and intubation give a 0–6 score where ≥ 3 predicts an unfavorable outcome in autoimmune-encephalitis status epilepticus.',
+    summary: 'END-IT score (Gao 2016): encephalitis, nonconvulsive status epilepticus, diazepam resistance, imaging findings, and intubation give a 0–6 score where ≥ 3 predicts an unfavorable outcome (modified Rankin 3–6 three months after discharge) after convulsive status epilepticus.',
     compute: F.endIt,
     fields: [
       { dom: 'end-enc', arg: 'encephalitis', kind: 'bool', required: false, label: 'Encephalitis (+1)' },

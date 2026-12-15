@@ -88,3 +88,31 @@ test('spec-v1819: seizure days per year cannot exceed 366', () => {
     assert.doesNotMatch(r.message, /^Enter current seizure days/, `${field}=${bad}`);
   }
 });
+
+// spec-v2030: Wieser 2001 (reprinted in Kumar 2021, PMC8477827): class 1 completely seizure-free,
+// 2 only auras, 3 one to three seizure days a year. The tile answered class 1 for "seizure-free" with
+// 50 seizure days a year, class 3 ("1-3 seizure days") for 0 days, and class 4 for "auras only" with 10.
+test('ilae: a seizure-free or auras-only box with seizure days, or 0 days with no box, is refused', () => {
+  const free = ilaeOutcome({ seizureFree: true, seizureDays: 50, baselineDays: 50 });
+  assert.equal(free.valid, false);
+  assert.match(free.message, /^Enter 0 seizure days/);
+  assert.equal(ilaeOutcome({ aurasOnly: true, seizureDays: 10, baselineDays: 50 }).valid, false);
+  const zero = ilaeOutcome({ seizureDays: 0, baselineDays: 50 });
+  assert.equal(zero.valid, false);
+  assert.match(zero.message, /^Choose /);
+  const both = ilaeOutcome({ seizureFree: true, aurasOnly: true, seizureDays: 0, baselineDays: 50 });
+  assert.equal(both.valid, false);
+  assert.equal(ilaeOutcome({ aurasOnly: true, seizureDays: 0, baselineDays: 50 }).ilaeClass, 2);
+  assert.equal(ilaeOutcome({ seizureFree: true, seizureDays: 0, baselineDays: 50 }).ilaeClass, 1);
+});
+
+// spec-v2030: Gao Q, et al. Crit Care 2016;20:46 (PMC4768332) derived END-IT in convulsive status
+// epilepticus, outcome modified Rankin 3-6 three months after discharge. The agent summary said
+// "autoimmune-encephalitis status epilepticus", and the note gave no outcome or time point.
+test('end-it: the agent summary and note name convulsive SE and the three-month outcome', async () => {
+  const { default: adapters } = await import('../../mcp/adapters/neurology-v224.js');
+  const a = adapters.find((x) => x.id === 'end-it-score');
+  assert.doesNotMatch(a.summary, /autoimmune/);
+  assert.match(a.summary, /convulsive status epilepticus/);
+  assert.match(endIt({}).note, /three months after discharge/);
+});
