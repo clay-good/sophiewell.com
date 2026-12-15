@@ -25,3 +25,11 @@ test('guards: missing fields invalid', () => {
   const r = crusade({hct:40});
   assert.equal(r.valid, false);
 });
+
+// spec-v2008: Subherwal 2009 (PMID 19332461, abstract) gives the moderate
+// quintile (31-40) as 8.6% in-hospital major bleeding; the band said 8.5%.
+test('moderate band quotes the source rate, 8.6%', () => {
+  const r = crusade({hct:38,crcl:70,hr:95,sbp:130,sex:'male',vasc:true}); // 2+17+6+1+6
+  assert.equal(r.score, 32);
+  assert.match(r.band, /moderate bleeding risk \(in-hospital major bleeding ~8\.6%\)/);
+});
