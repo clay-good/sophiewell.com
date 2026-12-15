@@ -58,5 +58,5 @@ test('absi: 6-7 is "moderately severe" and 4-5 "moderate", with the source survi
   assert.match(r6.band, /moderately severe threat to life \(6-7\), survival 80-90%/);
   const r4 = absiBurn({ sex: 'male', age: 30, tbsa: 15 });
   assert.equal(r4.score, 4);
-  assert.match(r4.band, /— moderate threat to life \(4-5\), survival about 98%/);
+  assert.match(r4.band, /ABSI 4 \S moderate threat to life \(4-5\), survival about 98%/);
 });
