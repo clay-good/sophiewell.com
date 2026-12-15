@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pedsDose, cincinnatiStroke, fast, fieldTriage, startTriage, jumpStartTriage, ruleOfNines, lundBrowder, burnFluid, pediatricEtt, naloxoneDose, selectEmsChecklist, RULE_OF_NINES_ADULT, PEDS_DOSE_RECIPES } from '../../lib/field.js';
+import { FIELD_TRIAGE_STEPS, pedsDose, cincinnatiStroke, fast, fieldTriage, startTriage, jumpStartTriage, ruleOfNines, lundBrowder, burnFluid, pediatricEtt, naloxoneDose, selectEmsChecklist, RULE_OF_NINES_ADULT, PEDS_DOSE_RECIPES } from '../../lib/field.js';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -82,7 +82,7 @@ test('fast: all negative = negative', () => {
 
 // ---- Field triage ----
 test('fieldTriage: any step 1 criterion -> highest-level trauma', () => {
-  const r = fieldTriage({ 'gcs-le-13': true });
+  const r = fieldTriage({ 'cannot-follow-commands': true });
   assert.equal(r.step, 1);
   assert.match(r.destination, /Highest-level/);
 });
@@ -95,13 +95,13 @@ test('fieldTriage: step 3 mechanism only -> consider trauma center', () => {
   assert.equal(r.step, 3);
 });
 test('fieldTriage: step 4 special considerations', () => {
-  const r = fieldTriage({ 'older-adult': true });
+  const r = fieldTriage({ 'anticoagulant-use': true });
   assert.equal(r.step, 4);
 });
 test('fieldTriage: no criteria -> closest appropriate', () => {
   const r = fieldTriage({});
   assert.equal(r.step, 0);
-  assert.match(r.destination, /Closest/);
+  assert.match(r.destination, /closest appropriate facility/);
 });
 
 // ---- START ----
@@ -271,4 +271,28 @@ test('jumpStartTriage: apnea with the rescue question unanswered -> asks (spec-v
 });
 test('jumpStartTriage: breathing with a blank rate -> asks, no Immediate tag (spec-v2022)', () => {
   assert.throws(() => jumpStartTriage({ canWalk: false, isBreathing: true, respiratoryRate: null, palpablePulse: true, avpuAppropriate: true }), /Enter the respiratory rate/);
+});
+
+// spec-v2022: the 2021 national guideline (Newgard 2022, Red/Yellow criteria figure). Under the 2011 set an adult
+// fall of 15 ft met nothing ("falls: adult > 20 ft") and went to the closest facility.
+test('fieldTriage: a fall over 10 ft is a yellow criterion at any age (spec-v2022)', () => {
+  const r = fieldTriage({ 'fall-gt-10-ft': true });
+  assert.equal(r.step, 3);
+  assert.match(r.destination, /Trauma center/);
+});
+test('fieldTriage: the age-banded blood pressure and SpO2 criteria are red (spec-v2022)', () => {
+  for (const id of ['sbp-age-0-9', 'sbp-age-10-64', 'sbp-age-65-plus', 'spo2-lt-90-room-air']) {
+    assert.equal(fieldTriage({ [id]: true }).step, 1, id);
+  }
+  assert.equal(fieldTriage({ 'active-bleeding-tourniquet-packing': true }).step, 2);
+});
+test('fieldTriage: the data shard, the agent adapter and the compute name the same criteria (spec-v2022)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const data = JSON.parse(readFileSync(new URL('../../data/field-triage/guidelines.json', import.meta.url), 'utf8'));
+  const fromData = data.steps.flatMap((s) => s.criteria.map((c) => `${s.step}:${c.id}`)).sort();
+  const fromLib = Object.entries(FIELD_TRIAGE_STEPS).flatMap(([k, ids]) => ids.map((id) => `${k}:${id}`)).sort();
+  assert.deepEqual(fromData, fromLib);
+  const adapters = (await import('../../mcp/adapters/field.js')).default;
+  const ft = adapters.find((t) => t.id === 'field-triage');
+  assert.deepEqual(ft.fields.map((f) => f.arg).sort(), fromLib.map((x) => x.split(':')[1]).sort());
 });

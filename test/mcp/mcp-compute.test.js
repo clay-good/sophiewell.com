@@ -2046,11 +2046,11 @@ test('lib/tb-testing.js worked calls', () => {
 
 test('lib/field.js field-triage worked calls', () => {
   // Step 1 physiologic criterion -> highest-level trauma center.
-  const s1 = ok('field-triage', { 'ft-gcs-le-13': '1' });
+  const s1 = ok('field-triage', { 'ft-cannot-follow-commands': '1' });
   assert.equal(s1.step, 1);
   assert.match(s1.destination, /Highest-level trauma center/);
-  // Only a Step 4 special-consideration -> clinical judgment.
-  const s4 = ok('field-triage', { 'ft-older-adult': '1' });
+  // Only a Yellow EMS-judgment risk factor -> trauma center if concerned (spec-v2022, 2021 guideline).
+  const s4 = ok('field-triage', { 'ft-anticoagulant-use': '1' });
   assert.equal(s4.step, 4);
   // No criteria met -> closest facility.
   const none = ok('field-triage', {});

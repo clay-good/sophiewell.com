@@ -1,20 +1,20 @@
 {
   "manifestVersion": 2,
   "dataset": "field-triage",
-  "sourceUrl": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7102a1.htm",
-  "agency": "CDC",
+  "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/35475939/",
+  "agency": "ACS Committee on Trauma (National Expert Panel on Field Triage)",
   "status": "public-domain",
   "cadence": "as-published",
   "recordCount": 4,
   "files": [
     "guidelines.json"
   ],
-  "notes": "CDC public-domain Field Triage Guidelines, summarized in original prose by the project author.",
+  "notes": "Red and Yellow criteria of the 2021 national field triage guideline, summarized in original prose by the project author.",
   "coverage": "subset",
-  "coverageNote": "The four steps of the CDC field triage guideline, summarized in original prose.",
-  "sourceEdition": "2021 guideline (MMWR 2022)",
-  "curatedAt": "2026-05-04",
-  "contentChangedAt": "2026-05-04",
-  "expiresOn": "2028-05-04",
-  "recordsSha256": "80403066ade21c0ee20c4a2ed46053e8fa22c3e47d43e01913e9e23280cb592f"
+  "coverageNote": "The Red and Yellow criteria of the 2021 national field triage guideline, summarized in original prose.",
+  "sourceEdition": "2021 guideline (J Trauma Acute Care Surg 2022)",
+  "curatedAt": "2026-12-15",
+  "contentChangedAt": "2026-12-15",
+  "expiresOn": "2028-12-15",
+  "recordsSha256": "7d3814b1575dbcf82936e128fa7c1f67cfe39bd5c7653c672e76ed79d1330b24"
 }
