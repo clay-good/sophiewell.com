@@ -63,3 +63,15 @@ test('INCREMENT-CPE says which strata and which item it leaves out', () => {
   assert.match(r.note, /Lancet Infect Dis 2017/);
   assert.match(r.note, /inappropriate empirical and early targeted therapy/);
 });
+
+// spec-v2023: Tobiasen 1982's threat-to-life words, reprinted as Table 2 of PMC9302604 (2022):
+// 4-5 moderate (98%), 6-7 moderately severe (80-90%). 6-7 had printed "moderate".
+test('absi: 6-7 is "moderately severe" and 4-5 "moderate", with the source survival', () => {
+  // male, age 50 (3), TBSA 25 (3) = 6
+  const r6 = absiBurn({ sex: 'male', age: 50, tbsa: 25 });
+  assert.equal(r6.score, 6);
+  assert.match(r6.band, /moderately severe threat to life \(6-7\), survival 80-90%/);
+  const r4 = absiBurn({ sex: 'male', age: 30, tbsa: 15 });
+  assert.equal(r4.score, 4);
+  assert.match(r4.band, /ABSI 4 \S moderate threat to life \(4-5\), survival about 98%/);
+});

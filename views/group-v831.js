@@ -45,7 +45,18 @@ export const renderers = {
     numField(root, 'Recipient maximum vertical pocket, cm (over 8 is polyhydramnios)', 'ttts-recipient', { min: '0', max: '40', step: '0.1' });
 
     root.appendChild(el('h2', { text: 'Staging findings' }));
-    root.appendChild(checkField('Donor bladder is visible', 'ttts-bladder'));
+    {
+      // spec-v2023: three states, because "not seen over 60 minutes" is stage II and an unanswered box is not.
+      const wrap = el('p');
+      wrap.appendChild(el('label', { for: 'ttts-bladder', text: 'Donor bladder' }));
+      wrap.appendChild(el('br'));
+      wrap.appendChild(el('select', { id: 'ttts-bladder' }, [
+        el('option', { value: '', text: 'Not yet assessed' }),
+        el('option', { value: 'true', text: 'Visible' }),
+        el('option', { value: 'false', text: 'Not visible over 60 minutes of observation' }),
+      ]));
+      root.appendChild(wrap);
+    }
     root.appendChild(checkField('Critically abnormal Doppler in either twin: absent or reversed umbilical artery end-diastolic flow, a reversed ductus venosus a-wave, or pulsatile umbilical venous flow', 'ttts-doppler'));
     root.appendChild(checkField('Hydrops', 'ttts-hydrops'));
     root.appendChild(checkField('Demise of one or both twins', 'ttts-demise'));
@@ -57,7 +68,7 @@ export const renderers = {
         monochorionicDiamniotic: checked('ttts-mcda'),
         donorMvp: val('ttts-donor'),
         recipientMvp: val('ttts-recipient'),
-        donorBladderVisible: checked('ttts-bladder'),
+        donorBladderVisible: val('ttts-bladder'),
         criticallyAbnormalDoppler: checked('ttts-doppler'),
         hydrops: checked('ttts-hydrops'),
         demise: checked('ttts-demise'),

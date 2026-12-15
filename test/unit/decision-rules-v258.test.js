@@ -87,3 +87,11 @@ test('mcisaac: lowest score is bounded at -1', () => {
   assert.equal(r.score, -1);
   assert.match(r.band, /probability ~1-2.5%; no testing or antibiotic indicated/);
 });
+
+// spec-v2023: McIsaac 1998 enrolled ages 3 to 76 (CMAJ 1998;158:75-83, abstract "Patients").
+test('mcisaac: under 3 is refused, not scored with the adult modifier', () => {
+  const r = mcisaacScore({ age: 2, ...feats });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /aged 3 to 76/);
+  assert.equal(mcisaacScore({ age: 3, ...feats }).score, 5);
+});

@@ -19,7 +19,7 @@ export default [
   },
   {
     id: 'cerebroplacental-ratio',
-    summary: 'Cerebroplacental ratio (Gramellini 1992): MCA pulsatility index / umbilical-artery pulsatility index; < 1 indicates cerebral redistribution.',
+    summary: 'Cerebroplacental ratio (Gramellini 1992): MCA pulsatility index / umbilical-artery pulsatility index; below 1.08 (fetuses 30 to 41 weeks) indicates cerebral redistribution.',
     compute: F.cerebroplacentalRatio,
     fields: [
       { dom: 'cpr-mca', arg: 'mca', kind: 'number', required: true, label: 'Middle-cerebral-artery pulsatility index (MCA-PI)', min: 0, exclusiveMin: true, max: 10 },

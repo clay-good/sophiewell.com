@@ -15,7 +15,7 @@ export default [
       { dom: 'ttts-mcda', arg: 'monochorionicDiamniotic', kind: 'boolean', required: false, label: 'Monochorionic diamniotic, confirmed' },
       { dom: 'ttts-donor', arg: 'donorMvp', kind: 'number', required: false, label: 'Donor maximum vertical pocket, cm', min: 0, max: 40 },
       { dom: 'ttts-recipient', arg: 'recipientMvp', kind: 'number', required: false, label: 'Recipient maximum vertical pocket, cm', min: 0, max: 40 },
-      { dom: 'ttts-bladder', arg: 'donorBladderVisible', kind: 'boolean', required: false, label: 'Donor bladder visible' },
+      { dom: 'ttts-bladder', arg: 'donorBladderVisible', kind: 'boolean', required: false, label: 'Donor bladder visible over 60 minutes of observation (true visible, false not visible; leave out if not yet assessed)' },
       { dom: 'ttts-doppler', arg: 'criticallyAbnormalDoppler', kind: 'boolean', required: false, label: 'Critically abnormal Doppler in either twin' },
       { dom: 'ttts-hydrops', arg: 'hydrops', kind: 'boolean', required: false, label: 'Hydrops' },
       { dom: 'ttts-demise', arg: 'demise', kind: 'boolean', required: false, label: 'Demise of one or both twins' },
