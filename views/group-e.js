@@ -717,6 +717,8 @@ export const renderers = {
       // for a blank, so a missing weight gave "Cockcroft-Gault: 0.0 mL/min"
       // beside two normal eGFRs: a creatinine clearance of zero is anuric renal
       // failure, printed for a patient nobody had weighed.
+      // spec-v2011: the adult-only refusal read a blank age as 0 ("0 is under 18"); a blank age is asked for.
+      if (numOrNull('es-age') === null) throw new RangeError('Enter the age in years.');
       const scr = num('es-scr'), age = num('es-age');
       const w = numOrNull('es-w') === null ? null : unitNum('es-w');
       const sex = document.getElementById('es-sex').value;
