@@ -17,7 +17,7 @@ export default [
     summary: 'Activities-specific Balance Confidence (ABC) Scale (Powell & Myers 1995): rate confidence 0-100% of not losing balance during 16 everyday activities. ABC score = mean of the 16 ratings (0-100). < 67% indicates increased fall risk in community-dwelling older adults; functioning bands: < 50 low, 50-80 moderate, > 80 high.',
     compute: abcScale,
     fields: ACTIVITIES.map((label, i) => ({
-      dom: `abc-a${i + 1}`, arg: `a${i + 1}`, kind: 'number', unit: '%', required: true, label: `${label} (% confidence)`,
+      dom: `abc-a${i + 1}`, arg: `a${i + 1}`, kind: 'number', unit: '%', required: true, min: 0, max: 100, label: `${label} (% confidence)`,
     })),
   },
 ];

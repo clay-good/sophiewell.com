@@ -38,7 +38,9 @@ test('wbgt: outdoor weighted average', () => {
 });
 test('wbgt: the result names its unit, and an out-of-range temperature is not asked for again', () => {
   const r = wbgt({ setting: 'outdoor', naturalWetBulb: 25, globe: 35, dryBulb: 30 });
-  assert.equal(r.band, 'Wet-bulb globe temperature 27.5 °C (81.5 °F; outdoor/sun). Map it to work-rest activity flags.');
+  assert.equal(r.band, "Wet-bulb globe temperature 27.5 °C (81.5 °F; outdoor/sun). Read it against your program's own work-rest table; this tool does not apply one.");
+  // spec-v2016: the answer told the reader to map it to work-rest flags that the tool never showed.
+  assert.doesNotMatch(r.band + r.note, /work-rest activity flags|mapped to ACGIH/);
   // A Fahrenheit reading typed as Celsius: the old message was "Enter ..." for a value already entered.
   assert.match(wbgt({ setting: 'outdoor', naturalWetBulb: 25, globe: 35, dryBulb: 95 }).message, /dry-bulb temperature must be between -20 and 70 °C/);
   assert.match(wbgt({ setting: 'outdoor', naturalWetBulb: 25, dryBulb: 30 }).message, /^Enter the globe temperature/);
