@@ -40,6 +40,7 @@ export default [
     summary: '2012 EULAR/ACR polymyalgia rheumatica criteria (Dasgupta 2012), after entry criteria: morning stiffness > 45 min, hip involvement, absent RF/ACPA, and absent other joint involvement give a score (≥ 4 classifies as PMR).',
     compute: F.pmrEularAcr,
     fields: [
+      { dom: 'pmr-entry', arg: 'entry', kind: 'bool', required: true, label: 'Entry criteria (age >= 50, bilateral shoulder aching, abnormal CRP and/or ESR)' },
       { dom: 'pmr-stiff', arg: 'stiffness', kind: 'bool', required: false, label: 'Morning stiffness > 45 minutes (+2)' },
       { dom: 'pmr-hip', arg: 'hip', kind: 'bool', required: false, label: 'Hip pain or limited range of motion (+1)' },
       { dom: 'pmr-rf', arg: 'absentRfAcpa', kind: 'bool', required: false, label: 'Absence of RF and/or ACPA (+2)' },

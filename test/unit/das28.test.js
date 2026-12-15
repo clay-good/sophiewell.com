@@ -82,3 +82,18 @@ test('das28: the band agrees with the score it prints, at every EULAR edge', () 
   }
   assert.ok(edges > 0, 'the sweep reached an edge value');
 });
+
+// spec-v2017: the CRP form refused nothing -- a negative CRP was asked for again as if blank, and a CRP
+// past the envelope lib/bounds.js declares (0 to 2000 mg/L) was scored.
+test('das28 CRP form refuses a negative CRP by name and a CRP past 2000 mg/L', () => {
+  const neg = das28({ tjc28: 2, sjc28: 2, form: 'crp', crp: -5, globalHealth: 50 });
+  assert.equal(neg.valid, false);
+  assert.match(neg.message, /CRP in mg\/L must be at least 0/);
+  const big = das28({ tjc28: 2, sjc28: 2, form: 'crp', crp: 99999, globalHealth: 50 });
+  assert.equal(big.valid, false);
+  assert.match(big.message, /C-reactive protein/);
+  assert.equal(das28({ tjc28: 2, sjc28: 2, form: 'crp', crp: 2000, globalHealth: 50 }).valid, true);
+  // Checked on the ESR form too, as the ESR range is on the CRP form; a blank CRP is fine there.
+  assert.equal(das28({ tjc28: 2, sjc28: 2, form: 'esr', esr: 20, crp: 2100, globalHealth: 50 }).valid, false);
+  assert.equal(das28({ tjc28: 2, sjc28: 2, form: 'esr', esr: 20, globalHealth: 50 }).valid, true);
+});

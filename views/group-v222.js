@@ -67,7 +67,7 @@ export const renderers = {
   },
   'pmr-eular-acr-2012'(root) {
     note(root, '2012 EULAR/ACR PMR criteria (Dasgupta 2012), after entry criteria (age >= 50, bilateral shoulder aching, abnormal CRP/ESR). >= 4 = PMR.');
-    const items = [['pmr-stiff', 'stiffness', 'Morning stiffness > 45 minutes (+2)'], ['pmr-hip', 'hip', 'Hip pain or limited range of motion (+1)'], ['pmr-rf', 'absentRfAcpa', 'Absence of RF and/or ACPA (+2)'], ['pmr-joint', 'absentOtherJoints', 'Absence of other joint involvement (+1)']];
+    const items = [['pmr-entry', 'entry', 'Entry criteria met: age 50 or older, bilateral shoulder aching, and abnormal CRP and/or ESR'], ['pmr-stiff', 'stiffness', 'Morning stiffness > 45 minutes (+2)'], ['pmr-hip', 'hip', 'Hip pain or limited range of motion (+1)'], ['pmr-rf', 'absentRfAcpa', 'Absence of RF and/or ACPA (+2)'], ['pmr-joint', 'absentOtherJoints', 'Absence of other joint involvement (+1)']];
     for (const [id, , label] of items) root.appendChild(check(label, id));
     const o = out(); root.appendChild(o);
     wire(items.map((i) => i[0]), () => safe(o, () => {

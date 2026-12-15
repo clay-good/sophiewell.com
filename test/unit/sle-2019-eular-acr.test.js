@@ -38,3 +38,13 @@ test('below threshold: entry met but total < 10', () => {
   assert.equal(r.total, 2);
   assert.equal(r.classifies, false);
 });
+
+// spec-v2017: four item keys had no reader name, so the raw key printed ("haematologic: hemolysis").
+test('counted items print their published names in American spelling', () => {
+  const r = sle2019EularAcr({ anaEntry: true, hemolysis: true, alopecia: true, effusion: true, dsDnaOrSm: true });
+  assert.match(r.detail, /hematologic: autoimmune hemolysis \(\+4\)/);
+  assert.match(r.detail, /mucocutaneous: non-scarring alopecia \(\+2\)/);
+  assert.match(r.detail, /serosal: pleural or pericardial effusion \(\+5\)/);
+  assert.match(sle2019EularAcr({ anaEntry: true, pericarditis: true }).detail, /serosal: acute pericarditis \(\+6\)/);
+  assert.doesNotMatch(r.detail, /haem/);
+});

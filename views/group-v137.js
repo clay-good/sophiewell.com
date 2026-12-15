@@ -57,6 +57,8 @@ function showInvalid(o, r) { note(o, r.message || 'Enter the required values.');
 
 const BLANK = { value: '', text: 'Select…' };
 const YN = [BLANK, { value: 'no', text: 'No' }, { value: 'yes', text: 'Yes' }];
+// spec-v2017: RegiSCAR fever and resolution score 0 when present and -1 when absent or unknown.
+const YN_ZERO = [BLANK, { value: 'no', text: 'No / unknown (−1)' }, { value: 'yes', text: 'Yes (0)' }];
 
 export const renderers = {
   // ----- 2.1 isaric-4c-mortality ---------------------------------------------
@@ -157,8 +159,8 @@ export const renderers = {
 
   // ----- 2.5 regiscar-dress --------------------------------------------------
   'regiscar-dress'(root) {
-    note(root, 'RegiSCAR score for DRESS (Kardaun 2013): weighted −4 to +9 diagnostic-certainty score. Eosinophilia scores the absolute count or (if leukopenic) the percentage — alternatives, max +2. Rash-suggestive and biopsy can score −1. Bands: < 2 no case, 2–3 possible, 4–5 probable, > 5 definite DRESS.');
-    root.appendChild(selectField('Fever ≥ 38.5 °C', 'rd-fever', YN));
+    note(root, 'RegiSCAR score for DRESS (Kardaun 2013): weighted −4 to +9 diagnostic-certainty score. Fever and resolution in 15 days or more score no points when present and −1 when absent or unknown. Eosinophilia scores the absolute count or (if leukopenic) the percentage — alternatives, max +2. Rash-suggestive and biopsy can score −1. Bands: < 2 no case, 2–3 possible, 4–5 probable, > 5 definite DRESS.');
+    root.appendChild(selectField('Fever ≥ 38.5 °C', 'rd-fever', YN_ZERO));
     root.appendChild(selectField('Enlarged lymph nodes (≥ 2 sites)', 'rd-nodes', YN));
     root.appendChild(selectField('Eosinophilia', 'rd-eos', [BLANK, { value: '0', text: 'None / unknown (0)' }, { value: '1', text: '700–1,499/µL or 10–19.9% (+1)' }, { value: '2', text: '≥ 1,500/µL or ≥ 20% (+2)' }]));
     root.appendChild(selectField('Atypical lymphocytes', 'rd-atyp', YN));
@@ -166,7 +168,7 @@ export const renderers = {
     root.appendChild(selectField('Rash suggestive of DRESS', 'rd-sugg', [BLANK, { value: 'no', text: 'No, not suggestive (−1)' }, { value: 'unknown', text: 'Unknown (0)' }, { value: 'yes', text: 'Yes, suggestive (+1)' }]));
     root.appendChild(selectField('Skin biopsy', 'rd-biopsy', [BLANK, { value: 'compatible', text: 'Compatible / unknown (0)' }, { value: 'against', text: 'Suggests other diagnosis (−1)' }]));
     root.appendChild(selectField('Internal-organ involvement', 'rd-organ', [BLANK, { value: '0', text: 'None / unknown (0)' }, { value: '1', text: '1 organ (+1)' }, { value: '2plus', text: '≥ 2 organs (+2)' }]));
-    root.appendChild(selectField('Resolution > 15 days', 'rd-res', YN));
+    root.appendChild(selectField('Resolution in 15 days or more', 'rd-res', YN_ZERO));
     root.appendChild(selectField('Other causes excluded (≥ 3 tests, all negative)', 'rd-other', YN));
     const o = out(); root.appendChild(o);
     wire(['rd-fever', 'rd-nodes', 'rd-eos', 'rd-atyp', 'rd-ext', 'rd-sugg', 'rd-biopsy', 'rd-organ', 'rd-res', 'rd-other'], () => safe(o, () => {

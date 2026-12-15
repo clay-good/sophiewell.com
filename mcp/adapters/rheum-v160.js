@@ -48,7 +48,7 @@ export default [
       { dom: 'slicc-antiSm', arg: 'antiSm', kind: 'bool', required: false, label: 'Anti-Sm (immunologic)' },
       { dom: 'slicc-antiphospholipid', arg: 'antiphospholipid', kind: 'bool', required: false, label: 'Antiphospholipid antibody (immunologic)' },
       { dom: 'slicc-lowComplement', arg: 'lowComplement', kind: 'bool', required: false, label: 'Low complement (immunologic)' },
-      { dom: 'slicc-directCoombs', arg: 'directCoombs', kind: 'bool', required: false, label: 'Direct Coombs (immunologic)' },
+      { dom: 'slicc-directCoombs', arg: 'directCoombs', kind: 'bool', required: false, label: 'Direct Coombs, not counted with hemolytic anemia (immunologic)' },
       { dom: 'slicc-biopsyNephritis', arg: 'biopsyNephritis', kind: 'bool', required: false, label: 'Biopsy-proven lupus nephritis (shortcut pathway)' },
     ],
   },

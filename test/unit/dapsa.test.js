@@ -58,3 +58,13 @@ test('spec-v1755: dapsa refuses a fractional joint count but keeps fractional VA
   assert.equal(dapsa({ ...ex, sjc66: 4 }).score, 18.2);
   assert.equal(dapsa(ex).score, 17.2);
 });
+
+// spec-v2017: Schoels 2016 prints the bands as "<=4 for REM, >4 and <=14 for LDA, >14 and <=28 for MDA";
+// the copy said "low 5-14, moderate 15-28", which leaves a CRP-driven 4.5 or 14.3 in no printed band.
+test('decimal scores between the old whole-number bands: copy states the source edges', () => {
+  const r = dapsa({ tjc68: 4, sjc66: 0, global: 0, pain: 0, crp: 0.5 });
+  assert.equal(r.score, 4.5);
+  assert.equal(r.bandLabel, 'Low disease activity');
+  assert.match(r.detail, /low > 4\u201314, moderate > 14\u201328, high > 28/);
+  assert.doesNotMatch(r.note, /low 5\u201314|moderate 15\u201328/);
+});

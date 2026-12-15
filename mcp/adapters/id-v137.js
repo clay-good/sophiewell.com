@@ -71,7 +71,7 @@ export default [
     summary: 'RegiSCAR DRESS validation score (Kardaun 2007): fever, nodes, eosinophilia, atypical lymphocytes, skin extent/suggestiveness/biopsy, organ involvement, resolution, and cause exclusion → no case / possible / probable / definite.',
     compute: F.regiscarDress,
     fields: [
-      { dom: 'rd-fever', arg: 'fever', kind: 'enum', values: ['no', 'yes'], label: 'Fever ≥ 38.5 °C' },
+      { dom: 'rd-fever', arg: 'fever', kind: 'enum', values: ['no', 'yes'], label: 'Fever ≥ 38.5 °C (yes 0, no or unknown −1)' },
       { dom: 'rd-nodes', arg: 'nodes', kind: 'enum', values: ['no', 'yes'], label: 'Enlarged lymph nodes (≥ 2 sites)' },
       { dom: 'rd-eos', arg: 'eos', kind: 'enum', values: ['0', '1', '2'], label: 'Eosinophilia band' },
       { dom: 'rd-atyp', arg: 'atypical', kind: 'enum', values: ['no', 'yes'], label: 'Atypical lymphocytes' },
@@ -79,7 +79,7 @@ export default [
       { dom: 'rd-sugg', arg: 'rashSuggestive', kind: 'enum', values: ['no', 'unknown', 'yes'], label: 'Rash suggestive of DRESS' },
       { dom: 'rd-biopsy', arg: 'biopsy', kind: 'enum', values: ['compatible', 'against'], label: 'Biopsy result' },
       { dom: 'rd-organ', arg: 'organ', kind: 'enum', values: ['0', '1', '2plus'], label: 'Organ involvement' },
-      { dom: 'rd-res', arg: 'resolution', kind: 'enum', values: ['no', 'yes'], label: 'Resolution ≥ 15 days' },
+      { dom: 'rd-res', arg: 'resolution', kind: 'enum', values: ['no', 'yes'], label: 'Resolution in 15 days or more (yes 0, no or unknown −1)' },
       { dom: 'rd-other', arg: 'otherCauses', kind: 'enum', values: ['no', 'yes'], label: 'Other causes excluded (≥ 3 negative tests)' },
     ],
   },

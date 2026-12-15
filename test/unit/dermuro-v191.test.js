@@ -103,3 +103,15 @@ test('spec-v1126: the guard is scoped to where the sequence can change the categ
   assert.equal(piRads({ zone: 'transition', t2w: 5 }).couldUpgrade, null);
   assert.equal(piRads({ zone: 'transition', t2w: 1 }).couldUpgrade, null);
 });
+
+// spec-v2017: AJCC 8th edition categorizes the thickness rounded to the nearest 0.1 mm -- "0.75 mm to
+// 0.84 mm are reported as 0.8 mm in thickness [and hence T1b]" (Gershenwald 2017, PMC5978683).
+test('melanoma T: the category follows the thickness rounded to 0.1 mm', () => {
+  assert.equal(melanomaTStage({ breslow: 0.75 }).tCategory, 'T1b');
+  assert.equal(melanomaTStage({ breslow: 0.74 }).tCategory, 'T1a');
+  assert.equal(melanomaTStage({ breslow: 1.04 }).tCategory, 'T1b');
+  assert.equal(melanomaTStage({ breslow: 1.05 }).tCategory, 'T2a');
+  assert.equal(melanomaTStage({ breslow: 2.04, ulceration: true }).tCategory, 'T2b');
+  assert.equal(melanomaTStage({ breslow: 4.04 }).tCategory, 'T3a');
+  assert.match(melanomaTStage({ breslow: 0.75 }).band, /^T1b \u2014 Breslow 0.8 mm/);
+});

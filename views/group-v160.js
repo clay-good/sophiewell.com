@@ -122,7 +122,7 @@ export const renderers = {
 
   // ----- 2.2 dapsa -----------------------------------------------------------
   dapsa(root) {
-    note(root, 'Disease Activity in Psoriatic Arthritis (Schoels 2016): TJC68 + SJC66 + patient-global VAS (0–10) + pain VAS (0–10) + CRP in mg/dL. CRP is mg/dL, NOT mg/L. Cutoffs: remission ≤ 4, low 5–14, moderate 15–28, high > 28.');
+    note(root, 'Disease Activity in Psoriatic Arthritis (Schoels 2016): TJC68 + SJC66 + patient-global VAS (0–10) + pain VAS (0–10) + CRP in mg/dL. CRP is mg/dL, NOT mg/L. Cutoffs: remission ≤ 4, low > 4–14, moderate > 14–28, high > 28.');
     root.appendChild(numField('68-joint tender count', 'dapsa-tjc', 68));
     root.appendChild(numField('66-joint swollen count', 'dapsa-sjc', 66));
     root.appendChild(numField('Patient global VAS (0–10)', 'dapsa-global', 10));
