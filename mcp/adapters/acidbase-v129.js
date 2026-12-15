@@ -15,8 +15,8 @@ export default [
     fields: [
       { dom: 'ss-na', arg: 'sodium', kind: 'number', required: true, label: 'Sodium', unit: 'mEq/L', bound: 'sodium' },
       { dom: 'ss-k', arg: 'potassium', kind: 'number', required: true, label: 'Potassium', unit: 'mEq/L', bound: 'potassium' },
-      { dom: 'ss-ca', arg: 'calcium', kind: 'number', required: true, label: 'Ionized calcium', unit: 'mEq/L' },
-      { dom: 'ss-mg', arg: 'magnesium', kind: 'number', required: true, label: 'Ionized magnesium', unit: 'mEq/L' },
+      { dom: 'ss-ca', arg: 'calcium', kind: 'number', required: true, label: 'Ionized calcium (a lab value in mmol/L doubles to mEq/L)', unit: 'mEq/L' },
+      { dom: 'ss-mg', arg: 'magnesium', kind: 'number', required: true, label: 'Ionized magnesium (a lab value in mmol/L doubles to mEq/L)', unit: 'mEq/L' },
       { dom: 'ss-cl', arg: 'chloride', kind: 'number', required: true, label: 'Chloride', unit: 'mEq/L', bound: 'chloride' },
       { dom: 'ss-lac', arg: 'lactate', kind: 'number', required: true, label: 'Lactate', unit: 'mEq/L', bound: 'lactate' },
       { dom: 'ss-hco3', arg: 'bicarbonate', kind: 'number', required: true, label: 'Bicarbonate', unit: 'mEq/L', bound: 'bicarbonate' },

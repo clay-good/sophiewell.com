@@ -7,9 +7,12 @@ import assert from 'node:assert/strict';
 import { fib4 } from '../../lib/clinical-v4.js';
 
 // Low edge: well below the 1.45 rule-out cutoff.
-test('fib4 low edge: age 30, AST 25, ALT 25, plt 250 -> 0.60 (rules out)', () => {
-  const r = fib4({ ageYears: 30, ast: 25, alt: 25, plateletsK: 250 });
-  assert.ok(Math.abs(r.score - 0.6) < 0.005);
+// spec-v2011: was age 30. McPherson 2017 found FIB-4 does not separate advanced fibrosis at 35 or under, so a
+// 30-year-old no longer reads "rules out"; the rule-out edge is pinned at 40 and the 30 case is in
+// test/unit/labs-organ-v2011.test.js.
+test('fib4 low edge: age 40, AST 25, ALT 25, plt 250 -> 0.80 (rules out)', () => {
+  const r = fib4({ ageYears: 40, ast: 25, alt: 25, plateletsK: 250 });
+  assert.ok(Math.abs(r.score - 0.8) < 0.005);
   assert.match(r.band, /rules out/);
 });
 
