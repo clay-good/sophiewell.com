@@ -25,10 +25,11 @@ test('full ambulation disambiguated rightward to a single level', () => {
 test('read-leftward: conflicting rightward column is overridden and flagged', () => {
   // Ambulation + activity say 40%; self-care "Full" (100/90/80/70) conflicts and
   // is overridden by leftward precedence -> level stays 40, conflict recorded.
+  // spec-v2022: a full conscious level is NOT a conflict at 40 -- the PPSv2 cell
+  // there reads "Full or Drowsy +/- Confusion"; the old expectation was wrong.
   const r = pps({ ambulation: 'mainly-bed', activity: 'unable-most', selfCare: 'full', intake: 'reduced', conscious: 'full' });
   assert.equal(r.level, 40);
-  assert.ok(r.conflicts.includes('self-care'));
-  assert.ok(r.conflicts.includes('conscious level'));
+  assert.deepEqual(r.conflicts, ['self-care']);
   assert.match(r.band, /leftward precedence/i);
 });
 
@@ -46,4 +47,18 @@ test('death dominates; blank column -> valid:false', () => {
   assert.equal(dead.bandLabel, 'Death');
   assert.equal(pps({ ambulation: 'full' }).valid, false);
   assert.match(pps({ ambulation: 'full' }).message, /each column/i);
+});
+
+// spec-v2022: Victoria Hospice PPSv2 instructions, Example 1 -- mainly sitting/lying, considerable assistance,
+// "fully conscious ... with good intake would be scored at PPS 50%". It used to report the columns disagreeing.
+test('PPSv2 instructions Example 1: 50% with no disagreement (spec-v2022)', () => {
+  const r = pps({ ambulation: 'mainly-sit', activity: 'unable-any-work', selfCare: 'considerable', intake: 'normal', conscious: 'full' });
+  assert.equal(r.level, 50);
+  assert.deepEqual(r.conflicts, []);
+  assert.doesNotMatch(r.band, /disagree/);
+});
+test('PPSv2 Example 2: total care with normal intake and full consciousness is 30%, no disagreement (spec-v2022)', () => {
+  const r = pps({ ambulation: 'bed-bound', activity: 'unable-any', selfCare: 'total', intake: 'normal', conscious: 'full' });
+  assert.equal(r.level, 30);
+  assert.deepEqual(r.conflicts, []);
 });
