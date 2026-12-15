@@ -2400,11 +2400,11 @@ export const renderers = {
       ]),
     ]));
     root.appendChild(el('p', {}, [
-      el('label', { for: 'fa-att', text: 'Attention (months of year backwards): 0 = reaches July; 1 = starts but fewer than 7; 2 = untestable' }), el('br'),
+      el('label', { for: 'fa-att', text: 'Attention (months of the year backwards from December): 0 = 7 or more correct, reaching June; 1 = starts but fewer than 7, or refuses; 2 = untestable' }), el('br'),
       el('select', { id: 'fa-att' }, [
-        el('option', { value: '0', text: 'Reaches >=7 months (0)' }),
-        el('option', { value: '1', text: 'Starts but <7 (1)' }),
-        el('option', { value: '2', text: 'Untestable (2)' }),
+        el('option', { value: '0', text: '7 or more months correct (0)' }),
+        el('option', { value: '1', text: 'Starts but fewer than 7, or refuses to start (1)' }),
+        el('option', { value: '2', text: 'Untestable: too unwell, drowsy or inattentive to start (2)' }),
       ]),
     ]));
     root.appendChild(checkbox('Acute change or fluctuating course in cognition / mental status (0 or 4)', 'fa-acute'));

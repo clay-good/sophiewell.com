@@ -596,7 +596,7 @@ export default [
     fields: [
       { dom: 'fa-alert', arg: 'alertnessAbnormal', kind: 'bool', label: 'Alertness clearly abnormal (drowsy or agitated) (0 or 4)' },
       { dom: 'fa-amt', arg: 'amt4Errors', kind: 'enum', values: ['0', '1', '2'], required: true, label: 'AMT4 errors (0 none / 1 one / 2 two or more or untestable)', to: (v) => Number(v) },
-      { dom: 'fa-att', arg: 'attentionScore', kind: 'enum', values: ['0', '1', '2'], required: true, label: 'Attention, months backwards (0 reaches July / 1 starts but < 7 / 2 untestable)', to: (v) => Number(v) },
+      { dom: 'fa-att', arg: 'attentionScore', kind: 'enum', values: ['0', '1', '2'], required: true, label: 'Attention, months backwards from December (0 = 7 or more correct, reaching June / 1 = starts but fewer than 7, or refuses / 2 = untestable)', to: (v) => Number(v) },
       { dom: 'fa-acute', arg: 'acuteChange', kind: 'bool', label: 'Acute change or fluctuating course (0 or 4)' },
     ],
   },

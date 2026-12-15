@@ -75,3 +75,15 @@ test('NIHSS agent summary matches the tool: 5-15 moderate, and an unscored item 
   const r = computeCalculator({ id: 'nihss', inputs: {} });
   assert.equal(r.valid, false);
 });
+
+// 4AT user guide (the4at.com/userguide), item 3: 0 = "Achieves 7 months or more correctly"; a patient who
+// "is not able to correctly recite to June" scores 1, as does one who refuses to start. "Reaches July" is six.
+test('4AT attention labels: seven months from December reach June, and a refusal scores 1', async () => {
+  const d = describeCalculator({ id: '4at' }).inputSchema.properties['fa-att'].description;
+  assert.doesNotMatch(d, /July/);
+  assert.match(d, /June/);
+  assert.match(d, /refuses/);
+  const fs = await import('node:fs');
+  const view = fs.readFileSync(new URL('../../views/group-g.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(view, /reaches July/);
+});
