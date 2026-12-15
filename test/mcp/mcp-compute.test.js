@@ -760,7 +760,7 @@ test('lib wave 52 (spec-v230 through spec-v257 subspecialty depth) worked calls'
   // anthro-v238
   assert.equal(ok('relative-fat-mass', { 'rfm-height': '170', 'rfm-waist': '90', 'rfm-sex': 'female' }).score, 38.2);
   assert.equal(ok('body-roundness-index', { 'bri-waist': '90', 'bri-height': '170' }).score, 3.93);
-  assert.equal(ok('navy-body-fat', { 'navy-sex': 'male', 'navy-height': '70', 'navy-neck': '15', 'navy-waist': '34' }).score, 11.1);
+  assert.equal(ok('navy-body-fat', { 'navy-sex': 'male', 'navy-height': '70', 'navy-neck': '15', 'navy-waist': '34' }).score, 17.5); // spec-v2032: the inch equation (11.1 was the cm density form on inches)
   assert.equal(ok('egdr', { 'egdr-waist': '100', 'egdr-htn': '1', 'egdr-a1c': '8' }).score, 4.34);
   // gisurg-v239
   assert.equal(ok('bonacini-cds', { 'bon-plt': '90', 'bon-ratio': '0.5', 'bon-inr': '1.5' }).score, 10);
