@@ -133,3 +133,14 @@ test('work requirement: blanks that decide the answer are asked for', () => {
     assert.match(r.message, ASKING);
   }
 });
+
+// spec-v2013: 26 CFR 54.4980B-7 Q&A-1(a)(6): the disability extension ends at the EARLIER of 29 months or the first
+// of the month more than 30 days after a final finding of no longer disabled (never before the 18 months). The
+// note said "the later of", which told a reader coverage could run past 29 months.
+test('COBRA: the disability-extension note says a no-longer-disabled finding ends it sooner, not later', () => {
+  const r = cb({ event: 'employment', eventDate: '2026-01-15', employerAdministers: 'yes', disability: 'yes' });
+  const n = r.notes.find((x) => /150%/.test(x));
+  assert.doesNotMatch(n, /later of/);
+  assert.match(n, /ends sooner/);
+  assert.equal(r.coverageEnds, '2028-06-15');
+});
