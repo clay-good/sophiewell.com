@@ -79,3 +79,14 @@ test('noise-exposure: the documented example', () => {
   assert.equal(r.oshaText, '2 h');
   assert.equal(r.abnormal, false);
 });
+
+// spec-v2020: the duration was split into hours before the minutes were rounded, so NIOSH's
+// 119.7 minutes at 91.01 dBA printed as "1 h 60 min", and a sub-second allowance as "0 s".
+test('noise-exposure: a duration that rounds up to the hour carries into it', () => {
+  const r = n({ levelDba: 91.01 });
+  assert.equal(r.nioshText, '2 h');
+  assert.doesNotMatch(r.nioshText, /60 min/);
+});
+test('noise-exposure: an allowance under one second is not printed as zero', () => {
+  assert.equal(n({ levelDba: 140 }).nioshText, 'less than 1 s');
+});

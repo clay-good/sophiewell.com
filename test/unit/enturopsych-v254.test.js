@@ -6,16 +6,24 @@ import assert from 'node:assert/strict';
 import { refluxSymptomIndex, lundMackay, bladderOutletObstructionIndex, fagerstromFtnd } from '../../lib/enturopsych-v254.js';
 
 test('rsi: > 13 suggests LPR', () => {
-  const r = refluxSymptomIndex({ hoarseness: 3, clearing: 3, mucus: 3, swallowing: 3, cough1: 3 });
+  const r = refluxSymptomIndex({ hoarseness: 3, clearing: 3, mucus: 3, swallowing: 3, cough1: 3, breathing: 0, cough2: 0, globus: 0, heartburn: 0 });
   assert.equal(r.score, 15);
   assert.equal(r.abnormal, true);
 });
 test('rsi: <= 13 normal', () => {
-  assert.equal(refluxSymptomIndex({ hoarseness: 5, clearing: 5 }).abnormal, false);
+  assert.equal(refluxSymptomIndex({ hoarseness: 5, clearing: 5, mucus: 0, swallowing: 0, cough1: 0, breathing: 0, cough2: 0, globus: 0, heartburn: 0 }).abnormal, false);
+});
+// spec-v2020: four unanswered items (up to 20 points) were read as 0 and the form said
+// "within normal limits". Belafsky 2002 totals all nine items.
+test('rsi: a partial form is refused, not read as within normal limits', () => {
+  assert.equal(refluxSymptomIndex({}).valid, false);
+  const r = refluxSymptomIndex({ hoarseness: 3, clearing: 3, mucus: 3, swallowing: 3, cough1: 0 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /globus/);
 });
 
 test('lund-mackay: sums sinuses + OMC', () => {
-  const r = lundMackay({ maxR: 2, aethR: 1, omcR: true, maxL: 1 }); // 2+1+2+1
+  const r = lundMackay({ maxR: 2, aethR: 1, pethR: 0, sphR: 0, frontR: 0, omcR: true, maxL: 1, aethL: 0, pethL: 0, sphL: 0, frontL: 0 }); // 2+1+2+1
   assert.equal(r.score, 6);
 });
 
@@ -43,10 +51,21 @@ test('fagerstrom: very low', () => {
 });
 
 test('spec-v1755: a half-step RSI item is refused; whole items and the worked example answer', () => {
-  const ex = { hoarseness: 3, clearing: 3, mucus: 3, swallowing: 3, cough1: 3 };
+  const ex = { hoarseness: 3, clearing: 3, mucus: 3, swallowing: 3, cough1: 3, breathing: 0, cough2: 0, globus: 0, heartburn: 0 };
   const r = refluxSymptomIndex({ ...ex, clearing: 3.5 });
   assert.equal(r.valid, false);
   assert.match(r.message, /whole number/);
   assert.equal(refluxSymptomIndex({ ...ex, clearing: 4 }).score, 16);
   assert.equal(refluxSymptomIndex(ex).score, 15);
+});
+
+// spec-v2020: a blank sinus and an off-scale grade were read as 0; an empty form printed 0 of 24.
+test('lund-mackay: an ungraded sinus is asked for, an off-scale grade refused', () => {
+  assert.equal(lundMackay({}).valid, false);
+  const part = lundMackay({ maxR: 2, aethR: 1, omcR: true, maxL: 1 });
+  assert.equal(part.valid, false);
+  assert.match(part.message, /right posterior ethmoid/);
+  const zeros = { maxR: 0, aethR: 0, pethR: 0, sphR: 0, frontR: 0, maxL: 0, aethL: 0, pethL: 0, sphL: 0, frontL: 0 };
+  assert.equal(lundMackay({ ...zeros, maxR: 3 }).valid, false);
+  assert.equal(lundMackay(zeros).score, 0);
 });

@@ -784,7 +784,7 @@ test('lib wave 52 (spec-v230 through spec-v257 subspecialty depth) worked calls'
   assert.equal(ok('wbgt', { 'wbgt-setting': 'outdoor', 'wbgt-nwb': '25', 'wbgt-globe': '35', 'wbgt-dry': '30' }).score, 27.5);
   // entsleep-v243
   assert.equal(ok('nose-scale', { 'nose-cong': '2', 'nose-block': '2', 'nose-breath': '2', 'nose-sleep': '2', 'nose-exert': '2' }).score, 50);
-  assert.equal(ok('rfs-reflux-finding', { 'rfs-vent': '2', 'rfs-eryth': '2', 'rfs-vfe': '2', 'rfs-dle': '2' }).score, 8);
+  assert.equal(ok('rfs-reflux-finding', { 'rfs-sub': '0', 'rfs-vent': '2', 'rfs-eryth': '2', 'rfs-vfe': '2', 'rfs-dle': '2', 'rfs-pch': '0', 'rfs-gran': '0', 'rfs-muc': '0' }).score, 8);
   assert.equal(ok('no-apnea-score', { 'na-neck': '41', 'na-age': '50' }).score, 5);
   assert.equal(ok('sleep-efficiency', { 'se-tst': '420', 'se-tib': '480' }).score, 87.5);
   // sportsmsk-v244
@@ -838,8 +838,8 @@ test('lib wave 52 (spec-v230 through spec-v257 subspecialty depth) worked calls'
   assert.equal(ok('genant-vertebral-fracture', { 'ge-loss': '30' }).score, 2);
   assert.equal(ok('testicular-volume', { 'tv-l': '4', 'tv-w': '3', 'tv-h': '2.5' }).score, 21.3);
   // enturopsych-v254
-  assert.equal(ok('reflux-symptom-index', { 'rsi-1': '3', 'rsi-2': '3', 'rsi-3': '3', 'rsi-4': '3', 'rsi-5': '3' }).score, 15);
-  assert.equal(ok('lund-mackay', { 'lm-maxr': '2', 'lm-aethr': '1', 'lm-omcr': '1', 'lm-maxl': '1' }).score, 6);
+  assert.equal(ok('reflux-symptom-index', { 'rsi-1': '3', 'rsi-2': '3', 'rsi-3': '3', 'rsi-4': '3', 'rsi-5': '3', 'rsi-6': '0', 'rsi-7': '0', 'rsi-8': '0', 'rsi-9': '0' }).score, 15);
+  assert.equal(ok('lund-mackay', { 'lm-maxr': '2', 'lm-aethr': '1', 'lm-pethr': '0', 'lm-sphr': '0', 'lm-frontr': '0', 'lm-omcr': '1', 'lm-maxl': '1', 'lm-aethl': '0', 'lm-pethl': '0', 'lm-sphl': '0', 'lm-frontl': '0' }).score, 6);
   assert.equal(ok('bladder-outlet-obstruction-index', { 'boo-pdet': '80', 'boo-qmax': '10' }).score, 60);
   assert.equal(ok('fagerstrom-ftnd', { 'ftnd-time': '3', 'ftnd-perday': '3' }).score, 6);
   // riskscores-v255
