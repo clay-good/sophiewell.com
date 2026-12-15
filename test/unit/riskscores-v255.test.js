@@ -50,3 +50,11 @@ test('spec-v1755: VCSS refuses a half-step attribute', () => {
   assert.match(r.message, /edema attribute must be a whole number/i);
   assert.equal(vcss({ ...ex, edema: 2 }).score, 8);
 });
+
+// spec-v2019: Trubiano 2020, Figure footnotes a and b: "5 or fewer years ago" includes an unknown
+// time, and AIN, DILI, serum sickness and isolated drug fever were excluded phenotypes.
+test('PEN-FAST counts an unknown reaction time as recent and names the excluded phenotypes', () => {
+  const r = penFast({ treatment: true });
+  assert.match(r.note, /5 or fewer years ago, or timing unknown \(\+2\)/);
+  assert.match(r.note, /serum sickness/);
+});

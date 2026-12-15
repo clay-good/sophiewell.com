@@ -82,7 +82,7 @@ export const renderers = {
   },
   'pen-fast'(root) {
     note(root, 'PEN-FAST (Trubiano 2020): Five years, Anaphylaxis/SCAR, Treatment required, 0-5. < 3 low risk -> direct challenge.');
-    root.appendChild(check('Reaction within the last Five years (2)', 'pf-recent'));
+    root.appendChild(check('Reaction 5 or fewer years ago, or timing unknown (2)', 'pf-recent'));
     root.appendChild(check('Anaphylaxis/angioedema OR severe cutaneous reaction (2)', 'pf-anaph'));
     root.appendChild(check('Treatment required for the reaction (1)', 'pf-treat'));
     const o = out(); root.appendChild(o);
