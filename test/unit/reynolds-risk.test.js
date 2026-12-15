@@ -86,3 +86,9 @@ test('a diabetic woman with no HbA1c is asked for it, not scored as non-diabetic
   assert.equal(reynoldsRisk({ ...base, diabetic: true, hba1c: -1 }).valid, false);
   assert.equal(reynoldsRisk({ ...base, diabetic: false }).risk, 18.9);
 });
+
+// spec-v2028: the HbA1c range is checked above the sex/diabetes branch, so the declared maximum holds everywhere.
+test('an HbA1c past 25% is refused for a man or a non-diabetic woman too', () => {
+  assert.equal(reynoldsRisk({ age: 60, male: true, sbp: 130, totalChol: 200, hdl: 50, hsCrp: 2, hba1c: 26.25 }).valid, false);
+  assert.equal(reynoldsRisk({ age: 60, male: false, sbp: 130, totalChol: 200, hdl: 50, hsCrp: 2, hba1c: 26.25 }).valid, false);
+});
