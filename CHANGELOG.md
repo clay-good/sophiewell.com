@@ -10,6 +10,12 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   mL with quantities in grams, and an infusion rate-escalation schedule that runs past midnight now gives
   the date of each later time. (spec-v2006)
 
+- Contrast and styling fixes across every page. The critical status chip, the "Copied" flash, the light-theme
+  focus ring and the filled teal buttons now meet WCAG AA as they actually render, on their tinted
+  backgrounds. Cards on the static tool and hub pages draw their border again, and the dark-theme OCR
+  button is no longer white text on white. Hover lifts now respect reduced motion. Sixteen unused style
+  rules are gone. (spec-v2014)
+
 ### Changed
 
 - Data freshness is now recorded in the repository instead of in a GitHub issue that never closed. The
