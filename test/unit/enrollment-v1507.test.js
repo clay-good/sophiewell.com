@@ -11,6 +11,16 @@ test('Part B: 10% per full 12 months on the year\'s premium', () => {
   assert.equal(pb({ monthsLate: '24', year: '2026' }).percent, 20);
 });
 
+// spec-v2013: 42 U.S.C. 1395r(c) rounds the increased premium to the nearest 10 cents. Medicare.gov's 2026
+// example: $202.90 + $40.58 = $243.48, so $243.50; 2027: $209.40 + $41.88 = $251.28, so $251.30.
+test('Part B: the premium with the penalty is rounded to the nearest 10 cents, as Medicare.gov shows', () => {
+  const r = pb({ monthsLate: '24', year: '2026' });
+  assert.equal(r.monthlyPenalty, 40.58);
+  assert.equal(r.monthlyPremium, 243.5);
+  assert.match(r.band, /\$243\.50 in all/);
+  assert.equal(pb({ monthsLate: '24', year: '2027' }).monthlyPremium, 251.3);
+});
+
 test('Part B and Part D ask for a year with no published figure, and accept one entered', () => {
   assert.match(pb({ monthsLate: '24', year: '2028' }).message, ASKING);
   assert.equal(pb({ monthsLate: '24', year: '2028', premium: '210' }).monthlyPenalty, 42);
