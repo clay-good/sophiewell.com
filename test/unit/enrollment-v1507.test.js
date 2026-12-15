@@ -11,6 +11,16 @@ test('Part B: 10% per full 12 months on the year\'s premium', () => {
   assert.equal(pb({ monthsLate: '24', year: '2026' }).percent, 20);
 });
 
+// spec-v2013: 42 U.S.C. 1395r(c) rounds the increased premium to the nearest 10 cents. Medicare.gov's 2026
+// example: $202.90 + $40.58 = $243.48, so $243.50; 2027: $209.40 + $41.88 = $251.28, so $251.30.
+test('Part B: the premium with the penalty is rounded to the nearest 10 cents, as Medicare.gov shows', () => {
+  const r = pb({ monthsLate: '24', year: '2026' });
+  assert.equal(r.monthlyPenalty, 40.58);
+  assert.equal(r.monthlyPremium, 243.5);
+  assert.match(r.band, /\$243\.50 in all/);
+  assert.equal(pb({ monthsLate: '24', year: '2027' }).monthlyPremium, 251.3);
+});
+
 test('Part B and Part D ask for a year with no published figure, and accept one entered', () => {
   assert.match(pb({ monthsLate: '24', year: '2028' }).message, ASKING);
   assert.equal(pb({ monthsLate: '24', year: '2028', premium: '210' }).monthlyPenalty, 42);
@@ -122,4 +132,15 @@ test('work requirement: blanks that decide the answer are asked for', () => {
     assert.equal(r.valid, false);
     assert.match(r.message, ASKING);
   }
+});
+
+// spec-v2013: 26 CFR 54.4980B-7 Q&A-1(a)(6): the disability extension ends at the EARLIER of 29 months or the first
+// of the month more than 30 days after a final finding of no longer disabled (never before the 18 months). The
+// note said "the later of", which told a reader coverage could run past 29 months.
+test('COBRA: the disability-extension note says a no-longer-disabled finding ends it sooner, not later', () => {
+  const r = cb({ event: 'employment', eventDate: '2026-01-15', employerAdministers: 'yes', disability: 'yes' });
+  const n = r.notes.find((x) => /150%/.test(x));
+  assert.doesNotMatch(n, /later of/);
+  assert.match(n, /ends sooner/);
+  assert.equal(r.coverageEnds, '2028-06-15');
 });

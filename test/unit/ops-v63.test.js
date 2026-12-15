@@ -51,6 +51,14 @@ test('timelyFiling: Medicare = 365 days from DOS', () => {
   assert.equal(r.deadline, '2027-03-01');
   assert.equal(r.medicare, true);
 });
+// spec-v2013: Pub. 100-04 Ch. 1 70.1 and 42 CFR 424.44(a)(1): one calendar year, the same date a year later;
+// a February 29 service is due February 28. 365 days was a day short across a leap day.
+test('timelyFiling: Medicare is one calendar year, not 365 days, across a leap day', () => {
+  assert.equal(timelyFiling({ serviceDate: '2027-06-15', payer: 'medicare', now: NOW }).deadline, '2028-06-15');
+  assert.equal(timelyFiling({ serviceDate: '2023-03-01', payer: 'medicare', now: NOW }).deadline, '2024-03-01');
+  assert.equal(timelyFiling({ serviceDate: '2024-02-29', payer: 'medicare', now: NOW }).deadline, '2025-02-28');
+});
+
 test('timelyFiling: other payer uses the supplied limit', () => {
   const r = timelyFiling({ serviceDate: '2026-03-01', payer: 'cigna', customLimitDays: 90, now: NOW });
   assert.equal(r.windowDays, 90);

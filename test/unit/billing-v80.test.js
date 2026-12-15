@@ -242,3 +242,20 @@ test('anesthesia base and modifying units are whole; time stays in minutes', () 
   assert.throws(() => anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, modifyingUnits: 1.5, conversionFactor: 22, medicalDirection: 'aa' }), /whole number/);
   assert.equal(anesthesiaUnits({ baseUnits: 5, timeMinutes: 67, conversionFactor: 22, medicalDirection: 'aa' }).totalUnits, 9.5);
 });
+
+// spec-v2013: Pub. 100-04 Ch. 12 50.A: Medicare pays "allowable base and time units" times the CF. Modifying units
+// were summed in with no word that Medicare does not pay them.
+test('anesthesia-units: modifying units carry a note that Medicare does not pay them', () => {
+  const withMod = anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, modifyingUnits: 1, conversionFactor: 22, medicalDirection: 'aa' });
+  assert.match(withMod.note, /Medicare pays base and time units only/);
+  const without = anesthesiaUnits({ baseUnits: 5, timeMinutes: 60, conversionFactor: 22, medicalDirection: 'aa' });
+  assert.doesNotMatch(without.note, /Medicare pays base and time units only/);
+});
+
+// spec-v2013: the office branch printed "Moderate-to-high MDM" whatever the level.
+test('em-mdm-2023: the office note names the level reached', () => {
+  const sf = emMdm2023({ setting: 'office', problems: 2, data: 2, risk: 2 });
+  assert.match(sf.note, /^Straightforward MDM -> new 99202 \/ established 99212/);
+  assert.doesNotMatch(sf.note, /Moderate-to-high|tile/);
+  assert.match(emMdm2023({ setting: 'office', problems: 5, data: 5, risk: 2 }).note, /^High MDM -> new 99205/);
+});

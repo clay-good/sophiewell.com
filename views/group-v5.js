@@ -448,6 +448,9 @@ export const renderers = {
         o.appendChild(el('p', { text: `Code: ${r.code} (${r.minutes} min, ${r.encounterType} patient)` }));
         if (r.prolongedUnits > 0) {
           o.appendChild(el('p', { text: `+ ${r.prolongedUnits} × 99417 (prolonged service, 15-min units)` }));
+          o.appendChild(el('p', { text: r.medicareProlongedUnits > 0
+            ? `Medicare: report ${r.medicareProlongedUnits} × G2212 instead of 99417 (from ${r.medicareProlongedFloor} minutes).`
+            : `Medicare: no prolonged code yet. Medicare takes G2212, not 99417, from ${r.medicareProlongedFloor} minutes.` }));
         }
       } else {
         o.appendChild(el('p', { text: r.note || 'No code matches.' }));

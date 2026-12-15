@@ -286,7 +286,7 @@ export const renderers = {
       { value: '1', text: '1 -- 150% of the fee for the pair (most surgical codes)' },
       { value: '2', text: '2 -- already priced as bilateral (pay 100%)' },
       { value: '3', text: '3 -- pay each side at full (200%)' },
-      { value: '0', text: '0 -- modifier 50 not payable for this code' },
+      { value: '0', text: '0 -- 150% does not apply (pay 100% for both sides)' },
       { value: '9', text: '9 -- concept does not apply' },
     ]));
     const o = out(); root.appendChild(o);
@@ -308,14 +308,15 @@ export const renderers = {
     root.appendChild(el('p', { class: 'notice', text: 'Returns the allowed amount for an assistant, co-surgeon, or team surgeon as a percentage of the primary fee, gated by the code\'s matching MPFS surgical indicator. The indicator decides whether the role is payable at all. Confirm code selection and documentation.' }));
     root.appendChild(moneyField('Primary-surgeon fee ($)', 'ms-fee', '2000.00'));
     root.appendChild(selectField('Role', 'ms-role', [
-      { value: 'assistant', text: 'Assistant at surgery (modifier 80/81/82, or AS) -- 16%' },
+      { value: 'assistant', text: 'Physician assistant at surgery (modifier 80/81/82) -- 16%' },
+      { value: 'npp-assistant', text: 'PA, NP, or CNS assistant at surgery (modifier AS) -- 13.6%' },
       { value: 'co', text: 'Co-surgeon (modifier 62) -- 62.5% to each' },
       { value: 'team', text: 'Team surgeon (modifier 66) -- by report' },
     ]));
     root.appendChild(selectField('Matching MPFS surgical indicator for this code', 'ms-ind', [
       { value: '2', text: '2 -- payable' },
-      { value: '1', text: '1 -- payable with documentation' },
-      { value: '0', text: '0 -- not separately payable for this code' },
+      { value: '1', text: '1 -- co/team: payable with documentation; assistant: never paid' },
+      { value: '0', text: '0 -- co/team: not permitted; assistant: payable with documentation' },
       { value: '9', text: '9 -- concept does not apply' },
     ]));
     const o = out(); root.appendChild(o);
@@ -697,10 +698,10 @@ export const renderers = {
 
   // ----- 2.6 anesthesia-units -----------------------------------------------
   'anesthesia-units'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Anesthesia is the one fee that does NOT use the RVU formula: payment = (base + time + modifying units) x the anesthesia conversion factor, where one time unit = 15 minutes. Enter the ASA base units (not shipped), the time, the CF, and the medical-direction modifier (which sets the concurrency percentage). This is the rule\'s math, not a payment guarantee.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Anesthesia is the one fee that does NOT use the RVU formula: payment = (base + time units) x the anesthesia conversion factor, where one time unit = 15 minutes. Medicare pays base and time units only; add modifying units only for a payer that recognizes them. Enter the base units (not shipped), the time, the CF, and the medical-direction modifier (which sets the concurrency percentage). This is the rule\'s math, not a payment guarantee.' }));
     root.appendChild(field('Base units (from the ASA Relative Value Guide)', 'an-base', { type: 'number', inputmode: 'decimal', placeholder: '5' }));
     root.appendChild(field('Anesthesia time (minutes)', 'an-time', { type: 'number', inputmode: 'numeric', placeholder: '60' }));
-    root.appendChild(field('Modifying units (physical status / qualifying circumstances)', 'an-mod', { type: 'number', inputmode: 'decimal', placeholder: '0' }));
+    root.appendChild(field('Modifying units (physical status / qualifying circumstances; not paid by Medicare)', 'an-mod', { type: 'number', inputmode: 'decimal', placeholder: '0' }));
     const anCf = Bill.conversionFactorFor(new Date().getUTCFullYear(), Em.ANESTHESIA_CF_BY_YEAR);
     root.appendChild(moneyField(`Anesthesia conversion factor ($ per unit; CY${anCf.year} national, non-qualifying APM: ${anCf.cf})`, 'an-cf', String(anCf.cf)));
     root.appendChild(selectField('Medical-direction modifier', 'an-dir', [
@@ -852,6 +853,7 @@ export const renderers = {
       initial: 'INITIAL', 'sequential-infusion': 'Sequential infusion',
       'sequential-hydration': 'Sequential/secondary hydration', 'concurrent-infusion': 'Concurrent infusion',
       'additional-push': 'Additional/sequential push',
+      'not-reportable': 'Hydration run concurrently with another drug: not separately reportable',
     };
     wire(['ih-list'], () => safe(o, () => {
       const raw = str('ih-list').split('\n').map((s) => s.trim()).filter(Boolean);
@@ -874,7 +876,7 @@ export const renderers = {
         const role = ROLE_LABEL[ln.role] || ln.role;
         const addOn = ln.addOnCode && ln.addOnUnits ? ` + ${ln.addOnCode} x${ln.addOnUnits}` : '';
         const reclass = ln.reclassified ? ' (<16 min -> reported as a push)' : '';
-        ul.appendChild(li(`${ln.type.replace('-', ' ')}, ${ln.minutes} min: ${role} -> ${ln.code}${addOn}${reclass}`, ln.role === 'initial' ? null : 'muted'));
+        ul.appendChild(li(`${ln.type.replace('-', ' ')}, ${ln.minutes} min: ${role}${ln.code ? ` -> ${ln.code}` : ''}${addOn}${reclass}`, ln.role === 'initial' ? null : 'muted'));
       }
       o.appendChild(ul);
       o.appendChild(postureNote('AMA CPT 96360-96379; CMS Pub. 100-04 Ch. 12. Exactly one initial code per IV site/encounter; the rest are sequential/concurrent/additional-hour/additional-push add-ons.'));
@@ -993,7 +995,7 @@ export const renderers = {
 
   // ----- 2.5 drg-payment ----------------------------------------------------
   'drg-payment'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Estimates the IPPS DRG payment = relative weight x the wage-index-adjusted hospital base rate (operating + capital), with the per-diem reduction for a post-acute transfer. Enter the relative weight and GMLOS for the MS-DRG from IPPS Table 5. Estimates the operating model; outlier/IME/DSH need the hospital\'s own cost-report factors.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Estimates the IPPS DRG payment = relative weight x the hospital base rate (operating + capital), with the wage index applied to the labor-related share of the operating rate (62%, or 66% above a wage index of 1) and, raised to the 0.6848 power, to the capital rate; with the per-diem reduction for a post-acute transfer. Enter the relative weight and GMLOS for the MS-DRG from IPPS Table 5. Estimates the operating model; outlier/IME/DSH need the hospital\'s own cost-report factors.' }));
     root.appendChild(moneyField('Relative weight', 'drg-weight', '1.5'));
     root.appendChild(moneyField('Operating base rate ($)', 'drg-oper', '6000.00'));
     root.appendChild(moneyField('Capital base rate ($)', 'drg-cap', '500.00'));
@@ -1037,7 +1039,7 @@ export const renderers = {
 
   // ----- 2.6 apc-payment ----------------------------------------------------
   'apc-payment'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Estimates the OPPS APC payment = relative weight x the OPPS conversion factor, wage adjusted, with status-indicator packaging (status N lines pay $0, bundled into the primary) and the multiple-procedure discount (the lower-weighted significant procedures, status T, are reduced). One APC per line as "weight, status indicator". Estimates the base model; comprehensive-APC and pass-through nuances need the facility\'s factors.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Estimates the OPPS APC payment = relative weight x the OPPS conversion factor, with the wage index applied to the 60% labor-related portion, and with status-indicator packaging (status N lines pay $0, bundled into the primary) and the multiple-procedure discount (the lower-weighted significant procedures, status T, are reduced). One APC per line as "weight, status indicator". Estimates the base model; comprehensive-APC and pass-through nuances need the facility\'s factors.' }));
     root.appendChild(textareaField('APC lines (one per line: weight, status indicator)', 'apc-list', '10, T\n4, T\n2, N'));
     root.appendChild(el('p', { class: 'muted', text: 'Status indicators: T = significant procedure (discounted); J1 = comprehensive APC; S / V = separately payable, not discounted; N = packaged ($0).' }));
     root.appendChild(moneyField('OPPS conversion factor ($ per relative-weight unit)', 'apc-cf', '87.00'));

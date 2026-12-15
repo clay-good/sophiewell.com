@@ -106,9 +106,15 @@ test('drg-payment: weight x wage-adjusted base, and the per-diem transfer reduct
   // A long transfer stay is capped at the full DRG, never above it.
   const longXfer = drgPayment({ relativeWeight: 1.5, operatingBaseCents: 600000, capitalBaseCents: 50000, wageIndex: 1, isTransfer: true, lengthOfStay: 20, gmlos: 5 });
   assert.equal(longXfer.transferAdjustedCents, 975000);
-  // Wage index scales the base.
+  // spec-v2013: the wage index scales only the labor-related share (42 CFR 412.64(h); FY 2027 IPPS final rule,
+  // 91 FR 49810: 66.0% above a wage index of 1, 62% at or below). The old expectation, $1,200 (the whole base x
+  // 1.2), was wrong by that source: 1,000 x (0.66 x 1.2 + 0.34) = $1,132.
   const wage = drgPayment({ relativeWeight: 1, operatingBaseCents: 100000, capitalBaseCents: 0, wageIndex: 1.2 });
-  assert.equal(wage.baseDrgCents, 120000);
+  assert.equal(wage.baseDrgCents, 113200);
+  // At or below 1: 62%. 1,000 x (0.62 x 0.8 + 0.38) = $876.
+  assert.equal(drgPayment({ relativeWeight: 1, operatingBaseCents: 100000, capitalBaseCents: 0, wageIndex: 0.8 }).baseDrgCents, 87600);
+  // Capital: the wage index raised to 0.6848 (42 CFR 412.316(a)). 1.2 ** 0.6848 = 1.13314...
+  assert.equal(drgPayment({ relativeWeight: 1, operatingBaseCents: 0, capitalBaseCents: 100000, wageIndex: 1.2 }).baseDrgCents, Math.round(100000 * 1.2 ** 0.6848));
   assert.throws(() => drgPayment({ operatingBaseCents: 1 }), TypeError); // missing weight
 });
 
@@ -133,6 +139,9 @@ test('apc-payment: weight x CF, status-indicator packaging, multiple-procedure d
   // A status S line is separately payable but NOT discounted even with two of them.
   const s = apcPayment({ lines: [{ weight: 2, statusIndicator: 'S' }, { weight: 1, statusIndicator: 'S' }], conversionFactorCents: 10000, wageIndex: 1 });
   assert.equal(s.totalCents, 30000); // 2*100 + 1*100, no discount
+  // spec-v2013: only the 60% labor-related portion is wage-adjusted (CY 2027 OPPS final rule, 91 FR 70337,
+  // section II.H Steps 1-5). Weight 1, CF $100, wage 1.2: 100 x (0.6 x 1.2 + 0.4) = $112, not $120.
+  assert.equal(apcPayment({ lines: [{ weight: 1, statusIndicator: 'S' }], conversionFactorCents: 10000, wageIndex: 1.2 }).totalCents, 11200);
   assert.throws(() => apcPayment({ lines: [], conversionFactorCents: 1 }), RangeError);
   assert.throws(() => apcPayment({ conversionFactorCents: 1 }), TypeError);
 });
