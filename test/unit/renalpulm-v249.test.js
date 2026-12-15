@@ -50,3 +50,11 @@ test('renalFailureIndex: exactly 1 reads indeterminate, not "< 1"', () => {
   assert.match(r.band, /at the cutoff \(indeterminate\)/);
   assert.doesNotMatch(r.band, /< 1\)/);
 });
+
+// spec-v2028: graded on the unrounded change (ATS/ERS 2022: more than 10% of predicted).
+test('bronchodilator response of 10.04% of predicted is significant, and says 10.04', () => {
+  const r = bronchodilatorResponse({ pre: 2, post: 2.2008, predicted: 2 });
+  assert.equal(r.abnormal, true);
+  assert.equal(r.score, 10.04);
+  assert.equal(bronchodilatorResponse({ pre: 2, post: 2.2, predicted: 2 }).abnormal, false);
+});
