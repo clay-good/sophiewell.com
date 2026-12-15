@@ -59,7 +59,7 @@ function showInvalid(o, r) { note(o, r.message || 'Enter the required values.');
 // The spec-v100 §2 clause-5 / spec-v11 §5.3 high-stakes dosing caveat, rendered
 // in the output of every warfarin tile.
 function secondCheck(root) {
-  root.appendChild(el('p', { class: 'muted', text: 'High-stakes dose: this tile computes a model/nomogram estimate of a starting point, not a prescription. Confirm it against your institutional protocol, the indication’s target INR, and an independent second check before prescribing, and titrate to the measured INR. The prescribe decision stays with the clinician.' }));
+  root.appendChild(el('p', { class: 'muted', text: 'High-stakes dose: this tool computes a model/nomogram estimate of a starting point, not a prescription. Confirm it against your institutional protocol, the indication’s target INR, and an independent second check before prescribing, and titrate to the measured INR. The prescribe decision stays with the clinician.' }));
 }
 function postureNote(root) {
   root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The dose is the cited model’s, computed from the values you entered. Warfarin start-up — the indication, target INR, parenteral overlap, and the dose actually prescribed — stays with the clinician and local protocol.' }));

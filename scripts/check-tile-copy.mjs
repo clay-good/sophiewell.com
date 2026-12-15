@@ -28,12 +28,26 @@
 // site". `Tile` capitalised is left alone -- it is a surname, and the AO/Tile
 // pelvic-ring classification is named after him.
 //
-// Exit 0 clean, 1 on any violation. `findTileIdCopy` and `findHouseWords` are
-// exported so test/unit can prove the gate bites on a reintroduced line.
+// spec-v2024 widened the second rule past `views/` and past the renderer
+// lines. The words had moved: 141 reader-facing strings still said them, in a
+// view's `el('p', { text })`, a lib's `note:`, an adapter's `summary:` (the
+// lede of every /tools/<id>/ page), a PA rule's `citation:`, and an
+// `aria-label`. "The tile takes your read" was the shared posture line of
+// twelve views; "(spec-v52 §4.3)" was in an upload error. `findHouseVocab`
+// reads every string literal in views/, lib/, mcp/adapters/ and app.js
+// (comments are not strings, so they stay free to say "tile") and flags the
+// house words: tile/tiles/catalog, a spec number, "the spec", "a later wave",
+// "this repository". A string with no whitespace is an identifier or a key,
+// not prose, and is skipped; so is a ledger's `_comment`.
+//
+// Exit 0 clean, 1 on any violation. `findTileIdCopy`, `findHouseWords` and
+// `findHouseVocab` are exported so test/unit can prove the gate bites on a
+// reintroduced line.
 
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stringLiterals } from './lib/js-strings.mjs';
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 
@@ -103,6 +117,40 @@ export function findHouseWords(text) {
   return out;
 }
 
+// The house vocabulary, as whole words. The guards on either side keep it off
+// identifiers and paths: `tool-tile`, `.tile`, `tiles/`, `catalog.js`,
+// `percentile`, `catalogue`. `Tile` capitalised is the surname (AO/Tile).
+const VOCAB = /(?<![\w/#.-])(?:tiles?|catalog(?:'s|\\'s|’s)?|spec-v\d+|spec v\d+|(?:a|the|this|future|later|next) spec|(?:future|later|next|payer-overlay) waves?|at wave \d|at build|this repository|the repo(?:'s|\\'s)?|maintainer refresh)(?![\w-]|\.\w|\/)/g;
+
+// findHouseVocab(src) -> [{ line, word, snippet }]. Pure; one entry per word
+// per string literal.
+export function findHouseVocab(src) {
+  const text = String(src || '');
+  const out = [];
+  for (const lit of stringLiterals(text)) {
+    if (!/\s/.test(lit.text)) continue;
+    if (/["']_comment["']\s*:\s*$/.test(text.slice(Math.max(0, lit.start - 40), lit.start - 1))) continue;
+    const seen = new Set();
+    for (const m of lit.text.matchAll(VOCAB)) {
+      if (seen.has(m[0])) continue;
+      seen.add(m[0]);
+      const from = Math.max(0, m.index - 50);
+      out.push({ line: lit.line, word: m[0], snippet: lit.text.slice(from, m.index + m[0].length + 50) });
+    }
+  }
+  return out;
+}
+
+async function walk(dir) {
+  const out = [];
+  for (const e of await readdir(join(ROOT, dir), { withFileTypes: true })) {
+    const rel = `${dir}/${e.name}`;
+    if (e.isDirectory()) out.push(...await walk(rel));
+    else if (e.name.endsWith('.js')) out.push(rel);
+  }
+  return out;
+}
+
 async function main() {
   const { META } = await import(join(ROOT, 'lib', 'meta.js'));
   const ids = new Set(Object.keys(META));
@@ -115,20 +163,27 @@ async function main() {
     for (const v of findTileIdCopy(text, isId)) {
       violations.push(`${rel}:${v.line}  names "${v.id}"  ${v.snippet}`);
     }
-    for (const v of findHouseWords(text)) {
-      violations.push(`${rel}:${v.line}  says "${v.word}"  ${v.snippet}`);
+  }
+  // Every string a reader can meet: views, lib (META, notes, bands, refusals),
+  // adapter summaries, and the app shell.
+  const copyFiles = [...await walk('views'), ...await walk('lib'), ...await walk('mcp/adapters'), 'app.js'];
+  for (const rel of copyFiles) {
+    const text = await readFile(join(ROOT, rel), 'utf8');
+    for (const v of findHouseVocab(text)) {
+      violations.push(`${rel}:${v.line}  says "${v.word}"  ...${v.snippet}...`);
     }
   }
   if (violations.length) {
-    console.error(`check-tile-copy: FAIL -- ${violations.length} on-screen line(s) name a tile by its id.`);
+    console.error(`check-tile-copy: FAIL -- ${violations.length} on-screen string(s) name a tile by its id or use in-house words.`);
     console.error('  For an id: use the tile\'s name in the sentence, and put the id in');
     console.error('  META[<id>].related so the app renders it as a named link under "Related tools:".');
     console.error('  For "tile" / "catalog": on screen those are "this tool" and "on this site".');
+    console.error('  For a spec number, "the spec", "a later wave": drop it; the reader has no spec.');
     for (const v of violations.slice(0, 30)) console.error('  ' + v);
     if (violations.length > 30) console.error(`  ... and ${violations.length - 30} more`);
     process.exit(1);
   }
-  console.log(`check-tile-copy: clean (${names.length} view files scanned; no tile ids or in-house words in on-screen copy).`);
+  console.log(`check-tile-copy: clean (${names.length} view files scanned for tile ids; ${copyFiles.length} files' strings scanned for in-house words).`);
 }
 
 if (process.argv[1] && process.argv[1].endsWith('check-tile-copy.mjs')) {

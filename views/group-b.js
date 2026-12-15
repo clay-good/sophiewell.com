@@ -524,7 +524,7 @@ export const renderers = {
 
   // ----- 2.1 em-mdm-2023 ----------------------------------------------------
   'em-mdm-2023'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Sets the E/M level from the 2-of-3 MDM grid in EVERY setting -- inpatient/observation, ED, nursing facility, home -- not just the office. Pick the setting, grade the three MDM elements, and the tool returns the setting-specific code. The office path defers to the existing em-mdm tile. This is the level the documented MDM supports, not a documentation audit.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Sets the E/M level from the 2-of-3 MDM grid in EVERY setting -- inpatient/observation, ED, nursing facility, home -- not just the office. Pick the setting, grade the three MDM elements, and the tool returns the setting-specific code. The office path defers to the MDM-Based E/M Code Selector (2021). This is the level the documented MDM supports, not a documentation audit.' }));
     root.appendChild(selectField('Setting', 'emm-setting', [
       { value: 'inpatient-initial', text: 'Inpatient / observation -- initial (99221-99223)' },
       { value: 'inpatient-subsequent', text: 'Inpatient / observation -- subsequent (99231-99233)' },

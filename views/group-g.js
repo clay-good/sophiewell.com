@@ -1192,7 +1192,7 @@ export const renderers = {
 
   ascvd(root) {
     root.appendChild(el('p', { class: 'notice', text:
-      'PCE retains race-stratified equations (white vs African-American). PREVENT 2023 (next tile) is the AHA/ACC race-free successor.' }));
+      'PCE retains race-stratified equations (white vs African-American). PREVENT 2023 (also on this site) is the AHA/ACC race-free successor.' }));
     // spec-v1189: `b` carries the bounds the label states. These two risk
     // equations are only validated across the age band printed beside the
     // field, and the field accepted any age at all.
@@ -1247,7 +1247,7 @@ export const renderers = {
 
   prevent(root) {
     root.appendChild(el('p', { class: 'notice', text:
-      'PREVENT 2023 is race-FREE; this tile takes no race input. Compare with the prior tile (ASCVD PCE) which retains race-stratified equations.' }));
+      'PREVENT 2023 is race-FREE; this tool takes no race input. Compare with ASCVD PCE (also on this site), which retains race-stratified equations.' }));
     // spec-v1189: `b` carries the bounds the label states. These two risk
     // equations are only validated across the age band printed beside the
     // field, and the field accepted any age at all.

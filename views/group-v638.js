@@ -35,7 +35,7 @@ function chk(id) { const n = document.getElementById(id); return n ? n.checked :
 function safe(o, fn) { clear(o); try { fn(); } catch (err) { o.appendChild(el('p', { class: 'muted', text: err.message })); } }
 function note(root, text) { if (text) root.appendChild(el('p', { class: 'muted', text })); }
 function postureNote(root) {
-  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The classification is the cited criteria set’s, computed from the bounded inputs you entered — the tile takes your read, it does not interpret a scan or chart on its own. Classification criteria are built to standardize study cohorts, not to diagnose an individual; the diagnosis and the management decision stay with the clinician and local protocol.' }));
+  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The classification is the cited criteria set’s, computed from the bounded inputs you entered — this tool takes your read, it does not interpret a scan or chart on its own. Classification criteria are built to standardize study cohorts, not to diagnose an individual; the diagnosis and the management decision stay with the clinician and local protocol.' }));
 }
 function wire(ids, run) {
   for (const id of ids) { const n = document.getElementById(id); if (n) { n.addEventListener('input', run); n.addEventListener('change', run); } }

@@ -591,7 +591,7 @@ export const renderers = {
     ]));
     peepFieldset.appendChild(f29d('Target FiO2 to look up (fraction)', 'vs-lf'));
     root.appendChild(peepFieldset);
-    root.appendChild(el('p', { class: 'muted', text: 'Cross-link: pair with the RSBI tile for f/Vt assessment during the SBT.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Cross-link: pair with the RSBI calculator for f/Vt assessment during the SBT.' }));
     const o = out(); root.appendChild(o);
     const run = () => safe29d(o, () => {
       const r = ventSbtPeep({

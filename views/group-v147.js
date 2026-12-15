@@ -62,7 +62,7 @@ function safe(o, fn) { clear(o); try { fn(); } catch (err) { o.appendChild(el('p
 function note(root, text) { if (text) root.appendChild(el('p', { class: 'muted', text })); }
 function showInvalid(o, r) { note(o, r.message || 'Enter the required values.'); }
 function postureNote(root) {
-  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The score, band, or classification is the cited system’s, computed from the joint exam, serology, synovial fluid, and imaging you entered — the tile takes your read, it does not interpret a lab or radiograph. The management decision — start or escalate a DMARD, biologic, or urate-lowering therapy, or refer — stays with the rheumatologist and local protocol.' }));
+  root.appendChild(el('p', { class: 'muted', text: 'Decision support, not a verdict. The score, band, or classification is the cited system’s, computed from the joint exam, serology, synovial fluid, and imaging you entered — this tool takes your read, it does not interpret a lab or radiograph. The management decision — start or escalate a DMARD, biologic, or urate-lowering therapy, or refer — stays with the rheumatologist and local protocol.' }));
 }
 function wire(ids, run) {
   for (const id of ids) { const n = document.getElementById(id); if (n) { n.addEventListener('input', run); n.addEventListener('change', run); } }

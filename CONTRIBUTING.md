@@ -130,7 +130,7 @@ When one fails it names itself; this is where to look it up.
 | `check-us-english.mjs` | British spellings in anything a reader sees |
 | `check-lede-copy.mjs` | an opening line that does not read as a sentence |
 | `check-output-safety.mjs` | a result that can print `NaN`, `Infinity`, or an order |
-| `check-tile-copy.mjs` | in-house words on screen — a raw tile id, "tile", "catalog" |
+| `check-tile-copy.mjs` | in-house words on screen — a raw tile id, "tile", "catalog", a spec number — in any string in views/, lib/, mcp/adapters/, app.js |
 | `check-citations.mjs` | an undated guideline citation, or one missing from the staleness ledger |
 | `check-source-urls.mjs` | a dataset manifest whose `sourceUrl` is prose rather than a URL, because the app renders it as a link |
 | `check-catalog-truth.mjs` | a count, group label or worked example that drifted between surfaces |
@@ -393,8 +393,8 @@ a code failure. It is run by hand, and `data/build-gates.json` records what it f
 **A refusal names the thing by the reader's name for it, never by the code's.** `lib/num.js`'s `readable()`
 does that for every caller that passes a value through it, but a message assembled from a table's `key` does
 not touch it -- so `spadi` refused with "Unrecognized: painWorst" where the item reads "Pain at its worst",
-and `free-water-deficit` said "extend replaceOverHours or raise targetNa". `check-tile-copy` scans `views/`
-for house vocabulary and these strings live in `lib/`, which is where refusals are written.
+and `free-water-deficit` said "extend replaceOverHours or raise targetNa". `check-tile-copy` scans every string for
+house vocabulary, not for a camelCase argument name, and refusals are written in `lib/`.
 `scripts/probe-identifier-in-refusal.mjs` reports a reading whose prose contains one of the tool's own
 camelCase argument names (`docs/spec-v1790.md`); the fix is the item table's own `text` or `name`, which
 `thwaites` has always printed. Two traps: a table may carry BOTH a short `name` and a paragraph-long `text`,
