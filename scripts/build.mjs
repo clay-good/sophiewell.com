@@ -12,14 +12,17 @@ import { withInlineHashes } from './csp.mjs';
 const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
 const DIST = join(ROOT, 'dist');
 
-const COPY_FILES = [
+export const COPY_FILES = [
   'index.html', 'styles.css', 'app.js', 'report-feedback.js', 'report-policy.js', 'sw.js', 'theme.js', 'file-origin-guard.js',
   '_headers', 'robots.txt', 'sitemap.xml', 'site.webmanifest',
   'CHANGELOG.md', 'sbom.json', 'sbom.md',
 ];
 // samples/: the home page's "a sample remittance file" chip (spec-v1623); a
 // copy of test/fixtures/file-kinds/x12-835.835, held identical by a unit test.
-const COPY_DIRS = ['lib', 'views', 'data', 'docs', 'vendored', 'samples'];
+// spec-v2015: docs/ is not copied. No page or module loads it -- every doc link on the site goes to GitHub --
+// yet it shipped 2,954 files (19 MB) of internal specs, including docs/one-box-mockup.html, an unlinked
+// page whose inline script the CSP blocks. test/unit/build-copy-list.test.js holds both halves.
+export const COPY_DIRS = ['lib', 'views', 'data', 'vendored', 'samples'];
 
 async function* walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -138,4 +141,6 @@ async function main() {
   console.log(`build: dist/ ready (commit ${commit})`);
 }
 
-main().catch((err) => { console.error('build: failed', err); process.exit(1); });
+if (process.argv[1] && process.argv[1].endsWith('build.mjs')) {
+  main().catch((err) => { console.error('build: failed', err); process.exit(1); });
+}
