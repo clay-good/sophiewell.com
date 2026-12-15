@@ -31,7 +31,7 @@ Every page's first visit is 333,224 B (325 KB) gzip lighter. Boot and ready time
   `lib/pa/rules.js` is not among the loaded resources, a dropped TXT renders findings, and `rules.js` is then
   loaded. It fails against the old view ("the rule set is not loaded at boot") and against a pack with
   `rules.js` removed from the manifest (no findings render).
-- Unchanged and passing: `pa-lint-engine`, `pa-lint-docx`, `pa-lint-pdf`, `pa-lint-ocr`, `pa-no-network`,
+- Unchanged and passing: the pa-lint engine, DOCX, PDF and OCR specs and `test/integration/pa-no-network.spec.js`,
   the rest of `works-offline` (Chromium); unit `pa-*.test.js`, `sw-shell`, `offline-pack`, `related-tools`,
   `fuzz-tools`.
 
