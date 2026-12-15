@@ -38,3 +38,12 @@ test('no factors -> COMPASS-CAT 0, low/intermediate', () => {
   assert.equal(r.score, 0);
   assert.equal(r.abnormal, false);
 });
+
+// spec-v2018: Gerotziafas 2017 (PMC5634762) scores "at least two cardiovascular risk factors or
+// comorbidities" and hospitalization within 3 months; the labels named neither, so a single risk
+// factor read as worth +5.
+test('the +5 cardiovascular item names its two-factor threshold, and hospitalization its window', () => {
+  const r = cc({ cvRiskFactors: true, recentHospitalization: true });
+  assert.match(r.detail, /At least two cardiovascular risk factors or comorbidities \(\+5\)/);
+  assert.match(r.detail, /in the past 3 months \(\+5\)/);
+});

@@ -96,8 +96,8 @@ export const renderers = {
       ['cc-diag6mo', 'Cancer diagnosis ≤ 6 months ago (+4)'],
       ['cc-cvc', 'Central venous catheter (+3)'],
       ['cc-stage', 'Advanced-stage cancer (+2)'],
-      ['cc-cvrisk', 'Cardiovascular risk factors (+5)'],
-      ['cc-hosp', 'Recent hospitalization for acute medical illness (+5)'],
+      ['cc-cvrisk', 'At least two cardiovascular risk factors or comorbidities (+5)'],
+      ['cc-hosp', 'Hospitalization for acute medical illness in the past 3 months (+5)'],
       ['cc-vte', 'Personal history of VTE (+1)'],
       ['cc-plt', 'Platelet count ≥ 350 ×10⁹/L (+2)'],
     ];
