@@ -853,6 +853,7 @@ export const renderers = {
       initial: 'INITIAL', 'sequential-infusion': 'Sequential infusion',
       'sequential-hydration': 'Sequential/secondary hydration', 'concurrent-infusion': 'Concurrent infusion',
       'additional-push': 'Additional/sequential push',
+      'not-reportable': 'Hydration run concurrently with another drug: not separately reportable',
     };
     wire(['ih-list'], () => safe(o, () => {
       const raw = str('ih-list').split('\n').map((s) => s.trim()).filter(Boolean);
@@ -875,7 +876,7 @@ export const renderers = {
         const role = ROLE_LABEL[ln.role] || ln.role;
         const addOn = ln.addOnCode && ln.addOnUnits ? ` + ${ln.addOnCode} x${ln.addOnUnits}` : '';
         const reclass = ln.reclassified ? ' (<16 min -> reported as a push)' : '';
-        ul.appendChild(li(`${ln.type.replace('-', ' ')}, ${ln.minutes} min: ${role} -> ${ln.code}${addOn}${reclass}`, ln.role === 'initial' ? null : 'muted'));
+        ul.appendChild(li(`${ln.type.replace('-', ' ')}, ${ln.minutes} min: ${role}${ln.code ? ` -> ${ln.code}` : ''}${addOn}${reclass}`, ln.role === 'initial' ? null : 'muted'));
       }
       o.appendChild(ul);
       o.appendChild(postureNote('AMA CPT 96360-96379; CMS Pub. 100-04 Ch. 12. Exactly one initial code per IV site/encounter; the rest are sequential/concurrent/additional-hour/additional-push add-ons.'));

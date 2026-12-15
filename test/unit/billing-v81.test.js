@@ -179,3 +179,21 @@ test('infusion-hierarchy: an infusion of 0 minutes is refused, in every infusion
   assert.equal(run([first, { type: 'therapeutic-infusion', minutes: INFUSION_PUSH_FLOOR_MIN - 1 }]).lines[1].mode, 'push');
   assert.equal(run([first, { type: 'therapeutic-infusion', minutes: 1 }]).lines[1].mode, 'push');
 });
+
+// spec-v2013: Medicare NCCI Policy Manual (2027) Ch. XI B.6: "Hydration concurrent with other drug administration
+// services is not separately reportable." A hydration line marked concurrent was coded 96361.
+test('infusion-hierarchy: hydration run concurrently with a drug infusion gets no code', () => {
+  const r = infusionHierarchy({ administrations: [
+    { type: 'therapeutic-infusion', minutes: 60 },
+    { type: 'hydration', minutes: 60, concurrent: true },
+  ] });
+  assert.equal(r.initialCode, '96365');
+  assert.equal(r.lines[1].role, 'not-reportable');
+  assert.equal(r.lines[1].code, null);
+  // Hydration after the drug, not alongside it, is still sequential hydration.
+  const seq = infusionHierarchy({ administrations: [
+    { type: 'therapeutic-infusion', minutes: 60 },
+    { type: 'hydration', minutes: 60 },
+  ] });
+  assert.equal(seq.lines[1].code, '96361');
+});
