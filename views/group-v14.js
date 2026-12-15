@@ -84,8 +84,8 @@ export const renderers = {
         { text: r.band, cls: r.classification !== 'none' ? 'warn' : null },
         { label: 'Anion gap', value: fmt(r.anionGap, { fallback: '(enter Na + Cl)' }), units: 'mEq/L' },
         { label: 'Effective serum osmolality', value: fmt(r.effOsm, { fallback: '(enter Na)' }), units: 'mOsm/kg' },
-        { label: 'Hyperglycemia (glucose ≥ 250)', value: metTag(c.hyperglycemia) },
-        { label: 'Acidosis (pH < 7.30 and HCO3 < 18)', value: metTag(c.acidosis) },
+        { label: 'Hyperglycemia (glucose ≥ 200)', value: metTag(c.hyperglycemia) },
+        { label: 'Acidosis (pH < 7.30 or HCO3 < 18)', value: metTag(c.acidosis) },
         { label: 'Ketosis (β-OHB ≥ 3.0)', value: metTag(c.ketosis) },
         { label: 'Hyperosmolar (glucose > 600, eff. osm > 320)', value: metTag(c.hyperosmolar) },
       ]);

@@ -28,7 +28,7 @@ export default [
     summary: 'Modified Glasgow (Imrie) pancreatitis score: one point each for PaO2 < 60, age > 55, WBC > 15, calcium < 2, urea > 16, LDH > 600, albumin < 32, glucose > 10; a total >= 3 predicts severe pancreatitis.',
     compute: F.glasgowImrie,
     fields: [
-      { dom: 'gi-pao2', arg: 'pao2', kind: 'number', required: true, label: 'PaO2', unit: 'kPa', bound: 'paO2' },
+      { dom: 'gi-pao2', arg: 'pao2', kind: 'number', required: true, label: 'PaO2', unit: 'mmHg', bound: 'paO2' },
       { dom: 'gi-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', bound: 'ageYears' },
       { dom: 'gi-wbc', arg: 'wbc', kind: 'number', required: true, label: 'White blood cell count', unit: 'x10^9/L', bound: 'wbc' },
       { dom: 'gi-ca', arg: 'calcium', kind: 'number', required: true, label: 'Calcium', unit: 'mmol/L' },
