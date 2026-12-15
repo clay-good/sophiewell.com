@@ -32,6 +32,18 @@ test('wind-chill: severe cold high frostbite risk', () => {
   assert.equal(r.abnormal, true);
 });
 
+test('spec-v2026: wind chill refuses calm air and air above 10 C (NWS: defined only at or below 50 F, wind above 3 mph)', () => {
+  const calm = windChill({ tempC: -20, windKmh: 0 });
+  assert.equal(calm.valid, false);
+  assert.match(calm.message, /^Enter a wind speed above 4\.8 km\/h/);
+  assert.equal(windChill({ tempC: -20, windKmh: 4.8 }).valid, false);
+  assert.equal(windChill({ tempC: -20, windKmh: 5 }).valid, true);
+  const warm = windChill({ tempC: 15, windKmh: 30 });
+  assert.equal(warm.valid, false);
+  assert.match(warm.message, /^Enter an air temperature of 10 C or below/);
+  assert.equal(windChill({ tempC: 10, windKmh: 30 }).valid, true);
+});
+
 test('wbgt: outdoor weighted average', () => {
   const r = wbgt({ setting: 'outdoor', naturalWetBulb: 25, globe: 35, dryBulb: 30 });
   assert.equal(r.score, 27.5);

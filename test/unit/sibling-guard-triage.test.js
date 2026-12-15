@@ -54,7 +54,7 @@ test('the two fatty-liver scores refuse a BMI past the envelope', () => {
 });
 
 test('salicylate reads its pH envelope from the table rather than a second copy', () => {
-  assert.match(salicylateToxicity({ level: 45, unit: 'mgdl', pH: 7.1 }).recommendation, /Hemodialysis recommended/);
+  assert.match(salicylateToxicity({ level: 45, unit: 'mgdl', pH: 7.1 }).recommendation, /Hemodialysis suggested/); // spec-v2026: pH <= 7.20 is SUGGESTED (2D) per EXTRIP
   // The two ends are BOUNDS.pH's, so a pH outside it adds no criterion.
   const outside = salicylateToxicity({ level: 45, unit: 'mgdl', pH: BOUNDS.pH.min });
   assert.doesNotMatch(String(outside.criteria || []), /arterial pH/);

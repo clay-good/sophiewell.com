@@ -31,15 +31,8 @@ function selectField(label, id, options) {
   wrap.appendChild(sel);
   return wrap;
 }
-function checkField(label, id) {
-  const wrap = el('p');
-  wrap.appendChild(el('input', { id, type: 'checkbox' }));
-  wrap.appendChild(el('label', { for: id, text: ' ' + label }));
-  return wrap;
-}
 function out() { return el('div', { id: 'q-results', 'aria-live': 'polite' }); }
 function val(id) { const n = document.getElementById(id); return n ? n.value : ''; }
-function chk(id) { const n = document.getElementById(id); return n ? n.checked : false; }
 function safe(o, fn) { clear(o); try { fn(); } catch (err) { o.appendChild(el('p', { class: 'muted', text: err.message })); } }
 function note(root, text) { if (text) root.appendChild(el('p', { class: 'muted', text })); }
 function showInvalid(o, r) { note(o, r.message || 'Complete the remaining fields.'); }
@@ -59,17 +52,19 @@ export const renderers = {
       { value: 'bls', text: 'BLS TOR (3 criteria)' },
       { value: 'als', text: 'ALS TOR (5 criteria)' },
     ]));
-    root.appendChild(checkField('Arrest witnessed by EMS', 'tor-ems'));
-    root.appendChild(checkField('ROSC before transport', 'tor-rosc'));
-    root.appendChild(checkField('Shock delivered', 'tor-shock'));
-    root.appendChild(checkField('Arrest witnessed by a bystander (ALS only)', 'tor-bwit'));
-    root.appendChild(checkField('Bystander CPR provided (ALS only)', 'tor-bcpr'));
+    // spec-v2026: yes/no selects with no default, so an unanswered fact is asked for rather than read as "no".
+    const yesNo = [{ value: '', text: 'Choose' }, { value: 'yes', text: 'Yes' }, { value: 'no', text: 'No' }];
+    root.appendChild(selectField('Arrest witnessed by EMS', 'tor-ems', yesNo));
+    root.appendChild(selectField('ROSC before transport', 'tor-rosc', yesNo));
+    root.appendChild(selectField('Shock delivered', 'tor-shock', yesNo));
+    root.appendChild(selectField('Arrest witnessed by a bystander (ALS only)', 'tor-bwit', yesNo));
+    root.appendChild(selectField('Bystander CPR provided (ALS only)', 'tor-bcpr', yesNo));
     const o = out(); root.appendChild(o);
     const ids = ['tor-rule', 'tor-ems', 'tor-rosc', 'tor-shock', 'tor-bwit', 'tor-bcpr'];
     wire(ids, () => safe(o, () => {
       const r = M.torRule({
-        rule: val('tor-rule'), emsWitnessed: chk('tor-ems'), rosc: chk('tor-rosc'), shock: chk('tor-shock'),
-        bystanderWitnessed: chk('tor-bwit'), bystanderCpr: chk('tor-bcpr'),
+        rule: val('tor-rule'), emsWitnessed: val('tor-ems'), rosc: val('tor-rosc'), shock: val('tor-shock'),
+        bystanderWitnessed: val('tor-bwit'), bystanderCpr: val('tor-bcpr'),
       });
       if (!r.valid) { showInvalid(o, r); return; }
       resultRow(o, [{ text: r.band, cls: r.abnormal ? 'warn' : null }, { label: 'TOR', value: r.met ? 'may consider' : 'continue' }]);

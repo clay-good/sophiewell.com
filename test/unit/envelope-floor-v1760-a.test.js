@@ -113,7 +113,7 @@ test('salicylate-toxicity: an arterial pH outside 6.5-8 is refused; a blank pH s
   assert.ok(refused(salicylateToxicity({ level: 50, unit: 'mgdl', pH: 3.25 })));
   assert.ok(refused(salicylateToxicity({ level: 50, unit: 'mgdl', pH: 12 })));
   assert.notEqual(salicylateToxicity({ level: 50, unit: 'mgdl', pH: 7.15 }).valid, false);
-  assert.match(salicylateToxicity({ level: 50, unit: 'mgdl', pH: 7.15 }).recommendation, /recommended/);
+  assert.match(salicylateToxicity({ level: 50, unit: 'mgdl', pH: 7.15 }).recommendation, /suggested/); // spec-v2026: pH <= 7.20 is SUGGESTED (2D) per EXTRIP
   assert.notEqual(salicylateToxicity({ level: 50, unit: 'mgdl' }).valid, false);
 });
 

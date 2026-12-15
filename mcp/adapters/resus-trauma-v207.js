@@ -14,11 +14,11 @@ export default [
     compute: F.torRule,
     fields: [
       { dom: 'tor-rule', arg: 'rule', kind: 'enum', values: ['bls', 'als'], required: true, label: 'Rule (BLS 3-criteria or ALS 5-criteria)' },
-      { dom: 'tor-ems', arg: 'emsWitnessed', kind: 'bool', required: false, label: 'Arrest witnessed by EMS' },
-      { dom: 'tor-rosc', arg: 'rosc', kind: 'bool', required: false, label: 'ROSC before transport' },
-      { dom: 'tor-shock', arg: 'shock', kind: 'bool', required: false, label: 'Shock delivered' },
-      { dom: 'tor-bwit', arg: 'bystanderWitnessed', kind: 'bool', required: false, label: 'Arrest witnessed by a bystander (ALS only)' },
-      { dom: 'tor-bcpr', arg: 'bystanderCpr', kind: 'bool', required: false, label: 'Bystander CPR provided (ALS only)' },
+      { dom: 'tor-ems', arg: 'emsWitnessed', kind: 'enum', values: ['yes', 'no'], required: true, label: 'Arrest witnessed by EMS' },
+      { dom: 'tor-rosc', arg: 'rosc', kind: 'enum', values: ['yes', 'no'], required: true, label: 'ROSC before transport' },
+      { dom: 'tor-shock', arg: 'shock', kind: 'enum', values: ['yes', 'no'], required: true, label: 'Shock delivered' },
+      { dom: 'tor-bwit', arg: 'bystanderWitnessed', kind: 'enum', values: ['yes', 'no'], required: false, label: 'Arrest witnessed by a bystander (ALS only; required for ALS)' },
+      { dom: 'tor-bcpr', arg: 'bystanderCpr', kind: 'enum', values: ['yes', 'no'], required: false, label: 'Bystander CPR provided (ALS only; required for ALS)' },
     ],
   },
   {
