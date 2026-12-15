@@ -42,3 +42,12 @@ test('checkbox string "1" is treated as affirmative', () => {
   const r = dasi({ selfCare: '1', stairs: '1' });
   assert.equal(r.score, 8.25); // 2.75 + 5.5
 });
+
+// spec-v2028: a DASI of 10 is 3.97 METs, below 4, and is not printed as 4.
+test('DASI 10 (personal care + walk indoors + stairs) is below the 4-MET threshold', () => {
+  const r = dasi({ selfCare: true, walkIndoors: true, stairs: true });
+  assert.equal(r.score, 10);
+  assert.equal(r.abnormal, true);
+  assert.equal(r.mets, 3.97);
+  assert.match(r.band, /below the 4-MET/);
+});
