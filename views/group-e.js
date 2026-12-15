@@ -594,14 +594,17 @@ export const renderers = {
       const pao2 = numOrNull('sf-pao2');
       const fio2 = numOrNull('sf-fio2');
       if (needValues(o, [['a PaO2', pao2], ['an FiO2', fio2]])) return;
-      const aa = C.aaGradient({ fio2, paco2: num('sf-paco2'), pao2 });
+      // spec-v2023: a blank PaCO2 read as 0 and threw "paco2 must be between 5 and 250", which hid the P/F
+      // ratio as well. The PaCO2 feeds only the A-a row (the agent surface already answers P/F without it).
+      const paco2 = numOrNull('sf-paco2');
+      const aa = paco2 == null ? null : C.aaGradient({ fio2, paco2, pao2 });
       const pf = C.pfRatio({ pao2, fio2 });
       // spec-v1406: the age feeds only the expected A-a row, so an impossible age replaces that row
       // with the envelope sentence rather than printing an expected gradient from it.
       const ageFault = num('sf-age') ? boundsAdvisory('ageYears', num('sf-age')) : null;
       const expectedAa = num('sf-age') && !ageFault ? num('sf-age') / 4 + 4 : null;
       resultRow(o, [
-        { text: `A-a gradient: ${aa.aaGradient.toFixed(1)} mmHg (PAO2 ${aa.PAO2.toFixed(1)})` },
+        aa ? { text: `A-a gradient: ${aa.aaGradient.toFixed(1)} mmHg (PAO2 ${aa.PAO2.toFixed(1)})` } : { text: 'Enter a PaCO2 for the A-a gradient.' },
         ageFault ? { text: ageFault } : null,
         expectedAa ? { text: `Expected A-a by age: ${expectedAa.toFixed(1)}` } : null,
         { text: `P/F ratio: ${pf.ratio} - ${pf.category}` },
