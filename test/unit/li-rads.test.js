@@ -50,3 +50,15 @@ test('a missing or unknown category is invalid', () => {
   assert.equal(liRads({ category: 'LR-6' }).valid, false);
   assert.equal(liRads({ category: 'X' }).valid, false);
 });
+
+// spec-v2018: ACR CT/MRI LI-RADS v2018 Core management (reproduced in PMC13526276, 2026):
+// LR-NC "within <= 3 months", LR-1/LR-2 "in 6 months", LR-4 a tailored workup that "may include
+// biopsy" (not treatment).
+test('management carries the v2018 Core intervals and LR-4 does not offer treatment', () => {
+  assert.match(liRads({ category: 'LR-NC' }).band, /within 3 months/);
+  assert.match(liRads({ category: 'LR-1' }).band, /6 months/);
+  assert.match(liRads({ category: 'LR-2' }).band, /6 months/);
+  const four = liRads({ category: 'LR-4' }).band;
+  assert.doesNotMatch(four, /treatment/);
+  assert.match(four, /may include biopsy/);
+});
