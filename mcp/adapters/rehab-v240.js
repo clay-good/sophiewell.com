@@ -38,7 +38,7 @@ export default [
     fields: [
       { dom: 'smwd-sex', arg: 'sex', kind: 'enum', values: ['male', 'female'], required: true, label: 'Sex' },
       { dom: 'smwd-height', arg: 'height', kind: 'number', required: true, label: 'Height', unit: 'cm', min: 100, max: 250 },
-      { dom: 'smwd-age', arg: 'age', kind: 'number', required: true, label: 'Age', unit: 'years', min: 18, max: 110 },
+      { dom: 'smwd-age', arg: 'age', kind: 'number', required: true, label: 'Age (the equations were fitted on ages 40 to 80)', unit: 'years', min: 40, max: 80 },
       { dom: 'smwd-weight', arg: 'weight', kind: 'number', required: true, label: 'Weight', unit: 'kg', min: 20, max: 300 },
     ],
   },

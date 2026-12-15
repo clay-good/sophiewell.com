@@ -40,3 +40,21 @@ test('blank size renders a complete-the-fields fallback', () => {
   assert.equal(r.valid, false);
   assert.match(r.band, /Enter the nodule size/);
 });
+
+// spec-v2028: the 2017 table (Radiology 2017;284:228-243, Table 1, as reprinted by North York General
+// Hospital) splits multiple solid nodules of 6 mm or more by risk, and its multiple-subsolid row covers
+// part-solid nodules too.
+test('multiple solid >= 6 mm, high risk -> CT at 3-6 months, then CT at 18-24 months (not "consider")', () => {
+  for (const size of [7, 12]) {
+    const high = fleischner2017({ size, type: 'solid', multiplicity: 'multiple', risk: 'high' });
+    assert.equal(high.recommendation, 'CT at 3-6 months, then CT at 18-24 months.');
+    assert.match(high.cell, /high risk/);
+    const low = fleischner2017({ size, type: 'solid', multiplicity: 'multiple', risk: 'low' });
+    assert.equal(low.recommendation, 'CT at 3-6 months, then consider CT at 18-24 months.');
+  }
+});
+
+test('multiple part-solid < 6 mm -> CT at 3-6 months; if stable, consider CT at 2 and 4 years', () => {
+  const r = fleischner2017({ size: 4, type: 'part-solid', multiplicity: 'multiple' });
+  assert.equal(r.recommendation, 'CT at 3-6 months; if stable, consider CT at 2 and 4 years.');
+});

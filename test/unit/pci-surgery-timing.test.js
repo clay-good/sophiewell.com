@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pciSurgeryTiming as p, PROCEDURES } from '../../lib/pci-surgery-timing-v898.js';
+import { pciSurgeryTiming as p, PROCEDURES, PCI_NOTE } from '../../lib/pci-surgery-timing-v898.js';
 
 test('pci-surgery-timing: the published intervals', () => {
   assert.deepEqual(PROCEDURES.map((x) => [x.value, x.minDays, x.considerDays]), [
@@ -18,7 +18,7 @@ test('pci-surgery-timing: each procedure is read against its own minimum', () =>
   // The reason the tile exists: the same 40 days reads two ways.
   assert.equal(p({ procedure: 'bms', daysSince: 40 }).status, 'past-minimum');
   assert.equal(p({ procedure: 'des', daysSince: 40 }).status, 'before-minimum');
-  assert.match(p({ procedure: 'des', daysSince: 40 }).typeMattersNote, /factor of twelve/);
+  assert.match(p({ procedure: 'des', daysSince: 40 }).typeMattersNote, /factor of six/);
 });
 
 test('pci-surgery-timing: the drug-eluting consider window is its own status', () => {
@@ -52,7 +52,7 @@ test('pci-surgery-timing: the antiplatelet question is kept separate, on every r
   for (const input of [{ procedure: 'des' }, { procedure: 'bms', daysSince: 40 }, { procedure: 'des', daysSince: 10, urgentOrEmergency: true }]) {
     assert.match(p(input).antiplateletNote, /not whether to stop the antiplatelet/);
     assert.match(p(input).antiplateletNote, /stopping both agents early is the exposure/);
-    assert.match(p(input).typeMattersNote, /factor of twelve/);
+    assert.match(p(input).typeMattersNote, /factor of six/);
   }
 });
 
@@ -88,4 +88,12 @@ test('pci-surgery-timing (spec-v1466): a blank procedure is not a drug-eluting s
   assert.match(late.band, /No procedure was entered; every procedure gives this same answer/);
   assert.doesNotMatch(late.band, /^200 days after drug-eluting stent/i);
   assert.equal(p({ daysSince: 10, urgentOrEmergency: true }).status, 'urgent');
+});
+
+// spec-v2028: the note said "a factor of twelve", but 180 days against 30 is six.
+test('the stated factor matches the two minimums', () => {
+  const des = PROCEDURES.find((x) => x.value === 'des').minDays;
+  const bms = PROCEDURES.find((x) => x.value === 'bms').minDays;
+  assert.equal(des / bms, 6);
+  assert.doesNotMatch(PCI_NOTE, /twelve/);
 });

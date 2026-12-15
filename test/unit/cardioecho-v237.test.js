@@ -80,3 +80,21 @@ test('spec-v1755: wilkinsScore refuses a half-grade; whole grades and the worked
   assert.match(half.message, /whole number/);
   assert.equal(wilkinsScore({ ...ex, mobility: '3' }).score, 9);
 });
+
+// spec-v2028: graded on the unrounded value, printed at the digits that keep it on its side of each cut.
+test('MVA by PHT: 221 ms is 0.995 cm^2, severe, not "1 cm^2, moderate"', () => {
+  const r = mitralValveAreaPht({ pht: 221 });
+  assert.equal(r.score, 0.995);
+  assert.match(r.band, /severe mitral stenosis/);
+  assert.match(mitralValveAreaPht({ pht: 220 }).band, /^Mitral valve area 1 cm\^2 .+moderate/);
+});
+
+test('aortic DVI: 0.254 is moderate and 0.504 is mild, not rounded onto the cut', () => {
+  const a = aorticDvi({ lvot: 25.4, av: 100 });
+  assert.equal(a.score, 0.254);
+  assert.match(a.band, /moderate aortic stenosis/);
+  const b = aorticDvi({ lvot: 50.4, av: 100 });
+  assert.equal(b.score, 0.504);
+  assert.equal(b.abnormal, false);
+  assert.match(aorticDvi({ lvot: 25, av: 100 }).band, /severe aortic stenosis/);
+});

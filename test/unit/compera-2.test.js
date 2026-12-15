@@ -1,12 +1,12 @@
 // spec-v574: COMPERA 2.0.
 //
-// The load-bearing tests are the unreachable WHO functional class grade 4, the three numeric gaps, and the
-// variable denominator.
+// The load-bearing tests are the WHO functional class ladder (1, 3, 4: no class scores 2), the three
+// numeric gaps, and the variable denominator.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  compera2, WHO_FC_GRADES, SIX_MWD_BANDS, BNP_BANDS, NT_PROBNP_BANDS, STRATA, MAX_WHO_FC_GRADE,
+  compera2, WHO_FC_GRADES, SIX_MWD_BANDS, BNP_BANDS, NT_PROBNP_BANDS, STRATA,
 } from '../../lib/compera-2-v574.js';
 
 test('the strata are the four published labels', () => {
@@ -14,21 +14,27 @@ test('the strata are the four published labels', () => {
     ['Low risk', 'Intermediate-low risk', 'Intermediate-high risk', 'High risk']);
 });
 
-// THE unreachable grade.
-test('WHO functional class stops at grade 3: no class scores 4', () => {
-  assert.deepEqual(WHO_FC_GRADES.map((g) => g.grade), [1, 2, 3]);
-  assert.equal(MAX_WHO_FC_GRADE, 3);
-  assert.ok(!WHO_FC_GRADES.some((g) => g.grade === 4), 'grade 4 is unreachable on this row');
+// spec-v2028: Table 1 of the paper (PMC9260123) puts class I or II under 1, III under 3 and IV under 4; the
+// grade-2 cell is empty. These tests first asserted III = 2 and IV = 3 ("no class scores 4"), which the
+// table does not say.
+test('WHO functional class scores 1, 3 and 4: no class scores 2', () => {
+  assert.deepEqual(WHO_FC_GRADES.map((g) => [g.value, g.grade]), [['I-II', 1], ['III', 3], ['IV', 4]]);
 });
 
-test('class IV alone gives stratum 3, not 4', () => {
+test('class IV alone gives stratum 4, high risk', () => {
   const r = compera2({ whoFc: 'IV' });
-  assert.equal(r.stratum, 3);
-  assert.equal(r.stratumLabel, 'Intermediate-high risk');
+  assert.equal(r.stratum, 4);
+  assert.equal(r.stratumLabel, 'High risk');
 });
 
-test('the result states that no functional class scores 4', () => {
-  assert.match(compera2({ whoFc: 'IV' }).bandText, /NO functional class scores 4/);
+test('class III with a 350 m walk and an NT-proBNP of 700 is intermediate-high (8/3), not intermediate-low', () => {
+  const r = compera2({ whoFc: 'III', sixMwd: '350', ntProBnp: '700' });
+  assert.equal(r.mean, 2.67);
+  assert.equal(r.stratum, 3);
+});
+
+test('the result states that no functional class scores 2', () => {
+  assert.match(compera2({ whoFc: 'IV' }).bandText, /skips grade 2/);
 });
 
 // THE gaps.
@@ -70,10 +76,10 @@ test('the denominator is the number of variables supplied', () => {
 });
 
 test('a missing variable is not treated as zero', () => {
-  // Two grade-2 variables give a mean of 2, not 4/3.
+  // Class III (3) and a 400 m walk (2) give a mean of 2.5, not 5/3.
   const r = compera2({ whoFc: 'III', sixMwd: '400' });
-  assert.equal(r.mean, 2);
-  assert.equal(r.stratum, 2);
+  assert.equal(r.mean, 2.5);
+  assert.equal(r.stratum, 3);
 });
 
 test('at least one variable is required', () => {

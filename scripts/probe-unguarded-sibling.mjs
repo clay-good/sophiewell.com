@@ -212,10 +212,6 @@ const JUDGED = {
   'peds-growth-v141.js:correctedAge': 'A chronological age in MONTHS. `BOUNDS.ageYears` times 12 is an '
     + 'envelope for a DIFFERENT quantity, and borrowing one for its ceiling is an obfuscated literal rather '
     + 'than a bound (spec-v1797).',
-  'pulm-v91.js:goldSpirometry': 'An FEV1 percent predicted, and it needs no fence: `gold-spirometry`, '
-    + '`bode-index`, `bronchiectasis-bsi` and `faced-bronchiectasis` give the IDENTICAL reading at 80, 160 '
-    + 'and 999999 percent, because every one of those instruments has an open-ended top band (GOLD 1 is '
-    + '">= 80%"). There is no wrong answer to fix, and no individual maximum is published (spec-v1826).',
   'pulmnod-v115.js:fleischner2017': 'A lung-nodule diameter in mm. Not an envelope question but a SCOPE '
     + 'one: the 2017 statement is guidance for incidental pulmonary NODULES, and the nodule/mass boundary '
     + 'is defined in the Fleischner Society glossary (Hansell DM et al, Radiology 2008;246(3):697-722), not '

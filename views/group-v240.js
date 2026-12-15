@@ -95,7 +95,7 @@ export const renderers = {
     note(root, 'Predicted 6-minute walk (Enright-Sherrill 1998): sex-specific equation from height, age, weight. Lower limit = predicted - 153 m (men) / - 139 m (women).');
     root.appendChild(select('Sex', 'smwd-sex', SEX));
     root.appendChild(numInput('Height (cm)', 'smwd-height', { min: '0' }));
-    root.appendChild(numInput('Age (years)', 'smwd-age', { min: '0' }));
+    root.appendChild(numInput('Age (years, 40 to 80)', 'smwd-age', { min: '40', max: '80' }));
     root.appendChild(numInput('Weight (kg)', 'smwd-weight', { min: '0' }));
     const o = out(); root.appendChild(o);
     wire(['smwd-sex', 'smwd-height', 'smwd-age', 'smwd-weight'], () => safe(o, () => {

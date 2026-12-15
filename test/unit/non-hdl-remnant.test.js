@@ -37,3 +37,12 @@ test('mmol/L unit preserved with a mmol/L target', () => {
   assert.equal(r.target, 3.4);
   assert.equal(r.nonHdl, 3.9);
 });
+
+// spec-v2028
+test('a negative HDL or LDL is refused, not added to the non-HDL or remnant', () => {
+  const h = nonHdlRemnant({ totalChol: 200, hdl: -1 });
+  assert.equal(h.valid, false);
+  assert.match(h.message, /HDL cholesterol must be at least 0/);
+  assert.equal(nonHdlRemnant({ totalChol: 200, hdl: 50, ldl: -1 }).valid, false);
+  assert.equal(nonHdlRemnant({ totalChol: 200, hdl: 50, ldl: 120 }).nonHdl, 150);
+});

@@ -59,3 +59,14 @@ test('mayo-spn names a lesion over 30 mm as a mass outside the model', () => {
   assert.equal(nodule.outsidePopulation, false);
   assert.doesNotMatch(nodule.band, /mass/);
 });
+
+// spec-v2028: the pretest tier is read from the unrounded probability.
+test('4.95% is low (printed 4.95), and 65.006% is high', () => {
+  const lo = mayoSpn({ age: 82.75, diameter: 5 });
+  assert.equal(lo.tier, 'low');
+  assert.equal(lo.pct, 4.95);
+  assert.equal(lo.abnormal, false);
+  const hi = mayoSpn({ age: 60, diameter: 19.5, smoking: true, spiculation: true, upperlobe: true });
+  assert.equal(hi.tier, 'high');
+  assert.equal(hi.pct, 65.01);
+});

@@ -105,7 +105,7 @@ export default [
       { dom: 'rr-smoke', arg: 'smoker', kind: 'bool', label: 'Current smoker' },
       { dom: 'rr-fh', arg: 'familyHx', kind: 'bool', label: 'Family history of premature MI' },
       { dom: 'rr-dm', arg: 'diabetic', kind: 'bool', label: 'Diabetes mellitus' },
-      { dom: 'rr-a1c', arg: 'hba1c', kind: 'number', label: 'HbA1c (optional, diabetic women)', unit: '%' },
+      { dom: 'rr-a1c', arg: 'hba1c', kind: 'number', label: 'HbA1c (needed for a diabetic woman; not used for men)', unit: '%', min: 0, max: 25 },
     ],
   },
   {

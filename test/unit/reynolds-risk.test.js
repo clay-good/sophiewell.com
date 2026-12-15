@@ -34,7 +34,8 @@ test('extreme fuzzed inputs clamp risk to [0,100]', () => {
   // spec-v1823: the total cholesterol and the hsCRP sit at the top of their own envelopes now rather than
   // at 1e9. The model clamps both (600 mg/dL, 100 mg/L) and is monotone in each, so an impossible value
   // used to read a risk band; past the envelope it is refused, and the clamp holds inside it.
-  const r = reynoldsRisk({ age: 130, male: false, sbp: 300, totalChol: 5000, hdl: 1, hsCrp: 2000, smoker: true, familyHx: true, diabetic: true, hba1c: 1e9 });
+  // spec-v2028: the HbA1c is refused past 25% now too (it was clamped there), so it sits at 25.
+  const r = reynoldsRisk({ age: 130, male: false, sbp: 300, totalChol: 5000, hdl: 1, hsCrp: 2000, smoker: true, familyHx: true, diabetic: true, hba1c: 25 });
   assert.ok(r.risk >= 0 && r.risk <= 100 && Number.isFinite(r.risk));
 });
 
@@ -73,4 +74,21 @@ test('the men\'s cohort ends below 80; the women\'s has no stated ceiling', () =
   assert.equal(at80.valid, false);
   assert.match(at80.band, /ages 50 to under 80/);
   assert.equal(reynoldsRisk({ age: 85, male: false, sbp: 120, totalChol: 260, hdl: 45, hsCrp: 2 }).valid, true);
+});
+
+// spec-v2028: the women's model scores diabetes only through the HbA1c term.
+test('a diabetic woman with no HbA1c is asked for it, not scored as non-diabetic', () => {
+  const base = { age: 60, male: false, sbp: 140, smoker: true, totalChol: 260, hdl: 45, hsCrp: 4.5, familyHx: true };
+  const r = reynoldsRisk({ ...base, diabetic: true });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /^Enter the HbA1c/);
+  assert.equal(reynoldsRisk({ ...base, diabetic: true, hba1c: 7 }).risk, 41.4);
+  assert.equal(reynoldsRisk({ ...base, diabetic: true, hba1c: -1 }).valid, false);
+  assert.equal(reynoldsRisk({ ...base, diabetic: false }).risk, 18.9);
+});
+
+// spec-v2028: the HbA1c range is checked above the sex/diabetes branch, so the declared maximum holds everywhere.
+test('an HbA1c past 25% is refused for a man or a non-diabetic woman too', () => {
+  assert.equal(reynoldsRisk({ age: 60, male: true, sbp: 130, totalChol: 200, hdl: 50, hsCrp: 2, hba1c: 26.25 }).valid, false);
+  assert.equal(reynoldsRisk({ age: 60, male: false, sbp: 130, totalChol: 200, hdl: 50, hsCrp: 2, hba1c: 26.25 }).valid, false);
 });

@@ -206,7 +206,7 @@ const FINDERS = [
       + 'spec-v1797 both forbid one that is chosen rather than cited',
     isFinding: (l) => l.startsWith('  '),
     informational: [],
-    minJudged: 6,
+    minJudged: 5, // 6 until spec-v2028 guarded goldSpirometry's negative FEV1, retiring its row
   },
   {
     probe: 'probe-envelope-unbounded.mjs',
