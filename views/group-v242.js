@@ -77,7 +77,7 @@ export const renderers = {
     postureNote(root);
   },
   'wbgt'(root) {
-    note(root, 'Wet-bulb globe temperature (ISO 7243): outdoor = 0.7·NWB + 0.2·globe + 0.1·dry; indoor = 0.7·NWB + 0.3·dry. Maps to work-rest flags.');
+    note(root, 'Wet-bulb globe temperature (ISO 7243): outdoor = 0.7·NWB + 0.2·globe + 0.1·dry; indoor = 0.7·NWB + 0.3·dry.');
     root.appendChild(select('Setting', 'wbgt-setting', [['outdoor', 'Outdoor (in sun)'], ['indoor', 'Indoor / shade']]));
     root.appendChild(unitField('Natural wet-bulb temperature', 'wbgt-nwb', TEMP_UNITS));
     root.appendChild(unitField('Globe temperature (outdoor only)', 'wbgt-globe', TEMP_UNITS));
