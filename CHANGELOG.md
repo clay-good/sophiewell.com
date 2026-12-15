@@ -74,6 +74,22 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   grade the measured ratio, not its rounding. VO2max refuses Bruce times outside its curve, and WBGT
   cites its paper instead of a wiki page. (spec-v2016)
 
+- Oncology, imaging and transfusion audit of 41 tools. IGCCCG survival figures follow the 2021 updates.
+  RECIST and LIPI decide on the exact change, not its rounding. TACO keeps its 12-hour window where TRALI
+  stops at 6, COMPASS-CAT scores cardiovascular risk only from two factors, and the MSKCC and IMDC survival
+  figures name the papers they come from. Lung-RADS, LI-RADS and O-RADS management wording matches the ACR
+  tables. (spec-v2018)
+
+- Rheumatology, dermatology and burn audit of 57 tools. RegiSCAR scores fever and resolution as its source
+  does, which lowers every total by 2. SLICC counts a direct Coombs only without hemolytic anemia, 2012 PMR
+  classification asks its entry criteria, and melanoma thickness is rounded to 0.1 mm before staging, as
+  AJCC 8th requires. (spec-v2017)
+
+- Audit of 35 tools across the remaining specialties. McIsaac and Centor refuse children under 3. The
+  cerebroplacental ratio uses Gramellini's 1.08 cutoff. OSHA lead removal and noise exposure follow the
+  regulation's own arithmetic. Quintero staging asks about the donor bladder instead of reading an
+  unticked box as stage II. (spec-v2023)
+
 - The deployed site no longer includes the repository's internal design documents. Every documentation
   link already pointed to GitHub. (spec-v2015)
 
