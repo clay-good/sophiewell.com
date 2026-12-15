@@ -82,8 +82,8 @@ export const renderers = {
     // page SAYS, not what it computes.
     root.appendChild(field('Sodium (mEq/L)', 'ss-na', { min: B.sodium.min, max: B.sodium.max, step: '1', placeholder: 'e.g. 140' }));
     root.appendChild(field('Potassium (mEq/L)', 'ss-k', { step: '0.1', placeholder: 'e.g. 4.0' }));
-    root.appendChild(field('Ionized calcium (mEq/L)', 'ss-ca', { step: '0.1', min: 0, placeholder: 'e.g. 2.4' }));
-    root.appendChild(field('Ionized magnesium (mEq/L)', 'ss-mg', { step: '0.1', min: 0, placeholder: 'e.g. 1.0' }));
+    root.appendChild(field('Ionized calcium (mEq/L; a lab value in mmol/L doubles)', 'ss-ca', { step: '0.1', min: 0, placeholder: 'e.g. 2.4' }));
+    root.appendChild(field('Ionized magnesium (mEq/L; a lab value in mmol/L doubles)', 'ss-mg', { step: '0.1', min: 0, placeholder: 'e.g. 1.0' }));
     root.appendChild(field('Chloride (mEq/L)', 'ss-cl', { step: '1', placeholder: 'e.g. 105' }));
     root.appendChild(field('Lactate (mEq/L)', 'ss-lac', { step: '0.1', min: 0, placeholder: 'e.g. 1.0' }));
     root.appendChild(field('Bicarbonate (mEq/L)', 'ss-hco3', { step: '0.1', min: 0, placeholder: 'e.g. 24' }));

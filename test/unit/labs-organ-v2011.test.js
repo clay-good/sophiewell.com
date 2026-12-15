@@ -77,3 +77,16 @@ test('FIB-4 and NFS do not rule out advanced fibrosis at 35 or under, and flag 6
   assert.match(nfsYoung.band, /does not exclude it/);
   assert.match(nafldFibrosis({ age: 70, bmi: 30, ifgDm: true, ast: 40, alt: 30, platelets: 180, albumin: 3.8 }).band, /cutoff of 0\.12/);
 });
+
+// Labs report ionized calcium and magnesium in mmol/L; the Stewart fields take mEq/L (twice that, both divalent).
+test('the Stewart SID fields say an ionized calcium or magnesium in mmol/L doubles', () => {
+  const props = describeCalculator({ id: 'stewart-sid-sig' }).inputSchema.properties;
+  assert.match(props['ss-ca'].description, /mmol\/L doubles/);
+  assert.match(props['ss-mg'].description, /mmol\/L doubles/);
+});
+
+// OPTN MELD/PELD policy notice (June 2022), Policy 9.1.E: PELD-Cr replaced the original PELD.
+test('the PELD note says OPTN now allocates on PELD-Cr', async () => {
+  const { peldScore } = await import('../../lib/hep-v125.js');
+  assert.match(peldScore({ albumin: 3, bilirubin: 4, inr: 1.5, ageUnder1: true }).note, /replaced it for allocation with PELD-Cr/);
+});
