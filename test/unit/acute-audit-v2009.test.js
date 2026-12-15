@@ -39,3 +39,47 @@ test('heart: a complete form still scores, string grades included', () => {
   assert.equal(heart({ history: '1', ekg: '0', age: '1', riskFactors: '1', troponin: '0' }).score, 3);
   assert.equal(heart({ history: 0, ekg: 0, age: 0, riskFactors: 0, troponin: 0 }).score, 0);
 });
+
+import { ottawaAnkle } from '../../lib/scoring-v4.js';
+
+test('ottawa-ankle: the no-imaging reading carries no in-house words', () => {
+  const r = ottawaAnkle({});
+  assert.match(r.band, /No imaging indicated/);
+  assert.doesNotMatch(r.band, /spec|deferred/i);
+});
+
+import { airwayResistance } from '../../lib/airway-resistance-v927.js';
+
+test('airway-resistance: a negative peak or plateau is refused, not read as a usual resistance', () => {
+  assert.equal(airwayResistance({ peakPressure: -5, plateauPressure: -12, inspiratoryFlow: 60 }).valid, false);
+  assert.equal(airwayResistance({ peakPressure: 20, plateauPressure: -2, inspiratoryFlow: 60 }).valid, false);
+  assert.equal(airwayResistance({ peakPressure: 30, plateauPressure: 25, inspiratoryFlow: 60 }).valid, true);
+});
+
+import { shuntFraction } from '../../lib/hemo-v194.js';
+
+test('shunt-fraction: a 2% shunt is not called "within the 4-10% range"', () => {
+  // Hb 15, PAO2 600, SaO2 100, PaO2 550, SvO2 75, PvO2 40 -> a small shunt.
+  const r = shuntFraction({ hb: 15, pAO2: 600, sao2: 100, pao2: 550, svo2: 75, pvo2: 40 });
+  assert.equal(r.valid, true);
+  assert.ok(r.pct >= 0 && r.pct < 4, `pct ${r.pct}`);
+  assert.doesNotMatch(r.band, /within/);
+});
+
+import { wintersFormula } from '../../lib/clinical-v4.js';
+
+test('winters: a raised bicarbonate is refused, not read as a concurrent respiratory alkalosis', () => {
+  assert.throws(() => wintersFormula({ hco3: 32, measuredPaco2: 45 }), /metabolic acidosis/);
+  assert.throws(() => wintersFormula({ hco3: 24 }), /metabolic acidosis/);
+  const r = wintersFormula({ hco3: 14, measuredPaco2: 29 });
+  assert.equal(r.expectedPaco2Low, 27);
+  assert.equal(r.secondaryDisorder, 'Appropriate respiratory compensation.');
+});
+
+import { canadianSyncope } from '../../lib/scoring-v5.js';
+
+test('canadian-syncope: an ED diagnosis of both vasovagal and cardiac syncope is refused', () => {
+  assert.throws(() => canadianSyncope({ edxVasovagal: true, edxCardiac: true }), /cannot be both/);
+  assert.equal(canadianSyncope({ edxCardiac: true, heartDisease: true }).score, 3);
+  assert.equal(canadianSyncope({ edxVasovagal: true, vasovagalPredisp: true }).score, -3);
+});
