@@ -36,11 +36,15 @@ test('7/8 severe->moderate boundary', () => {
 test('max 25 -> no ED; the Q2-Q5 zero option is a valid answer', () => {
   assert.equal(iief5({ q1: 5, q2: 5, q3: 5, q4: 5, q5: 5 }).score, 25);
   assert.equal(iief5({ q1: 5, q2: 5, q3: 5, q4: 5, q5: 5 }).bandLabel, 'No erectile dysfunction');
-  // All no-attempt zeros on Q2-Q5 with Q1=1 -> total 1, severe band (<=7).
+  // spec-v2021: all no-attempt zeros on Q2-Q5 with Q1=1 -> total 1. Rosen 1999 banded "a range of scores, 5-25"
+  // (abstract, PMID 10637462), so a total under 5 is not graded; this used to assert "Severe ED".
   const z = iief5({ q1: 1, q2: 0, q3: 0, q4: 0, q5: 0 });
   assert.equal(z.valid, true);
   assert.equal(z.score, 1);
-  assert.equal(z.bandLabel, 'Severe ED');
+  assert.equal(z.bandLabel, 'Not graded');
+  assert.doesNotMatch(z.band, /severe|diagnostic threshold/i);
+  assert.equal(iief5({ q1: 4, q2: 0, q3: 0, q4: 0, q5: 0 }).bandLabel, 'Not graded');
+  assert.equal(iief5({ q1: 5, q2: 0, q3: 0, q4: 0, q5: 0 }).bandLabel, 'Severe ED'); // 5 is the bottom of severe
 });
 
 test('blank item -> valid:false complete-the-fields', () => {
