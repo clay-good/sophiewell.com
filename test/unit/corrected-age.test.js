@@ -31,6 +31,15 @@ test('correction never drives corrected age below 0', () => {
   assert.ok(r.correctedMonths >= 0, `expected >= 0, got ${r.correctedMonths}`);
 });
 
+// spec-v2010: before term-equivalent age the clamp printed "Corrected age 0 months" for a 28-week infant.
+test('before the term-equivalent date it says so and gives the postmenstrual age', () => {
+  const r = correctedAge({ chronoMonths: 1, gaWeeks: 24 });
+  assert.equal(r.termEquivalent, false);
+  assert.equal(r.postmenstrualWeeks, 28.3);
+  assert.match(r.band, /Not yet at term-equivalent age: postmenstrual age 28\.3 weeks/);
+  assert.doesNotMatch(r.band, /Corrected age 0 months/);
+});
+
 test('guards: missing input, implausible GA -> valid:false', () => {
   assert.equal(correctedAge({ chronoMonths: 6 }).valid, false);
   assert.equal(correctedAge({ gaWeeks: 30 }).valid, false);

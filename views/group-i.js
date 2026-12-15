@@ -275,8 +275,8 @@ export const renderers = {
     noticeBlock(root);
     root.appendChild(field('Patient age (years)', 'pet-age', { placeholder: '4' }));
     root.appendChild(selectField('Tube type', 'pet-cuffed', [
-      { value: 'uncuffed', text: 'Uncuffed (age/4 + 4)' },
-      { value: 'cuffed',   text: 'Cuffed (age/4 + 3.5)' },
+      { value: 'uncuffed', text: 'Uncuffed (age/4 + 4 from age 2)' },
+      { value: 'cuffed',   text: 'Cuffed (age/4 + 3.5 from age 2)' },
     ]));
     const o = out(); root.appendChild(o);
     const run = () => safe(o, () => {
@@ -290,7 +290,9 @@ export const renderers = {
         { label: 'Tube size', value: `${r.sizeMm} mm internal diameter (${r.cuffed ? 'cuffed' : 'uncuffed'})` },
         { label: 'Depth of insertion', value: `${r.depthCm} cm at the lip` },
       ]);
-      o.appendChild(el('p', { class: 'muted', text: 'Standard pediatric airway formulas; verify against bedside assessment.' }));
+      o.appendChild(el('p', { class: 'muted', text: ageYears < 2
+        ? 'Under 2 years the size is the AHA PALS fixed size, not the age formula. Have tubes 0.5 mm smaller and larger ready; verify against bedside assessment.'
+        : 'Standard pediatric airway formulas; verify against bedside assessment.' }));
     });
     ['pet-age', 'pet-cuffed'].forEach((id) => {
       document.getElementById(id).addEventListener('input', run);

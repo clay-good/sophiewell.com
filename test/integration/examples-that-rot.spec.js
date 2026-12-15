@@ -47,7 +47,7 @@ test('preg-dating: the redating comparison is made on the day of the scan', asyn
   await page.waitForTimeout(350);
   const text = (await page.locator('#q-results').innerText()).replace(/\s+/g, ' ');
   expect(text).toMatch(/LMP-derived EDD/);
-  expect(text).toMatch(/Discordance at the ultrasound date: 3 days \(T1 threshold 7\)/);
+  expect(text).toMatch(/Discordance at the ultrasound date: 3 days \(ACOG redates at more than 7 days at this gestational age\)/);
   expect(text).toMatch(/Within accepted limit/);
 });
 

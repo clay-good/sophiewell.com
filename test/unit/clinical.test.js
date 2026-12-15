@@ -135,6 +135,20 @@ test('naegele: LMP 2025-01-01 -> due 2025-10-08', () => {
   assert.equal(r.dueDate, '2025-10-08');
   assert.equal(r.gestationalWeeks, 0);
 });
+// spec-v2010: the browser path reads the clock, and "today" is the reader's calendar day, not the UTC one.
+test('naegele: 10 pm in Los Angeles on March 14 is still March 14', (t) => {
+  const tz = process.env.TZ;
+  process.env.TZ = 'America/Los_Angeles';
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-03-15T05:00:00Z') });
+  try {
+    const r = C.naegele({ lmpIso: '2026-03-01' });
+    assert.equal(r.gestationalWeeks, 1);
+    assert.equal(r.gestationalDays, 6);
+  } finally {
+    t.mock.timers.reset();
+    if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz;
+  }
+});
 
 // --- QTc -----------------------------------------------------------------
 test('qtc: QT 400ms HR 60bpm -> all formulas ~ 400', () => {

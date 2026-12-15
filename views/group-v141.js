@@ -157,7 +157,9 @@ export const renderers = {
       if (!r.valid) { showInvalid(o, r); return; }
       resultRow(o, [
         { text: r.band, cls: null },
-        { label: 'Corrected age', value: `${r.correctedMonths} months` },
+        r.termEquivalent === false
+          ? { label: 'Postmenstrual age', value: `${r.postmenstrualWeeks} weeks` }
+          : { label: 'Corrected age', value: `${r.correctedMonths} months` },
         { label: 'Prematurity', value: `${r.prematurityWeeks} weeks` },
       ]);
       note(o, r.note);

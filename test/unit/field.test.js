@@ -208,6 +208,16 @@ test('pediatricEtt: age 8 uncuffed -> 6.0 mm, depth 18 cm', () => {
   assert.equal(r.sizeMm, 6);
   assert.equal(r.depthCm, 18);
 });
+// spec-v2010: PALS 2010 (Circulation 2010;122:S876, "Endotracheal Tube Size") gives fixed sizes under 2;
+// the formula gave a newborn a 4.0 mm uncuffed tube.
+test('pediatricEtt: under 2 uses the PALS fixed sizes, not the age formula', () => {
+  assert.equal(pediatricEtt({ ageYears: 0, cuffed: false }).sizeMm, 3.5);
+  assert.equal(pediatricEtt({ ageYears: 0.5, cuffed: true }).sizeMm, 3);
+  assert.equal(pediatricEtt({ ageYears: 1, cuffed: false }).sizeMm, 4);
+  assert.equal(pediatricEtt({ ageYears: 1.5, cuffed: true }).sizeMm, 3.5);
+  assert.equal(pediatricEtt({ ageYears: 2, cuffed: false }).sizeMm, 4.5);
+  assert.equal(pediatricEtt({ ageYears: 2, cuffed: true }).sizeMm, 4);
+});
 test('pediatricEtt: rejects out-of-range age', () => {
   assert.throws(() => pediatricEtt({ ageYears: -1, cuffed: false }));
 });

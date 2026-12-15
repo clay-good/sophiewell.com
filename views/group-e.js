@@ -840,7 +840,7 @@ export const renderers = {
         const atScan = us ? V4.eddFromLmp({ lmpIso: lmp, todayIso: us }) : lmpRes;
         const d = V4.pregnancyDiscordance({ lmpGaDays: atScan.gaDays, usGaDays: usRes.gaDays });
         lines.push(el('li', {
-          text: `Discordance at the ultrasound date: ${d.differenceDays} days (T${d.trimester} threshold ${d.redateThreshold}). `
+          text: `Discordance at the ultrasound date: ${d.differenceDays} days (ACOG redates at more than ${d.redateThreshold} days at this gestational age). `
             + `${d.discordant ? 'Consider redating to ultrasound.' : 'Within accepted limit.'}`,
         }));
       }

@@ -86,3 +86,14 @@ test('eos-calculator: an unstated GBS status takes the Unknown coefficient, not 
   assert.equal(noAbx.priorRisk, negative.priorRisk);
   assert.match(noAbx.band, /Intrapartum antibiotics were not stated/);
 });
+
+// spec-v2010: Puopolo 2011 fitted the model on infants born at 34 weeks or later; 24 weeks read 999.98 per 1,000.
+test('refuses gestational ages below 34 weeks, answers at 34', () => {
+  const base = { incidence: '0.5', tempF: 98.6, rom: 1, gbs: 'negative', abx: 'none', exam: 'well' };
+  for (const ga of [24, 33.9]) {
+    const r = eosCalculator({ ...base, ga });
+    assert.equal(r.valid, false);
+    assert.match(r.message, /34 weeks or later/);
+  }
+  assert.equal(eosCalculator({ ...base, ga: 34 }).valid, true);
+});
