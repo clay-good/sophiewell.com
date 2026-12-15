@@ -34,3 +34,27 @@ test('osi only (no ABG): FiO2 0.5, MAP 12, SpO2 90 -> OSI 6.7 mild, OI null', ()
 test('oxygenation-index rejects impossible input', () => {
   assert.throws(() => oxygenationIndex({ fio2: 0, map: 15, pao2: 80 }), /fio2/);
 });
+
+// spec-v2032: the cited PALICC-2 (Emeriaud 2023, PMC9848214, Table 1, DS 1.4.5) has two grades on invasive
+// ventilation: mild/moderate OI < 16 or OSI < 12, severe OI >= 16 or OSI >= 12. The tile used PALICC-1's
+// 7.5 / 12.3 OSI cuts, so an OSI of 12.0 read "moderate".
+test('spec-v2032: OSI 12.0 is severe by PALICC-2, not moderate', () => {
+  const r = oxygenationIndex({ fio2: 0.6, map: 18, spo2: 90 });
+  assert.equal(r.osi, 12);
+  assert.match(r.osiBand, /severe/);
+});
+test('spec-v2032: OI 6 and OI 11.3 are one grade, mild/moderate', () => {
+  assert.match(oxygenationIndex({ fio2: 0.5, map: 12, pao2: 100 }).oiBand, /mild\/moderate/);
+  assert.match(oxygenationIndex({ fio2: 0.6, map: 15, pao2: 80 }).oiBand, /mild\/moderate/);
+});
+test('spec-v2032: an OSI from an SpO2 above 97% is not graded (PALICC-2 Table 1 note b)', () => {
+  const r = oxygenationIndex({ fio2: 1.0, map: 15, spo2: 99 });
+  assert.equal(r.osi, 15.2);
+  assert.doesNotMatch(r.osiBand, /pediatric ARDS/);
+  assert.match(r.osiBand, /97%/);
+});
+test('spec-v2032: the printed OSI agrees with its grade at the 12 cut', () => {
+  const r = oxygenationIndex({ fio2: 0.6, map: 17.94, spo2: 90 }); // 11.96
+  assert.notEqual(r.osi, 12);
+  assert.match(r.osiBand, /mild\/moderate/);
+});
