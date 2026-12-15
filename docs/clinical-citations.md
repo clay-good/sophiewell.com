@@ -469,9 +469,10 @@ Citation: Juurlink DN, Gosselin S, Kielstein JT, et al; EXTRIP Workgroup.
 Extracorporeal Treatment for Salicylate Poisoning: Systematic Review and
 Recommendations From the EXTRIP Workgroup. Ann Emerg Med. 2015;66(2):165-181.
 Logic: hemodialysis (intermittent HD preferred) recommended when salicylate
->100 mg/dL acute (>90 with impaired kidneys), altered mental status, new
-hypoxemia requiring oxygen, or arterial pH <=7.20; suggested when standard
-therapy fails. The Done nomogram is not used. Salicylate MW 138.12: 1 mmol/L
+>100 mg/dL (>90 with impaired kidneys), altered mental status, new hypoxemia
+requiring oxygen, or standard therapy deemed to be failing; suggested when
+salicylate >90 mg/dL (>80 with impaired kidneys) or arterial pH <=7.20. The
+level thresholds apply to acute and chronic poisoning alike. The Done nomogram is not used. Salicylate MW 138.12: 1 mmol/L
 = 13.81 mg/dL.
 Worked example: acute salicylate 110 mg/dL -> hemodialysis recommended (level
 >100 mg/dL).

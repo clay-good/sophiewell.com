@@ -12,9 +12,10 @@ test('acute level over 100 mg/dL -> hemodialysis recommended, criterion named', 
   assert.equal(r.levelMgDl, 110);
 });
 
-test('arterial pH 7.20 or below -> recommended regardless of level', () => {
+// spec-v2026: the EXTRIP abstract (PMID 25986310) grades pH 7.20 or below as SUGGESTED (2D); the old expectation said recommended.
+test('arterial pH 7.20 or below -> suggested regardless of level', () => {
   const r = salicylateToxicity({ pH: 7.18 });
-  assert.match(r.recommendation, /recommended/i);
+  assert.match(r.recommendation, /Hemodialysis suggested/);
   assert.match(r.criteriaText, /pH/);
 });
 
@@ -30,9 +31,11 @@ test('impaired kidney + level over 90 -> recommended', () => {
   assert.match(r.criteriaText, /90 mg\/dL with impaired kidney/);
 });
 
-test('standard therapy failing only -> suggested, not recommended', () => {
+// spec-v2026: the EXTRIP abstract recommends ECTR "for those in whom standard therapy is deemed to be failing (1D)";
+// the old expectation said suggested.
+test('standard therapy failing only -> recommended', () => {
   const r = salicylateToxicity({ standardTherapyFailing: true });
-  assert.match(r.recommendation, /suggested/i);
+  assert.match(r.recommendation, /Hemodialysis recommended/);
 });
 
 test('low level, no clinical criteria -> no listed criterion met', () => {
@@ -90,4 +93,25 @@ test('spec-v1740: a negative salicylate level is refused, not read as no level',
   assert.doesNotMatch(neg.recommendation, /No listed EXTRIP/);
   assert.notEqual(salicylateToxicity({ ...ex, level: 0 }).valid, false);
   assert.match(salicylateToxicity(ex).recommendation, /Hemodialysis recommended/);
+});
+
+test('spec-v2026: the level thresholds are not limited to acute poisoning', () => {
+  // EXTRIP: "High salicylate concentrations warrant extracorporeal treatment regardless of signs and symptoms".
+  const r = salicylateToxicity({ level: 120, unit: 'mgdl', poisoningType: 'chronic' });
+  assert.match(r.recommendation, /Hemodialysis recommended/);
+  assert.match(r.criteriaText, /over 100 mg\/dL/);
+  assert.match(r.recommendation, /apply to chronic poisoning as well as acute/);
+});
+
+test('spec-v2026: the suggested level thresholds (over 90; over 80 with impaired kidneys)', () => {
+  const s90 = salicylateToxicity({ level: 95, unit: 'mgdl', poisoningType: 'acute' });
+  assert.match(s90.recommendation, /Hemodialysis suggested/);
+  assert.match(s90.criteriaText, /over 90 mg\/dL/);
+  const at90 = salicylateToxicity({ level: 90, unit: 'mgdl', poisoningType: 'acute' });
+  assert.match(at90.recommendation, /No listed EXTRIP/);
+  const s80 = salicylateToxicity({ level: 85, unit: 'mgdl', impairedKidney: true });
+  assert.match(s80.recommendation, /Hemodialysis suggested/);
+  assert.match(s80.criteriaText, /over 80 mg\/dL with impaired kidney/);
+  const at80 = salicylateToxicity({ level: 80, unit: 'mgdl', impairedKidney: true });
+  assert.match(at80.recommendation, /No listed EXTRIP/);
 });
