@@ -49,3 +49,11 @@ test('OA2: an unknown category returns null', () => {
   assert.equal(denialRoute({ category: 'no-such-reason' }), null);
   assert.equal(denialRoute({ category: '' }), null);
 });
+
+// spec-v2027: a duplicate-claim denial linked to the NDC converter and a
+// coordination-of-benefits denial to the records-request letter; each next step
+// names a different job (a distinct-service modifier; billing the secondary payer).
+test('v2027: duplicate routes to the X-modifier selector, COB to the COB calculator', () => {
+  assert.equal(DENIAL_ROUTES.duplicate.tile, 'modifier-x-selector');
+  assert.equal(DENIAL_ROUTES.cob.tile, 'cob-calc');
+});
