@@ -474,7 +474,8 @@ export const renderers = {
     for (const [l, id] of components) {
       root.appendChild(el('p', {}, [
         el('label', { for: id, text: l }), el('br'),
-        el('select', { id }, [0, 1, 2].map((n) => el('option', { value: String(n), text: String(n) }))),
+        // spec-v2009: a "not graded" first option, so a troponin not yet back is not scored 0.
+        el('select', { id }, [el('option', { value: '', text: '— choose —' }), ...[0, 1, 2].map((n) => el('option', { value: String(n), text: String(n) }))]),
       ]));
     }
     const o = out(); root.appendChild(o);
@@ -482,10 +483,11 @@ export const renderers = {
     if (deriv) root.appendChild(deriv);
     const run = () => safe(o, () => {
       const inputs = {
-        history: nv('h-hist'), ekg: nv('h-ekg'), age: nv('h-age'),
-        riskFactors: nv('h-rf'), troponin: nv('h-trop'),
+        history: nvOrNull('h-hist'), ekg: nvOrNull('h-ekg'), age: nvOrNull('h-age'),
+        riskFactors: nvOrNull('h-rf'), troponin: nvOrNull('h-trop'),
       };
-      const r = S4.heart(inputs);
+      let r;
+      try { r = S4.heart(inputs); } catch (err) { if (deriv) clearDerivationSteps(deriv); throw err; }
       o.appendChild(el('h2', { text: `HEART ${r.score}` }));
       const heartLine = el('p', { text: r.band });
       const hs = heartSeverity(r.score);
@@ -501,7 +503,7 @@ export const renderers = {
     const items = [
       ['Age >= 50', 'pc-age'], ['HR >= 100', 'pc-hr'], ['SaO2 < 95%', 'pc-sao2'],
       ['Hemoptysis', 'pc-hemo'], ['Estrogen use', 'pc-estrogen'],
-      ['Prior VTE', 'pc-vte'], ['Recent surgery / trauma', 'pc-surg'],
+      ['Prior VTE', 'pc-vte'], ['Surgery or trauma within 4 weeks', 'pc-surg'],
       ['Unilateral leg swelling', 'pc-leg'],
     ];
     for (const [l, id] of items) root.appendChild(checkbox(l, id));
