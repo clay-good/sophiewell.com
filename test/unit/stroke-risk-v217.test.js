@@ -51,10 +51,10 @@ test('plan: half-point comorbidities', () => {
 test('plan: invalid without age', () => { assert.equal(plan({}).valid, false); });
 
 test('sits-sich: high band', () => {
-  // ap 2, nihss15 -> 2, glu200 -> 2, sbp150 -> 1, wt80 -> 0, age75 -> 1, onset 1, htn 1 = 10
+  // spec-v2030: aspirin + clopidogrel 3 (was 2), nihss15 -> 2, glu200 -> 2, sbp150 -> 1, wt80 -> 0, age75 -> 1, onset 1, htn 1 = 11
   const r = sitsSich({ antiplatelet: '2', nihss: 15, glucose: 200, sbp: 150, weight: 80, age: 75, onset180: true, hypertension: true });
-  assert.equal(r.score, 10);
-  assert.match(r.band, /high/);
+  assert.equal(r.score, 11);
+  assert.match(r.band, /highest/);
 });
 test('sits-sich: low band', () => {
   const r = sitsSich({ antiplatelet: '0', nihss: 5, glucose: 100, sbp: 130, weight: 70, age: 60 });
@@ -81,4 +81,18 @@ test('ogilvy-carter: sum of five', () => {
 });
 test('ogilvy-carter: zero', () => {
   assert.equal(ogilvyCarter({}).score, 0);
+});
+
+// spec-v2030: Mazya 2012 (abstract, PMID 22442178) states the score "ranged from 0 to 12 points";
+// Sung 2014 BMC Neurol 14:39, Table 1 (PMC3941257) reprints the table: aspirin + clopidogrel 3,
+// aspirin alone 2. The tile scored them 2 and 1, so its maximum was 11, and it printed ECASS II
+// rates (~5%, ~9%, ~23%) from another cohort as if they were Mazya's.
+test('sits-sich: aspirin + clopidogrel scores 3 and aspirin alone 2 (Mazya 2012, 0 to 12)', () => {
+  const base = { nihss: 5, glucose: 100, sbp: 130, weight: 70, age: 60 };
+  assert.equal(sitsSich({ ...base, antiplatelet: '2' }).score, 3);
+  assert.equal(sitsSich({ ...base, antiplatelet: '1' }).score, 2);
+  const max = sitsSich({ antiplatelet: '2', nihss: 20, glucose: 200, sbp: 160, weight: 100, age: 80, onset180: true, hypertension: true });
+  assert.equal(max.score, 12);
+  assert.doesNotMatch(max.band, /23%/);
+  assert.doesNotMatch(max.note, /0-15/);
 });

@@ -124,8 +124,8 @@ export const renderers = {
     postureNote(root);
   },
   'sits-sich'(root) {
-    note(root, 'SITS-SICH (Mazya 2012): antiplatelet + NIHSS band + glucose + SBP + weight + age + onset + hypertension (0-15). Predicts symptomatic ICH after IV alteplase.');
-    root.appendChild(select('Antiplatelet therapy', 'sits-ap', [['0', 'None (0)'], ['1', 'Aspirin alone (1)'], ['2', 'Aspirin + clopidogrel (2)']]));
+    note(root, 'SITS-SICH (Mazya 2012): antiplatelet + NIHSS band + glucose + SBP + weight + age + onset + hypertension (0-12). Predicts symptomatic ICH after IV alteplase.');
+    root.appendChild(select('Antiplatelet therapy', 'sits-ap', [['0', 'None (0)'], ['1', 'Aspirin alone (+2)'], ['2', 'Aspirin + clopidogrel (+3)']]));
     root.appendChild(num('Admission NIHSS', 'sits-nihss', { min: '0', max: '42' }));
     root.appendChild(num('Blood glucose (mg/dL)', 'sits-glu', { min: '0' }));
     root.appendChild(num('Systolic BP (mmHg)', 'sits-sbp', { max: 500, min: '0' }));
