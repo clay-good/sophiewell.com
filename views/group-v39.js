@@ -98,9 +98,9 @@ export const renderers = {
   // ----- 2.2 bap-65 -----------------------------------------------------
   'bap-65'(root) {
     note(root, 'BAP-65 class: the class is built from the count of three acute variables, with age > 65 splitting class I from II only when no acute variable is present. Check each item that is present.');
-    root.appendChild(checkField('BUN >= 25 mg/dL (>= 8.9 mmol/L)', 'bp-bun'));
+    root.appendChild(checkField('BUN > 25 mg/dL (> 8.9 mmol/L)', 'bp-bun'));
     root.appendChild(checkField('Altered mental status', 'bp-ams'));
-    root.appendChild(checkField('Pulse >= 109 beats/min', 'bp-pulse'));
+    root.appendChild(checkField('Pulse > 109 beats/min (110 or more)', 'bp-pulse'));
     root.appendChild(checkField('Age > 65 years', 'bp-age'));
     const o = out(); root.appendChild(o);
     wire(['bp-bun', 'bp-ams', 'bp-pulse', 'bp-age'], () => safe(o, () => {

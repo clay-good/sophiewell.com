@@ -2926,3 +2926,15 @@ test('spec-v1122: the higher bands rule in from a subset', () => {
   assert.equal(r.floorOnly, false);
   assert.match(r.band, /High \(~40-50%\)/);
 });
+
+// spec-v2008: the lib counts only the >= 75 band when both age boxes are ticked
+// (spec-v1682), but the show-your-work panel summed both and printed a total one
+// higher than the result line above it.
+test('chads components sum equals chadsVasc() with BOTH age boxes ticked', () => {
+  const inputs = {
+    chf: false, hypertension: true, ageGte75: true, diabetes: false,
+    strokeOrTia: false, vascularDisease: false, ageGte65: true, female: false,
+  };
+  assert.equal(chadsVasc(inputs).total, 3);
+  assert.equal(sumComponents(META.chads, inputs), 3);
+});

@@ -53,7 +53,7 @@ function render(o, r, valueLabel, value) {
 
 export const renderers = {
   'simplified-revised-geneva'(root) {
-    note(root, 'Simplified Revised Geneva (Klok 2008): age > 65, previous DVT/PE, surgery/fracture, malignancy, limb pain, hemoptysis, palpation pain + edema, HR band (0-8). Unlikely 0-2, likely >= 3.');
+    note(root, 'Simplified Revised Geneva (Klok 2008): age > 65, previous DVT/PE, surgery/fracture, malignancy, limb pain, hemoptysis, palpation pain + edema, HR band (0-9). Unlikely 0-2, likely >= 3.');
     root.appendChild(num('Heart rate (bpm)', 'sg-hr', { max: 400, min: '0' }));
     const items = [['sg-age', 'ageOver65', 'Age > 65 (+1)'], ['sg-vte', 'priorVte', 'Previous DVT/PE (+1)'], ['sg-surg', 'surgeryFracture', 'Surgery or fracture <= 1 month (+1)'], ['sg-malig', 'malignancy', 'Active malignancy (+1)'], ['sg-limb', 'limbPain', 'Unilateral lower-limb pain (+1)'], ['sg-hemo', 'hemoptysis', 'Hemoptysis (+1)'], ['sg-palp', 'palpationEdema', 'Pain on deep venous palpation + unilateral edema (+1)']];
     for (const [id, , label] of items) root.appendChild(check(label, id));

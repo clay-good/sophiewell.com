@@ -1,5 +1,5 @@
 // spec-v114 2.2: BAP-65 class (Tabak 2009). Class from the count of three acute
-// variables (BUN>=25, AMS, pulse>=109); age>65 splits I from II at zero acute
+// variables (BUN>25, AMS, pulse>109); age>65 splits I from II at zero acute
 // variables only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,4 +37,12 @@ test('classes IV and V are flagged abnormal; I-III are not', () => {
   assert.equal(bap65({ bun: true }).abnormal, false);
   assert.equal(bap65({ bun: true, ams: true }).abnormal, true);
   assert.equal(bap65({ bun: true, ams: true, pulse: true }).abnormal, true);
+});
+
+// spec-v2008: Tabak 2009 (PMID 19786679, abstract) defines the acute variables as
+// BUN "greater than 25 mg/dL" and pulse "greater than 109/min"; the tile said >= on both.
+test('the met list states the source thresholds, > 25 and > 109', () => {
+  const r = bap65({ bun: true, ams: false, pulse: true, ageOver65: false });
+  assert.match(r.met, /BUN > 25 mg\/dL/);
+  assert.match(r.met, /pulse > 109\/min/);
 });
