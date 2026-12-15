@@ -2126,7 +2126,7 @@ export const renderers = {
       ['9', '9 - Terminally ill'],
     ];
     root.appendChild(el('p', {}, [
-      el('label', { for: 'cf-level', text: 'CFS level (Rockwood 2005 / Dalhousie 2020 v2 wording)' }), el('br'),
+      el('label', { for: 'cf-level', text: 'CFS level (version 2.0 names)' }), el('br'),
       el('select', { id: 'cf-level' }, descriptors.map(([v, t]) => el('option', { value: v, text: t }))),
     ]));
     const o = out(); root.appendChild(o);

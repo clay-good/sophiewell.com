@@ -906,7 +906,7 @@ export default [
   },
   {
     id: 'cfs',
-    summary: 'Clinical Frailty Scale (Rockwood 2005): one level 1 (very fit) to 9 (terminally ill), with the level descriptor and the not-frail / vulnerable / mild-moderate / severe frailty band.',
+    summary: 'Clinical Frailty Scale (Rockwood 2005; 9-level version 2.0 names, Rockwood and Theou 2020): one level from 1 (very fit) to 9 (terminally ill), returned with its version 2.0 name. Levels 1-3 are not living with frailty; 4-8 run from very mild to very severe frailty.',
     compute: F.cfs,
     fields: [
       { dom: 'cf-level', arg: 'level', kind: 'enum', values: ['1', '2', '3', '4', '5', '6', '7', '8', '9'], required: true, label: 'CFS level (1 very fit ... 9 terminally ill)', to: (v) => Number(v) },
