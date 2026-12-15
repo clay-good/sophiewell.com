@@ -91,9 +91,13 @@ test('modifiedShockIndex: HR 100, BP 100/60 -> ~1.36', () => close(modifiedShock
 // --- 123 IBW / AdjBW ----------------------------------------------------
 test('ibwDevine: 5\'10" male -> 75.5 kg', () => close(ibwDevine({ heightInches: 70, sex: 'M' }), 73, 0.5));
 test('ibwDevine: 5\'4" female -> 54.7 kg', () => close(ibwDevine({ heightInches: 64, sex: 'F' }), 54.7, 0.5));
-test('ibwDevine: under 60 inches floors at 50/45.5', () => {
-  assert.equal(ibwDevine({ heightInches: 58, sex: 'M' }), 50);
-  assert.equal(ibwDevine({ heightInches: 58, sex: 'F' }), 45.5);
+// spec-v2032: the floor was a silent clamp. Devine is "plus 2.3 kg for each inch over 5 feet" (Pai & Paloucek
+// 2000, PMID 10981254), defined from 60 in, and the floor printed 50 kg for a 30 in toddler. Under 60 in it refuses.
+test('ibwDevine: under 60 inches gives no Devine weight (spec-v2032)', () => {
+  assert.throws(() => ibwDevine({ heightInches: 58, sex: 'M' }), /60 in/);
+  assert.throws(() => ibwDevine({ heightInches: 30, sex: 'F' }), /60 in/);
+  assert.equal(ibwDevine({ heightInches: 60, sex: 'M' }), 50);
+  assert.equal(ibwDevine({ heightInches: 60, sex: 'F' }), 45.5);
 });
 test('adjBW: actual 100kg with IBW 60kg -> 76kg', () => close(adjBW({ ibw: 60, actualKg: 100 }), 76, 0.001));
 
@@ -202,4 +206,16 @@ test('pregnancyDiscordance: a 6-day gap before 9 weeks supports redating; 12 day
   assert.equal(pregnancyDiscordance({ lmpGaDays: 56, usGaDays: 62 }).discordant, true);
   assert.equal(pregnancyDiscordance({ lmpGaDays: 56, usGaDays: 61 }).discordant, false);
   assert.equal(pregnancyDiscordance({ lmpGaDays: 105, usGaDays: 117 }).discordant, true);
+});
+
+test('spec-v2032: bw-bsa-suite adapter under 60 in gives the BSAs and no Devine weight', async () => {
+  const { default: adapters } = await import('../../mcp/adapters/clinical-v4.js');
+  const t = adapters.find((a) => a.id === 'bw-bsa-suite');
+  const r = t.compute({ heightInches: 36, sex: 'M', actualKg: 14 });
+  assert.equal(r.ibw, null);
+  assert.equal(r.adjusted, null);
+  assert.equal(r.percentOfIbw, null);
+  assert.ok(r.bsaMosteller > 0.5 && r.bsaMosteller < 0.7); // sqrt(91.44 x 14 / 3600) = 0.60
+  assert.match(r.note, /60 in/);
+  assert.equal(t.compute({ heightInches: 69, sex: 'M', actualKg: 85 }).ibw.toFixed(1), '70.7');
 });

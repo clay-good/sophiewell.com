@@ -56,3 +56,22 @@ test('deurenberg: female uses 0 for sex term', () => {
 test('deurenberg: needs a valid sex', () => {
   assert.equal(deurenberg({ bmi: 22, age: 30, sex: '' }).valid, false);
 });
+
+// spec-v2032: Deurenberg 1991 (PMID 2043597, abstract) gives a separate formula for children aged 15 and
+// younger (1.51 x BMI - 0.70 x age - 3.6 x sex + 1.4) and derived both in ages 7 to 83. The tile ran the adult
+// formula from age 2: a 10-year-old boy with a BMI of 18 read 7.7%, "ACE athletes".
+test('spec-v2032: deurenberg uses the child formula at 15 or younger, with no adult ACE category', () => {
+  const r = deurenberg({ bmi: 18, age: 10, sex: 'male' }); // 27.18 - 7 - 3.6 + 1.4 = 17.98
+  assert.equal(r.valid, true);
+  assert.equal(r.score, 18);
+  assert.doesNotMatch(r.band, /athletes|ACE (obese|acceptable|fitness)/);
+  assert.equal(deurenberg({ bmi: 20, age: 12, sex: 'female' }).score, 23.2); // 30.2 - 8.4 + 1.4
+});
+test('spec-v2032: deurenberg at 16 is the adult formula', () => {
+  assert.equal(deurenberg({ bmi: 18, age: 16, sex: 'male' }).score, 9.1); // 21.6 + 3.68 - 10.8 - 5.4
+});
+test('spec-v2032: deurenberg refuses an age under 7, outside the derivation', () => {
+  const r = deurenberg({ bmi: 16, age: 5, sex: 'female' });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /7/);
+});
