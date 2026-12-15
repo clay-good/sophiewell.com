@@ -43,12 +43,32 @@ test('news2 high edge: severe abnormalities -> >=7, High', () => {
 });
 
 // Single-parameter-3 trigger: aggregate < 5 but one parameter is 3.
-test('news2 single-3 trigger: SpO2 91 alone -> Medium band', () => {
+// spec-v2022: RCP Chart 2 ("NEWS thresholds and triggers") names this row
+// "Low-medium" (red score), not Medium; the old expectation was wrong.
+test('news2 single-3 trigger: SpO2 91 alone -> Low-medium band (RCP Chart 2)', () => {
   const r = news2({ rr: 14, spo2: 91, scale2: false, onO2: false,
     sbp: 124, pulse: 78, acvpu: 'A', temp: 37.0 });
   assert.equal(r.score, 3);
   assert.equal(r.parts.spo2, 3);
-  assert.match(r.band, /^Medium/);
+  assert.match(r.band, /^Low-medium \(a single parameter scoring 3\)/);
+});
+
+// spec-v2022: aggregate 1-4 with no single 3 is "Low" clinical risk in RCP
+// Chart 2; the tile had called it "Low-medium".
+test('news2 aggregate 1-4 without a single 3 -> Low band (RCP Chart 2)', () => {
+  const r = news2({ rr: 22, spo2: 98, scale2: false, onO2: false,
+    sbp: 124, pulse: 78, acvpu: 'A', temp: 37.0 });
+  assert.equal(r.score, 2);
+  assert.equal(r.anyParameterScoresThree, false);
+  assert.match(r.band, /^Low \(aggregate 1-4\)/);
+});
+
+// Aggregate 5-6 with a single 3 is still Medium: the aggregate row wins.
+test('news2 aggregate 5 that includes a single 3 -> Medium', () => {
+  const r = news2({ rr: 22, spo2: 91, scale2: false, onO2: false,
+    sbp: 124, pulse: 78, acvpu: 'A', temp: 37.0 });
+  assert.equal(r.score, 5);
+  assert.match(r.band, /^Medium \(aggregate 5-6\)/);
 });
 
 // Scale 2 (chronic Type II): target 88-92% on air is 0 points.
