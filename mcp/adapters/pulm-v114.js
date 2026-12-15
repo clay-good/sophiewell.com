@@ -23,12 +23,13 @@ export default [
   },
   {
     id: 'bap-65',
-    summary: 'BAP-65 (Shorr 2011): classifies acute-COPD-exacerbation risk from BUN, altered mental status, pulse >= 109, and age >= 65.',
+    summary: 'BAP-65 (Shorr 2011): classifies acute-COPD-exacerbation risk from BUN, altered mental status, pulse > 109, and age > 65.',
     compute: F.bap65,
     fields: [
-      { dom: 'bp-bun', arg: 'bun', kind: 'bool', label: 'BUN >= 25 mg/dL' },
+      { dom: 'bp-bun', arg: 'bun', kind: 'bool', label: 'BUN > 25 mg/dL' },
       { dom: 'bp-ams', arg: 'ams', kind: 'bool', label: 'Altered mental status' },
-      { dom: 'bp-age', arg: 'age', kind: 'bool', label: 'Age >= 65 years' },
+      { dom: 'bp-pulse', arg: 'pulse', kind: 'bool', label: 'Pulse > 109 beats/min' },
+      { dom: 'bp-age', arg: 'ageOver65', kind: 'bool', label: 'Age > 65 years' },
     ],
   },
   {
