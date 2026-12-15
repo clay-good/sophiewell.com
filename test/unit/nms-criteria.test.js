@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nmsCriteria as n, NMS_ITEMS, NMS_THRESHOLD, NMS_TOTAL_POINTS } from '../../lib/nms-criteria-v870.js';
+import { nmsCriteria as n, NMS_ITEMS, NMS_THRESHOLD, NMS_TOTAL_POINTS, NMS_NOTE } from '../../lib/nms-criteria-v870.js';
 
 const all = () => Object.fromEntries(NMS_ITEMS.map((i) => [i.key, true]));
 
@@ -81,4 +81,14 @@ test('nms-criteria: the documented example', () => {
   assert.equal(r.meets, true);
   assert.match(r.band, /85 of 100/);
   assert.match(r.band, /threshold of 74/);
+});
+
+// spec-v2030: the 2011 Delphi paper assigned the priority points; the cutoff of 74 comes from the
+// validation study, Gurrera RJ, et al. J Clin Psychopharmacol 2017;37(1):67-71 (PMID 28027111,
+// abstract: "IEC criteria with a cutoff score of 74"). The tile credited 74 to the 2011 paper.
+test('the 74 threshold is credited to the 2017 validation study', async () => {
+  const { META } = await import('../../lib/meta.js');
+  assert.match(META['nms-criteria'].citation, /J Clin Psychopharmacol\. 2017;37\(1\):67-71/);
+  assert.match(META['nms-criteria'].interpretation.sourceCitation, /2017/);
+  assert.match(NMS_NOTE, /2017/);
 });
