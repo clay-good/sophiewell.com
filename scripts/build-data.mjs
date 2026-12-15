@@ -2034,7 +2034,9 @@ const v4Datasets = [
     seed: [
       { drug: 'codeine', mmeFactor: 0.15 },
       { drug: 'hydrocodone', mmeFactor: 1.0 },
-      { drug: 'hydromorphone', mmeFactor: 4.0 },
+      // spec-v2007: 4.0 was the 2016 guideline's factor. CDC 2022 (MMWR Recomm Rep 2022;71(3), PMC9639433, the
+      // table "Morphine milligram equivalent doses for commonly prescribed opioids"): hydromorphone 5.0.
+      { drug: 'hydromorphone', mmeFactor: 5.0 },
       { drug: 'morphine', mmeFactor: 1.0 },
       { drug: 'oxycodone', mmeFactor: 1.5 },
       { drug: 'oxymorphone', mmeFactor: 3.0 },

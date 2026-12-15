@@ -76,3 +76,31 @@ test('norepi-equiv: an empty form asks for a dose and prints no total', () => {
   const guard = block.indexOf("some((id) => nv(id) > 0)");
   assert.ok(guard > 0 && guard < block.indexOf("label: 'Total norepinephrine-equivalent'"));
 });
+
+test('opioid-mme: hydromorphone is 5.0 MME per mg (CDC 2022 table), not the 2016 guideline\'s 4.0', () => {
+  const mme = JSON.parse(readFileSync(new URL('../../data/mme-factors/mme.json', import.meta.url), 'utf8'));
+  assert.equal(mme.find((r) => r.drug === 'hydromorphone').mmeFactor, 5);
+});
+
+test('hiet-dosing: a clamped bolus or a raised starting rate is said, not applied silently', async () => {
+  const { hietDosing } = await import('../../lib/tox-v110.js');
+  const low = hietDosing({ weight: 80, rate: 0.2 });
+  assert.equal(low.rateRaised, true);
+  assert.match(low.band, /0\.2 unit\/kg\/hr was entered/);
+  const big = hietDosing({ weight: 80, bolus: 2 });
+  assert.equal(big.bolusClamped, true);
+  assert.match(big.band, /2 unit\/kg was entered/);
+  const plain = hietDosing({ weight: 80 });
+  assert.equal(plain.rateRaised, false);
+  assert.equal(plain.bolusClamped, false);
+  assert.doesNotMatch(plain.band, /was entered/);
+});
+
+test('insulin-drip: a hypoglycemic glucose is named with the ADA level beside the 0 units/hr stop', async () => {
+  const { insulinDripRate } = await import('../../lib/insulin-drip.js');
+  assert.match(insulinDripRate({ protocol: 'mod', bg: 40 }).hypoglycemia, /Level 2/);
+  assert.match(insulinDripRate({ protocol: 'mod', bg: 54 }).hypoglycemia, /Level 1/);
+  assert.match(insulinDripRate({ protocol: 'low', bg: 69 }).hypoglycemia, /Level 1/);
+  assert.equal(insulinDripRate({ protocol: 'mod', bg: 70 }).hypoglycemia, null);
+  assert.equal(insulinDripRate({ protocol: 'mod', bg: 40 }).rate, 0);
+});

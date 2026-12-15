@@ -192,6 +192,7 @@ export const renderers = {
       const r = insulinDripRate({ protocol: document.getElementById('p').value, bg: nvOrNull('bg') });
       if (!r) { o.appendChild(el('p', { class: 'muted', text: 'Enter a current blood glucose.' })); return; }
       o.appendChild(el('p', { text: `Suggested rate (example only): ${r.rate} units/hr` }));
+      if (r.hypoglycemia) o.appendChild(el('p', { class: 'notice', text: r.hypoglycemia }));
       o.appendChild(el('p', { class: 'muted', text: 'Example data only. Always follow the active institution protocol and verify with the bedside RN/MD.' }));
     });
     ['p', 'bg'].forEach((id) => document.getElementById(id).addEventListener('input', run));

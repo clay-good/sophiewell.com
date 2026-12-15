@@ -141,7 +141,7 @@ export const renderers = {
       const r = M.hietDosing({ weight: optNum('hi-weight'), bolus: optNum('hi-bolus'), rate: optNum('hi-rate') });
       if (!r.valid) { note(o, r.band); note(o, r.note); return; }
       resultRow(o, [
-        { text: r.band, cls: r.rateClamped ? 'warn' : null },
+        { text: r.band, cls: (r.rateClamped || r.rateRaised || r.bolusClamped) ? 'warn' : null },
         { label: 'Bolus', value: `${r.bolus} units` },
         { label: 'Start infusion', value: `${r.startRate} units/hr` },
       ]);
