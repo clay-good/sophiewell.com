@@ -995,7 +995,7 @@ export const renderers = {
 
   // ----- 2.5 drg-payment ----------------------------------------------------
   'drg-payment'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Estimates the IPPS DRG payment = relative weight x the wage-index-adjusted hospital base rate (operating + capital), with the per-diem reduction for a post-acute transfer. Enter the relative weight and GMLOS for the MS-DRG from IPPS Table 5. Estimates the operating model; outlier/IME/DSH need the hospital\'s own cost-report factors.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Estimates the IPPS DRG payment = relative weight x the hospital base rate (operating + capital), with the wage index applied to the labor-related share of the operating rate (62%, or 66% above a wage index of 1) and, raised to the 0.6848 power, to the capital rate; with the per-diem reduction for a post-acute transfer. Enter the relative weight and GMLOS for the MS-DRG from IPPS Table 5. Estimates the operating model; outlier/IME/DSH need the hospital\'s own cost-report factors.' }));
     root.appendChild(moneyField('Relative weight', 'drg-weight', '1.5'));
     root.appendChild(moneyField('Operating base rate ($)', 'drg-oper', '6000.00'));
     root.appendChild(moneyField('Capital base rate ($)', 'drg-cap', '500.00'));
@@ -1039,7 +1039,7 @@ export const renderers = {
 
   // ----- 2.6 apc-payment ----------------------------------------------------
   'apc-payment'(root) {
-    root.appendChild(el('p', { class: 'notice', text: 'Estimates the OPPS APC payment = relative weight x the OPPS conversion factor, wage adjusted, with status-indicator packaging (status N lines pay $0, bundled into the primary) and the multiple-procedure discount (the lower-weighted significant procedures, status T, are reduced). One APC per line as "weight, status indicator". Estimates the base model; comprehensive-APC and pass-through nuances need the facility\'s factors.' }));
+    root.appendChild(el('p', { class: 'notice', text: 'Estimates the OPPS APC payment = relative weight x the OPPS conversion factor, with the wage index applied to the 60% labor-related portion, and with status-indicator packaging (status N lines pay $0, bundled into the primary) and the multiple-procedure discount (the lower-weighted significant procedures, status T, are reduced). One APC per line as "weight, status indicator". Estimates the base model; comprehensive-APC and pass-through nuances need the facility\'s factors.' }));
     root.appendChild(textareaField('APC lines (one per line: weight, status indicator)', 'apc-list', '10, T\n4, T\n2, N'));
     root.appendChild(el('p', { class: 'muted', text: 'Status indicators: T = significant procedure (discounted); J1 = comprehensive APC; S / V = separately payable, not discounted; N = packaged ($0).' }));
     root.appendChild(moneyField('OPPS conversion factor ($ per relative-weight unit)', 'apc-cf', '87.00'));
