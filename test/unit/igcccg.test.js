@@ -123,15 +123,17 @@ test('the boundary disclosure appears only at exactly 10', () => {
 // The two survival vintages.
 test('both survival vintages are reported and differ where the update changed', () => {
   assert.equal(SURVIVAL.nonseminoma.poor.original1997, '48 percent');
-  assert.equal(SURVIVAL.nonseminoma.poor.update2021, '71 percent');
+  assert.equal(SURVIVAL.nonseminoma.poor.update2021, '67 percent');
   const r = nons({ primarySite: 'mediastinal' });
   assert.match(r.bandText, /48 percent/);
-  assert.match(r.bandText, /71 percent/);
+  assert.match(r.bandText, /67 percent/);
   assert.match(r.bandText, /DEFINITIONS are identical in both/);
 });
 
-test('seminoma survival is unchanged between vintages', () => {
-  assert.equal(SURVIVAL.seminoma.good.original1997, SURVIVAL.seminoma.good.update2021);
+// spec-v2018: this used to assert seminoma survival was unchanged; Beyer 2021 (PMID 33729863)
+// reports 86 -> 95 percent (good) and 72 -> 88 percent (intermediate).
+test('seminoma survival improved between vintages', () => {
+  assert.notEqual(SURVIVAL.seminoma.good.original1997, SURVIVAL.seminoma.good.update2021);
 });
 
 // Units and timing.
@@ -166,4 +168,14 @@ test('the scope note refuses to diagnose or select a regimen', () => {
   assert.match(r.note, /does not diagnose germ cell cancer/);
   assert.match(r.note, /does not select a regimen/);
   assert.match(r.note, /does not apply to stage I disease/);
+});
+
+// spec-v2018: the 2021 update figures, from the abstracts. Gillessen 2021 (PMID 33822655):
+// nonseminoma 5-year OS 96 / 89 / 67. Beyer 2021 (PMID 33729863): seminoma 95 / 88. The old
+// expectation of 71 percent (poor) was not in the source.
+test('2021 update survival matches the IGCCCG Update Consortium abstracts', () => {
+  assert.equal(SURVIVAL.nonseminoma.good.update2021, '96 percent');
+  assert.equal(SURVIVAL.nonseminoma.intermediate.update2021, '89 percent');
+  assert.equal(SURVIVAL.seminoma.good.update2021, '95 percent');
+  assert.equal(SURVIVAL.seminoma.intermediate.update2021, '88 percent');
 });
