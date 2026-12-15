@@ -28,6 +28,7 @@ export const ONE_BLANK_FIELD_OK = new Map(Object.entries({
   'aa-pf-suite|sf-age': 'the expected-A-a-by-age line disappears; the measured gradient still prints',
   'egfr-suite|es-w': 'the Cockcroft-Gault row disappears; the two creatinine-only equations still print',
   'ecmo-titration|ec-hb': 'the oxygen-delivery (DO2i) line disappears; sweep and flow still print',
+  'dka-resolution|dr-glucosemgdl': 'spec-v2029: glucose is not a 2024 resolution criterion; the glucose comparison line becomes "not part of the definition" and the ketone/pH verdict stands',
   'peds-weight-conv|pw-kg': 'the kg-to-lb line disappears; the lb-to-kg line still prints',
   'shock-index|si-hr': 'both shock-index lines disappear; MAP and pulse pressure, which have no heart-rate term in them, still print',
 

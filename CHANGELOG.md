@@ -6,6 +6,45 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Acute-care audit of 40 tools. Salicylate EXTRIP thresholds now apply to chronic poisoning too, with
+  "recommended" and "suggested" as the source assigns them; the termination-of-resuscitation rule asks yes or
+  no for each fact instead of reading a blank form as "may be considered"; wind chill refuses calm or warm air,
+  where the index is undefined; the tryptase rise meets at 1.2 x baseline + 2. (spec-v2026)
+
+- Billing audit of 38 tools. No Surprises Act cost-sharing now runs on the lesser of the QPA and the billed
+  charge (45 CFR 149.30); the Medicaid URA 100% AMP cap covers the right years for brands and generics; the 835
+  and 837 readers accept an amount written without its leading zero; duplicate-claim and coordination-of-benefits
+  denials open the tools their next step names. (spec-v2027)
+
+- Cardiology and pulmonary audit of 38 tools. COMPERA 2.0 scores WHO class III as 3 and IV as 4; two Fleischner
+  multiple-nodule rows match the 2017 table; Light's criteria, mitral area, aortic DVI, bronchodilator response,
+  Mayo and Brock nodule tiers and DASI grade the unrounded value; Reynolds asks a diabetic woman for her HbA1c;
+  predicted 6-minute walk refuses ages outside its 40-80 cohort. (spec-v2028)
+
+- Labs, renal, hepatic and GI audit of 35 tools. DKA resolution uses the 2024 consensus definition (blood ketone
+  below 0.6 with pH or bicarbonate), not the anion gap; Rockall prints its own score's observed mortality; polyp
+  surveillance asks for the adenoma size instead of reading a blank as small; standard Kt/V names 2.3 as the
+  target and 2.1 the minimum; a 200 mL furosemide stress test is a pass. (spec-v2029)
+
+- Neurology, psychiatry and HEENT audit of 35 tools. SITS-SICH scores aspirin plus clopidogrel 3 (range 0-12);
+  the SDS alcohol cutoff is 3; EDSS steps over-limit functional-system combinations to 4.0; ILAE surgical outcome
+  refuses contradictory inputs. (spec-v2030)
+
+- Pharmacy-practice audit of 49 tools. A sixth Schedule III-IV refill is named as past the federal limit
+  (21 CFR 1306.22). (spec-v2031)
+
+- Pediatrics, OB and nursing audit of 44 tools. Navy body fat runs the inch equations on inches; Deurenberg uses
+  its child formula at 15 or younger; Devine ideal body weight is not given under 60 in; the oxygenation index
+  grades PARDS by the PALICC-2 cuts it cites; BMI says its categories are for adults. (spec-v2032)
+
+- Orthopedics, infectious disease, oncology-radiology and dermatology audit of 28 tools plus about 70
+  classifications. The pertussis case definition follows the 2020 CSTE rules it cites; C-RADS categories match the
+  ACR v2023 table; oxygen toxicity units and Spaulding cite their primary sources; the ODI refusal names the
+  section. (spec-v2033)
+
+- Two notes printed a literal "\u2019" escape instead of an apostrophe; a test now keeps escaped escapes out of
+  reader copy.
+
 - Pharmacy dosing audit of 33 tools against current FDA labels. Alligation no longer mixes a strength per
   mL with quantities in grams, and an infusion rate-escalation schedule that runs past midnight now gives
   the date of each later time. (spec-v2006)
