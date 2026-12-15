@@ -57,8 +57,9 @@ test('bishop: max values -> Favorable', () => {
   // 3+3+3+2+2 = 13
   assert.equal(r.score, 13); assert.match(r.band, /Favorable/);
 });
+// spec-v2010: was effacement 30, which Bishop's table scores 0 (0-30%), not 1; 40% is the 1-point row.
 test('bishop: just over Unfavorable boundary', () => {
-  const r = bishop({ dilation: 1, effacement: 30, station: -2, consistency: 'medium', position: 'mid' });
+  const r = bishop({ dilation: 1, effacement: 40, station: -2, consistency: 'medium', position: 'mid' });
   assert.ok(r.score >= 5);
 });
 test('bishop: 9 -> Favorable', () => {
@@ -178,4 +179,11 @@ test('mini-cog: words recalled outside 0-3 are refused, not clamped (spec-v1744)
   assert.equal(miniCog({ wordsRecalled: 3, clockNormal: false }).score, 3);
   assert.equal(miniCog({ wordsRecalled: 2, clockNormal: true }).score, 4); // worked example
   assert.equal(miniCog({ wordsRecalled: '', clockNormal: true }).incomplete, true);
+});
+
+// spec-v2010: Bishop's table scores 0-30% effacement 0 (reprinted as Table 1 of PMC8200609); 30% scored 1.
+test('bishop: 30% effacement scores 0, 40% scores 1', () => {
+  const at = (effacement) => bishop({ dilation: 0, effacement, station: -3, consistency: 'firm', position: 'posterior' }).score;
+  assert.equal(at(30), 0);
+  assert.equal(at(40), 1);
 });
