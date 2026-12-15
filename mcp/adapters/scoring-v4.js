@@ -1484,7 +1484,7 @@ export default [
     summary: 'Pasero Opioid-induced Sedation Scale (Pasero 2009): a single level S/1/2/3/4 (entered 0-4); S-2 acceptable, 3 and 4 trigger the named opioid-titration actions. Returns the level, its description, the recommended action, and whether it is acceptable.',
     compute: F.poss,
     fields: [
-      { dom: 'po-lvl', arg: 'level', kind: 'number', required: true, label: 'Sedation level (0 = S, 1, 2, 3, 4)' },
+      { dom: 'po-lvl', arg: 'level', kind: 'enum', values: ['0', '1', '2', '3', '4'], required: true, label: 'Sedation level (0 = S, 1, 2, 3, 4)', to: Number },
     ],
   },
   {

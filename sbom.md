@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
-Build ID: `92f842aed9b8c3f1`
-Generated: 2026-12-15T17:32:43.473Z
+Build ID: `43a03d7e5a98cb5d`
+Generated: 2026-12-15T18:08:39.678Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
@@ -58,7 +58,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `lib/aast-cholecystitis-v1240.js` | 9205 | `806b1f12f1ba453151eadfb5727ff21cb70a56673f5d60ede0037860d721c612` |
 | `lib/aat-deficiency-v830.js` | 8906 | `7ef8b361075d5dfcab7360bbc2ff2f87faa0437b29e4e96417026f5d0cb2a040` |
 | `lib/abc-psi-v1448.js` | 4621 | `66a27a33480bd42d22394ee762fa9183c762ef56940194309bace0996878ea1f` |
-| `lib/abc-scale-v729.js` | 4238 | `61b069d1f0268f2dcf7d0db62ee0cddbd6b88af1cc9703a2027e1dc054d63409` |
+| `lib/abc-scale-v729.js` | 4253 | `e9ce6c267d37168f9b702c5fbebf12c42d376335f943eb9c11c3ae0ac62b5f89` |
 | `lib/ablett-tetanus-v576.js` | 11571 | `55c0a29b6ed65dab28caa723322ce513f4017217113429dbfd926bd8fdc8f0af` |
 | `lib/abx-renal-v1632.js` | 20348 | `bfa4c834cb341579c09bc98da30f2642c301ad07bf9c3565a8b29b677d59712f` |
 | `lib/aca-external-review-v1503.js` | 4991 | `d52fe6339b30496eacad7b36cd3cbab69a0e3d158b4aed17f170ee28ca4b8c01` |
@@ -2852,7 +2852,7 @@ and loads only after a user opens Report a problem. No analytics or fonts.
 | `mcp/adapters/schofield-v779.js` | 1232 | `a592b13745b52ad62d8070460cba4fdbd99ab4069a2714a70f48bfd8f92c2db7` |
 | `mcp/adapters/schumock-thornton-preventability-v1634.js` | 1699 | `1076046b53bf7fa9c95d1907670da32babe615ba9b0870eb6b66061537b01122` |
 | `mcp/adapters/schwab-england-v385.js` | 1556 | `125267e4471b20f3f10007b2da0571554dae5b38565b79df05008e9e23a696be` |
-| `mcp/adapters/scoring-v4.js` | 169973 | `ad62bd0f75af3a43315d9bf7acc59ac62fb38d335ab70d0c57ea4133756edc52` |
+| `mcp/adapters/scoring-v4.js` | 170018 | `18965186e938bd0850427a46cfcb89cc1fa9c125c57b313bcec9d0152b696d08` |
 | `mcp/adapters/scoring-v5.js` | 13023 | `bcd0350973f20a082be1a5392c287bbf2d57b76bec6294816f6cd3fdccf59c65` |
 | `mcp/adapters/scoring-v6.js` | 20857 | `02f1d8ebef6309a8c9e0e6e50aa8c352197529df799d6b58ed0e615fcdd31fff` |
 | `mcp/adapters/scorpion-grade-india-v1556.js` | 1284 | `3cd3d399c2af7f57769e85a6ad4edeb3e77354249b3a6db361b0981e71233aed` |
