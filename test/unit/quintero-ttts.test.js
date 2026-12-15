@@ -6,7 +6,10 @@ const seq = { monochorionicDiamniotic: true, donorMvp: 1.5, recipientMvp: 10 };
 
 test('quintero: the five stages, most advanced finding winning', () => {
   assert.equal(q({ ...seq, donorBladderVisible: true }).stage, 'I');
-  assert.equal(q(seq).stage, 'II');
+  // spec-v2023: stage II is an observation (bladder not seen over 60 minutes), so it takes an explicit false;
+  // the old expectation read a bladder nobody recorded as that observation.
+  assert.equal(q({ ...seq, donorBladderVisible: false }).stage, 'II');
+  assert.equal(q({ ...seq, donorBladderVisible: 'false' }).stage, 'II');
   assert.equal(q({ ...seq, criticallyAbnormalDoppler: true }).stage, 'III');
   assert.equal(q({ ...seq, hydrops: true }).stage, 'IV');
   assert.equal(q({ ...seq, demise: true }).stage, 'V');
@@ -67,4 +70,13 @@ test('quintero: empty and out-of-range input', () => {
   assert.equal(q({ recipientMvp: 1e308 }).valid, false);
   assert.equal(q().valid, true);
   assert.doesNotMatch(JSON.stringify(q(seq)), /NaN|Infinity/);
+});
+
+test('quintero: an unrecorded donor bladder asks, rather than staging II (spec-v2023)', () => {
+  const r = q(seq);
+  assert.equal(r.stage, null);
+  assert.match(r.band, /Record whether the donor bladder is visible/);
+  assert.equal(q({ ...seq, donorBladderVisible: '' }).stage, null);
+  // A higher-stage finding does not need the bladder.
+  assert.equal(q({ ...seq, criticallyAbnormalDoppler: true }).stage, 'III');
 });
