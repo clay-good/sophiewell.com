@@ -8,7 +8,7 @@
 
 import * as F from '../../lib/scoring-v4.js';
 import { wellsDvt as clinicalWellsDvt } from '../../lib/clinical.js';
-import { scoreScreener, bandFor } from '../../lib/screener.js';
+import { scoreScreener, bandFor, itemFlagFor } from '../../lib/screener.js';
 
 // spec-v1073: an unanswered item is not a "not at all".
 //
@@ -2098,7 +2098,8 @@ export default [
       if (!Array.isArray(answers)) return answers;
       const score = scoreScreener(F.PHQ9_CONFIG.items, answers);
       const band = bandFor(F.PHQ9_CONFIG.severityBands, score);
-      return { score, maxScore: 27, severity: band ? band.label : null };
+      const itemFlag = itemFlagFor(F.PHQ9_CONFIG, answers);
+      return { score, maxScore: 27, severity: band ? band.label : null, ...(itemFlag ? { itemFlag } : {}) };
     },
     fields: Array.from({ length: 9 }, (_, i) => ({ dom: `phq9-${i}`, arg: `i${i}`, kind: 'number', min: 0, max: 3, required: true, label: `PHQ-9 item ${i + 1} (0-3)` })),
   },
@@ -2124,7 +2125,8 @@ export default [
       if (!Array.isArray(answers)) return answers;
       const score = scoreScreener(F.EPDS_CONFIG.items, answers);
       const band = bandFor(F.EPDS_CONFIG.severityBands, score);
-      return { score, maxScore: 30, severity: band ? band.label : null };
+      const itemFlag = itemFlagFor(F.EPDS_CONFIG, answers);
+      return { score, maxScore: 30, severity: band ? band.label : null, ...(itemFlag ? { itemFlag } : {}) };
     },
     fields: Array.from({ length: 10 }, (_, i) => ({ dom: `epds-${i}`, arg: `i${i}`, kind: 'number', min: 0, max: 3, required: true, label: `EPDS item ${i + 1} (0-3)` })),
   },
