@@ -36,12 +36,13 @@ test('guards: method required; Bruce needs time + sex; Cooper needs distance', (
 // 35 minutes 4.5 mL/kg/min, a longer test reported as a lower capacity. And an estimate outside 0 to 100
 // threw a range error about VO2max, a number the reader never typed.
 test('bruce men: a time past the cubic peak is refused, not read as a lower capacity', () => {
+  assert.equal(vo2maxExercise({ method: 'bruce', time: 1, sex: 'male' }).valid, false, 'the cubic also falls below ~1.6 min');
   const at23 = vo2maxExercise({ method: 'bruce', time: 23, sex: 'male' });
   assert.equal(at23.valid, true);
   for (const t of [24, 27, 35]) {
     const r = vo2maxExercise({ method: 'bruce', time: t, sex: 'male' });
     assert.equal(r.valid, false, `${t} min`);
-    assert.match(r.message, /rises only up to about 23\.4 minutes/);
+    assert.match(r.message, /rises only between about 1\.6 and 23\.4 minutes/);
   }
 });
 test('an estimate outside 0 to 100 is refused by name, not thrown', () => {
