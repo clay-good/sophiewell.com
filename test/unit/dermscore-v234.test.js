@@ -100,3 +100,13 @@ test('spec-v1755: a half-step in a MASI, NAPSI or VSS item is refused; whole val
   assert.equal(vancouverScarScale({ pigmentation: 1, vascularity: 2, pliability: 3, height: 2 }).valid, true);
   assert.equal(vancouverScarScale({ pigmentation: 2, vascularity: 2, pliability: 3, height: 2 }).score, 9);
 });
+
+// spec-v2017: S0 is "none" and S1 is 1% to 24% (Olsen 2004, restated Olsen 2018 PMC7450487). A SALT
+// under 1 is entered loss, and it read "S0 (no loss)".
+test('salt-score: any entered loss under 1 is S1, not S0 (no loss)', () => {
+  const r = saltScore({ top: 1, back: 0, right: 0, left: 0 }); // 0.4
+  assert.equal(r.score, 0.4);
+  assert.match(r.band, /S1 \(under 25%\)/);
+  assert.match(saltScore({ top: 0.1, back: 0, right: 0, left: 0 }).band, /S1/); // 0.04 shows as 0, still loss
+  assert.match(saltScore({ top: 0, back: 0, right: 0, left: 0 }).band, /S0 \(no loss\)/);
+});
