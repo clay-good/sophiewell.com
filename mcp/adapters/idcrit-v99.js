@@ -23,15 +23,17 @@ const LB_AGE_KEYS = F.LB_AGE_BANDS.map((b) => b.key);
 export default [
   {
     id: 'duke-endocarditis',
-    summary: 'Modified Duke criteria for infective endocarditis (2023 Duke-ISCVID): the count of major criteria (microbiologic, imaging, surgical) and minor criteria (predisposition, fever, vascular, immunologic, minor microbiologic) determines definite / possible / rejected.',
+    summary: 'Modified Duke criteria for infective endocarditis (2023 Duke-ISCVID): a pathologic criterion is definite on its own; otherwise the count of major criteria (microbiologic, imaging, surgical) and minor criteria (predisposition, fever, vascular, immunologic, minor microbiologic, PET/CT near recent prosthetic material, new regurgitation on auscultation without echo) determines definite / possible / rejected.',
     // Rebuild the major/minor key arrays from the flat per-criterion booleans.
     // The default makeToArgs coerces each bool field (arg === dom), so a[...] is
     // a real boolean here, not a truthy '0' string.
     compute: (a) => F.dukeEndocarditis({
       major: DUKE_MAJOR_KEYS.filter((k) => a[`duke-maj-${k}`]),
       minor: DUKE_MINOR_KEYS.filter((k) => a[`duke-min-${k}`]),
+      pathologic: a['duke-path'],
     }),
     fields: [
+      { dom: 'duke-path', arg: 'duke-path', kind: 'bool', label: 'Pathologic criterion (organism or active endocarditis on tissue)' },
       ...DUKE_MAJOR_KEYS.map((k) => ({ dom: `duke-maj-${k}`, arg: `duke-maj-${k}`, kind: 'bool', label: `Major: ${k}` })),
       ...DUKE_MINOR_KEYS.map((k) => ({ dom: `duke-min-${k}`, arg: `duke-min-${k}`, kind: 'bool', label: `Minor: ${k}` })),
     ],
