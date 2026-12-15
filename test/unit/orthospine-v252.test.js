@@ -43,3 +43,25 @@ test('beighton: below threshold', () => {
   assert.equal(r.score, 2);
   assert.equal(r.abnormal, false);
 });
+
+// spec-v2016: each ratio was rounded to two decimals BEFORE it was banded, so a measured value just past a
+// cutoff was printed on the cutoff and banded on the wrong side of it.
+test('insall-salvati: 0.7975 is patella baja, not rounded up to a normal 0.8', () => {
+  const r = insallSalvati({ tendon: 31.9, patella: 40 });
+  assert.match(r.band, /baja/);
+  assert.equal(r.abnormal, true);
+  assert.ok(r.score < 0.8, `printed ${r.score}`);
+});
+test('torg-pavlov: 0.804 is above the 0.8 line, not rounded down to stenosis', () => {
+  const r = torgPavlov({ canal: 12.06, body: 15 });
+  assert.equal(r.abnormal, false);
+  assert.match(r.band, /not stenotic/);
+  assert.ok(r.score > 0.8, `printed ${r.score}`);
+  assert.equal(torgPavlov({ canal: 12, body: 15 }).abnormal, true, 'exactly 0.8 is still stenotic (<= 0.8)');
+});
+test('meyerding: a slip just over 25% is grade II, and the printed percent shows it', () => {
+  const r = meyerdingSpondylolisthesis({ displacement: 10.001, width: 40 });
+  assert.equal(r.score, 2);
+  assert.doesNotMatch(r.band, / 25% /);
+  assert.equal(meyerdingSpondylolisthesis({ displacement: 10, width: 40 }).score, 1, 'exactly 25% is grade I');
+});
