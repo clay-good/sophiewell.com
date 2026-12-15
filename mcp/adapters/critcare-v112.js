@@ -26,12 +26,12 @@ export default [
   },
   {
     id: 'sic-score',
-    summary: 'SIC score (ISTH 2019): the Sepsis-Induced Coagulopathy score from platelet count, PT-INR, and total SOFA; SIC is met at total >= 4 with a platelet + PT-INR subscore >= 3.',
+    summary: 'SIC score (ISTH 2019): the Sepsis-Induced Coagulopathy score from platelet count, PT-INR, and the four-organ SOFA sum (respiratory, cardiovascular, hepatic, renal); SIC is met at total >= 4 with a platelet + PT-INR subscore >= 3.',
     compute: F.sicScore,
     fields: [
       { dom: 'si-plt', arg: 'platelet', kind: 'number', required: true, label: 'Platelet count', unit: 'x10^9/L', bound: 'platelets' },
       { dom: 'si-inr', arg: 'inr', kind: 'number', required: true, label: 'PT-INR', bound: 'inr' },
-      { dom: 'si-sofa', arg: 'sofa', kind: 'number', required: true, label: 'Total SOFA score' },
+      { dom: 'si-sofa', arg: 'sofa', kind: 'number', required: true, label: 'SOFA score, four-organ sum (respiratory + cardiovascular + hepatic + renal)' },
     ],
   },
   {
