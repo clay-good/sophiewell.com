@@ -115,3 +115,10 @@ test('the scope note refuses the operative and modality decisions', () => {
   assert.match(r.note, /does not choose between surgery, radiotherapy and systemic treatment/);
   assert.match(r.note, /mechanical stability and fracture risk are separate axes/);
 });
+
+// spec-v2018: Katagiri 2014 (PMC4302686, Methods): "total bilirubin >=1.4 mg/dL". The item
+// printed a bare 1.4, with no unit, beside readers who report bilirubin in micromol/L.
+test('the critical bilirubin item names its unit', () => {
+  const b = CRITICAL_LABS.find((l) => l.key === 'bilirubinHigh');
+  assert.match(b.text, /1\.4 mg\/dL/);
+});
