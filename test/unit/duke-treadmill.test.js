@@ -104,3 +104,12 @@ test('a negative ST deviation or exercise time is refused, not clamped to 0', ()
   assert.equal(dukeTreadmill({ exerciseTime: -5, stDeviation: 1, anginaIndex: 0 }).valid, false);
   assert.equal(dukeTreadmill({ exerciseTime: 7, stDeviation: 0, anginaIndex: 0 }).score, 7);
 });
+
+// spec-v2021: 99 / 95 / 79% are FOUR-year survivals from the outpatient validation (Mark DB, et al,
+// N Engl J Med 1991;325:849, abstract: "their four-year survival rate was 99 percent ... 79 percent"),
+// not five-year figures from Mark 1987 (whose abstract gives 5-year 67% and 93% in three-vessel disease).
+test('spec-v2021 the cited survival is 4-year, from Mark 1991', () => {
+  const r = dukeTreadmill({ exerciseTime: 7, stDeviation: 1, anginaIndex: 0 });
+  assert.match(r.band, /95% 4-year survival \(Mark 1991\)/);
+  assert.doesNotMatch(r.band + r.note, /5-year/);
+});

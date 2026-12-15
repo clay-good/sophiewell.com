@@ -62,7 +62,7 @@ export default [
   },
   {
     id: 'duke-treadmill',
-    summary: 'Duke treadmill score (Mark 1987): exercise time, ST deviation, and angina index mapped to a risk band and cited 5-year survival.',
+    summary: 'Duke treadmill score (Mark 1987): exercise time, ST deviation, and angina index mapped to a risk band and cited 4-year survival (Mark 1991).',
     compute: C.dukeTreadmill,
     fields: [
       { dom: 'dt-time', arg: 'exerciseTime', kind: 'number', required: true, label: 'Exercise time (Bruce protocol)', unit: 'min' },
