@@ -47,6 +47,33 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   sepsis calculator refuses infants born before 34 weeks. An incomplete BIND or Pediatric Trauma Score is
   refused instead of scoring the blank as 0. (spec-v2010)
 
+- Ear, eye and dental audit of 27 tools. Ocular perfusion pressure flags low below 40 mmHg (Barbados Eye
+  Studies) instead of 50, which flagged its own normal example. A pure-tone average of 16 to 25 dB HL reads
+  as slight loss, per the ASHA table it cites. NOSE, the reflux finding score, the reflux symptom index
+  and Lund-Mackay ask for every item instead of reading a blank as 0. (spec-v2020)
+
+- Echo, cardiac surgery and urology audit of 37 tools. LV wall stress includes Grossman's thickness term,
+  which made results about 20% too high. The Duke treadmill score quotes 4-year survival from the right
+  paper. PSA density and velocity flag a value exactly at the cutoff. Qp/Qs refuses reversed saturations,
+  and the transpulmonary gradient no longer reads normal pressures as post-capillary hypertension.
+  (spec-v2021)
+
+- Nursing, nutrition and EMS audit of 38 tools. Field triage uses the 2021 Red and Yellow criteria it
+  cites, so an adult fall of 10 to 20 ft and low oxygen saturation are no longer missed. START and
+  JumpSTART ask for the airway step and the breathing rate instead of tagging. NEWS2 bands match the RCP
+  chart, an unassessed POSS no longer says opioid dosing may proceed, and Mifflin-St Jeor refuses
+  children. (spec-v2022)
+
+- Infectious disease and poisoning audit of 42 tools. The Duke endocarditis criteria include the 2023
+  minor criteria and the pathologic criterion. PEN-FAST counts a reaction of unknown date as recent, as its
+  source does. ATLAS refuses a blank item, and a Lyme IgM-only result with no onset date reads "not
+  readable yet" instead of negative. (spec-v2019)
+
+- Orthopedics audit of 32 tools. Compartment pressure judges the 30 mmHg line on the measured value, so
+  29.96 is no longer rounded up past the fasciotomy threshold. Insall-Salvati, Torg-Pavlov and Meyerding
+  grade the measured ratio, not its rounding. VO2max refuses Bruce times outside its curve, and WBGT
+  cites its paper instead of a wiki page. (spec-v2016)
+
 - The deployed site no longer includes the repository's internal design documents. Every documentation
   link already pointed to GitHub. (spec-v2015)
 
