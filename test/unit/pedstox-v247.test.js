@@ -42,3 +42,17 @@ test('povoc-ponv: zero factors low risk', () => {
   assert.equal(r.score, 0);
   assert.equal(r.abnormal, false);
 });
+
+// spec-v2010: a blank item, or a value the item does not have, was scored 0.
+test('BIND: blank or out-of-range item is refused, not read as no signs', () => {
+  assert.equal(bindScore({}).valid, false);
+  assert.match(bindScore({ mentalStatus: 2, muscleTone: '', cry: 0 }).message, /Enter the muscle tone/);
+  assert.match(bindScore({ mentalStatus: 5, muscleTone: 0, cry: 0 }).message, /mental status/);
+  assert.equal(bindScore({ mentalStatus: '0', muscleTone: '0', cry: '0' }).score, 0);
+});
+test('PTS: blank item or a 0 is refused; each item is -1, +1 or +2', () => {
+  assert.equal(pediatricTraumaScore({}).valid, false);
+  assert.match(pediatricTraumaScore({ weight: 2, airway: 2, sbp: 2, cns: 2, wound: 2 }).message, /Enter the skeletal item/);
+  assert.match(pediatricTraumaScore({ weight: 0, airway: 2, sbp: 2, cns: 2, wound: 2, skeletal: 2 }).message, /weight item/);
+  assert.equal(pediatricTraumaScore({ weight: '-1', airway: '2', sbp: '2', cns: '2', wound: '2', skeletal: '2' }).score, 9);
+});
