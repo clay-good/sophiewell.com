@@ -17,6 +17,16 @@ test('geneva: unlikely', () => {
   assert.equal(r.abnormal, false);
 });
 test('geneva: invalid without HR', () => { assert.equal(simplifiedGeneva({}).valid, false); });
+// spec-v2008: every item at once is 7 single points plus 2 for a heart rate >= 95,
+// a 9 (Klok 2008 Table 1: the >= 95 row is an additional point). It threw
+// "geneva must be between 0 and 8" -- the most likely PE got no answer at all.
+test('geneva: all nine points score 9, PE likely', () => {
+  const r = simplifiedGeneva({ heartRate: 120, ageOver65: true, priorVte: true, surgeryFracture: true,
+    malignancy: true, limbPain: true, hemoptysis: true, palpationEdema: true });
+  assert.equal(r.valid, true);
+  assert.equal(r.score, 9);
+  assert.equal(r.abnormal, true);
+});
 
 test('scap: weighted sum, >= 10 high', () => {
   const r = scap({ rrHigh: true, bunHigh: true }); // 9+5
