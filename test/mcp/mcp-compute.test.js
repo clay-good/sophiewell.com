@@ -516,8 +516,8 @@ test('lib/tbi-stroke-v206.js worked calls (wave 28)', () => {
 });
 
 test('lib/resus-trauma-v207.js worked calls (wave 29)', () => {
-  assert.equal(ok('tor-rule', { 'tor-rule': 'bls' }).met, true);
-  assert.equal(ok('tor-rule', { 'tor-rule': 'bls', 'tor-rosc': '1' }).met, false);
+  assert.equal(ok('tor-rule', { 'tor-rule': 'bls', 'tor-ems': 'no', 'tor-rosc': 'no', 'tor-shock': 'no' }).met, true);
+  assert.equal(ok('tor-rule', { 'tor-rule': 'bls', 'tor-ems': 'no', 'tor-rosc': 'yes', 'tor-shock': 'no' }).met, false);
   assert.equal(ok('rems', { 'rems-age': '80', 'rems-map': '60', 'rems-hr': '130', 'rems-rr': '30', 'rems-spo2': '88', 'rems-gcs': '10' }).score, 14);
   assert.equal(ok('cart-score', { 'cart-rr': '27', 'cart-hr': '145', 'cart-dbp': '38', 'cart-age': '72' }).score, 43);
 });
