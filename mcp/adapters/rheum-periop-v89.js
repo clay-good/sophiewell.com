@@ -18,7 +18,7 @@ export default [
       // being told. The label says so now, the way ndc-hcpcs-units's rounding already did.
       { dom: 'da-form', arg: 'form', kind: 'enum', values: ['esr', 'crp'], required: false, label: 'Inflammatory-marker form (default esr)' },
       { dom: 'da-esr', arg: 'esr', kind: 'number', required: false, label: 'ESR (if form = esr)', unit: 'mm/hr', bound: 'esr' },
-      { dom: 'da-crp', arg: 'crp', kind: 'number', required: false, label: 'CRP (if form = crp)', unit: 'mg/L' },
+      { dom: 'da-crp', arg: 'crp', kind: 'number', required: false, label: 'CRP (if form = crp)', unit: 'mg/L', bound: 'crp' },
       { dom: 'da-gh', arg: 'globalHealth', kind: 'number', min: 0, max: 100, required: true, label: 'Patient global health VAS (0–100)' },
     ],
   },
