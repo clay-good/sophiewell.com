@@ -75,7 +75,7 @@ export const renderers = {
   'drip-rate'(root) {
     root.appendChild(field('Volume (mL)', 'v'));
     root.appendChild(field('Duration (minutes)', 't'));
-    root.appendChild(field('Drop factor (gtts/mL, e.g. 15)', 'df'));
+    root.appendChild(field('Drop factor (gtts/mL, e.g. 15)', 'df', { min: 1 }));
     const o = out(); root.appendChild(o);
     const deriv = renderDerivation(META['drip-rate']);
     if (deriv) root.appendChild(deriv);
@@ -121,13 +121,15 @@ export const renderers = {
     root.appendChild(field('Dose value', 'dv'));
     root.appendChild(selectField('Dose unit', 'du', [
       { value: 'mcg/kg/min', text: 'mcg/kg/min' }, { value: 'mcg/min', text: 'mcg/min' },
-      { value: 'mg/min', text: 'mg/min' }, { value: 'units/hr', text: 'units/hr' },
+      { value: 'mcg/hr', text: 'mcg/hr' }, { value: 'mg/min', text: 'mg/min' },
+      { value: 'mg/hr', text: 'mg/hr' }, { value: 'units/hr', text: 'units/hr' },
       { value: 'units/min', text: 'units/min' },
     ]));
     root.appendChild(unitField('Patient weight (if dose per kg)', 'w', WEIGHT_UNITS));
     root.appendChild(field('Concentration value', 'cv'));
     root.appendChild(selectField('Concentration unit', 'cu', [
-      { value: 'mg/mL', text: 'mg/mL' }, { value: 'units/mL', text: 'units/mL' },
+      { value: 'mg/mL', text: 'mg/mL' }, { value: 'mcg/mL', text: 'mcg/mL' },
+      { value: 'units/mL', text: 'units/mL' },
     ]));
     const presets = el('p', { class: 'muted', text:
       'Common presets (per institution policy): norepinephrine 16 mg / 250 mL = 64 mcg/mL; epinephrine 4 mg / 250 mL = 16 mcg/mL; ' +
@@ -169,7 +171,7 @@ export const renderers = {
     const run = () => safe(o, () => {
       const r = C8.pedsDosePanel({ weightKg: nv('pd-w') });
       const items = r.rows.map((d) => ({
-        text: `${d.drug}: ${d.lowMg === d.highMg ? fmt(d.lowMg) : `${fmt(d.lowMg)}-${fmt(d.highMg)}`} mg ${d.freq}${d.capped ? ' (capped at per-dose max)' : ''} — ${d.note}`,
+        text: `${d.drug}: ${d.lowMg === d.highMg ? fmt(d.lowMg) : `${fmt(d.lowMg)}-${fmt(d.highMg)}`} mg ${d.freq}${d.capped ? (d.perDay ? ' (capped at the adult daily maximum)' : ' (capped at per-dose max)') : ''} — ${d.note}`,
       }));
       resultRow(o, items);
       o.appendChild(el('p', { class: 'muted', text: 'Citations: AAP, NLM/DailyMed, manufacturer labels. Computed at the entered weight; per-dose caps applied.' }));
@@ -513,9 +515,12 @@ export const renderers = {
         phenylephrine: 'phenylephrine', vasopressin: 'vasopressin', angiotensin2: 'angiotensin II',
       };
       const parts = Object.keys(labels).filter((k) => c[k] > 0).map((k) => `${labels[k]} ${fmt(c[k])}`);
+      // spec-v2007: an empty form printed "Total norepinephrine-equivalent: 0 mcg/kg/min" above its own request
+      // for a dose -- a vasopressor burden of none, for a patient nobody had entered.
+      if (!['nee-ne', 'nee-epi', 'nee-dopa', 'nee-phe', 'nee-vaso', 'nee-at2'].some((id) => nv(id) > 0)) { o.appendChild(el('p', { class: 'muted', text: 'Enter at least one agent dose.' })); return; }
       resultRow(o, [
         { label: 'Total norepinephrine-equivalent', value: fmt(r.totalNeeMcgKgMin), units: 'mcg/kg/min' },
-        parts.length ? { text: `Contributions: ${parts.join(' + ')} mcg/kg/min` } : { text: 'Enter at least one agent dose.' },
+        parts.length ? { text: `Contributions: ${parts.join(' + ')} mcg/kg/min` } : null,
       ]);
     });
     ['nee-ne', 'nee-epi', 'nee-dopa', 'nee-phe', 'nee-vaso', 'nee-at2'].forEach((id) => document.getElementById(id).addEventListener('input', run));
@@ -656,7 +661,8 @@ export const renderers = {
     root.appendChild(el('p', {}, [el('label', { for: 'vp-drug', text: 'Drug' }), el('br'), drugSel]));
     root.appendChild(unitField('Patient weight', 'vp-w', WEIGHT_UNITS));
     root.appendChild(field('Bag concentration (mcg/mL)', 'vp-conc'));
-    root.appendChild(field('Desired dose (units below)', 'vp-dose'));
+    const concLabel = root.querySelector('label[for="vp-conc"]');
+    root.appendChild(field('Desired dose (in the units shown beside the drug)', 'vp-dose'));
     root.appendChild(field('OR pump rate (mL/hr) for reverse calc', 'vp-rate'));
     const out = el('div', { id: 'q-results', 'aria-live': 'polite' });
     root.appendChild(out);
@@ -667,6 +673,8 @@ export const renderers = {
         clear(out);
         const row = table.find((r) => r.drug === drugSel.value);
         if (!row) return;
+        // spec-v2007: vasopressin is dosed in units and its bag is in units/mL; the label said mcg/mL for every drug.
+        concLabel.textContent = row.units === 'units/min' ? 'Bag concentration (units/mL)' : 'Bag concentration (mcg/mL)';
         const units = row.units === 'units/min' ? 'mcg/min' : row.units; // vasopressin treated as mcg/min for the math wrapper
         const w = unitNum('vp-w');
         const conc = Number(document.getElementById('vp-conc').value);

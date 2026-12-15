@@ -143,7 +143,7 @@ export default [
     },
     fields: [
       { dom: 'vp-drug', arg: 'drug', kind: 'enum', values: VASO.map((r) => r.drug), required: true, label: 'Vasopressor' },
-      { dom: 'vp-conc', arg: 'concUgPerMl', kind: 'number', required: true, label: 'Bag concentration', unit: 'mcg/mL' },
+      { dom: 'vp-conc', arg: 'concUgPerMl', kind: 'number', required: true, label: 'Bag concentration (units/mL for vasopressin)', unit: 'mcg/mL' },
       { dom: 'vp-dose', arg: 'dose', kind: 'number', label: 'Dose to convert to a rate (in the drug units: mcg/min, mcg/kg/min, or units/min)' },
       { dom: 'vp-rate', arg: 'rateMlHr', kind: 'number', label: 'OR a pump rate (mL/hr) to convert back to a dose' },
       { dom: 'vp-w', arg: 'weightKg', kind: 'number', label: 'Patient weight (required for mcg/kg/min drugs)', unit: 'kg' },

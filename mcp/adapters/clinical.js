@@ -303,7 +303,7 @@ export default [
     fields: [
       { dom: 'v', arg: 'volumeMl', kind: 'number', required: true, label: 'Volume', unit: 'mL' },
       { dom: 't', arg: 'durationMin', kind: 'number', required: true, label: 'Duration', unit: 'minutes', min: 0.001 },
-      { dom: 'df', arg: 'dropFactor', kind: 'number', required: true, label: 'Drop factor', unit: 'gtts/mL' },
+      { dom: 'df', arg: 'dropFactor', kind: 'number', required: true, label: 'Drop factor', unit: 'gtts/mL', min: 1 },
     ],
   },
   {
@@ -321,22 +321,23 @@ export default [
   },
   {
     id: 'conc-rate',
-    summary: 'Converts an ordered drug dose (mcg/kg/min, mcg/min, mg/min, units/hr, units/min) plus bag concentration into a pump rate in mL/hr. Standard infusion math.',
+    summary: 'Converts an ordered drug dose (mcg/kg/min, mcg/min, mcg/hr, mg/min, mg/hr, units/hr, units/min) plus bag concentration (mg/mL, mcg/mL or units/mL) into a pump rate in mL/hr. A dose in units needs a bag in units/mL. Standard infusion math.',
     // Echo the dose / weight / concentration inputs (with the mg/mL -> mcg/mL
     // definitional restatement the tile prints) so the JSON is self-describing.
     compute: (a) => {
       const r = F.concentrationToRate(a);
       if (r == null) return null;
-      const concentrationUgPerMl = a.concentrationUnit === 'mg/mL' && a.concentrationValue != null
-        ? a.concentrationValue * 1000 : null;
+      const concentrationUgPerMl = a.concentrationValue == null ? null
+        : a.concentrationUnit === 'mg/mL' ? a.concentrationValue * 1000
+          : a.concentrationUnit === 'mcg/mL' ? a.concentrationValue : null;
       return { ...r, doseValue: a.doseValue, doseUnit: a.doseUnit, weightKg: a.weightKg, concentrationUgPerMl };
     },
     fields: [
       { dom: 'dv', arg: 'doseValue', kind: 'number', required: true, label: 'Dose value' },
-      { dom: 'du', arg: 'doseUnit', kind: 'enum', values: ['mcg/kg/min', 'mcg/min', 'mg/min', 'units/hr', 'units/min'], required: true, label: 'Dose unit' },
+      { dom: 'du', arg: 'doseUnit', kind: 'enum', values: ['mcg/kg/min', 'mcg/min', 'mcg/hr', 'mg/min', 'mg/hr', 'units/hr', 'units/min'], required: true, label: 'Dose unit' },
       { dom: 'w', arg: 'weightKg', kind: 'number', required: true, label: 'Patient weight (if dose per kg)', unit: 'kg' },
       { dom: 'cv', arg: 'concentrationValue', kind: 'number', required: true, label: 'Concentration value' },
-      { dom: 'cu', arg: 'concentrationUnit', kind: 'enum', values: ['mg/mL', 'units/mL'], required: true, label: 'Concentration unit' },
+      { dom: 'cu', arg: 'concentrationUnit', kind: 'enum', values: ['mg/mL', 'mcg/mL', 'units/mL'], required: true, label: 'Concentration unit' },
     ],
   },
 

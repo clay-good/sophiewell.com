@@ -2084,9 +2084,12 @@ const v4Datasets = [
     // Re-read October 10, 2026 against each label's Dosage and Administration section (openFDA label API). Five of
     // the six "typical ranges" were not the labels' figures (norepinephrine 2-20, epinephrine 1-10, phenylephrine
     // 40-180, dopamine 2-20, vasopressin 0.01-0.04); each row now quotes its label's dosing.
+    // spec-v2007: epinephrine's dose unit was mcg/min beside a label range in mcg/kg/min, so a label dose of 0.1
+    // was read as 0.1 mcg/min (80x too slow at 80 kg). Adrenalin label section 2.3 (DailyMed, set id
+    // 3b7a4364-668d-4eb2-a20c-04adc35aabe4, 2026-07-01): "0.05 mcg/kg/min to 2 mcg/kg/min".
     seed: [
       { drug: 'norepinephrine', units: 'mcg/min',          typicalRange: 'start 8-12 mcg/min, typical maintenance 2-4 mcg/min',     defaultBag: { mg: 4, mL: 250 } },
-      { drug: 'epinephrine',    units: 'mcg/min',          typicalRange: '0.05-2 mcg/kg/min for septic shock (the label doses by weight)',     defaultBag: { mg: 1, mL: 250 } },
+      { drug: 'epinephrine',    units: 'mcg/kg/min',       typicalRange: '0.05-2 mcg/kg/min for septic shock',     defaultBag: { mg: 1, mL: 250 } },
       { drug: 'phenylephrine',  units: 'mcg/min',          typicalRange: '10-35 mcg/min, not to exceed 200 mcg/min',   defaultBag: { mg: 20, mL: 250 } },
       { drug: 'dopamine',       units: 'mcg/kg/min',       typicalRange: 'start 2-5 mcg/kg/min, up to not more than 50 mcg/kg/min',  defaultBag: { mg: 400, mL: 250 } },
       { drug: 'dobutamine',     units: 'mcg/kg/min',       typicalRange: '2-20 mcg/kg/min',  defaultBag: { mg: 500, mL: 250 } },
