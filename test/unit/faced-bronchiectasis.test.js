@@ -54,3 +54,10 @@ test('spec-v1741: a value ten times past its envelope is refused, not scored', (
   assert.match(badAge.band, /age/);
   assert.equal(facedBronchiectasis({ ...ex, age: 110 }).valid, true);
 });
+
+// spec-v2028
+test('a negative FEV1 % predicted is refused, not scored as under 50', () => {
+  const r = facedBronchiectasis({ fev1: -1, age: 60 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /FEV1 % predicted must be at least 0/);
+});
