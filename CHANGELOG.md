@@ -16,6 +16,28 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   button is no longer white text on white. Hover lifts now respect reduced motion. Sixteen unused style
   rules are gone. (spec-v2014)
 
+- Kidney, liver and lab audit of 35 tools. Adult eGFR equations now refuse ages under 18 and point to the
+  bedside Schwartz equation. DKA criteria follow the 2024 consensus they cited (glucose 200 or more, and pH
+  under 7.30 or bicarbonate under 18). The combined MELD tool is capped at 40 as OPTN requires. FIB-4 and
+  NFS no longer rule out advanced fibrosis at age 35 or younger. (spec-v2011)
+
+- Acute-care audit of 41 tools. HEART no longer scores a troponin that has not come back as normal, and
+  refuses an ungraded element. Sodium correction takes each fluid's direction from the formula, not from a
+  fixed list. Winters' formula, the Canadian Syncope Risk Score, airway resistance and shunt fraction refuse
+  inputs their sources cannot answer. (spec-v2009)
+
+- Neurology and psychiatry audit of 48 tools. PHQ-9 item 9 and EPDS item 10 now flag possible self-harm
+  whatever the total. VASOGRADE no longer grades a pair the source puts in no grade, the 4AT attention
+  item scores months the way its guide does, and Clinical Frailty Scale levels carry their version 2.0
+  names. (spec-v2012)
+
+- Cardiology and pulmonology audit of 38 tools. The simplified revised Geneva score answers its top score
+  of 9, the CHA2DS2-VASc work panel agrees with the result, BAP-65 thresholds read as the source writes
+  them, and CRUSADE, Zwolle and Ottawa heart failure bands quote their sources' figures. (spec-v2008)
+
+- The deployed site no longer includes the repository's internal design documents. Every documentation
+  link already pointed to GitHub. (spec-v2015)
+
 ### Changed
 
 - Data freshness is now recorded in the repository instead of in a GitHub issue that never closed. The
