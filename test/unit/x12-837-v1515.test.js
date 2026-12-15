@@ -75,3 +75,16 @@ test('837D (dental, 005010X224A2) sums SV302 line charges against the claim and 
   const bad = check837(envelope(body(['LX*1', 'SV3*AD:D0120*45***1', 'DTP*472*D8*20261120']), { version: '005010X224A2' }), now);
   assert.deepEqual(bad.claims[0].findings.map((f) => f.check), ['charge total', 'service date']);
 });
+
+// spec-v2027: X12 RFI 2653: an X12 decimal suppresses its leading zero, so ".5" is a valid charge.
+test('837 reads a charge sent without its leading zero', () => {
+  const result = check837(envelope([
+    'BHT*0019*00*BATCH*20260928*1200*CH',
+    'HL*1**20*1', 'NM1*85*2*CLINIC*****XX*1234567893',
+    'HL*2*1*22*0', 'NM1*IL*1*DOE*JANE****MI*1EG4TE5MK73', 'NM1*PR*2*MEDICARE*****PI*00882',
+    'CLM*CLAIM-2*.5***11:B:1*Y*A*Y*I', 'HI*ABK:M5450',
+    'LX*1', 'SV1*HC:99213*.50*UN*1***1', 'DTP*472*D8*20260920',
+  ]), new Date('2026-09-28T12:00:00Z'));
+  assert.equal(result.claims[0].lineChargeCents, 50);
+  assert.equal(result.summary.cleanClaims, 1);
+});

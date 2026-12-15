@@ -74,7 +74,7 @@ export default [
       // read the billed charge at all -- the charge decides only the prohibited
       // balance-bill figure, which is reported as $0 without it. Declared required,
       // the agent surface refused every call that only wanted the cost-share.
-      { dom: 'nsa-charge', arg: 'billedChargeCents', kind: 'number', label: 'Billed charge (for the prohibited balance-bill amount)', unit: '$', to: usd },
+      { dom: 'nsa-charge', arg: 'billedChargeCents', kind: 'number', label: 'Billed charge (sets the prohibited balance bill; a charge below the QPA is the cost-share base)', unit: '$', to: usd },
       { dom: 'nsa-coins', arg: 'coinsurancePct', kind: 'number', label: 'In-network coinsurance percentage', max: 100 },
     ],
   },

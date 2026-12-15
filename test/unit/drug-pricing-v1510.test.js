@@ -35,6 +35,18 @@ test('medicaid-ura: basic plus inflation; generics 13%; the pre-2024 cap', () =>
   assert.equal(u({ category: 'brand', amp: '10', baselineAmp: '4' }).valid, false);
 });
 
+// spec-v2027: 42 U.S.C. 1396r-8(c)(2)(D) caps the brand total at 100% of AMP for periods "after
+// December 31, 2009, and before January 1, 2024"; (c)(3)(C)(ii)(IV)-(V) carries that cap to generics
+// with "December 31, 2014". The generic cap was missing and the brand cap reached back before 2010.
+test('medicaid-ura: the 100% AMP cap covers generics 2015-2023 and brands 2010-2023 only', () => {
+  const big = { category: 'generic', amp: '10', baselineAmp: '1', baselineCpi: '100', currentCpi: '100.5' };
+  assert.equal(computeUra({ ...big, year: '2020' }).ura, 10);    // 1.30 + 8.995 capped at AMP
+  assert.equal(computeUra({ ...big, year: '2026' }).ura, 10.295);
+  assert.equal(computeUra({ ...big, year: '2014' }).ura, 10.295); // before the generic cap began
+  const b = { category: 'brand', amp: '10', bestPrice: '0.5', baselineAmp: '4', baselineCpi: '200', currentCpi: '300' };
+  assert.equal(computeUra({ ...b, year: '2009' }).ura, 13.5);    // 9.50 + 4.00, no cap before 2010
+});
+
 test('pbm-reimbursement-check: AWP - 18% + $1.50, underpaid and underwater', () => {
   const r = p({ benchmark: 'awp', benchmarkPrice: '5', percent: '-18', fee: '1.50', quantity: '30', paid: '120', cost: '4.2' });
   assert.equal(r.expected, 124.5);

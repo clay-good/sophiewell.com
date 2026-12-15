@@ -64,3 +64,17 @@ test('835 accepts newline terminators and rejects mismatched or truncated traile
   assert.throws(() => parse835(newline.replace(/IEA[^\n]+\n$/, '')), /IEA trailer/);
   assert.throws(() => parse835(newline.replace('IEA*1*000000001', 'IEA*1*000000002')), /control numbers/);
 });
+
+// spec-v2027: X12 RFI 2653 (TR3 Appendix B.1.1.3.1.2): "Leading zeros must be suppressed unless
+// necessary to satisfy a minimum length requirement", so a compliant 835 sends fifty cents as ".5".
+test('835 reads an amount sent without its leading zero', () => {
+  const result = parse835(envelope([
+    'BPR*I*.5*C*CHK************20260928', 'TRN*1*TRACE-3*12345',
+    'CLP*C*1*1*.5*.50**PCC', 'CAS*PR*2*.5',
+  ]));
+  assert.equal(result.claims[0].paidCents, 50);
+  assert.equal(result.claims[0].patientResponsibilityCents, 50);
+  assert.equal(result.claims[0].balance.balanced, true);
+  assert.equal(result.transactions[0].paymentCents, 50);
+  assert.throws(() => parse835(envelope(['BPR*I*.*C*CHK', 'CLP*D*1*1*1*0**PCD'])), /dollar amount/);
+});
