@@ -40,3 +40,5 @@ regenerated. `citationUrl` changed (not added) on `dka-resolution` and `effectiv
 - `cci-platelet`: applies the 7,500 cut at any timing; the 18-24 hour cut is lower. AABB Technical Manual paywalled.
 - `clif-c-ad`: bands < 50 / 50-59 / >= 60; the reviews read used 45 and 60. Jalan 2015 full text not reachable.
 - `ipmn-fukuoka`: matches Fukuoka 2017; the 2024 Kyoto revision exists and was not read.
+- `aims65`: prints 24.5% at a score of 5 "per Saltzman 2011 Table 4"; the abstract gives 31.8% for all five factors in
+  the derivation cohort. The tool's figures may be the validation cohort's; Table 4 is paywalled.
