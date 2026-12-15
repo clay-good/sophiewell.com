@@ -187,3 +187,12 @@ test('bishop: 30% effacement scores 0, 40% scores 1', () => {
   assert.equal(at(30), 0);
   assert.equal(at(40), 1);
 });
+
+// spec-v2023: McIsaac 1998 enrolled ages 3 to 76; a 2-year-old took the adult 0 modifier.
+test('mcisaac: under 3 is refused; 3 takes the +1 child modifier', () => {
+  const all = { tonsillarExudate: true, tenderAnteriorAdenopathy: true, feverHistory: true, absenceOfCough: true };
+  const r = mcisaac({ ...all, ageYears: 2 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /aged 3 to 76/);
+  assert.equal(mcisaac({ ...all, ageYears: 3 }).score, 5);
+});
