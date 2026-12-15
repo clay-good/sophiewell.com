@@ -31,7 +31,10 @@ Report launch and D1 maintenance are in
 
 - Copies `index.html`, `styles.css`, `app.js`, `sw.js`, `_headers`,
   `robots.txt`, `sitemap.xml`, `site.webmanifest` to `dist/`.
-- Recursively copies `lib/`, `views/`, and `data/`.
+- Recursively copies `lib/`, `views/`, `data/`, `vendored/`, and `samples/`.
+  `docs/` is not shipped: the site links its documents on GitHub.
+- Writes the 404 page (`dist/404.html`), which `wrangler.toml` serves with a
+  404 for any unknown address.
 - Writes `dist/precache-manifest.json` (`scripts/build-precache.mjs`): the
   offline pack -- the shell, every module the app imports, the search and
   prefill data -- with a content hash per file, and stamps the pack version
@@ -39,7 +42,7 @@ Report launch and D1 maintenance are in
   commit, so a docs-only deploy changes nothing on a phone.
 - Writes `dist/_redirects` ([scripts/build-redirects.mjs](../scripts/build-redirects.mjs)): a 301 from each
   retired tool page, `/tools/<old-id>/`, to the tool that replaced it, read from `data/id-aliases.json`.
-  Without it the single-page fallback answers a retired page with the home page. Check after a deploy that
+  Without it a retired page answers with the 404 page. Check after a deploy that
   retires a tool: `curl -sI https://sophiewell.com/tools/<old-id>/` should answer with a permanent
   redirect whose location is the new page.
 
