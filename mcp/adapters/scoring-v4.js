@@ -8,7 +8,7 @@
 
 import * as F from '../../lib/scoring-v4.js';
 import { wellsDvt as clinicalWellsDvt } from '../../lib/clinical.js';
-import { scoreScreener, bandFor } from '../../lib/screener.js';
+import { scoreScreener, bandFor, itemFlagFor } from '../../lib/screener.js';
 
 // spec-v1073: an unanswered item is not a "not at all".
 //
@@ -596,7 +596,7 @@ export default [
     fields: [
       { dom: 'fa-alert', arg: 'alertnessAbnormal', kind: 'bool', label: 'Alertness clearly abnormal (drowsy or agitated) (0 or 4)' },
       { dom: 'fa-amt', arg: 'amt4Errors', kind: 'enum', values: ['0', '1', '2'], required: true, label: 'AMT4 errors (0 none / 1 one / 2 two or more or untestable)', to: (v) => Number(v) },
-      { dom: 'fa-att', arg: 'attentionScore', kind: 'enum', values: ['0', '1', '2'], required: true, label: 'Attention, months backwards (0 reaches July / 1 starts but < 7 / 2 untestable)', to: (v) => Number(v) },
+      { dom: 'fa-att', arg: 'attentionScore', kind: 'enum', values: ['0', '1', '2'], required: true, label: 'Attention, months backwards from December (0 = 7 or more correct, reaching June / 1 = starts but fewer than 7, or refuses / 2 = untestable)', to: (v) => Number(v) },
       { dom: 'fa-acute', arg: 'acuteChange', kind: 'bool', label: 'Acute change or fluctuating course (0 or 4)' },
     ],
   },
@@ -906,7 +906,7 @@ export default [
   },
   {
     id: 'cfs',
-    summary: 'Clinical Frailty Scale (Rockwood 2005): one level 1 (very fit) to 9 (terminally ill), with the level descriptor and the not-frail / vulnerable / mild-moderate / severe frailty band.',
+    summary: 'Clinical Frailty Scale (Rockwood 2005; 9-level version 2.0 names, Rockwood and Theou 2020): one level from 1 (very fit) to 9 (terminally ill), returned with its version 2.0 name. Levels 1-3 are not living with frailty; 4-8 run from very mild to very severe frailty.',
     compute: F.cfs,
     fields: [
       { dom: 'cf-level', arg: 'level', kind: 'enum', values: ['1', '2', '3', '4', '5', '6', '7', '8', '9'], required: true, label: 'CFS level (1 very fit ... 9 terminally ill)', to: (v) => Number(v) },
@@ -2098,7 +2098,8 @@ export default [
       if (!Array.isArray(answers)) return answers;
       const score = scoreScreener(F.PHQ9_CONFIG.items, answers);
       const band = bandFor(F.PHQ9_CONFIG.severityBands, score);
-      return { score, maxScore: 27, severity: band ? band.label : null };
+      const itemFlag = itemFlagFor(F.PHQ9_CONFIG, answers);
+      return { score, maxScore: 27, severity: band ? band.label : null, ...(itemFlag ? { itemFlag } : {}) };
     },
     fields: Array.from({ length: 9 }, (_, i) => ({ dom: `phq9-${i}`, arg: `i${i}`, kind: 'number', min: 0, max: 3, required: true, label: `PHQ-9 item ${i + 1} (0-3)` })),
   },
@@ -2124,7 +2125,8 @@ export default [
       if (!Array.isArray(answers)) return answers;
       const score = scoreScreener(F.EPDS_CONFIG.items, answers);
       const band = bandFor(F.EPDS_CONFIG.severityBands, score);
-      return { score, maxScore: 30, severity: band ? band.label : null };
+      const itemFlag = itemFlagFor(F.EPDS_CONFIG, answers);
+      return { score, maxScore: 30, severity: band ? band.label : null, ...(itemFlag ? { itemFlag } : {}) };
     },
     fields: Array.from({ length: 10 }, (_, i) => ({ dom: `epds-${i}`, arg: `i${i}`, kind: 'number', min: 0, max: 3, required: true, label: `EPDS item ${i + 1} (0-3)` })),
   },

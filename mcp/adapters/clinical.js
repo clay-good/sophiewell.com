@@ -444,7 +444,7 @@ export default [
   },
   {
     id: 'nihss',
-    summary: 'NIH Stroke Scale: the 11 public-instrument items (LOC x3, gaze, visual fields, facial palsy, motor arm/leg as L+R sums, ataxia, sensory, language, dysarthria, extinction), each 0 to its item max; total 0-42 with severity band (0 none, 1-4 minor, 5-20 moderate, >=21 severe). Unscored items are treated as 0, matching the tile.',
+    summary: 'NIH Stroke Scale: the 11 public-instrument items (LOC x3, gaze, visual fields, facial palsy, motor arm/leg as L+R sums, ataxia, sensory, language, dysarthria, extinction), each 0 to its item max; total 0-42 with severity band (0 none, 1-4 minor, 5-15 moderate, 16-20 moderate-to-severe, 21-42 severe). An unscored item is not a 0: a partial exam reports its total as a floor, and an exam with nothing scored is refused.',
     compute: F.nihss,
     fields: [
       { dom: '1a', arg: '1a', kind: 'number', min: 0, max: 3, label: '1a Level of consciousness (0-3)' },
