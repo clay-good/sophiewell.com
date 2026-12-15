@@ -25,13 +25,45 @@
 // - No AI. SHA-256 is deterministic.
 
 import { el, clear } from '../lib/dom.js';
-import { buildBundle, runEngine, summarizeFindings } from '../lib/pa/engine.js';
-import { buildJsonReport, buildRedactedJsonReport, buildDocxReport, buildRedactedDocxReport } from '../lib/pa/report.js';
-import { disabledSourceMap } from '../lib/pa/staleness.js';
-import { PA_STALENESS_LEDGER } from '../lib/pa/staleness-ledger.js';
-import { isImageFile, isOcrCandidate, ocrDocument, createOcrRunner } from '../lib/pa/ocr.js';
 import { acceptVia } from '../lib/hand-off.js';
 import { dropzone } from '../lib/components.js';
+
+// spec-v2025: the rule engine (lib/pa/rules.js is about 1.5 MB raw) loads
+// on the first dropped packet, not on every page boot. app.js imports this
+// view for `renderers` and `acceptFiles`, which need none of it. The specifiers
+// are literal and relative so scripts/build-precache.mjs still walks them into
+// the offline pack. A failed load is forgotten so the next drop retries.
+let pa = null;
+let paPromise = null;
+function loadPa() {
+  if (!paPromise) {
+    paPromise = Promise.all([
+      import('../lib/pa/engine.js'),
+      import('../lib/pa/report.js'),
+      import('../lib/pa/staleness.js'),
+      import('../lib/pa/staleness-ledger.js'),
+      import('../lib/pa/ocr.js'),
+    ]).then(([engine, report, staleness, ledger, ocr]) => {
+      pa = {
+        buildBundle: engine.buildBundle,
+        runEngine: engine.runEngine,
+        summarizeFindings: engine.summarizeFindings,
+        buildJsonReport: report.buildJsonReport,
+        buildRedactedJsonReport: report.buildRedactedJsonReport,
+        buildDocxReport: report.buildDocxReport,
+        buildRedactedDocxReport: report.buildRedactedDocxReport,
+        disabledSourceMap: staleness.disabledSourceMap,
+        PA_STALENESS_LEDGER: ledger.PA_STALENESS_LEDGER,
+        isImageFile: ocr.isImageFile,
+        isOcrCandidate: ocr.isOcrCandidate,
+        ocrDocument: ocr.ocrDocument,
+        createOcrRunner: ocr.createOcrRunner,
+      };
+      return pa;
+    }, (err) => { paPromise = null; throw err; });
+  }
+  return paPromise;
+}
 
 const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB per file, per spec-v52 §4.3
 const MAX_TOTAL_BYTES = 200 * 1024 * 1024; // 200 MB packet ceiling
@@ -330,8 +362,8 @@ function triggerDownload(blob, filename) {
 function downloadDocx(bundle, findings, filename, includePhi) {
   const opts = { generatedAt: new Date().toISOString() };
   const bytes = includePhi
-    ? buildDocxReport(bundle, findings, opts)
-    : buildRedactedDocxReport(bundle, findings, opts);
+    ? pa.buildDocxReport(bundle, findings, opts)
+    : pa.buildRedactedDocxReport(bundle, findings, opts);
   const blob = new Blob([bytes], { type: DOCX_MIME });
   triggerDownload(blob, filename);
 }
@@ -339,8 +371,8 @@ function downloadDocx(bundle, findings, filename, includePhi) {
 function downloadReport(bundle, findings, filename, includePhi) {
   const opts = { generatedAt: new Date().toISOString() };
   const report = includePhi
-    ? buildJsonReport(bundle, findings, opts)
-    : buildRedactedJsonReport(bundle, findings, opts);
+    ? pa.buildJsonReport(bundle, findings, opts)
+    : pa.buildRedactedJsonReport(bundle, findings, opts);
   const json = JSON.stringify(report, null, 2);
   const blob = new Blob([json], { type: 'application/json' });
   triggerDownload(blob, filename);
@@ -356,6 +388,12 @@ async function processFiles(fileList, resultsList, statusNode, findingsPanel) {
   const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
   if (totalBytes > MAX_TOTAL_BYTES) {
     statusNode.textContent = 'Packet exceeds 200 MB ceiling (spec-v52 §4.3). Drop a smaller set.';
+    return;
+  }
+  try {
+    await loadPa();
+  } catch (err) {
+    statusNode.textContent = 'Could not load the rule engine: ' + (err && err.message ? err.message : String(err));
     return;
   }
   statusNode.textContent = 'Hashing ' + files.length + ' file' + (files.length === 1 ? '' : 's') + '...';
@@ -408,7 +446,7 @@ async function processFiles(fileList, resultsList, statusNode, findingsPanel) {
         } else {
           extract = { kind: 'TXT', text };
         }
-      } else if (isImageFile(file)) {
+      } else if (pa.isImageFile(file)) {
         // spec-v52 §4.3.1: images carry no embedded text. The deterministic
         // pipeline cannot lint them until OCR runs; mark them as OCR candidates.
         parseLabel = 'IMAGE';
@@ -431,14 +469,14 @@ async function processFiles(fileList, resultsList, statusNode, findingsPanel) {
       documents.push({ name: file.name, sha256: hash, kind: parseLabel || '', text: '', parseError: message });
       continue;
     }
-    const scanned = isOcrCandidate(file, extract) && extract && extract.kind === 'PDF';
+    const scanned = pa.isOcrCandidate(file, extract) && extract && extract.kind === 'PDF';
     resultsList.appendChild(renderFinding(file, { hash, extract, scanned }));
     if (extract && extract.text) {
       documents.push({ name: file.name, sha256: hash, kind: extract.kind, text: extract.text });
     }
     // spec-v52 §4.3.1: collect OCR candidates (images, scanned PDFs). The
     // File reference is kept (not the buffer) so OCR re-reads it fresh.
-    if (isOcrCandidate(file, extract)) {
+    if (pa.isOcrCandidate(file, extract)) {
       ocrCandidates.push({ file, hash, kind: extract && extract.kind === 'PDF' ? 'pdf' : 'image' });
     }
   }
@@ -449,11 +487,11 @@ async function processFiles(fileList, resultsList, statusNode, findingsPanel) {
   function runAndRender() {
     if (!findingsPanel) return;
     if (documents.length) {
-      const bundle = buildBundle(documents, { totalBytes });
+      const bundle = pa.buildBundle(documents, { totalBytes });
       // spec-v52 §4.5.6: skip rules whose source the maintainer disabled in the
       // bundled ledger (no runtime fetch). The shipped ledger disables none.
-      const findings = runEngine(bundle, undefined, { disabledSources: disabledSourceMap(PA_STALENESS_LEDGER) });
-      const counts = summarizeFindings(findings);
+      const findings = pa.runEngine(bundle, undefined, { disabledSources: pa.disabledSourceMap(pa.PA_STALENESS_LEDGER) });
+      const counts = pa.summarizeFindings(findings);
       renderFindingsPanel(findingsPanel, findings, counts, bundle);
       statusNode.textContent = 'Done. ' + files.length + ' file'
         + (files.length === 1 ? '' : 's') + ' processed; '
@@ -504,7 +542,7 @@ function renderOcrControl(resultsList, candidates, documents, runAndRender, stat
     let runner;
     try {
       const tesseract = await loadTesseract();
-      runner = createOcrRunner(tesseract.createWorker);
+      runner = pa.createOcrRunner(tesseract.createWorker);
     } catch (err) {
       status.textContent = 'Could not load the OCR engine: ' + (err && err.message ? err.message : String(err));
       btn.disabled = false;
@@ -520,7 +558,7 @@ function renderOcrControl(resultsList, candidates, documents, runAndRender, stat
               status.textContent = 'OCR ' + done + ' of ' + n + ': ' + c.file.name + ' (page ' + p + '/' + total + ')…';
             })
           : await runner.recognize(c.file);
-        documents.push(ocrDocument(c.file, c.hash, text));
+        documents.push(pa.ocrDocument(c.file, c.hash, text));
       } catch (err) {
         status.textContent = 'OCR failed for ' + c.file.name + ': ' + (err && err.message ? err.message : String(err));
       }

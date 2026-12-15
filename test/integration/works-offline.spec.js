@@ -151,6 +151,30 @@ test.describe('offline', () => {
     await bootsOffline(page, s.base);
   });
 
+  // spec-v2025: views/pa-lint.js loads lib/pa/engine.js (and its 1.5 MB rule
+  // set) with import() on the first dropped packet, not at boot. A lazily
+  // loaded module is only offline if the pack walked it in; this drives it.
+  test('the PA linter loads its rule engine offline, on first use', async ({ page }) => {
+    // The browser keeps 250 resource entries by default; the app loads thousands.
+    await page.addInitScript(() => performance.setResourceTimingBufferSize(100000));
+    await installed(page, s.base);
+    s.down = true;
+    await page.goto(`${s.base}/#pa-lint`);
+    await page.reload();
+    await expect(page.locator('#pa-file-picker')).toBeAttached();
+    const paLoaded = () => page.evaluate(() => performance.getEntriesByType('resource')
+      .map((r) => new URL(r.name).pathname).filter((p) => p.startsWith('/lib/pa/')));
+    expect(await paLoaded(), 'the rule set is not loaded at boot').not.toContain('/lib/pa/rules.js');
+    await page.setInputFiles('#pa-file-picker', {
+      name: 'note.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('Patient: Jane Q Doe\nOrdering provider NPI: 1234567893\n', 'utf8'),
+    });
+    await expect(page.locator('.pa-findings-headline')).toBeVisible({ timeout: 30_000 });
+    expect(await page.locator('.pa-rule').count()).toBeGreaterThan(0);
+    expect(await paLoaded(), 'the rule set loaded on the drop').toContain('/lib/pa/rules.js');
+  });
+
   test('a never-visited tool page opens offline', async ({ page }) => {
     await installed(page, s.base);
     s.down = true;
