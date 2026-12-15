@@ -14,8 +14,9 @@ test('tryptase: the bar moves with the baseline', () => {
   assert.equal(t({ baselineTryptase: 25, acuteTryptase: 40 }).threshold, 32);
   assert.equal(t({ baselineTryptase: 5, acuteTryptase: 12 }).meets, true);
   assert.equal(t({ baselineTryptase: 25, acuteTryptase: 12 }).meets, false);
-  // Strictly above, not at.
-  assert.equal(t({ baselineTryptase: 5, acuteTryptase: 8 }).meets, false);
+  // spec-v2026: the MCAS criterion reads "to at least 120% of the individual's baseline plus 2 ng/ml" (PMC10960756); the bar itself meets.
+  assert.equal(t({ baselineTryptase: 5, acuteTryptase: 8 }).meets, true);
+  assert.equal(t({ baselineTryptase: 5, acuteTryptase: 7.9 }).meets, false);
   assert.equal(t({ baselineTryptase: 5, acuteTryptase: 8.1 }).meets, true);
   assert.equal(t({ baselineTryptase: 5, acuteTryptase: 7 }).shortBy, 1);
 });
@@ -69,4 +70,18 @@ test('tryptase: the documented example', () => {
   const r = t({ acuteTryptase: '12', baselineTryptase: '5' });
   assert.equal(r.threshold, 8);
   assert.equal(r.meets, true);
+});
+
+test('spec-v2026: an acute value exactly at the bar meets the rule ("to at least 120% ... plus 2 ng/ml")', () => {
+  const r = t({ baselineTryptase: 5, acuteTryptase: 8 });
+  assert.equal(r.threshold, 8);
+  assert.equal(r.meets, true);
+  assert.doesNotMatch(r.band, /short by 0/);
+  assert.equal(t({ baselineTryptase: 5, acuteTryptase: 7.99 }).meets, false);
+});
+
+test('spec-v2026: the note prints an apostrophe, not a \\u2019 escape', () => {
+  const r = t({ baselineTryptase: 5, acuteTryptase: 12 });
+  assert.doesNotMatch(r.note, /\\u20/);
+  assert.match(r.note, /person’s own baseline/);
 });
