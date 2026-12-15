@@ -55,6 +55,10 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Every page loads about 333 KB (gzipped) less. The prior-authorization linter's rule set now loads the
   first time a packet is dropped on it, not on every page, and still works offline. (spec-v2025)
 
+- 141 notes, refusals and summaries no longer use the site's internal words ("tile", "catalog", spec
+  numbers). They say "this tool" or name the calculator they point to, and a check keeps the words from
+  coming back anywhere a reader can see them. (spec-v2024)
+
 - Data freshness is now recorded in the repository instead of in a GitHub issue that never closed. The
   weekly refresh rewrites `docs/freshness.md`, a table of every dataset and dated value with its
   edition and the date it lapses, inside the same pull request that updates the data, and `npm run
