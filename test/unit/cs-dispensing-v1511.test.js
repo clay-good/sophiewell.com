@@ -13,6 +13,21 @@ test('refills: C-II none; C-III/IV five and six months; the 6-month limit can co
   assert.equal(rv({ schedule: 'V', issued: '2025-01-03', checkDate: '2026-11-01', authorized: '8', dispensed: '5' }).refillsLeft, 3);
 });
 
+// spec-v2031: a sixth refill already dispensed on a C-III/IV prescription read "6 of the 5 allowed have been
+// dispensed", as if nothing were wrong. 21 CFR 1306.22(a): it "may [not] be refilled more than five times".
+test('refills: more than five already dispensed on a C-III/IV prescription is named as past the federal limit', () => {
+  const r = rv({ schedule: 'IV', issued: '2026-08-31', checkDate: '2026-12-01', authorized: '8', dispensed: '7' });
+  assert.equal(r.refillsLeft, 0);
+  assert.equal(r.abnormal, true);
+  assert.equal(r.bandLabel, 'Past the federal limit');
+  assert.match(r.band, /^No refills left: 7 refills dispensed is more than the 5 the federal rule allows; the 2 after the fifth were over the limit \(21 CFR 1306\.22\(a\)\)\.$/);
+  assert.doesNotMatch(r.band, /of the 5 allowed/);
+  // Exactly five is the ordinary end of the prescription.
+  const five = rv({ schedule: 'III', issued: '2026-08-31', checkDate: '2026-12-01', authorized: '6', dispensed: '5' });
+  assert.equal(five.band, 'No refills left: 5 of the 5 allowed have been dispensed.');
+  assert.notEqual(five.abnormal, true);
+});
+
 test('C-II fill deadlines: 72 hours across a DST change, 30 days, 60 days, 7 days', () => {
   assert.equal(fd({ case: 'short-stock', start: '2026-10-31T16:00' }).deadline, '2026-11-03T15:00');
   assert.equal(fd({ case: 'requested', start: '2026-10-05T10:00' }).deadline, '2026-11-04');
