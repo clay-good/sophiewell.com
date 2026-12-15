@@ -43,3 +43,16 @@ test('all items required and validated 0-100', () => {
   assert.equal(abcScale({}).code, 'MISSING_INPUT');
   assert.equal(abcScale({ ...ALL(50), a8: '150' }).valid, false);
 });
+
+// spec-v2016: the refusal named the internal key ("Rate a8 from 0 to 100"), and an entered 150 was asked for
+// again as if it were blank.
+test('a refusal names the activity, and an out-of-range rating is told its range', () => {
+  const blank = abcScale({ ...ALL(50), a8: '' });
+  assert.equal(blank.code, 'MISSING_INPUT');
+  assert.match(blank.message, /item 8 \(Walk outside to a nearby car\)/);
+  assert.doesNotMatch(blank.message, /\ba8\b/);
+  const high = abcScale({ ...ALL(50), a8: '150' });
+  assert.equal(high.code, 'OUT_OF_RANGE');
+  assert.match(high.message, /must be from 0 to 100% confidence/);
+  assert.equal(abcScale({ ...ALL(50), a8: '  ' }).code, 'MISSING_INPUT', 'whitespace is a blank, not a 0');
+});

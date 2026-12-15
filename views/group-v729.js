@@ -28,12 +28,7 @@ function wire(ids, run) {
   run();
 }
 
-const ACTIVITIES = [
-  'Walk around the house', 'Walk up or down stairs', 'Bend over and pick up a slipper', 'Reach at eye level',
-  'Reach on tiptoes', 'Stand on a chair to reach', 'Sweep the floor', 'Walk outside to a nearby car',
-  'Get into or out of a car', 'Walk across a parking lot', 'Walk up or down a ramp', 'Walk in a crowded mall',
-  'Walk in a crowd or get bumped', 'Ride an escalator holding the rail', 'Ride an escalator not holding the rail', 'Walk on icy sidewalks',
-];
+const ACTIVITIES = M.ABC_ACTIVITIES;
 
 export const renderers = {
   'abc-scale'(root) {
