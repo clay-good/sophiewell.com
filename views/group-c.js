@@ -394,7 +394,7 @@ export const renderers = {
       const r = Pat.nsaCostShare({
         serviceCategory: str('nsa-cat') || 'emergency',
         qpaCents: Pat.dollarsToCents(numv('nsa-qpa')),
-        billedChargeCents: Pat.dollarsToCents(numv('nsa-charge') || 0),
+        billedChargeCents: money('nsa-charge'),
         deductibleRemainingCents: money('nsa-ded'),
         coinsurancePct: rawEmpty('nsa-coins') ? null : numv('nsa-coins'),
         copayCents: money('nsa-copay'),
@@ -411,6 +411,7 @@ export const renderers = {
       o.appendChild(derivation([
         ['Protected service', r.serviceCategory === 'emergency' ? 'emergency' : 'ancillary at in-network facility'],
         ['Qualifying Payment Amount (QPA)', usd(r.qpaCents)],
+        ...(r.recognizedAmountCents != null && r.recognizedAmountCents !== r.qpaCents ? [['Recognized amount (billed charge, lower than the QPA)', usd(r.recognizedAmountCents)]] : []),
         ['Deductible applied', blank ? 'not entered' : usd(r.deductibleAppliedCents)],
         ['Coinsurance', blank ? 'not entered' : usd(r.coinsuranceCents)],
         ['Copay', blank ? 'not entered' : usd(r.copayCents)],

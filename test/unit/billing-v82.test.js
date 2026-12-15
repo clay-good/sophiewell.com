@@ -216,3 +216,19 @@ test('medicare-cost-share: the year of service picks the CMS amounts, and a year
   assert.throws(() => medicareCostShare({ part: 'B', allowedCents: 100, year: '20x6' }, d27), /four-digit year/);
 });
 
+
+// ---- spec-v2027: the NSA cost-share base is the recognized amount -----------
+// 45 CFR 149.30 "Recognized amount" (2): with no specified State law, "the lesser of
+// (i) ... the qualifying payment amount ... or (ii) The amount billed". A charge below
+// the QPA was costed on the QPA, so 20% of an $800 QPA ($160) was charged on a $500 bill.
+test('nsa-cost-share: a billed charge below the QPA is the cost-share base (45 CFR 149.30)', () => {
+  const r = nsaCostShare({ serviceCategory: 'emergency', qpaCents: 80000, billedChargeCents: 50000, coinsurancePct: 20 });
+  assert.equal(r.recognizedAmountCents, 50000);
+  assert.equal(r.patientCostShareCents, 10000);   // 20% of $500, not of $800
+  assert.equal(r.planPaysCents, 40000);
+  assert.equal(r.prohibitedBalanceBillCents, 0);
+  assert.match(r.note, /lesser of the two/);
+  // Above the QPA, and with no charge entered, the QPA stays the base.
+  assert.equal(nsaCostShare({ serviceCategory: 'emergency', qpaCents: 80000, billedChargeCents: 200000, coinsurancePct: 20 }).patientCostShareCents, 16000);
+  assert.equal(nsaCostShare({ serviceCategory: 'emergency', qpaCents: 80000, coinsurancePct: 20 }).patientCostShareCents, 16000);
+});
