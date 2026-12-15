@@ -44,7 +44,7 @@ function wire(ids, run) {
 
 export const renderers = {
   'compera-2'(root) {
-    note(root, 'COMPERA 2.0 grades up to three variables 1-4 and takes the MEAN, rounded to the nearest integer, giving strata 1 low / 2 intermediate-low / 3 intermediate-high / 4 high. The denominator is the number of variables actually available, not a fixed three — so leave anything unmeasured blank. Note that WHO functional class stops at grade 3: no class scores 4.');
+    note(root, 'COMPERA 2.0 grades up to three variables 1-4 and takes the MEAN, rounded to the nearest integer, giving strata 1 low / 2 intermediate-low / 3 intermediate-high / 4 high. The denominator is the number of variables actually available, not a fixed three — so leave anything unmeasured blank. Note that WHO functional class skips grade 2: I or II scores 1, III scores 3 and IV scores 4.');
 
     heading(root, 'Variables (all optional — the denominator is what you supply)');
     root.appendChild(select('WHO functional class', 'compera-fc',
