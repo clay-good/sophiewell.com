@@ -23,14 +23,14 @@ export default [
     summary: 'Reflux Finding Score (Belafsky 2001): 8 laryngoscopic findings totaling 0-26; > 7 indicates laryngopharyngeal reflux.',
     compute: F.rfsRefluxFinding,
     fields: [
-      { dom: 'rfs-sub', arg: 'subglottic', kind: 'number', required: false, label: 'Subglottic edema', values: ['0', '2'] },
+      { dom: 'rfs-sub', arg: 'subglottic', kind: 'number', required: true, label: 'Subglottic edema', values: ['0', '2'] },
       { dom: 'rfs-vent', arg: 'ventricular', kind: 'number', required: true, label: 'Ventricular obliteration', values: ['0', '2', '4'] },
       { dom: 'rfs-eryth', arg: 'erythema', kind: 'number', required: true, label: 'Erythema / hyperemia', values: ['0', '2', '4'] },
       { dom: 'rfs-vfe', arg: 'vocalFoldEdema', kind: 'number', required: true, label: 'Vocal-fold edema', values: ['0', '1', '2', '3', '4'] },
       { dom: 'rfs-dle', arg: 'diffuseEdema', kind: 'number', required: true, label: 'Diffuse laryngeal edema', values: ['0', '1', '2', '3', '4'] },
-      { dom: 'rfs-pch', arg: 'posteriorHypertrophy', kind: 'number', required: false, label: 'Posterior commissure hypertrophy', values: ['0', '1', '2', '3', '4'] },
-      { dom: 'rfs-gran', arg: 'granuloma', kind: 'number', required: false, label: 'Granuloma / granulation', values: ['0', '2'] },
-      { dom: 'rfs-muc', arg: 'mucus', kind: 'number', required: false, label: 'Thick endolaryngeal mucus', values: ['0', '2'] },
+      { dom: 'rfs-pch', arg: 'posteriorHypertrophy', kind: 'number', required: true, label: 'Posterior commissure hypertrophy', values: ['0', '1', '2', '3', '4'] },
+      { dom: 'rfs-gran', arg: 'granuloma', kind: 'number', required: true, label: 'Granuloma / granulation', values: ['0', '2'] },
+      { dom: 'rfs-muc', arg: 'mucus', kind: 'number', required: true, label: 'Thick endolaryngeal mucus', values: ['0', '2'] },
     ],
   },
   {

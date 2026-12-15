@@ -11,18 +11,18 @@ test('nose-scale: raw x 5, moderate band', () => {
   assert.equal(r.abnormal, true);
 });
 test('nose-scale: mild band not flagged', () => {
-  const r = noseScale({ congestion: 1, blockage: 1 }); // 10
+  const r = noseScale({ congestion: 1, blockage: 1, breathing: 0, sleep: 0, exertion: 0 }); // 10
   assert.equal(r.score, 10);
   assert.equal(r.abnormal, false);
 });
 
 test('rfs: > 7 LPR likely', () => {
-  const r = rfsRefluxFinding({ ventricular: 2, erythema: 2, vocalFoldEdema: 2, diffuseEdema: 2 });
+  const r = rfsRefluxFinding({ subglottic: 0, ventricular: 2, erythema: 2, vocalFoldEdema: 2, diffuseEdema: 2, posteriorHypertrophy: 0, granuloma: 0, mucus: 0 });
   assert.equal(r.score, 8);
   assert.equal(r.abnormal, true);
 });
 test('rfs: <= 7 unlikely', () => {
-  assert.equal(rfsRefluxFinding({ subglottic: 2, granuloma: 2 }).abnormal, false);
+  assert.equal(rfsRefluxFinding({ subglottic: 2, ventricular: 0, erythema: 0, vocalFoldEdema: 0, diffuseEdema: 0, posteriorHypertrophy: 0, granuloma: 2, mucus: 0 }).abnormal, false);
 });
 
 test('no-apnea: at or above 3 is high risk', () => {
@@ -67,4 +67,31 @@ test('sleep-efficiency: TST/TIB x 100', () => {
 });
 test('sleep-efficiency: cannot exceed time in bed', () => {
   assert.equal(sleepEfficiency({ tst: 500, tib: 480 }).valid, false);
+});
+
+// spec-v2020: a blank item and an off-scale item were both read as 0, so an empty or partial
+// form reassured ("no obstruction", "LPR unlikely"). Both instruments total every item.
+test('nose-scale: an empty or partial form is refused, not scored as no obstruction', () => {
+  assert.equal(noseScale({}).valid, false);
+  const r = noseScale({ congestion: 1, blockage: 1 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /trouble breathing through the nose/);
+});
+test('nose-scale: an item off the 0-4 scale is refused, not read as 0', () => {
+  const r = noseScale({ congestion: 7, blockage: 0, breathing: 0, sleep: 0, exertion: 0 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /between 0 and 4/);
+});
+test('rfs: an incomplete exam is refused, not "LPR unlikely"', () => {
+  assert.equal(rfsRefluxFinding({}).valid, false);
+  const r = rfsRefluxFinding({ subglottic: 2, granuloma: 2 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /posterior commissure hypertrophy/);
+});
+test('rfs: a value off a finding\'s own steps is refused', () => {
+  const full = { subglottic: 0, ventricular: 3, erythema: 0, vocalFoldEdema: 0, diffuseEdema: 0, posteriorHypertrophy: 0, granuloma: 0, mucus: 0 };
+  const r = rfsRefluxFinding(full);
+  assert.equal(r.valid, false);
+  assert.match(r.message, /one of: 0, 2, 4/);
+  assert.equal(rfsRefluxFinding({ ...full, ventricular: 0, subglottic: 7 }).valid, false);
 });
