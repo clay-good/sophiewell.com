@@ -169,3 +169,26 @@ test('lead airborne: 400 / hours above 8, 50 at or below, action level 30', () =
   assert.equal(pel({ hours: '25' }).valid, false);
   assert.equal(pel({}).valid, false);
 });
+
+// spec-v2023: 29 CFR 1910.1025(k)(1)(i)(B) removes at an average "at or above 50"; the average was rounded
+// first, so 50, 50 and 49.9 (49.97) required removal.
+test('lead removal: an average just under 50 does not round up into removal', () => {
+  const r = lead({ results: '2026-01-05, 50\n2026-03-05, 50\n2026-05-05, 49.9' });
+  assert.equal(r.ruleB, false);
+  assert.equal(r.removal, false);
+  assert.ok(r.average < 50);
+  const e = lead({ results: '2026-01-05, 50\n2026-03-05, 50\n2026-05-05, 50' });
+  assert.equal(e.ruleB, true);
+});
+
+// spec-v2023: Table G-16 lists no level below 90 dBA and OSHA measures the PEL with a 90 dBA threshold
+// (OSHA Technical Manual, Sec. III Ch. 5, II.J.2); the 80 dBA integration of (d)(2)(i) is the action level's.
+test('noise: the permissible-exposure sum counts only 90 dBA and above', () => {
+  const r = noise({ segments: '92, 4\n89, 4' });
+  assert.ok(r.dose > 100);
+  assert.equal(r.actionLevel, true);
+  assert.equal(r.overPel, false);
+  assert.match(r.band, /counting only 90 dBA and above.*66%, not over 100%/);
+  assert.equal(noise({ segments: '100, 3\n85, 5' }).overPel, true);
+  assert.equal(noise({ segments: '95, 4\n90, 4' }).overPel, true);
+});
