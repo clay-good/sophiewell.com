@@ -40,7 +40,7 @@ function wire(ids, run) {
 
 export const renderers = {
   'pci-surgery-timing'(root) {
-    note(root, 'For elective noncardiac surgery. Which stent was placed changes the interval by a factor of twelve.');
+    note(root, 'For elective noncardiac surgery. Which stent was placed changes the interval by a factor of six.');
 
     root.appendChild(el('h2', { text: 'The coronary intervention' }));
     // Written out rather than mapped from P.PROCEDURES: scripts/lib/option-labels.mjs reads
