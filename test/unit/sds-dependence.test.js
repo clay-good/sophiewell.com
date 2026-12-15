@@ -41,3 +41,14 @@ test('substance and all items are required; items 0-3', () => {
   assert.equal(sdsDependence({ substance: 'heroin' }).field, 'outOfControl');
   assert.equal(sdsDependence({ substance: 'heroin', ...ITEMS(4) }).valid, false); // 4 out of range
 });
+
+// spec-v2030: Lawrinson P, et al. Addict Behav 2007;32:1474-1479 (PMID 17081703), abstract: "A SDS
+// score of 3 or above was determined as optimal for characterising alcohol dependence." The tile
+// used 4, so an alcohol total of 3 read "below the cutoff".
+test('alcohol cutoff is 3 or more (Lawrinson 2007)', () => {
+  const r = sdsDependence({ substance: 'alcohol', outOfControl: '3', anxiousMissing: '0', worried: '0', wishStop: '0', difficultyStopping: '0' });
+  assert.equal(r.cutoff, 3);
+  assert.equal(r.abnormal, true);
+  assert.equal(sdsDependence({ substance: 'alcohol', outOfControl: '2', anxiousMissing: '0', worried: '0', wishStop: '0', difficultyStopping: '0' }).abnormal, false);
+  assert.doesNotMatch(r.detail, /alcohol >= 4/);
+});

@@ -8,7 +8,7 @@ import { sdsDependence } from '../../lib/sds-dependence-v730.js';
 export default [
   {
     id: 'sds-dependence',
-    summary: 'Severity of Dependence Scale (SDS; Gossop 1995): 5-item measure of psychological dependence. Each item 0-3, summed to 0-15. Substance-specific cutoffs (>= suggests dependence): heroin 5, cocaine 3, amphetamines 5, cannabis 4, alcohol 4; no fixed cutoff for other substances. Higher = greater dependence.',
+    summary: 'Severity of Dependence Scale (SDS; Gossop 1995): 5-item measure of psychological dependence. Each item 0-3, summed to 0-15. Substance-specific cutoffs (>= suggests dependence): heroin 5, cocaine 3, amphetamines 5, cannabis 4, alcohol 3; no fixed cutoff for other substances. Higher = greater dependence.',
     compute: sdsDependence,
     fields: [
       { dom: 'sds-substance', arg: 'substance', kind: 'enum', values: ['heroin', 'cocaine', 'amphetamines', 'cannabis', 'alcohol', 'other'], required: true, label: 'Substance' },
