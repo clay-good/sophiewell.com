@@ -148,7 +148,7 @@ test('timely-filing runs over a claims list: Original Medicare is one year, any 
   ], { limitDays: '180' }, now);
   assert.equal(r.band, '3 claims of 5 computed. 2 rows need corrected inputs.');
   assert.deepEqual(r.rows.map((x) => x.label), ['File by 2027-03-02', 'Past the limit (2026-05-31)', 'File by 2027-02-28', 'Needs corrected inputs', 'Needs corrected inputs']);
-  assert.equal(r.rows[0].detail, 'Medicare: 365 days from the date of service (42 CFR 424.44), so the claim is due by 2027-03-02; 146 days left.', 'a limit cell is not used for Original Medicare');
+  assert.equal(r.rows[0].detail, 'Medicare: one calendar year from the date of service (42 CFR 424.44), so the claim is due by 2027-03-02; 146 days left.', 'a limit cell is not used for Original Medicare');
   assert.equal(r.rows[2].detail, 'Humana Medicare Advantage: 180 days from the date of service, so the claim is due by 2027-02-28; 144 days left.', 'a Medicare Advantage plan is not Original Medicare');
   assert.match(r.rows[3].detail, /^Date of service: "2026-02-30" is not a date\.$/);
   assert.match(r.rows[4].detail, /^Payer: blank/);
