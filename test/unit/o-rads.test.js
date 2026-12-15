@@ -45,3 +45,14 @@ test('a missing or unknown category is invalid', () => {
   assert.equal(oRads({ category: '6' }).valid, false);
   assert.equal(oRads({ category: 'X' }).valid, false);
 });
+
+// spec-v2018: Andreotti 2020 (Radiology 294:168-185, p.180). O-RADS 4 "warrant[s] either
+// consultation with gynecologic oncology prior to removal or referral for management"; the
+// tile offered "a gynecologist or gynecologic oncologist", so a gynecologist alone read as
+// enough. O-RADS 3 is managed by a gynecologist without gyn-onc consultation.
+test('O-RADS 4 always involves gynecologic oncology; O-RADS 3 is a gynecologist', () => {
+  const four = oRads({ category: '4' }).band;
+  assert.doesNotMatch(four, /gynecologist or gynecologic oncologist/);
+  assert.match(four, /consultation with a gynecologic oncologist before removal, or referral/);
+  assert.match(oRads({ category: '3' }).band, /by a gynecologist/);
+});

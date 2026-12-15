@@ -47,3 +47,16 @@ test('a missing or unknown category is invalid', () => {
   assert.equal(lungRads({ category: '5' }).valid, false);
   assert.equal(lungRads({ category: '4C' }).valid, false); // Lung-RADS has no 4C
 });
+
+// spec-v2018: the ACR v2022 table says "PET/CT may be considered if there is a >= 8 mm solid
+// nodule or solid component" (reproduced in PMC12425691, Table 3). "PET or CT" offered a plain
+// CT as the alternative, and the 4B text added "comorbidities", which the table does not name.
+test('4A and 4B name the combined PET/CT study, for a solid nodule or solid component', () => {
+  for (const c of ['4A', '4B']) {
+    const r = lungRads({ category: c });
+    assert.doesNotMatch(r.band, /PET or CT/, c);
+    assert.match(r.band, /PET\/CT may be considered if there is a solid nodule or solid component of at least 8 mm/, c);
+  }
+  assert.doesNotMatch(lungRads({ category: '4B' }).band, /comorbidities/);
+  assert.match(lungRads({ category: '4B' }).band, /patient preference/);
+});

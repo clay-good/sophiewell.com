@@ -31,3 +31,15 @@ test('guards: baseline / nadir must be > 0; blanks fall back', () => {
   assert.equal(recist({ baseline: 100, current: 65 }).valid, false);
   assert.equal(recist({}).valid, false);
 });
+
+// spec-v2018: RECIST 1.1 (Eisenhauer 2009, section 4.3.1): PR is "at least a 30% decrease", PD
+// "at least a 20% increase" from the nadir. The cut-offs were read off the value rounded to a
+// tenth, so 29.96% and 19.96% crossed them.
+test('a 29.96% decrease is not a partial response, and a 19.96% rise from nadir is not progression', () => {
+  const sd = recist({ baseline: 247, current: 173, nadir: 173 });
+  assert.equal(sd.category, 'SD');
+  assert.doesNotMatch(sd.band, /\b30% decrease/);
+  assert.equal(recist({ baseline: 50, current: 60.1, nadir: 50.1 }).category, 'SD');
+  assert.equal(recist({ baseline: 100, current: 70, nadir: 70 }).category, 'PR');
+  assert.equal(recist({ baseline: 100, current: 60, nadir: 50 }).category, 'PD');
+});

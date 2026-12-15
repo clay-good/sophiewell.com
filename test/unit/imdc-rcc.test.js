@@ -29,3 +29,10 @@ test('favorable has no adverse factors', () => {
   assert.equal(r.score, 0);
   assert.equal(r.abnormal, false);
 });
+
+// spec-v2018: 43.2 / 22.5 / 7.8 months are Heng 2013's external validation (Lancet Oncol
+// 14:141-148, PMID 23312463); the cited 2009 paper reported not reached / 27 / 8.8 months.
+test('IMDC medians are attributed to the 2013 validation', () => {
+  assert.match(imdcRcc({}).band, /43\.2 mo, 2013 validation/);
+  assert.match(imdcRcc({}).note, /Lancet Oncol 2013/);
+});

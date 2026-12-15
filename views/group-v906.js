@@ -29,8 +29,10 @@ export const renderers = {
   'taco-trali'(root) {
     note(root, 'Stop the transfusion and report the event for both. That does not wait on the distinction below.');
 
-    root.appendChild(el('h2', { text: 'Entry criteria, common to both' }));
+    root.appendChild(el('h2', { text: 'Entry criteria' }));
     checkField(root, 'Onset within 6 hours of the transfusion', 'tt-withinsixhours');
+    // spec-v2018: circulatory overload runs to 12 hours (ISBT 2018); lung injury stops at 6.
+    checkField(root, 'Onset 6 to 12 hours after the transfusion (circulatory overload only)', 'tt-onsetsixtotwelvehours');
     checkField(root, 'New hypoxemia with bilateral pulmonary infiltrates', 'tt-newhypoxemiawithinfiltrates');
 
     root.appendChild(el('h2', { text: 'Pointing to circulatory overload' }));
@@ -40,11 +42,12 @@ export const renderers = {
     for (const f of T.INJURY_FEATURES) checkField(root, f.text, domId(f.key));
 
     const all = [...T.OVERLOAD_FEATURES, ...T.INJURY_FEATURES];
-    const ids = ['tt-withinsixhours', 'tt-newhypoxemiawithinfiltrates'].concat(all.map((f) => domId(f.key)));
+    const ids = ['tt-withinsixhours', 'tt-onsetsixtotwelvehours', 'tt-newhypoxemiawithinfiltrates'].concat(all.map((f) => domId(f.key)));
     const o = out(); root.appendChild(o);
     wire(ids, () => safe(o, () => {
       const args = {
         withinSixHours: checked('tt-withinsixhours'),
+        onsetSixToTwelveHours: checked('tt-onsetsixtotwelvehours'),
         newHypoxemiaWithInfiltrates: checked('tt-newhypoxemiawithinfiltrates'),
       };
       for (const f of all) args[f.key] = checked(domId(f.key));

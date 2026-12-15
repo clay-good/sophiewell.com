@@ -169,3 +169,12 @@ test('spec-v1819: an ANC above the white count is refused as an order, not asked
   // And the ordinary reading is unchanged.
   assert.equal(lipi({ anc: 4, wbc: 7, ldhHigh: false }).bandLabel, 'LIPI good');
 });
+
+// spec-v2018: LIPI scores "dNLR > 3" (Mezquita 2018). The ratio was rounded to two places before
+// the comparison, so 3.004 read "dNLR 3" and scored 0.
+test('LIPI: a dNLR of 3.004 is above 3 and scores', () => {
+  const r = lipi({ anc: 3004, wbc: 4004, ldhHigh: false });
+  assert.equal(r.score, 1);
+  assert.ok(r.dnlr > 3);
+  assert.equal(lipi({ anc: 3000, wbc: 4000, ldhHigh: false }).score, 0);
+});
