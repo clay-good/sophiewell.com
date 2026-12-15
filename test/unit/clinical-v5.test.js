@@ -484,3 +484,14 @@ test('spec-v1753: rFactorLiver refuses an ALT past the 30,000 U/L envelope', () 
   assert.equal(V5.rFactorLiver({ alt: 30000, altUln: 40, alp: 100, alpUln: 120 }).pattern, 'Hepatocellular');
   assert.deepEqual(V5.rFactorLiver({ alt: 500, altUln: 40, alp: 100, alpUln: 120 }), { rFactor: 15, pattern: 'Hepatocellular' });
 });
+
+// spec-v2013: CMS MLN006764 (May 2026), Table 3: Medicare reports prolonged office time with G2212, from 89 minutes
+// after 99205 and 69 after 99215. The selector named only 99417, which Medicare does not take.
+test('emTimeSelector: names the Medicare G2212 units beside 99417', () => {
+  const est = Code.emTimeSelector({ totalMinutes: 70, encounterType: 'established' });
+  assert.equal(est.prolongedUnits, 2);            // 99417 from 55
+  assert.equal(est.medicareProlongedUnits, 1);    // G2212 69-83
+  assert.equal(Code.emTimeSelector({ totalMinutes: 68, encounterType: 'established' }).medicareProlongedUnits, 0);
+  assert.equal(Code.emTimeSelector({ totalMinutes: 104, encounterType: 'new' }).medicareProlongedUnits, 2);
+  assert.equal(Code.emTimeSelector({ totalMinutes: 103, encounterType: 'new' }).medicareProlongedUnits, 1);
+});
