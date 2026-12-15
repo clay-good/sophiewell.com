@@ -98,13 +98,21 @@ test('bilateral-pay: indicators 1/2/3 -> 150/100/200%', () => {
   assert.equal(bilateralPay({ feeCents: 10000, indicator: 3 }).allowedCents, 20000);
 });
 
-test('bilateral-pay: indicator 0 and 9 are hard not-payable gates', () => {
+// spec-v2013: indicator 0 is not a not-payable gate. RVU27A file layout ("Bilateral Surgery", position 117) and
+// Pub. 100-04 Ch. 12 40.7.C.3: billed with 50 or RT/LT, both sides are paid at 100% of the single-code fee.
+// The old expectation (payable false, null) was wrong by that source.
+test('bilateral-pay: indicator 0 pays 100% of one fee for both sides; 9 is not used', () => {
   const r0 = bilateralPay({ feeCents: 10000, indicator: 0 });
-  assert.equal(r0.payable, false);
-  assert.equal(r0.allowedCents, null);
+  assert.equal(r0.payable, true);
+  assert.equal(r0.allowedCents, 10000);
+  assert.equal(r0.factorPct, 100);
   const r9 = bilateralPay({ feeCents: 10000, indicator: 9 });
   assert.equal(r9.payable, false);
   assert.equal(r9.allowedCents, null);
+});
+
+test('bilateral-pay: undefined indicators 4 to 8 are refused, not read as 0', () => {
+  for (const indicator of [4, 5, 8]) assert.throws(() => bilateralPay({ feeCents: 10000, indicator }), RangeError);
 });
 
 test('bilateral-pay: out-of-range indicator throws', () => {
@@ -122,12 +130,37 @@ test('multi-surgeon-pay: assistant 16%, co-surgeon 62.5%, team by-report', () =>
   assert.equal(t.allowedCents, null);
 });
 
-test('multi-surgeon-pay: indicator 0 gates every role to not-payable', () => {
-  for (const role of ['assistant', 'co', 'team']) {
+test('multi-surgeon-pay: indicator 0 gates co- and team surgeons to not-payable', () => {
+  for (const role of ['co', 'team']) {
     const r = multiSurgeonPay({ feeCents: 100000, role, indicator: 0 });
     assert.equal(r.payable, false);
     assert.equal(r.allowedCents, null);
   }
+});
+
+// spec-v2013: the assistant-at-surgery indicator reads differently (RVU27A file layout, position 118): 0 = paid
+// only with documentation, 1 = statutory restriction, never paid. The old test held 0 as not payable for every role.
+test('multi-surgeon-pay: assistant indicator 1 is never paid; 0 is paid with documentation', () => {
+  for (const role of ['assistant', 'npp-assistant']) {
+    const r1 = multiSurgeonPay({ feeCents: 100000, role, indicator: 1 });
+    assert.equal(r1.payable, false);
+    assert.equal(r1.allowedCents, null);
+    const r0 = multiSurgeonPay({ feeCents: 100000, role, indicator: 0 });
+    assert.equal(r0.payable, true);
+    assert.match(r0.note, /documentation/);
+  }
+  assert.equal(multiSurgeonPay({ feeCents: 100000, role: 'co', indicator: 1 }).allowedCents, 62500);
+});
+
+// Ch. 12 110.2 and 120.1: a PA, NP, or CNS assistant (modifier AS) is paid 85% of the physician's 16% = 13.6%.
+test('multi-surgeon-pay: AS assistant is 13.6% of the fee, not 16%', () => {
+  const r = multiSurgeonPay({ feeCents: 200000, role: 'npp-assistant', indicator: 2 });
+  assert.equal(r.factorPct, 13.6);
+  assert.equal(r.allowedCents, 27200);
+});
+
+test('multi-surgeon-pay: undefined indicators are refused', () => {
+  assert.throws(() => multiSurgeonPay({ feeCents: 100000, role: 'co', indicator: 5 }), RangeError);
 });
 
 test('multi-surgeon-pay: unknown role throws', () => {

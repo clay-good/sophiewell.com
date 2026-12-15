@@ -286,7 +286,7 @@ export const renderers = {
       { value: '1', text: '1 -- 150% of the fee for the pair (most surgical codes)' },
       { value: '2', text: '2 -- already priced as bilateral (pay 100%)' },
       { value: '3', text: '3 -- pay each side at full (200%)' },
-      { value: '0', text: '0 -- modifier 50 not payable for this code' },
+      { value: '0', text: '0 -- 150% does not apply (pay 100% for both sides)' },
       { value: '9', text: '9 -- concept does not apply' },
     ]));
     const o = out(); root.appendChild(o);
@@ -308,14 +308,15 @@ export const renderers = {
     root.appendChild(el('p', { class: 'notice', text: 'Returns the allowed amount for an assistant, co-surgeon, or team surgeon as a percentage of the primary fee, gated by the code\'s matching MPFS surgical indicator. The indicator decides whether the role is payable at all. Confirm code selection and documentation.' }));
     root.appendChild(moneyField('Primary-surgeon fee ($)', 'ms-fee', '2000.00'));
     root.appendChild(selectField('Role', 'ms-role', [
-      { value: 'assistant', text: 'Assistant at surgery (modifier 80/81/82, or AS) -- 16%' },
+      { value: 'assistant', text: 'Physician assistant at surgery (modifier 80/81/82) -- 16%' },
+      { value: 'npp-assistant', text: 'PA, NP, or CNS assistant at surgery (modifier AS) -- 13.6%' },
       { value: 'co', text: 'Co-surgeon (modifier 62) -- 62.5% to each' },
       { value: 'team', text: 'Team surgeon (modifier 66) -- by report' },
     ]));
     root.appendChild(selectField('Matching MPFS surgical indicator for this code', 'ms-ind', [
       { value: '2', text: '2 -- payable' },
-      { value: '1', text: '1 -- payable with documentation' },
-      { value: '0', text: '0 -- not separately payable for this code' },
+      { value: '1', text: '1 -- co/team: payable with documentation; assistant: never paid' },
+      { value: '0', text: '0 -- co/team: not permitted; assistant: payable with documentation' },
       { value: '9', text: '9 -- concept does not apply' },
     ]));
     const o = out(); root.appendChild(o);
