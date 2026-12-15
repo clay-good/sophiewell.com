@@ -54,6 +54,10 @@ const ALL = process.argv.includes('--all');
 // A cutoff that is stated, sits beside a real turn, and is not the turn -- each read, with the reason the
 // difference is right.
 const JUDGED = {
+  // spec-v2011: the turn is the age caveat (McPherson 2017: unreliable at 35 or under, more false positives at 65
+  // or over), which keys on the entered AGE, printed in the answer's own field, not on the score.
+  'nafld-fibrosis:nf-age:same-figure': 'the answer turns at age 35 and at age 65, where McPherson 2017 found the '
+    + 'cutoffs unreliable; the caveat keys on the entered age, not on the score, so one score can carry both readings.',
   'pc-ptsd5:all fields:same-figure': 'two different situations both score 0 -- no traumatic event reported, '
     + 'so the five symptom items are not asked, and an event reported with no symptoms -- and each reading '
     + 'says which it is. The screen is not banded on the figure there, and the gate is a different field.',
