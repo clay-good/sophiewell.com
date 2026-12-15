@@ -150,6 +150,9 @@ export const renderers = {
       { unit: 'cm', toCanonical: (v) => v / 100 },
       { unit: 'in', toCanonical: (v) => inchesToCm(v) / 100, default: true },
     ]));
+    // spec-v2032: the categories are the adult ones, which CDC applies from age 20 ("For adults 20 and older";
+    // ages 2 through 19 use the BMI-for-age percentile). A toddler's ordinary BMI of 16 read "Underweight".
+    root.appendChild(el('p', { class: 'muted', text: 'The weight categories are for adults 20 and older. For ages 2 through 19, use the Pediatric BMI-for-Age Percentile (CDC).' }));
     const o = out(); root.appendChild(o);
     const run = () => safe(o, () => {
       // spec-v1037: the sibling below (bsa) has asked for its two values since
