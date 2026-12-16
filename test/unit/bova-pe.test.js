@@ -34,3 +34,13 @@ test('all four items clamp to the published 0-7 max', () => {
   assert.equal(r.total, 7);
   assert.equal(r.stage, 'III');
 });
+
+// spec-v2034: the stage rates (4.4 / 18 / 42% complications, 3.1 / 6.8 / 10.5% mortality) are the ED validation
+// cohort's (Fernandez C et al, Chest 2015;148:211, PMID 25633724), not the cited derivation's: Bova 2014's abstract
+// gives 4.2%, 10.8% and 29.2% complications. The result named the wrong paper.
+test('the stage rates are attributed to the validation cohort that reported them', () => {
+  const r = bovaPe({ sbp90to100: true, troponin: true, rvDysfunction: true });
+  assert.match(r.band, /validation cohort/);
+  assert.match(r.note, /Chest 2015/);
+  assert.match(r.note, /4\.2%, 10\.8% and 29\.2%/);
+});
