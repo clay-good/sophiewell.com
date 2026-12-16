@@ -32,3 +32,10 @@ test('agr: missing / out-of-range inputs are invalid', () => {
   assert.equal(agr({}).valid, false);
   assert.equal(agr().valid, false);
 });
+
+// spec-v2040: the < 1 flag read the ratio after rounding; albumin 2.49 / globulin 2.50 (0.996) was not flagged.
+test('A/G ratio flags below 1 on the unrounded ratio', () => {
+  const r = agr({ albumin: 2.49, totalProtein: 4.99 });
+  assert.equal(r.abnormal, true);
+  assert.ok(r.score < 1);
+});

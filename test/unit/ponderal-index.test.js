@@ -36,3 +36,12 @@ test('non-positive length -> complete-the-fields (cube guarded)', () => {
   const r = pi({ weightG: 3000, lengthCm: 0 });
   assert.equal(r.valid, false);
 });
+
+// spec-v2040: the bands were graded on the index after rounding to two decimals, so 2495 g at 50 cm (1.996)
+// printed "2" and read "within the neonatal normal range".
+test('ponderal index grades 2.0 on the unrounded index', () => {
+  const r = pi({ weightG: 2495, lengthCm: 50 });
+  assert.equal(r.abnormal, true);
+  assert.match(r.band, /below 2\.0/);
+  assert.match(r.band, /1\.996/);
+});

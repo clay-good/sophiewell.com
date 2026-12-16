@@ -49,3 +49,10 @@ test('v2038: 0.796 m/s grades as limited ambulation and prints below 0.8', async
   assert.equal(b.held, false);
   assert.ok(b.tandemSeconds < 10, `printed ${b.tandemSeconds}`);
 });
+
+// spec-v2040: the bands read the speed after rounding to two decimals; 4 m in 6.69 s (0.598 m/s) read 0.6.
+test('gait speed grades the 0.6 m/s band on the unrounded speed', () => {
+  const r = gaitSpeed({ distanceM: 4, timeS: 6.69 });
+  assert.match(r.band, /high risk of adverse outcomes/);
+  assert.ok(r.speed < 0.6);
+});

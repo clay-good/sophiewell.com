@@ -97,8 +97,8 @@ test('spec-v1109: an unrecorded observation set is not a low-risk score', () => 
 
 test('spec-v1109: the high-risk reading rules in without waiting for the rest', () => {
   // Rule 13: an unrecorded variable cannot bring a floor of 6 back under 6.
-  const r = sepsisObstetricsScore({ temp: 't30_319', wbc: 'w25_399' });
-  assert.equal(r.score, 6);
+  const r = sepsisObstetricsScore({ temp: 't30_319', wbc: 'w25_399', lactic: 'ge4' });
+  assert.equal(r.score, 7);
   assert.equal(r.abnormal, true);
   assert.equal(r.floorOnly, false);
   assert.match(r.band, /high risk of critical-care admission/);
@@ -112,11 +112,11 @@ test('spec-v1109: every SOS point value is >= 0, which is what makes it a floor'
   }
 });
 test('sos: a hypothermic + leukocytotic case crosses the >= 6 cutoff (two-tailed)', () => {
-  const r = sepsisObstetricsScore(sosNormal({ temp: 't30_319', wbc: 'w25_399' }));
-  // temp 30-31.9 (+3, low tail) + WBC 25-39.9 (+3, high tail) = 6.
-  assert.equal(r.score, 6);
+  const r = sepsisObstetricsScore(sosNormal({ temp: 't30_319', wbc: 'w25_399', sbp: 's70_90' }));
+  // spec-v2040: temp 30-31.9 (+3, low tail) + WBC 25-39.9 (+2, high tail) + SBP 70-90 (+2) = 7.
+  assert.equal(r.score, 7);
   assert.equal(r.abnormal, true);
-  assert.ok(r.band.includes('SOS 6 of 28'));
+  assert.ok(r.band.includes('SOS 7 of 28'));
   assert.ok(r.band.includes('high risk'));
 });
 test('sos: a hyperthermic + leukopenic case also scores the two-tailed way', () => {
@@ -129,13 +129,13 @@ test('sos: a hyperthermic + leukopenic case also scores the two-tailed way', () 
 });
 test('sos: every variable at its maximum reaches the 28-point total', () => {
   const r = sepsisObstetricsScore({ temp: 'lt30', sbp: 'lt70', hr: 'gt179', rr: 'gt49', spo2: 'lt85', wbc: 'gt399', immature: 'ge10', lactic: 'ge4' });
-  // 4 + 2 + 4 + 4 + 3 + 4 + 3 + 4 = 28.
+  // spec-v2040: 4 + 4 + 4 + 4 + 4 + 4 + 2 + 2 = 28.
   assert.equal(r.score, 28);
   assert.ok(r.band.includes('high risk'));
 });
-test('sos: a single SpO2 < 85 derangement scores +3 and stays below the cutoff', () => {
+test('sos: a single SpO2 < 85 derangement scores +4 and stays below the cutoff', () => {
   const r = sepsisObstetricsScore({ spo2: 'lt85' });
-  assert.equal(r.score, 3);
+  assert.equal(r.score, 4);
   assert.equal(r.abnormal, false);
 });
 
@@ -152,4 +152,23 @@ test('spec-v1115: an unstated smoking history does not make a low-risk MuLBSTA',
   const stated = mulbsta({ multilobar: true, smoking: 'never' });
   assert.equal(stated.floorOnly, false);
   assert.match(stated.band, /low risk/);
+});
+
+// spec-v2040: the point grid had nine cells one column off. Albright 2014's table as reprinted by Shah S, et al.
+// J Clin Diagn Res 2024;18(12):QC06-QC09 (Table/Fig-2) and the Texas Children's sepsis checklist agree on these.
+test('spec-v2040: SOS cells match the reprinted Albright table', () => {
+  const c = sosCoefficients;
+  assert.equal(c.temp.t385_389, 1);
+  assert.equal(c.sbp.s70_90, 2);
+  assert.equal(c.sbp.lt70, 4);
+  assert.equal(c.rr.r25_34, 1);
+  assert.equal(c.spo2.o85_89, 3);
+  assert.equal(c.spo2.lt85, 4);
+  assert.equal(c.wbc.w17_249, 1);
+  assert.equal(c.wbc.w25_399, 2);
+  assert.equal(c.immature.ge10, 2);
+  assert.equal(c.lactic.ge4, 2);
+  // A hypotensive (SBP 70-90) woman with a lactate of 4 and a fever of 38.5-38.9 scored 1 + 4 + 2 = 7 (high risk)
+  // on the old grid by way of the lactate alone; on the table it is 2 + 2 + 1 = 5.
+  assert.equal(sepsisObstetricsScore({ sbp: 's70_90', lactic: 'ge4', temp: 't385_389', hr: 'normal', rr: 'normal', spo2: 'normal', wbc: 'normal', immature: 'normal' }).score, 5);
 });

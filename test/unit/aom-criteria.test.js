@@ -130,3 +130,23 @@ test('aom: the drum grade is only asked for where it decides something', () => {
   assert.equal(noFluid.bandLabel, 'Criteria not met');
   assert.match(noFluid.notMetReason, /no objective evidence of fluid/);
 });
+
+// spec-v2040: Table 4 of Lieberthal 2013 (Pediatrics 131(3):e964) gives antibiotic therapy for otorrhea with AOM at
+// every age from 6 months and offers observation only for AOM without otorrhea.
+test('aom: otorrhea takes antibiotics, not the observation option', () => {
+  const older = aom({ ageMonths: 36, otorrhea: true });
+  assert.equal(older.diagnosed, true);
+  assert.equal(older.route, 'antibiotics');
+  const young = aom({ ageMonths: 14, otorrhea: true });
+  assert.equal(young.route, 'antibiotics');
+  // Without drainage the observation option is unchanged.
+  assert.equal(aom({ ageMonths: 36, effusion: true, bulging: 'moderate-severe' }).route, 'observation-option');
+});
+
+// spec-v2040: the guideline covers 6 months through 12 years (Lieberthal 2013, abstract).
+test('aom: no management route at 13 years and older', () => {
+  const teen = aom({ ageMonths: 180, effusion: true, bulging: 'moderate-severe' });
+  assert.equal(teen.diagnosed, true);
+  assert.equal(teen.route, null);
+  assert.equal(aom({ ageMonths: 155, effusion: true, bulging: 'moderate-severe' }).route, 'observation-option');
+});

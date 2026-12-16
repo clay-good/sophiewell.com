@@ -86,14 +86,14 @@ export const renderers = {
   },
   'sepsis-obstetrics-score'(root) {
     note(root, 'Sepsis in Obstetrics Score (Albright 2014): pregnancy-specific, APACHE-II-derived ICU-admission risk. Eight two-tailed bands, total 0-28; >= 6 = high risk.');
-    root.appendChild(select('Temperature (C)', 'sos-temp', [['normal', '36-38.4 (normal, 0)'], ['gt409', '> 40.9 (+4)'], ['t39_409', '39-40.9 (+3)'], ['t385_389', '38.5-38.9 (+2)'], ['t34_359', '34-35.9 (+1)'], ['t32_339', '32-33.9 (+2)'], ['t30_319', '30-31.9 (+3)'], ['lt30', '< 30 (+4)']]));
-    root.appendChild(select('Systolic BP (mmHg)', 'sos-sbp', [['normal', '> 90 (normal, 0)'], ['s70_90', '70-90 (+1)'], ['lt70', '< 70 (+2)']]));
+    root.appendChild(select('Temperature (C)', 'sos-temp', [['normal', '36-38.4 (normal, 0)'], ['gt409', '> 40.9 (+4)'], ['t39_409', '39-40.9 (+3)'], ['t385_389', '38.5-38.9 (+1)'], ['t34_359', '34-35.9 (+1)'], ['t32_339', '32-33.9 (+2)'], ['t30_319', '30-31.9 (+3)'], ['lt30', '< 30 (+4)']]));
+    root.appendChild(select('Systolic BP (mmHg)', 'sos-sbp', [['normal', '> 90 (normal, 0)'], ['s70_90', '70-90 (+2)'], ['lt70', '< 70 (+4)']]));
     root.appendChild(select('Heart rate (bpm)', 'sos-hr', [['normal', '<= 119 (normal, 0)'], ['h120_129', '120-129 (+1)'], ['h130_149', '130-149 (+2)'], ['h150_179', '150-179 (+3)'], ['gt179', '> 179 (+4)']]));
-    root.appendChild(select('Respiratory rate (breaths/min)', 'sos-rr', [['normal', '12-24 (normal, 0)'], ['r10_11', '10-11 (+1)'], ['r6_9', '6-9 (+2)'], ['le5', '<= 5 (+4)'], ['r25_34', '25-34 (+2)'], ['r35_49', '35-49 (+3)'], ['gt49', '> 49 (+4)']]));
-    root.appendChild(select('SpO2 (%)', 'sos-spo2', [['normal', '>= 92 (normal, 0)'], ['o90_91', '90-91 (+1)'], ['o85_89', '85-89 (+2)'], ['lt85', '< 85 (+3)']]));
-    root.appendChild(select('WBC (x10^3/mm^3)', 'sos-wbc', [['normal', '5.7-16.9 (normal, 0)'], ['w3_56', '3-5.6 (+1)'], ['w1_29', '1-2.9 (+2)'], ['lt1', '< 1 (+4)'], ['w17_249', '17-24.9 (+2)'], ['w25_399', '25-39.9 (+3)'], ['gt399', '> 39.9 (+4)']]));
-    root.appendChild(select('% immature neutrophils', 'sos-immature', [['normal', '< 10% (0)'], ['ge10', '>= 10% (+3)']]));
-    root.appendChild(select('Lactic acid (mmol/L)', 'sos-lactic', [['normal', '< 4 (0)'], ['ge4', '>= 4 (+4)']]));
+    root.appendChild(select('Respiratory rate (breaths/min)', 'sos-rr', [['normal', '12-24 (normal, 0)'], ['r10_11', '10-11 (+1)'], ['r6_9', '6-9 (+2)'], ['le5', '<= 5 (+4)'], ['r25_34', '25-34 (+1)'], ['r35_49', '35-49 (+3)'], ['gt49', '> 49 (+4)']]));
+    root.appendChild(select('SpO2 (%)', 'sos-spo2', [['normal', '>= 92 (normal, 0)'], ['o90_91', '90-91 (+1)'], ['o85_89', '85-89 (+3)'], ['lt85', '< 85 (+4)']]));
+    root.appendChild(select('WBC (x10^3/mm^3)', 'sos-wbc', [['normal', '5.7-16.9 (normal, 0)'], ['w3_56', '3-5.6 (+1)'], ['w1_29', '1-2.9 (+2)'], ['lt1', '< 1 (+4)'], ['w17_249', '17-24.9 (+1)'], ['w25_399', '25-39.9 (+2)'], ['gt399', '> 39.9 (+4)']]));
+    root.appendChild(select('% immature neutrophils', 'sos-immature', [['normal', '< 10% (0)'], ['ge10', '>= 10% (+2)']]));
+    root.appendChild(select('Lactic acid (mmol/L)', 'sos-lactic', [['normal', '< 4 (0)'], ['ge4', '>= 4 (+2)']]));
     const o = out(); root.appendChild(o);
     wire(['sos-temp', 'sos-sbp', 'sos-hr', 'sos-rr', 'sos-spo2', 'sos-wbc', 'sos-immature', 'sos-lactic'], () => safe(o, () => {
       render(o, M.sepsisObstetricsScore({

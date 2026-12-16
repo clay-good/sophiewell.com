@@ -156,3 +156,12 @@ test('spec-v1084: a stopped protocol scores; an interrupted one does not', () =>
   assert.equal(full.score, 20);
   assert.match(full.text, /Normal diet, normal liquids/);
 });
+
+// spec-v2040: 10-14 told the reader "NPO liquids". The GUSS diet recommendations thicken every liquid at that
+// score; they do not withhold fluids (Teuschl, Trapl, et al. PLoS One 2018;13(2):e0192142, Table 4 footnote c).
+test('guss 10-14 thickens liquids rather than withholding them', () => {
+  const r = guss(make([1, 1, 1, 1, 1], pass5, sub(2, 1, 1, 0), pass5));
+  assert.equal(r.score, 14);
+  assert.doesNotMatch(r.text, /NPO liquids/);
+  assert.match(r.text, /all liquids must be thickened/);
+});
