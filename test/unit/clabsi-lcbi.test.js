@@ -29,13 +29,18 @@ test('clabsi-lcbi: LCBI 2 needs two cultures AND a sign', () => {
 
 test('clabsi-lcbi: the accepted sign list changes with age', () => {
   const base = { organism: 'common-commensal', commensalTwoCultures: true, ...device };
-  // Chills counts for an adult and not for an infant; apnea the other way round.
+  // NHSN Chapter 4 (January 2026) Table 1: LCBI 2 (fever, chills, hypotension) applies at ANY age; LCBI 3
+  // (fever, hypothermia, apnea, bradycardia) applies at one year or younger. The old expectation (an infant's
+  // chills scored nothing, an infant's apnea labeled LCBI 2) was wrong by the source (spec-v2041).
   assert.equal(c({ ...base, age: 'adult', chills: true }).lcbi, 2);
-  assert.equal(c({ ...base, age: 'infant', chills: true }).lcbi, null);
-  assert.equal(c({ ...base, age: 'infant', apnea: true }).lcbi, 2);
+  assert.equal(c({ ...base, age: 'infant', chills: true }).lcbi, 2);
+  assert.equal(c({ ...base, age: 'infant', hypotension: true }).classification, 'clabsi');
+  assert.equal(c({ ...base, age: 'infant', apnea: true }).lcbi, 3);
+  assert.equal(c({ ...base, age: 'infant', fever: true }).lcbi, 3);
+  assert.match(c({ ...base, age: 'infant', apnea: true }).band, /LCBI 3/);
   assert.equal(c({ ...base, age: 'adult', apnea: true }).lcbi, null);
   assert.match(c({ ...base, age: 'infant' }).signsNote, /one year old or younger/);
-  assert.match(c({ ...base, age: 'adult' }).signsNote, /adult list/);
+  assert.match(c({ ...base, age: 'adult' }).signsNote, /fever, chills, or hypotension/);
 });
 
 test('clabsi-lcbi: the device rule has two halves, and the tile names the failing one', () => {
