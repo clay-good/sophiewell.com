@@ -36,6 +36,7 @@ import { renderScreener } from '../lib/screener.js';
 import { META } from '../lib/meta.js';
 import { renderDerivation, updateDerivationSteps, clearDerivationSteps } from '../lib/derivation.js';
 import { fmt } from '../lib/num.js';
+import { dpSafe } from '../lib/cut-display.js';
 import { trend } from '../lib/trend.js';
 import { unitField, unitNum, unitNumOpt, BILIRUBIN_UNITS, TEMP_UNITS } from '../lib/field-units.js';
 
@@ -2689,7 +2690,7 @@ export const renderers = {
       if (r.score == null) { o.appendChild(el('p', { class: 'muted', text: r.band })); clearDerivationSteps(deriv); return; }
       o.appendChild(el('h2', { text: `HACOR ${r.score}` }));
       o.appendChild(el('p', { text: r.band }));
-      o.appendChild(el('p', { class: 'muted', text: `Per-parameter: HR ${r.parts.hr}, pH ${r.parts.ph}, GCS ${r.parts.gcs}, PaO2/FiO2 ${fmt(r.pfRatio, { digits: 0, fallback: '(enter PaO2 & FiO2)' })} -> ${r.parts.pf}, RR ${r.parts.rr}.` }));
+      o.appendChild(el('p', { class: 'muted', text: `Per-parameter: HR ${r.parts.hr}, pH ${r.parts.ph}, GCS ${r.parts.gcs}, PaO2/FiO2 ${r.pfRatio == null ? '(enter PaO2 & FiO2)' : dpSafe(r.pfRatio, [101, 126, 151, 176, 201])} -> ${r.parts.pf}, RR ${r.parts.rr}.` }));
       if (deriv) updateDerivationSteps(deriv, META.hacor, inputs);
     });
     fields.forEach(([, id]) => document.getElementById(id).addEventListener('input', run));
@@ -2722,7 +2723,7 @@ export const renderers = {
       });
       o.appendChild(el('h2', { text: r.ards ? `ARDS, ${r.severity || '(severity pending)'}` : 'ARDS criteria not met' }));
       o.appendChild(el('p', { text: r.band }));
-      if (r.pfRatio != null) o.appendChild(el('p', { class: 'muted', text: `PaO2/FiO2 = ${r.pfRatio.toFixed(0)}` }));
+      if (r.pfRatio != null) o.appendChild(el('p', { class: 'muted', text: `PaO2/FiO2 = ${dpSafe(r.pfRatio, [100, 200, 300])}` }));
     });
     document.querySelectorAll('input').forEach((n) => n.addEventListener(n.type === 'checkbox' ? 'change' : 'input', run));
     run();
@@ -2762,7 +2763,7 @@ export const renderers = {
       if (r.score == null) { o.appendChild(el('p', { class: 'muted', text: r.band })); return; }
       o.appendChild(el('h2', { text: `Murray LIS ${r.score.toFixed(2)}` }));
       o.appendChild(el('p', { text: r.band }));
-      o.appendChild(el('p', { class: 'muted', text: `Per-component: quadrants ${r.parts.quadrants}, PaO2/FiO2 ${fmt(r.pfRatio, { digits: 0, fallback: '(enter PaO2 & FiO2)' })} -> ${r.parts.pf}, PEEP ${r.parts.peep}, compliance ${r.parts.compliance}.` }));
+      o.appendChild(el('p', { class: 'muted', text: `Per-component: quadrants ${r.parts.quadrants}, PaO2/FiO2 ${r.pfRatio == null ? '(enter PaO2 & FiO2)' : dpSafe(r.pfRatio, [100, 175, 225, 300])} -> ${r.parts.pf}, PEEP ${r.parts.peep}, compliance ${r.parts.compliance}.` }));
     });
     document.querySelectorAll('input').forEach((n) => n.addEventListener('input', run));
     run();
