@@ -67,3 +67,13 @@ test('spec-v1746: an impossible creatinine is told its range, a blank is still a
   assert.equal(ex.valid, true);
   assert.equal(ex.className, 'Injury');
 });
+
+// spec-v2037: an exact multiple was lost to floating point, and the acute rise of exactly 0.5 did not count.
+test('spec-v2037: exact x1.5 and x3 by floating point still classify', () => {
+  // 1.65 / 1.1 is 1.4999999999999998 and 3.3 / 1.1 is 2.9999999999999996.
+  assert.equal(rifleAki({ baselineCr: 1.1, currentCr: 1.65 }).className, 'Risk');
+  assert.equal(rifleAki({ baselineCr: 1.1, currentCr: 3.3 }).className, 'Failure');
+});
+test('spec-v2037: creatinine >= 4 with an acute rise of exactly 0.5 is Failure (Bellomo 2004, "at least 0.5")', () => {
+  assert.equal(rifleAki({ baselineCr: 3.6, currentCr: 4.1 }).className, 'Failure');
+});
