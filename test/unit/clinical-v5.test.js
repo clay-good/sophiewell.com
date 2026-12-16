@@ -521,3 +521,7 @@ test('spec-v2037: R-factor 4.96 does not print 5.0 beside "Mixed"; 2.04 not 2.0 
   assert.equal(b.pattern, 'Mixed');
   assert.equal(b.rFactor, 2.04);
 });
+test('spec-v2037: an exact R of 5 by floating point is hepatocellular (CIOMS R >= 5)', () => {
+  // (112 / 40) / (70 / 125) is 4.999999999999999 in floating point.
+  assert.equal(V5.rFactorLiver({ alt: 112, altUln: 40, alp: 70, alpUln: 125 }).pattern, 'Hepatocellular');
+});
