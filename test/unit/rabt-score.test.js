@@ -54,3 +54,11 @@ test('spec-v1746: a negative heart rate or SBP is told its range, a blank is sti
   assert.equal(ex.valid, true);
   assert.equal(ex.total, 2);
 });
+
+// spec-v2034: the shock index was rounded to 2 places before the > 1 test, so 201 / 200 (1.005) printed "1" and
+// scored no point. Graded raw, printed at the digits that keep its side of 1.
+test('a shock index just above 1 scores its point and does not print as 1', () => {
+  const r = rabtScore({ hr: 201, sbp: 200 });
+  assert.equal(r.total, 1);
+  assert.ok(r.shockIndex > 1);
+});

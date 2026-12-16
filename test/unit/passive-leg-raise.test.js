@@ -38,3 +38,12 @@ test('partial input returns a complete-the-fields fallback', () => {
   assert.equal(passiveLegRaise({ baseline: 60 }).valid, false);
   assert.equal(passiveLegRaise({}).valid, false);
 });
+
+// spec-v2034: the change was rounded to one decimal before the >= 10% test, so 9.96% printed "10%" and read
+// "predicts fluid responsiveness". Graded raw now, printed at the digits that keep its side of 10.
+test('a rise of 9.96% is below 10% and is not printed as 10', () => {
+  const r = passiveLegRaise({ baseline: 100, peak: 109.96 });
+  assert.equal(r.responsive, false);
+  assert.equal(r.change, 9.96);
+  assert.match(r.band, /below the cited/);
+});

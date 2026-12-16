@@ -44,3 +44,17 @@ test('berlin-ards: an FiO2 outside 0-1 (a percent, or a negative) is refused (sp
   // worked example: nothing checked, gases blank
   assert.equal(berlinArds({ pao2: '', fio2: '' }).ards, false);
 });
+
+// spec-v2034: 57 / 0.57 is exactly 100, but in floating point it is 100.00000000000001 and was graded moderate.
+// Berlin 2012 (Ranieri, JAMA 2012;307:2526) grades a P/F of 100 or less as severe.
+test('berlin-ards: a P/F of exactly 100 by arithmetic grades severe (57 / 0.57)', () => {
+  const r = berlinArds({ ...allFour, pao2: 57, fio2: 0.57 });
+  assert.equal(r.severity, 'severe');
+});
+
+// spec-v2034: a P/F of 300.4 was printed "300" beside "> 300: criteria not met".
+test('berlin-ards: the printed P/F stays on the side of 300 it was graded', () => {
+  const r = berlinArds({ ...allFour, pao2: 150.2, fio2: 0.5 });
+  assert.equal(r.ards, false);
+  assert.match(r.band, /PaO2\/FiO2 300\.4 > 300/);
+});

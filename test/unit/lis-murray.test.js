@@ -45,3 +45,11 @@ test('lis-murray refuses when FiO2 <= 0 (no fictitious P/F of 300)', () => {
   assert.equal(r.score, null);
   assert.equal(r.pfRatio, null);
 });
+
+// spec-v2034: 28 / 0.28 and 49 / 0.28 are exactly 100 and 175, but floating point made them 99.99999999999999 and
+// 174.99999999999997, one P/F band worse. Murray 1988: 100-174 scores 3, 175-224 scores 2.
+test('lis-murray: a P/F of exactly 100 or 175 by arithmetic takes its own band', () => {
+  const base = { quadrants: 0, peep: 5, complianceMlPerCmH2O: 80 };
+  assert.equal(lisMurray({ ...base, pao2: 28, fio2: 0.28 }).parts.pf, 3);
+  assert.equal(lisMurray({ ...base, pao2: 49, fio2: 0.28 }).parts.pf, 2);
+});
