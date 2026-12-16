@@ -43,3 +43,13 @@ test('spec-v1746: npcr-pna names the range of an impossible entry and still asks
     assert.match(npcrPna({ ...ex, [k]: '' }).message, /^Enter post-dialysis BUN/);
   }
 });
+
+test('spec-v2037: nPCR 0.796 is below the 0.8 floor and 1.204 is outside the 1.0-1.2 target', () => {
+  const lo = npcrPna({ postBun: 10, preBun: 50, hours: 60 });
+  assert.equal(lo.abnormal, true);
+  assert.equal(lo.npcr, 0.796);
+  assert.match(lo.band, /below the ~0.8/);
+  const hi = npcrPna({ postBun: 10, preBun: 51, hours: 36 });
+  assert.equal(hi.npcr, 1.204);
+  assert.match(hi.band, /outside the ~1.0-1.2/);
+});
