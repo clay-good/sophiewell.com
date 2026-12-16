@@ -74,7 +74,7 @@ export const renderers = {
     postureNote(root);
   },
   'genant-vertebral-fracture'(root) {
-    note(root, 'Genant grade by vertebral height loss: 0 < 20%, 1 (mild) 20-25%, 2 (moderate) 26-40%, 3 (severe) > 40%.');
+    note(root, 'Genant grade by vertebral height loss: 0 < 20%, 1 (mild) 20-25%, 2 (moderate) over 25 to 40%, 3 (severe) > 40%.');
     root.appendChild(numInput('Vertebral height loss (%)', 'ge-loss', { min: '0', max: '100' }));
     const o = out(); root.appendChild(o);
     wire(['ge-loss'], () => safe(o, () => {
