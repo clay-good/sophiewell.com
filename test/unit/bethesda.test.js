@@ -112,3 +112,11 @@ test('the scope note separates testing from diagnosis', () => {
   assert.match(r.note, /not a diagnosis and not a prediction/);
   assert.match(r.note, /belongs with genetic counseling/);
 });
+
+test('spec-v2041: the result names the criteria met in words, never by internal key', async () => {
+  const { bethesda: b } = await import('../../lib/bethesda-v593.js');
+  const r = b({ underFifty: 'yes', synchronousOrMetachronous: 'no', msiHistologyUnderSixty: 'no', oneFirstDegreeUnderFifty: 'yes', twoRelativesAnyAge: 'no' });
+  assert.doesNotMatch(r.bandText, /underFifty|oneFirstDegreeUnderFifty/);
+  assert.match(r.bandText, /Criteria met: colorectal cancer under 50; a first-degree relative, one cancer under 50\./);
+  assert.deepEqual(r.metLabels, ['colorectal cancer under 50', 'a first-degree relative, one cancer under 50']);
+});
