@@ -40,18 +40,13 @@
 // FROM, so exempting fences would exempt the case this exists for. Write the
 // example so it is not a live link or a runnable line.
 //
-// The heading slug follows GitHub's rule: lowercase, drop anything that is not a
-// word character, space or hyphen, then turn EACH space into a hyphen (a run of
-// two spaces becomes two hyphens, which is why `2.2 `x` -- y` slugs with a double
-// hyphen). External and mailto links are skipped.
+// How a link and a heading anchor are read is in lib/markdown-links.mjs. External
+// and mailto links are skipped.
 
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-export function headingSlug(heading) {
-  return heading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/ /g, '-');
-}
+import { headingAnchors, inlineLinks } from './lib/markdown-links.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'test-results', 'playwright-report', 'coverage']);
@@ -74,11 +69,7 @@ let anchorsChecked = 0;
 // Every heading slug each file offers, so an anchor can be resolved against the
 // file it points into (including the file it is written in).
 const anchorsOf = new Map();
-for (const file of files) {
-  const set = new Set();
-  for (const m of readFileSync(file, 'utf8').matchAll(/^#{1,6}\s+(.+?)\s*$/gm)) set.add(headingSlug(m[1]));
-  anchorsOf.set(file, set);
-}
+for (const file of files) anchorsOf.set(file, headingAnchors(readFileSync(file, 'utf8')));
 
 // `npm run <script>` in prose, against what package.json actually defines.
 const definedScripts = new Set();
@@ -92,35 +83,25 @@ let scriptRefs = 0;
 
 for (const file of files) {
   const src = readFileSync(file, 'utf8');
-  const lines = src.split('\n');
-  for (let i = 0; i < lines.length; i += 1) {
-    for (const m of lines[i].matchAll(/\[([^\]]*)\]\(([^)\s]+)\)/g)) {
-      const target = m[2];
-      if (/^(https?:|mailto:|tel:|#)/i.test(target)) continue;
-      const filePart = target.split('#')[0];
-      if (!filePart) continue;
+  for (const { target, line } of inlineLinks(src)) {
+    if (/^(https?:|mailto:|tel:)/i.test(target)) continue;
+    const [filePart, anchor = ''] = target.split('#');
+    const abs = filePart ? resolve(dirname(file), filePart) : file;
+    if (filePart) {
       checked += 1;
-      const abs = resolve(dirname(file), filePart);
       if (!existsSync(abs)) {
-        dead.push(`${relative(ROOT, file)}:${i + 1}  ->  ${target}  (no such file)`);
+        dead.push(`${relative(ROOT, file)}:${line}  ->  ${target}  (no such file)`);
       }
     }
     // Anchors, including a bare `#section` pointing inside this same file.
-    for (const m of lines[i].matchAll(/\[([^\]]*)\]\(([^)\s]+)\)/g)) {
-      const target = m[2];
-      if (/^(https?:|mailto:|tel:)/i.test(target)) continue;
-      const hash = target.indexOf('#');
-      if (hash === -1) continue;
-      const anchor = target.slice(hash + 1).toLowerCase();
-      if (!anchor) continue;
-      const filePart = target.slice(0, hash);
-      const abs = filePart ? resolve(dirname(file), filePart) : file;
-      if (!anchorsOf.has(abs)) continue; // not a markdown file we parsed
-      anchorsChecked += 1;
-      if (!anchorsOf.get(abs).has(anchor)) {
-        dead.push(`${relative(ROOT, file)}:${i + 1}  ->  ${target}  (no such heading)`);
-      }
+    if (!anchor || !anchorsOf.has(abs)) continue; // no anchor, or not a markdown file we parsed
+    anchorsChecked += 1;
+    if (!anchorsOf.get(abs).has(anchor.toLowerCase())) {
+      dead.push(`${relative(ROOT, file)}:${line}  ->  ${target}  (no such heading)`);
     }
+  }
+  const lines = src.split('\n');
+  for (let i = 0; i < lines.length; i += 1) {
     for (const m of lines[i].matchAll(/npm run ([a-z0-9:_-]+)/g)) {
       scriptRefs += 1;
       if (!definedScripts.has(m[1])) {
