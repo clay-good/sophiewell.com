@@ -142,3 +142,11 @@ test('aom: otorrhea takes antibiotics, not the observation option', () => {
   // Without drainage the observation option is unchanged.
   assert.equal(aom({ ageMonths: 36, effusion: true, bulging: 'moderate-severe' }).route, 'observation-option');
 });
+
+// spec-v2040: the guideline covers 6 months through 12 years (Lieberthal 2013, abstract).
+test('aom: no management route at 13 years and older', () => {
+  const teen = aom({ ageMonths: 180, effusion: true, bulging: 'moderate-severe' });
+  assert.equal(teen.diagnosed, true);
+  assert.equal(teen.route, null);
+  assert.equal(aom({ ageMonths: 155, effusion: true, bulging: 'moderate-severe' }).route, 'observation-option');
+});
