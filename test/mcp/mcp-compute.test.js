@@ -1897,10 +1897,11 @@ test('lib/respiratory-maternal-v263.js worked calls', () => {
   // Ottawa COPD: hemoglobin < 10 (+3) + HR >= 110 (+2) = 5.
   const ot = ok('ottawa-copd', { 'ot-hb': '1', 'ot-hr': '1' });
   assert.equal(ot.score, 5);
-  // SOS: temp band 30-31.9 (+3) + WBC band 25-39.9 (+3) = 6, with the other
-  // physiologic bands defaulting to normal.
-  const sos = ok('sepsis-obstetrics-score', { 'sos-temp': 't30_319', 'sos-wbc': 'w25_399' });
-  assert.equal(sos.score, 6);
+  // SOS: temp band 30-31.9 (+3) + WBC band 25-39.9 (+2) + lactate >= 4 (+2) = 7, with the other
+  // physiologic bands defaulting to normal. spec-v2040: WBC 25-39.9 is +2 in the reprinted Albright
+  // table (Shah 2024 Table/Fig-2; Texas Children's PFW Sepsis Checklist), not +3.
+  const sos = ok('sepsis-obstetrics-score', { 'sos-temp': 't30_319', 'sos-wbc': 'w25_399', 'sos-lactic': 'ge4' });
+  assert.equal(sos.score, 7);
   assert.equal(sos.abnormal, true);
 });
 
