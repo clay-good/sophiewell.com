@@ -102,8 +102,8 @@ test('plan: ready tools, tools with yes/no questions, and tools one value short'
   assert.deepEqual(ready.egfr.fills, { scr: 1.1, age: 58, sex: 'F', 'egfr-h': 165, 'egfr-w': 79.83 });
   assert.deepEqual(ready.egfr.questions, []);
   assert.equal(ready['cockcroft-gault'].fills.w, 79.83);
-  // PREVENT: every number from the record; smoking, treatment and diabetes asked.
-  assert.deepEqual(ready.prevent.questions.map((q) => q.d).sort(), ['pv-dm', 'pv-smk', 'pv-trt']);
+  // PREVENT: every number from the record; smoking, treatment, diabetes and (spec-v2036) statin use asked.
+  assert.deepEqual(ready.prevent.questions.map((q) => q.d).sort(), ['pv-dm', 'pv-smk', 'pv-statin', 'pv-trt']);
   assert.equal(ready.prevent.fills['pv-egfr'], 58);
   // SCORE2 takes cholesterol in mmol/L: 212 mg/dL is 5.482.
   assert.equal(ready.score2 && ready.score2.fills['s2-tc'], 5.482);

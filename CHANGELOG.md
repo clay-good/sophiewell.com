@@ -6,6 +6,37 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- PREVENT computed with the wrong equation (no age interactions or statin term, a BMI term the model does not
+  use). It now runs the published base 10-year total-CVD equation (Khan 2024, Supplemental Table S12) and gives
+  the reference case's 14.7% and 16.3%; BMI is gone and an "on a statin" question is added. (spec-v2036)
+
+- About 60 tools graded a cutoff on an already-rounded number, so a value just short of a line read past it
+  (AKIN, SAAG, R-factor, Mentzer, FEUA, AHI, SCORE2, HCM risk-SCD, NASCET, gait speed, standard Kt/V, fluid
+  balance and others). Each now grades the raw value and prints it on the same side of the cut. AKIN stages 2 and
+  3 now need more than 2x and 3x baseline, and RIFLE Failure counts an acute rise of at least 0.5. (spec-v2034
+  to spec-v2041)
+
+- Acute care: Berlin and Murray P/F free of floating-point error; Caprini asks for a blank total instead of
+  reading "very low"; delta-delta withholds a ratio when bicarbonate is not low; Bova, Wells DVT and preop-fasting
+  cite the papers their numbers come from. (spec-v2034)
+
+- Billing and public health: tetanus vaccinates at exactly 10 or 5 years and gives TIG to people with HIV or
+  severe immunodeficiency; male condoms are in the HSA safe harbor (Notice 2024-75); LACE and HOSPITAL refuse
+  fractional counts; the 277 reader lists A6/A7 as rejections; 271 time-period labels match X12 element 615; the
+  appeal-letter checklist follows 42 CFR 405.944(b). (spec-v2035)
+
+- Neurology and geriatrics: EWGSOP2 asks for a strength test instead of answering "not met"; Salzburg NCSE reads
+  fluctuation without evolution as possible NCSE; MIDAS refuses fractional days; NASCET calls no lumen an
+  occlusion. (spec-v2038)
+
+- Pediatrics, OB and nursing: GUSS 10-14 thickens liquids instead of withholding them; Sepsis in Obstetrics Score
+  point grid matches Albright's table; Phoenix refuses adults; AOM gives antibiotics for otorrhea and stops at
+  12 years; MIS-C asks about hospitalization and recognizes a probable case. (spec-v2040)
+
+- Infectious disease, oncology, orthopedics and dermatology: CLABSI reads an infant against LCBI 2 and 3; OSI
+  refuses a dermatophytoma beside 0% area; Bethesda and Amsterdam II print criteria in words; Kienbock and Tscherne
+  links pointed at unrelated papers. (spec-v2041)
+
 - Acute-care audit of 40 tools. Salicylate EXTRIP thresholds now apply to chronic poisoning too, with
   "recommended" and "suggested" as the source assigns them; the termination-of-resuscitation rule asks yes or
   no for each fact instead of reading a blank form as "may be considered"; wind chill refuses calm or warm air,
