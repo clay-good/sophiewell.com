@@ -54,3 +54,6 @@ Desktop.ini
 .openlore/
 ARCHITECTURE.md
 data-refresh-summary.json
+
+# Impeccable design-tool per-session cache (local paths)
+.impeccable/hook.cache.json

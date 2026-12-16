@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "styles.css"
+        ],
+        "createdAt": "2026-12-15T14:55:00.500Z",
+        "reason": "docs/design.md section 4 specifies the left teal rule on the answer card and the left accent bar on flag callouts; pre-existing house design, not added this session"
+      }
+    ]
+  }
+}
