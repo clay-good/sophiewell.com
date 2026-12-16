@@ -885,7 +885,7 @@ export const renderers = {
     root.appendChild(el('h2', { text: 'Caprini items (enter total points)' }));
     root.appendChild(el('p', {}, [
       el('label', { for: 'cap-pts', text: 'Caprini total points' }), el('br'),
-      el('input', { id: 'cap-pts', type: 'number', step: '1', value: '0' }),
+      el('input', { id: 'cap-pts', type: 'number', step: '1', min: '0', placeholder: 'e.g. 5' }),
     ]));
     const o = out(); root.appendChild(o);
     const run = () => safe(o, () => {
@@ -895,10 +895,14 @@ export const renderers = {
       for (const id of ones) if (checked(id)) s += 1;
       if (checked('wd-alt')) s -= 2;
       const dvtBand = s >= 3 ? 'High' : s >= 1 ? 'Moderate' : 'Low';
-      const cap = S4.caprini({ items: [{ points: nv('cap-pts') }] });
       o.appendChild(el('h2', { text: `Wells DVT: ${s} - ${dvtBand} probability` }));
-      o.appendChild(el('p', { text: `Caprini total: ${cap.score} - ${cap.band}` }));
-      o.appendChild(el('p', { class: 'muted', text: 'Caprini supports many weighted items; enter total here. Full per-item form may be added later.' }));
+      // spec-v2034: a blank total is asked for instead of read as 0 ("Very low"), and the Wells result stays.
+      let cap = null;
+      try { cap = S4.caprini({ items: [{ points: nvOrNull('cap-pts') }] }); } catch (err) {
+        o.appendChild(el('p', { class: 'muted', text: err.message }));
+      }
+      if (cap) o.appendChild(el('p', { text: `Caprini total: ${cap.score} - ${cap.band}` }));
+      o.appendChild(el('p', { class: 'muted', text: 'Add the weighted Caprini items and enter the total here.' }));
     });
     dvtItems.forEach(([, id]) => document.getElementById(id).addEventListener('change', run));
     document.getElementById('cap-pts').addEventListener('input', run);

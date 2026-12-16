@@ -40,7 +40,7 @@ test('deltaDelta: no ratio and no acidosis label when the bicarbonate is not bel
     const r = deltaDelta({ anionGap: 20, hco3 });
     assert.equal(r.ratio, null);
     assert.doesNotMatch(r.interpretation, /non-AG metabolic acidosis/);
-    assert.match(r.interpretation, /bicarbonate is not below 24/);
+    assert.match(r.interpretation, /bicarbonate is not below normal/);
   }
 });
 

@@ -196,3 +196,13 @@ test('mcisaac: under 3 is refused; 3 takes the +1 child modifier', () => {
   assert.match(r.message, /aged 3 to 76/);
   assert.equal(mcisaac({ ...all, ageYears: 3 }).score, 5);
 });
+
+// spec-v2034: a blank Caprini total read as 0 and answered "Very low" (Number('') is 0), and a negative or
+// fractional total fell between the bands and printed "null". Caprini items weigh 1, 2, 3 or 5 points, so a
+// total is a whole number of 0 or more (Gould 2012 bands: 0, 1-2, 3-4, >= 5).
+test('caprini: a blank total is asked for, not scored as 0', () => {
+  for (const p of [null, undefined, '', NaN]) assert.throws(() => caprini({ items: [{ points: p }] }), /^\w*Error: Enter the Caprini total/);
+});
+test('caprini: a negative or fractional total is refused rather than printed with no band', () => {
+  for (const p of [-3, 2.5]) assert.throws(() => caprini({ items: [{ points: p }] }), /whole number/);
+});
