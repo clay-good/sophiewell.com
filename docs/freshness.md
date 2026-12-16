@@ -77,7 +77,7 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (full) | mcd-articles | 2026-12-07 weekly | 2026-12-21 |
 | dataset (subset) | mci-triage | unversioned | 2028-05-04 |
 | dataset (full) | mfp-negotiated-prices | 2026-11-25 | 2028-12-31 |
-| dataset (subset) | mme-factors | 2022 guideline | 2028-05-05 |
+| dataset (subset) | mme-factors | 2022 guideline | 2028-12-15 |
 | dataset (full) | mpfs | RVU27A | 2027-07-01 |
 | dataset (full) | mue | 2027 Q1 | 2027-07-01 |
 | dataset (full) | nadac | 2026-12-09 weekly | 2026-12-23 |
@@ -107,4 +107,4 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (subset) | tpn-rules | FDA labels read 2026-10-10; each row carries its label set id and version | 2028-10-11 |
 | dataset (subset) | ub04-fields | unversioned | 2028-05-29 |
 | dataset (full) | uspstf | A and B list read 2026-12-12 (latest release 2025-06) | 2027-02-10 |
-| dataset (subset) | vasopressor-doses | unversioned | 2028-10-10 |
+| dataset (subset) | vasopressor-doses | unversioned | 2028-12-15 |
