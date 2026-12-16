@@ -53,3 +53,10 @@ test('inputs validated: area 0-5, proximity 1-5, integers', () => {
   assert.equal(osiOnychomycosis({ area: '1', proximity: '0' }).field, 'proximity');
   assert.equal(osiOnychomycosis({ area: '2.5', proximity: '1' }).valid, false);
 });
+
+test('spec-v2041: a dermatophytoma beside an area of 0% is refused, not scored moderate', () => {
+  const r = osiOnychomycosis({ area: '0', proximity: '3', bonus: true });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /^Choose an area of involvement above 0%/);
+  assert.equal(osiOnychomycosis({ area: '0', proximity: '3', bonus: false }).total, 0);
+});

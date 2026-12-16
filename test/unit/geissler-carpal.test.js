@@ -44,3 +44,11 @@ test('a missing or out-of-range grade is invalid', () => {
   assert.equal(geisslerCarpal({ grade: 'V' }).valid, false);
   assert.equal(geisslerCarpal({ grade: '0' }).valid, false);
 });
+
+test('spec-v2041: the grade I band names the interosseous ligament, not a radiocarpal ligament', async () => {
+  // Geissler 1996 grades the scapholunate / lunotriquetral interosseous ligament as seen FROM the radiocarpal
+  // joint; "Radiocarpal ligament attenuation" named a different ligament.
+  const { META } = await import('../../lib/meta.js');
+  const band = META['geissler-carpal'].interpretation.bands.find((b) => b.range === 'Grade I');
+  assert.match(band.text, /^Interosseous ligament attenuation/);
+});

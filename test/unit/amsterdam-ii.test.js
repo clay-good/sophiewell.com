@@ -122,3 +122,10 @@ test('the scope note refuses diagnosis, gene identification and surveillance', (
   assert.match(r.note, /do not assess an individual’s cancer risk or set surveillance intervals/);
   assert.match(r.note, /belongs with genetic counseling/);
 });
+
+test('spec-v2041: unmet requirements are offered to the page in words, not internal keys', async () => {
+  const { amsterdamII: a } = await import('../../lib/amsterdam-ii-v592.js');
+  const r = a({ threeRelatives: 'yes', firstDegree: 'no', twoGenerations: 'yes', underFifty: 'yes', fapExcluded: 'yes', pathologyVerified: 'yes', allThreeColorectal: 'no' });
+  assert.equal(r.valid, true);
+  assert.deepEqual(r.unmetLabels, ['One of them is a FIRST-DEGREE relative of the other two']);
+});

@@ -84,3 +84,11 @@ test('nascet: no residual lumen is an occlusion, not the 70-99% surgical band', 
   assert.match(r.band, /occluded/);
   assert.doesNotMatch(r.band, /surgical threshold/);
 });
+test('spec-v2041: genant prints the height loss on the same side of 20, 25 and 40 that graded it', () => {
+  // Genant 1993: grade 1 about 20-25%, grade 2 about 25-40%, grade 3 over 40%. A 25.04% loss is grade 2 and
+  // printed "25% height loss, moderate"; 19.96% printed "20% height loss, no fracture (< 20%)".
+  assert.match(genantVertebralFracture({ heightLoss: 19.96 }).band, /19\.96% height loss, no fracture/);
+  assert.match(genantVertebralFracture({ heightLoss: 25.04 }).band, /25\.04% height loss, moderate/);
+  assert.match(genantVertebralFracture({ heightLoss: 40.04 }).band, /40\.04% height loss, severe/);
+  assert.match(genantVertebralFracture({ heightLoss: 33.333 }).band, /33\.3% height loss/);
+});

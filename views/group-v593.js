@@ -58,7 +58,7 @@ export const renderers = {
         { text: r.band },
         { label: 'Criteria met', value: `${r.metCriteria.length} of ${r.criteriaTotal}` },
         { label: 'Required', value: 'any one' },
-        { label: 'Met', value: r.metCriteria.length ? r.metCriteria.join(', ') : 'none' },
+        { label: 'Met', value: r.metLabels.length ? r.metLabels.join('; ') : 'none' },
       ]);
       note(o, r.bandText);
       note(o, r.note);

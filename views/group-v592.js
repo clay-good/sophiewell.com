@@ -61,7 +61,7 @@ export const renderers = {
         { text: res.band },
         { label: 'Amsterdam II', value: res.meetsAmsterdamII ? 'met' : 'not met' },
         { label: 'Amsterdam I', value: res.meetsAmsterdamI ? 'met' : 'not met' },
-        { label: 'Unmet', value: res.unmetRequirements.length ? res.unmetRequirements.join(', ') : 'none' },
+        { label: 'Unmet', value: res.unmetLabels.length ? res.unmetLabels.join('; ') : 'none' },
       ]);
       note(o, res.bandText);
       note(o, res.note);
