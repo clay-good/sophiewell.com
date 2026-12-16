@@ -68,7 +68,6 @@ export const ANSWERS_AN_EMPTY_FORM = new Set([
   "ca-np-103-104-tracker",
   "cancer-cachexia",
   "easi",
-  "ewgsop2",
   "ews-escalation",
   "ghent-marfan",
   "hf-ef-classification",
