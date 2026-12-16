@@ -10,6 +10,7 @@ import { loadFile } from '../lib/data.js';
 import { renderTable } from '../lib/table.js';
 import { renderDecisionTree } from '../lib/tree.js';
 import { tbTstInterpret } from '../lib/tb-testing.js';
+import { tetanusTree } from '../lib/tetanus-prophylaxis.js';
 import { RABIES_STATES, rabiesStateLine } from '../lib/rabies-state-lines-v1401.js';
 import { rabiesIgVolume } from '../lib/rabies-ig-volume-v1636.js';
 
@@ -31,29 +32,7 @@ export const renderers = {
     root.appendChild(region);
     loadFile('tetanus', 'tetanus.json').then((d) => {
       if (!root.isConnected) return; // view torn down before fetch resolved
-      const result = (key, hist) => ({
-        result: `Td/Tdap: ${key.tdap}; TIG: ${key.tig}`,
-        rationale: hist,
-      });
-      const tree = {
-        question: 'Wound type?',
-        options: [
-          { label: 'Clean and minor', next: {
-            question: 'Tdap / Td immunization status?',
-            options: [
-              { label: 'Unknown or <3 doses', ...result(d.cleanMinor.unknownOrLessThan3Doses, 'Clean minor wound, low or unknown immunity.') },
-              { label: '>=3 doses, last >10 yr ago', ...result(d.cleanMinor.threeOrMoreDosesLastMoreThan10y, 'Clean minor wound, fully immunized but >10y since last booster.') },
-              { label: '>=3 doses, last <=10 yr ago', ...result(d.cleanMinor.threeOrMoreDosesLastWithin10y, 'Clean minor wound, fully immunized within 10 years.') },
-            ] } },
-          { label: 'Dirty / serious wound', next: {
-            question: 'Tdap / Td immunization status?',
-            options: [
-              { label: 'Unknown or <3 doses', ...result(d.dirtyOrSerious.unknownOrLessThan3Doses, 'Dirty wound, low or unknown immunity.') },
-              { label: '>=3 doses, last >5 yr ago', ...result(d.dirtyOrSerious.threeOrMoreDosesLastMoreThan5y, 'Dirty wound, fully immunized but >5y since last booster.') },
-              { label: '>=3 doses, last <=5 yr ago', ...result(d.dirtyOrSerious.threeOrMoreDosesLastWithin5y, 'Dirty wound, fully immunized within 5 years.') },
-            ] } },
-        ],
-      };
+      const tree = tetanusTree(d);
       renderDecisionTree(region, tree, { stateKey: 'tet' });
     });
   },

@@ -131,7 +131,8 @@ test('only the two no-input tiles lack a worked example', () => {
 // the view. Assert each one appears verbatim in the module that renders it.
 test('every question-flow example row names an option the view renders', () => {
   const views = {
-    tetanus: 'views/group-j.js',
+    // spec-v2035: the tetanus tree's options moved to its lib.
+    tetanus: 'lib/tetanus-prophylaxis.js',
     'rabies-pep': 'views/group-j.js',
     'bbp-exposure': 'views/group-j.js',
   };

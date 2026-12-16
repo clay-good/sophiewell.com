@@ -51,3 +51,11 @@ test('hospital-score: a negative admission count is refused, not read as none (s
   assert.equal(hospitalScore({ ...ex, priorAdmissions12mo: 0 }).score, 6);
   assert.equal(hospitalScore({ ...ex, priorAdmissions12mo: 2 }).score, 8);
 });
+
+// spec-v2035: 5.5 admissions scored 5 (the "more than 5" band) and 1.5 scored 0; a count is whole.
+test('hospital-score refuses a fractional admission count', () => {
+  const r = hospitalScore({ hgbLt12: false, oncologyDischarge: false, sodiumLt135: false, anyProcedure: false,
+    urgentAdmission: false, priorAdmissions12mo: 5.5, losGe5: false });
+  assert.equal(r.valid, false);
+  assert.match(r.band, /whole number/);
+});

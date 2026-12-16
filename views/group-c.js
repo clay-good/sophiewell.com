@@ -151,9 +151,10 @@ export const renderers = {
       renderCompleteness(printRegion, lintGenerator('appeal-letter', {
         name: filled('al-pt'),
         memberId: filled('al-id'),
-        service: filled('al-svc') || filled('al-dos'),
-        reason: filled('al-reason'),
-        basis: filled('al-dx'),
+        service: filled('al-svc'),
+        dates: filled('al-dos'),
+        // The letter is signed with the patient's name, so the patient is the party filing.
+        party: filled('al-pt'),
       }));
     });
   },
