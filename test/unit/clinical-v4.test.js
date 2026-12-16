@@ -32,6 +32,18 @@ test('deltaDelta: ratio between 0.4 and 1 -> mixed', () => {
   close(r.ratio, 0.6); assert.match(r.interpretation, /Mixed/);
 });
 
+// spec-v2034: with a bicarbonate above 24 the denominator 24 - HCO3 is negative, so the ratio went negative and
+// fell into "< 0.4": AG 20 with HCO3 30 read "Pure non-AG metabolic acidosis" about a raised bicarbonate. The
+// delta-gap tool already withholds the ratio there (lib/critcare-severity-v200.js, "needs a depressed bicarbonate").
+test('deltaDelta: no ratio and no acidosis label when the bicarbonate is not below 24', () => {
+  for (const hco3 of [24, 30]) {
+    const r = deltaDelta({ anionGap: 20, hco3 });
+    assert.equal(r.ratio, null);
+    assert.doesNotMatch(r.interpretation, /non-AG metabolic acidosis/);
+    assert.match(r.interpretation, /bicarbonate is not below 24/);
+  }
+});
+
 // --- 119 osmolal gap ----------------------------------------------------
 test('osmolalGap: standard worked example', () => {
   const r = osmolalGap({ measuredOsm: 320, sodium: 140, glucoseMgDl: 90, bunMgDl: 14 });
