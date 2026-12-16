@@ -38,3 +38,14 @@ test('spec-v1746 a distance of -999999 m is told its range; a blank is still ask
   assert.equal(gaitSpeed({ distanceM: '', timeS: 5 }).message, 'Enter the walked distance (m) and the time taken (s).');
   assert.equal(gaitSpeed({ distanceM: 4, timeS: 5 }).valid, true);
 });
+
+// spec-v2038: the bands read the rounded speed and the tandem print rounded across its 10 s cut.
+test('v2038: 0.796 m/s grades as limited ambulation and prints below 0.8', async () => {
+  const { gaitSpeed, fourStageBalance } = await import('../../lib/ltcga-v176.js');
+  const g = gaitSpeed({ distanceM: 3.98, timeS: 5 });
+  assert.ok(g.speed < 0.8, `printed ${g.speed}`);
+  assert.match(g.band, /limited community ambulation/);
+  const b = fourStageBalance({ tandemSeconds: 9.996 });
+  assert.equal(b.held, false);
+  assert.ok(b.tandemSeconds < 10, `printed ${b.tandemSeconds}`);
+});
