@@ -131,3 +131,12 @@ test('urine Ca/Cr 0.2004 (adult) and 4.004 mg/kg/day are hypercalciuria', () => 
   assert.equal(d.abnormal, true);
   assert.match(d.band ?? '', /4 mg\/kg\/day/);
 });
+
+test('thalassemia discriminants just past the cut-off are not printed as the cut-off and read "at the cutoff"', async () => {
+  const M = await import('../../lib/mixed-v228.js');
+  assert.match(M.englandFraser({ mcv: 70, rbc: 5.06, hb: 12.3 }).band, /iron-deficiency/);
+  assert.match(M.sirdah({ mcv: 70, rbc: 6.96, hb: 12 }).band, /iron-deficiency/);
+  assert.match(M.rdwi({ mcv: 66.012, rdw: 15, rbc: 4.5 }).band, /iron-deficiency/);
+  assert.match(M.srivastava({ mch: 19.02, rbc: 5 }).band, /iron-deficiency/);
+  assert.match(M.ehsani({ mcv: 65.04, rbc: 5 }).band, /iron-deficiency/);
+});
