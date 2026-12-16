@@ -72,3 +72,24 @@ test('preventive care and the ACA list pass; blanks and bad years are asked for'
   assert.match(h({ item: 'aca', planYear: '1999' }).message, /must be between 2004 and 2100/);
   assert.match(h({ item: 'ace', diabetes: '1' }).band, /ACE inhibitors for a person/);
 });
+
+// spec-v2035: Notice 2024-75 A-2 makes male condoms preventive care for plan years beginning on or after
+// December 30, 2022; vasectomy and other male contraceptives stay outside (Notice 2018-12). Part III.D counts a
+// continuous glucose monitor as a glucometer.
+test('male condoms are preventive care from plan years beginning December 30, 2022; vasectomy is not', () => {
+  const now = h({ item: 'male-condom', planYear: '2026' });
+  assert.equal(now.verdict, 'applies');
+  assert.match(now.band, /Notice 2024-75 A-2/);
+  assert.equal(h({ item: 'male-condom' }).verdict, 'applies');
+  assert.equal(h({ item: 'male-condom', planYear: '2022' }).verdict, 'depends');
+  assert.equal(h({ item: 'male-condom', planYear: '2021' }).verdict, 'not');
+  const vas = h({ item: 'male-contraception', planYear: '2026' });
+  assert.equal(vas.verdict, 'not');
+  assert.match(vas.band, /other than condoms/);
+});
+
+test('a continuous glucose monitor is on the glucometer row', () => {
+  const r = h({ item: 'glucometer', diabetes: '1', purpose: 'yes', planYear: '2026' });
+  assert.equal(r.verdict, 'applies');
+  assert.match(r.band, /glucometer or continuous glucose monitor for a person diagnosed with diabetes/);
+});
