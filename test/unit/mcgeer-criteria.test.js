@@ -103,3 +103,9 @@ test('every site has a stable value, label, and at least one criterion', () => {
     assert.ok(s.value && s.label && Array.isArray(s.criteria) && s.criteria.length >= 1);
   }
 });
+
+test('spec-v2041: the skin sub-criterion reads "tenderness or pain", as Stone 2012 prints it', async () => {
+  const { MCGEER_SITES } = await import('../../lib/ltcga-v181.js');
+  const skin = MCGEER_SITES.find((s) => s.value === 'skin');
+  assert.match(skin.criteria.find((c) => c.key === 'tenderness').label, /tenderness or pain/);
+});
