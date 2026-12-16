@@ -47,3 +47,16 @@ test('spec-v1755: correctedTimiFrameCount refuses a half frame; whole counts and
   assert.match(half.message, /whole number/);
   assert.equal(correctedTimiFrameCount({ ...ex, frames: '35' }).valid, true);
 });
+
+// spec-v2036: each line is read from the unrounded value, not its two-decimal print.
+test('Tp-e/QT, AIP and cTFC grade the unrounded value (spec-v2036)', () => {
+  const t = tpeQtRatio({ tpe: 101, qt: 400 }); // 0.2525
+  assert.equal(t.abnormal, true);
+  assert.ok(t.score > 0.25);
+  const a = atherogenicIndexOfPlasma({ tg: 1.64, hdl: 1 }); // log10 1.64 = 0.2148
+  assert.match(a.band, /high cardiovascular risk/);
+  assert.ok(a.score > 0.21);
+  const c = correctedTimiFrameCount({ frames: 27, fps: 29.997, vessel: 'rca' }); // 27.0027 frames
+  assert.equal(c.abnormal, true);
+  assert.ok(c.score > 27);
+});

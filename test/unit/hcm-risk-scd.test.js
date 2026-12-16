@@ -45,3 +45,11 @@ test('incomplete inputs -> complete-the-fields', () => {
   const r = hcm({ age: 40, wallThickness: 25 });
   assert.equal(r.valid, false);
 });
+
+// spec-v2036: the tier is read from the unrounded risk. LA 61.34 mm gives a raw 3.996%, which printed
+// "4%" and read intermediate when the tier read the two-decimal print.
+test('tier from the unrounded risk at the 4% line (spec-v2036)', () => {
+  const r = hcm({ age: 40, wallThickness: 20, laDiameter: 61.34, lvotGradient: 30 });
+  assert.match(r.band, /low 5-year SCD risk/);
+  assert.ok(r.score < 4, `printed ${r.score} must stay under the 4% line`);
+});

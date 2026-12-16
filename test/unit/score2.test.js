@@ -60,3 +60,11 @@ test('a negative HDL is refused, not clamped to the model floor', () => {
   assert.equal(score2({ ...base, male: true, region: 'very-high', hdl: 0 }).valid, true);
   assert.equal(score2({ ...base, male: true, region: 'very-high' }).valid, true);
 });
+
+// spec-v2036: the ESC category is read from the unrounded risk. SBP 155.5 gives a raw 4.96%, which
+// used to print "5%" and read "high" at age 55, where the 50-69 line is 5%.
+test('category from the unrounded risk at the 5% line (spec-v2036)', () => {
+  const r = score2({ age: 55, male: true, smoker: false, sbp: 155.5, totalChol: 5, hdl: 1.3, region: 'low' });
+  assert.equal(r.category, 'low-to-moderate');
+  assert.ok(r.risk < 5, `printed ${r.risk} must stay under the 5% line it was graded against`);
+});

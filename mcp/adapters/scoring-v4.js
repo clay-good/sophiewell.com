@@ -1996,7 +1996,7 @@ export default [
   },
   {
     id: 'prevent',
-    summary: 'AHA PREVENT 2023 (Khan) race-free 10-year total-cardiovascular-disease risk from age, total cholesterol, HDL, SBP, BMI, eGFR, sex, treated hypertension, smoking, and diabetes. Returns the risk percentage and band.',
+    summary: 'AHA PREVENT 2023 (Khan) race-free 10-year total-cardiovascular-disease risk from age, total cholesterol, HDL, SBP, eGFR, sex, treated hypertension, statin use, smoking, and diabetes. Returns the risk percentage and band.',
     // Echo the 10-year horizon and the age so the documented facts round-trip.
     compute: (a) => { const r = F.prevent10yr(a); return r == null ? null : { ...r, horizonYears: 10, ageYears: a.age }; },
     fields: [
@@ -2004,10 +2004,10 @@ export default [
       { dom: 'pv-tc', concept: 'total-cholesterol', arg: 'totalChol', kind: 'number', required: true, label: 'Total cholesterol', unit: 'mg/dL', bound: 'cholesterol' },
       { dom: 'pv-hdl', concept: 'hdl-cholesterol', arg: 'hdl', kind: 'number', required: true, label: 'HDL cholesterol', unit: 'mg/dL' },
       { dom: 'pv-sbp', concept: 'systolic-bp', arg: 'sbp', kind: 'number', required: true, label: 'Systolic BP', unit: 'mmHg', bound: 'sbp' },
-      { dom: 'pv-bmi', concept: 'bmi', arg: 'bmi', kind: 'number', required: true, label: 'BMI', unit: 'kg/m^2', bound: 'bmi' },
       { dom: 'pv-egfr', concept: 'egfr', arg: 'egfr', kind: 'number', required: true, label: 'eGFR', unit: 'mL/min/1.73m^2', bound: 'eGFR' },
       { dom: 'pv-sex', concept: 'sex', arg: 'sex', kind: 'enum', values: ['M', 'F'], required: true, label: 'Sex' },
       { dom: 'pv-trt', arg: 'treatedSbp', kind: 'bool', label: 'On treatment for hypertension' },
+      { dom: 'pv-statin', arg: 'statin', kind: 'bool', label: 'On a statin' },
       { dom: 'pv-smk', arg: 'smoker', kind: 'bool', label: 'Smoker' },
       { dom: 'pv-dm', arg: 'diabetes', kind: 'bool', label: 'Diabetes' },
     ],

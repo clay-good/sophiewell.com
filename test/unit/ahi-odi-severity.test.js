@@ -36,3 +36,13 @@ test('a negative AHI is guarded with a surfaced fallback', () => {
 test('a missing AHI returns a complete-the-fields fallback', () => {
   assert.equal(ahiOdiSeverity({}).valid, false);
 });
+
+// spec-v2036: the band is read from the entered AHI, not its one-decimal print. 14.96 used to print
+// "15" and read moderate; 4.96 read mild.
+test('severity from the entered AHI at the 15 and 5 lines (spec-v2036)', () => {
+  const r = ahiOdiSeverity({ ahi: 14.96 });
+  assert.equal(r.severity, 'mild');
+  assert.ok(r.ahi < 15, `printed ${r.ahi} must stay under 15`);
+  assert.equal(ahiOdiSeverity({ ahi: 4.96 }).severity, 'normal');
+  assert.match(ahiOdiSeverity({ ahi: 10, odi: 29.97 }).odiText, /moderate range/);
+});

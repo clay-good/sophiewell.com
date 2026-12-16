@@ -54,3 +54,11 @@ test('a negative HDL is refused, not clamped to the model floor', () => {
   assert.equal(score2Op({ ...ex, hdl: 0 }).valid, true);
   assert.equal(score2Op(ex).valid, true);
 });
+
+// spec-v2036: the ESC category is read from the unrounded risk. A raw 7.49% used to print "7.5%"
+// and read "high" at 70 and over, where the line is 7.5%.
+test('category from the unrounded risk at the 7.5% line (spec-v2036)', () => {
+  const r = score2Op({ age: 75, male: false, smoker: false, diabetes: false, sbp: 120, totalChol: 5, hdl: 1.6, region: 'low' });
+  assert.equal(r.category, 'low-to-moderate');
+  assert.ok(r.risk < 7.5, `printed ${r.risk} must stay under the 7.5% line it was graded against`);
+});

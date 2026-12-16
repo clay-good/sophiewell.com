@@ -202,9 +202,9 @@ export const renderers = {
   'rapid-pleural'(root) {
     note(root, 'RAPID score: 3-month mortality in pleural infection. Renal (urea), Age, Purulence, Infection source, and Dietary albumin. Total 0-7, banded low 0-2 / medium 3-4 / high 5-7.');
     root.appendChild(selectField('Serum urea band', 'rp-urea', [
-      { value: 'low', text: '< 5 mmol/L (0)' },
-      { value: 'mid', text: '5-8 mmol/L (+1)' },
-      { value: 'high', text: '> 8 mmol/L (+2)' },
+      { value: 'low', text: '< 5 mmol/L, BUN < 14 mg/dL (0)' },
+      { value: 'mid', text: '5-8 mmol/L, BUN 14-22.4 mg/dL (+1)' },
+      { value: 'high', text: '> 8 mmol/L, BUN > 22.4 mg/dL (+2)' },
     ]));
     root.appendChild(field('Age (years)', 'rp-age', { max: 130, min: 0, placeholder: 'e.g. 74' }));
     root.appendChild(field('Serum albumin (g/L)', 'rp-alb', { step: '0.1', min: 0, placeholder: 'e.g. 24' }));

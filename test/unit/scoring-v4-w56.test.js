@@ -143,8 +143,9 @@ test('PREVENT: high-risk male -> Intermediate or High', () => {
   assert.ok(r.score > 0.10);
 });
 // Regression: a non-finite numeric input returns the guidance band, not "NaN%".
-test('PREVENT: blank BMI/eGFR -> guidance band, not NaN', () => {
-  const r = prevent10yr({ age: 55, sex: 'M', totalChol: 200, hdl: 50, sbp: 120, bmi: NaN, egfr: 90 });
+// spec-v2036: BMI is not in the total-CVD equation, so the blank that matters is the eGFR.
+test('PREVENT: blank eGFR -> guidance band, not NaN', () => {
+  const r = prevent10yr({ age: 55, sex: 'M', totalChol: 200, hdl: 50, sbp: 120, egfr: NaN });
   assert.equal(r.score, null);
   assert.match(r.band, /Enter age/);
 });
@@ -156,6 +157,30 @@ test('PREVENT: race-free contract (no race input accepted)', () => {
   const r = prevent10yr({ age: 50, sex: 'F', totalChol: 200, hdl: 50, sbp: 120, treatedSbp: false, diabetes: false, smoker: false, bmi: 25, egfr: 90 });
   assert.ok(typeof r.score === 'number');
   // The contract is verified by the function signature: it does not accept race.
+});
+// spec-v2036: the base total-CVD equation, Khan 2024 Supplemental Table S12 as carried by the CRAN
+// package preventr (beta_coefficients$base_10yr). preventr's reference case is 14.7% (women) and
+// 16.3% (men); the old coefficient table gave 13.0% and 14.8%.
+test('PREVENT: reproduces the preventr reference case (spec-v2036)', () => {
+  const p = { age: 50, sbp: 160, treatedSbp: true, totalChol: 200, hdl: 45, statin: false, diabetes: true, smoker: false, egfr: 90 };
+  assert.equal(prevent10yr({ ...p, sex: 'F' }).pct.toFixed(1), '14.7');
+  assert.equal(prevent10yr({ ...p, sex: 'M' }).pct.toFixed(1), '16.3');
+});
+test('PREVENT: age interactions and the statin terms move the answer (spec-v2036)', () => {
+  const p = { sex: 'F', sbp: 140, treatedSbp: false, totalChol: 240, hdl: 45, diabetes: true, smoker: true, egfr: 50 };
+  // Hand-computed from the table: at 75 the age x diabetes, smoking and eGFR terms pull the logit down.
+  const r75 = prevent10yr({ ...p, age: 75 });
+  const ageT = 2, nh = (240 - 45) / 38.67 - 3.5, hd = (45 / 38.67 - 1.3) / 0.3, sh = 0.5, el = 10 / 15;
+  const logit = -3.307728 + 0.7939329 * ageT + 0.0305239 * nh - 0.1606857 * hd + 0.3600781 * sh + 0.8667604 + 0.5360739
+    + 0.6045917 * el + 0.0433769 * 2 - 0.0819715 * ageT * nh + 0.0306769 * ageT * hd - 0.0946348 * ageT * sh
+    - 0.27057 * ageT - 0.078715 * ageT - 0.1637806 * ageT * el;
+  assert.ok(Math.abs(r75.score - 1 / (1 + Math.exp(-logit))) < 1e-12);
+  const onStatin = prevent10yr({ ...p, age: 75, statin: true });
+  assert.ok(Math.abs(onStatin.score - 1 / (1 + Math.exp(-(logit - 0.1477655 + 0.1197879 * nh)))) < 1e-12);
+});
+test('PREVENT: BMI is not an input to the total-CVD equation (spec-v2036)', () => {
+  const p = { age: 60, sex: 'M', totalChol: 200, hdl: 50, sbp: 130, egfr: 80 };
+  assert.equal(prevent10yr({ ...p, bmi: 22 }).score, prevent10yr({ ...p, bmi: 38 }).score);
 });
 test('PREVENT: throws on bad sex', () => {
   assert.throws(() => prevent10yr({ age: 50, sex: 'X', totalChol: 200, hdl: 50, sbp: 120, diabetes: false, smoker: false, bmi: 25, egfr: 90 }));

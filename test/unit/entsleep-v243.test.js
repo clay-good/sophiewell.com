@@ -95,3 +95,10 @@ test('rfs: a value off a finding\'s own steps is refused', () => {
   assert.match(r.message, /one of: 0, 2, 4/);
   assert.equal(rfsRefluxFinding({ ...full, ventricular: 0, subglottic: 7 }).valid, false);
 });
+
+// spec-v2036: the 85% line is read from the unrounded efficiency, not its one-decimal print.
+test('sleep efficiency bands the unrounded percentage (spec-v2036)', () => {
+  const r = sleepEfficiency({ tst: 424.8, tib: 500 }); // 84.96%
+  assert.equal(r.abnormal, true);
+  assert.ok(r.score < 85, `printed ${r.score} must stay under 85`);
+});
