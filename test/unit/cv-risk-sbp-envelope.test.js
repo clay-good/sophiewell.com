@@ -96,7 +96,7 @@ test('ascvd refuses an impossible systolic BP rather than reporting a risk band'
 });
 
 test('prevent refuses an impossible systolic BP rather than reporting a risk band', () => {
-  const base = { age: 60, sex: 'M', totalChol: 200, hdl: 50, bmi: 27, egfr: 80 };
+  const base = { age: 60, sex: 'M', totalChol: 200, hdl: 50, egfr: 80 };
   const bad = prevent10yr({ ...base, sbp: IMPOSSIBLE });
   assert.equal(bad.valid, false);
   assert.equal(bad.score, null);
@@ -111,7 +111,7 @@ test('prevent refuses an impossible systolic BP rather than reporting a risk ban
 test('a blank systolic BP is still asked for, not called out of range', () => {
   assert.match(score2({ age: 50, male: true, totalChol: 5.5, hdl: 1.3, region: 'low' }).band, /enter/i);
   assert.match(ascvdPce({ age: 60, sex: 'M', race: 'white', totalChol: 200, hdl: 50 }).band, /^Enter /);
-  assert.match(prevent10yr({ age: 60, sex: 'M', totalChol: 200, hdl: 50, bmi: 27, egfr: 80 }).band, /^Enter /);
+  assert.match(prevent10yr({ age: 60, sex: 'M', totalChol: 200, hdl: 50, egfr: 80 }).band, /^Enter /);
 });
 
 // spec-v1176 / the agent surface: a library that refuses in prose but reports
@@ -120,7 +120,7 @@ test('a blank systolic BP is still asked for, not called out of range', () => {
 test('every refusal on these two engines says so in the field an agent reads', () => {
   const outOfBand = ascvdPce({ age: 20, sex: 'M', race: 'white', totalChol: 200, hdl: 50, sbp: 120 });
   assert.equal(outOfBand.valid, false);
-  assert.equal(prevent10yr({ age: 20, sex: 'M', totalChol: 200, hdl: 50, sbp: 120, bmi: 27, egfr: 80 }).valid, false);
+  assert.equal(prevent10yr({ age: 20, sex: 'M', totalChol: 200, hdl: 50, sbp: 120, egfr: 80 }).valid, false);
   assert.equal(ascvdPce({ age: 60, sex: 'M', race: 'white', totalChol: 200, hdl: 50 }).valid, false);
 });
 
@@ -131,7 +131,7 @@ test('ascvd and prevent refuse a non-positive HDL or total cholesterol', () => {
     assert.equal(ascvdPce({ ...a, ...over }).valid, false, JSON.stringify(over));
   }
   assert.notEqual(ascvdPce(a).valid, false);
-  const p = { age: 60, sex: 'M', totalChol: 200, hdl: 50, sbp: 130, bmi: 27, egfr: 80 };
+  const p = { age: 60, sex: 'M', totalChol: 200, hdl: 50, sbp: 130, egfr: 80 };
   assert.equal(prevent10yr({ ...p, hdl: -40 }).valid, false);
   assert.notEqual(prevent10yr(p).valid, false);
 });

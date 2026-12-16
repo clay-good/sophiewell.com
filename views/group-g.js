@@ -36,6 +36,7 @@ import { renderScreener } from '../lib/screener.js';
 import { META } from '../lib/meta.js';
 import { renderDerivation, updateDerivationSteps, clearDerivationSteps } from '../lib/derivation.js';
 import { fmt } from '../lib/num.js';
+import { dpSafe } from '../lib/cut-display.js';
 import { trend } from '../lib/trend.js';
 import { unitField, unitNum, unitNumOpt, BILIRUBIN_UNITS, TEMP_UNITS } from '../lib/field-units.js';
 
@@ -1238,7 +1239,8 @@ export const renderers = {
         treatedSbp: checked('as-trt'), smoker: checked('as-smk'), diabetes: checked('as-dm'),
       });
       if (r.score == null) { o.appendChild(el('p', { text: r.band })); return; }
-      o.appendChild(el('h2', { text: `10-year ASCVD risk: ${r.pct.toFixed(1)}% (${r.equation})` }));
+      // spec-v2036: printed at the digits that keep the band's side of 5, 7.5 and 20 (4.96% read "5.0%" beside "Low (<5%)").
+      o.appendChild(el('h2', { text: `10-year ASCVD risk: ${dpSafe(r.pct, [5, 7.5, 20], 1)}% (${r.equation})` }));
       o.appendChild(el('p', { text: r.band }));
     });
     document.querySelectorAll('input, select').forEach((n) => n.addEventListener(n.type === 'checkbox' || n.tagName === 'SELECT' ? 'change' : 'input', run));
@@ -1259,13 +1261,13 @@ export const renderers = {
     num('Total cholesterol (mg/dL)', 'pv-tc', 200);
     num('HDL (mg/dL)', 'pv-hdl', 50);
     num('SBP (mmHg)', 'pv-sbp', 120);
-    num('BMI (kg/m^2)', 'pv-bmi', 25);
     num('eGFR (mL/min/1.73m^2)', 'pv-egfr', 90);
     root.appendChild(el('p', {}, [
       el('label', { for: 'pv-sex', text: 'Sex' }), el('br'),
       el('select', { id: 'pv-sex' }, [el('option', { value: 'M', text: 'M' }), el('option', { value: 'F', text: 'F' })]),
     ]));
     root.appendChild(checkbox('On treatment for HTN', 'pv-trt'));
+    root.appendChild(checkbox('On a statin', 'pv-statin'));
     root.appendChild(checkbox('Smoker', 'pv-smk'));
     root.appendChild(checkbox('Diabetes', 'pv-dm'));
     const o = out(); root.appendChild(o);
@@ -1278,12 +1280,12 @@ export const renderers = {
       // patient, and the reassuring ones are the ones that matter.
       const r = S4.prevent10yr({
         age: nvOrNull('pv-age'), totalChol: nvOrNull('pv-tc'), hdl: nvOrNull('pv-hdl'),
-        sbp: nvOrNull('pv-sbp'), bmi: nvOrNull('pv-bmi'), egfr: nvOrNull('pv-egfr'),
+        sbp: nvOrNull('pv-sbp'), egfr: nvOrNull('pv-egfr'),
         sex: document.getElementById('pv-sex').value,
-        treatedSbp: checked('pv-trt'), smoker: checked('pv-smk'), diabetes: checked('pv-dm'),
+        treatedSbp: checked('pv-trt'), statin: checked('pv-statin'), smoker: checked('pv-smk'), diabetes: checked('pv-dm'),
       });
       if (r.score == null) { o.appendChild(el('p', { text: r.band })); return; }
-      o.appendChild(el('h2', { text: `10-year total CVD risk: ${r.pct.toFixed(1)}% (PREVENT 2023)` }));
+      o.appendChild(el('h2', { text: `10-year total CVD risk: ${dpSafe(r.pct, [5, 7.5, 20], 1)}% (PREVENT 2023)` }));
       o.appendChild(el('p', { text: r.band }));
     });
     document.querySelectorAll('input, select').forEach((n) => n.addEventListener(n.type === 'checkbox' || n.tagName === 'SELECT' ? 'change' : 'input', run));
