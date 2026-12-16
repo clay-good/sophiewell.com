@@ -525,3 +525,8 @@ test('spec-v2037: an exact R of 5 by floating point is hepatocellular (CIOMS R >
   // (112 / 40) / (70 / 125) is 4.999999999999999 in floating point.
   assert.equal(V5.rFactorLiver({ alt: 112, altUln: 40, alp: 70, alpUln: 125 }).pattern, 'Hepatocellular');
 });
+test('spec-v2037: an exact Mentzer 13 by floating point is indeterminate', () => {
+  // 67.6 / 5.2 is 12.999999999999998 and 68.9 / 5.3 is 13.000000000000002.
+  assert.equal(V5.mentzerIndex({ mcvFl: 67.6, rbcMillionsPerUl: 5.2 }).interpretation, 'Indeterminate.');
+  assert.equal(V5.mentzerIndex({ mcvFl: 68.9, rbcMillionsPerUl: 5.3 }).interpretation, 'Indeterminate.');
+});
