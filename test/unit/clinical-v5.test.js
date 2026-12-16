@@ -495,3 +495,38 @@ test('emTimeSelector: names the Medicare G2212 units beside 99417', () => {
   assert.equal(Code.emTimeSelector({ totalMinutes: 104, encounterType: 'new' }).medicareProlongedUnits, 2);
   assert.equal(Code.emTimeSelector({ totalMinutes: 103, encounterType: 'new' }).medicareProlongedUnits, 1);
 });
+
+// spec-v2037: each tile graded the unrounded value but printed it at one decimal, so the shown number sat on the
+// other side of the cut-off from the words beside it; and SAAG's subtraction noise put an exact 1.1 under the cut.
+test('spec-v2037: SAAG exactly 1.1 by subtraction noise is portal hypertension', () => {
+  // 2.9 - 1.8 is 1.0999999999999999 in floating point; Runyon 1992 reads >= 1.1 g/dL as high gradient.
+  assert.equal(V5.saag({ serumAlbumin: 2.9, ascitesAlbumin: 1.8 }).classification, 'Portal hypertension');
+  assert.equal(V5.saag({ serumAlbumin: 4.1, ascitesAlbumin: 3.0 }).classification, 'Portal hypertension');
+});
+test('spec-v2037: SAAG just under 1.1 does not print 1.1', () => {
+  const r = V5.saag({ serumAlbumin: 3.55, ascitesAlbumin: 2.46 });
+  assert.equal(r.classification, 'Non-portal etiology');
+  assert.equal(r.saag, 1.09);
+});
+test('spec-v2037: Mentzer 12.96 does not print 13.0 beside "favors thalassemia"', () => {
+  const r = V5.mentzerIndex({ mcvFl: 64.8, rbcMillionsPerUl: 5 });
+  assert.match(r.interpretation, /thalassemia/);
+  assert.equal(r.index, 12.96);
+});
+test('spec-v2037: R-factor 4.96 does not print 5.0 beside "Mixed"; 2.04 not 2.0 beside "Mixed"', () => {
+  const a = V5.rFactorLiver({ alt: 198.4, altUln: 40, alp: 120, alpUln: 120 });
+  assert.equal(a.pattern, 'Mixed');
+  assert.equal(a.rFactor, 4.96);
+  const b = V5.rFactorLiver({ alt: 81.6, altUln: 40, alp: 120, alpUln: 120 });
+  assert.equal(b.pattern, 'Mixed');
+  assert.equal(b.rFactor, 2.04);
+});
+test('spec-v2037: an exact R of 5 by floating point is hepatocellular (CIOMS R >= 5)', () => {
+  // (112 / 40) / (70 / 125) is 4.999999999999999 in floating point.
+  assert.equal(V5.rFactorLiver({ alt: 112, altUln: 40, alp: 70, alpUln: 125 }).pattern, 'Hepatocellular');
+});
+test('spec-v2037: an exact Mentzer 13 by floating point is indeterminate', () => {
+  // 67.6 / 5.2 is 12.999999999999998 and 68.9 / 5.3 is 13.000000000000002.
+  assert.equal(V5.mentzerIndex({ mcvFl: 67.6, rbcMillionsPerUl: 5.2 }).interpretation, 'Indeterminate.');
+  assert.equal(V5.mentzerIndex({ mcvFl: 68.9, rbcMillionsPerUl: 5.3 }).interpretation, 'Indeterminate.');
+});

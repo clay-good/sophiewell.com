@@ -33,3 +33,15 @@ test('zero / missing denominator term -> valid:false', () => {
   assert.equal(femg({}).valid, false);
   assert.equal(femg('x').valid, false);
 });
+
+test('spec-v2037: FEMg 2.04% is graded above 2%, not rounded to 2 and read "at or below"', () => {
+  const r = femg({ urineMg: 1.428, plasmaMg: 1, urineCr: 100, plasmaCr: 1 });
+  assert.equal(r.abnormal, true);
+  assert.equal(r.fe, 2.04);
+  assert.match(r.band, /above ~2%/);
+});
+
+test('spec-v2037: the femg band source names the 1997 paper it cites (Magnes Res 1997;10(4):315-320)', async () => {
+  const { META } = await import('../../lib/meta.js');
+  assert.match(META.femg.interpretation.sourceCitation, /Elisaf 1997/);
+});

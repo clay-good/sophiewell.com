@@ -58,3 +58,23 @@ test('bronchodilator response of 10.04% of predicted is significant, and says 10
   assert.equal(r.score, 10.04);
   assert.equal(bronchodilatorResponse({ pre: 2, post: 2.2, predicted: 2 }).abnormal, false);
 });
+
+// spec-v2037: both indexes were graded on the rounded value, so a value just past a cut-off read as the other side.
+test('spec-v2037: renal failure index 1.004 favors ATN, 0.996 favors prerenal, neither prints 1', () => {
+  const hi = renalFailureIndex({ urineNa: 10.04, plasmaCr: 1, urineCr: 10 });
+  assert.equal(hi.abnormal, true);
+  assert.match(hi.band, /acute tubular necrosis/);
+  assert.equal(hi.score, 1.004);
+  const lo = renalFailureIndex({ urineNa: 9.96, plasmaCr: 1, urineCr: 10 });
+  assert.match(lo.band, /prerenal/);
+  assert.equal(lo.score, 0.996);
+  assert.match(renalFailureIndex({ urineNa: 3, plasmaCr: 1, urineCr: 3 }).band, /at the cutoff/);
+});
+test('spec-v2037: FEUA 3.98% is underexcretion and 11.04% overexcretion', () => {
+  const lo = feua({ urineUA: 3.98, serumCr: 1, serumUA: 1, urineCr: 100 });
+  assert.equal(lo.abnormal, true);
+  assert.match(lo.band, /underexcretion/);
+  assert.equal(lo.score, 3.98);
+  const hi = feua({ urineUA: 11.04, serumCr: 1, serumUA: 1, urineCr: 100 });
+  assert.match(hi.band, /overexcretion/);
+});

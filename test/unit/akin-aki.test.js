@@ -20,8 +20,21 @@ test('absolute rise >= 0.3 mg/dL -> stage 1', () => {
   assert.equal(r.stage, 1);
 });
 
-test('x2 -> stage 2', () => {
-  assert.equal(akinAki({ baselineCr: 1.0, currentCr: 2.0 }).stage, 2);
+// spec-v2037: Mehta 2007 Table 2 puts "150% to 200% (1.5- to 2-fold)" in stage 1 and makes stage 2 "more than
+// 200% to 300% (> 2- to 3-fold)" and stage 3 "more than 300% (> 3-fold)". This test had read exactly x2 as stage 2.
+test('more than x2 -> stage 2; exactly x2 stays stage 1', () => {
+  assert.equal(akinAki({ baselineCr: 1.0, currentCr: 2.1 }).stage, 2);
+  assert.equal(akinAki({ baselineCr: 1.0, currentCr: 2.0 }).stage, 1);
+});
+
+test('spec-v2037: exactly x3 is stage 2, more than x3 is stage 3', () => {
+  assert.equal(akinAki({ baselineCr: 1.0, currentCr: 3.0 }).stage, 2);
+  assert.equal(akinAki({ baselineCr: 1.0, currentCr: 3.1 }).stage, 3);
+});
+
+test('spec-v2037: an exact x1.5 is not lost to floating point (0.6 / 0.4)', () => {
+  // 0.6 / 0.4 is 1.4999999999999998 and the rise is under 0.3, so only the ratio can stage it.
+  assert.equal(akinAki({ baselineCr: 0.4, currentCr: 0.6 }).stage, 1);
 });
 
 test('nothing entered / scalar -> valid:false', () => {
@@ -61,7 +74,8 @@ test('a urine-output category off the scale is refused', () => {
 
 // spec-v1211: the same baseline-creatinine defect as rifle-aki, in the sibling.
 test('an impossible baseline creatinine used to erase the whole staging', () => {
-  const real = akinAki({ baselineCr: 1.0, currentCr: 3.0 });
+  // spec-v2037: 3.5, not 3.0 -- Mehta 2007 Table 2 needs more than x3 for stage 3.
+  const real = akinAki({ baselineCr: 1.0, currentCr: 3.5 });
   assert.match(real.band, /AKIN stage 3/);
   const bad = akinAki({ baselineCr: 250, currentCr: 3.0 });
   assert.equal(bad.valid, false);

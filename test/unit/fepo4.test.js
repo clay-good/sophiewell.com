@@ -33,3 +33,10 @@ test('zero / missing denominator term -> valid:false (no divide-by-zero)', () =>
   assert.equal(fepo4({}).valid, false);
   assert.equal(fepo4(7).valid, false);
 });
+
+test('spec-v2037: FEPO4 5.04% is graded above 5%, not rounded to 5 and read "at or below"', () => {
+  const r = fepo4({ urinePhos: 5.04, plasmaPhos: 1, urineCr: 100, plasmaCr: 1 });
+  assert.equal(r.abnormal, true);
+  assert.equal(r.fe, 5.04);
+  assert.match(r.band, /above ~5%/);
+});
