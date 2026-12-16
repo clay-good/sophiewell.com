@@ -140,3 +140,14 @@ test('thalassemia discriminants just past the cut-off are not printed as the cut
   assert.match(M.srivastava({ mch: 19.02, rbc: 5 }).band, /iron-deficiency/);
   assert.match(M.ehsani({ mcv: 65.04, rbc: 5 }).band, /iron-deficiency/);
 });
+
+test('PLR 218.04 is above the reference interval; HSI 29.996 is not printed 30 beside "below 30"', async () => {
+  const H = await import('../../lib/hematology-v229.js');
+  const p = H.plr({ plt: 218.04, alc: 1 });
+  assert.equal(p.abnormal, true);
+  assert.match(p.band, /above the healthy/);
+  const L = await import('../../lib/hep-v125.js');
+  const h = L.hepaticSteatosisIndex({ alt: 20, ast: 20, bmi: 21.996 });
+  assert.match(h.band, /below 30/);
+  assert.notEqual(h.hsi, 30);
+});
