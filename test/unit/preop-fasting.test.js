@@ -112,3 +112,13 @@ test('spec-v1138: past the longest interval, and short of the shortest, it answe
   // And with nothing at all, the label does not name the clear-liquid minimum.
   assert.equal(f({}).bandLabel, 'What was last taken?');
 });
+
+// spec-v2034: the interval table is the 2017 ASA guideline's. The 2023 modular update the tool cited covers only
+// carbohydrate drinks, chewing gum and pediatric clear-liquid timing ("topics not addressed in the previous
+// guideline", PMID 36629465), so the table was attributed to the wrong document.
+test('preop-fasting: the table is attributed to the 2017 guideline, with the 2023 update named as an update', async () => {
+  const { FASTING_NOTE } = await import('../../lib/preop-fasting-v897.js');
+  const { META } = await import('../../lib/meta.js');
+  assert.match(FASTING_NOTE, /^The 2017 American Society of Anesthesiologists/);
+  assert.match(META['preop-fasting'].citation, /2017;126\(3\):376-393/);
+});
