@@ -108,3 +108,22 @@ test('271: the free text a payer attaches to a benefit', () => {
   const none = read271(envelope([...people, 'MSG*ORPHANED TEXT'])).transactions[0].people[0];
   assert.deepEqual(none.benefits, [], 'a message with no benefit to attach to has nowhere to go');
 });
+
+// spec-v2035: EB06 time periods are X12 element 615: 29 Remaining, 30 Exceeded, 32 Lifetime, 33 Lifetime Remaining.
+// The labels were shifted, so a lifetime maximum read "for the benefit period".
+test('271 reads EB06 32 as lifetime and 33 as lifetime remaining', () => {
+  const result = read271(envelope([
+    'BHT*0022*11*TRACK*20260928*1200',
+    'HL*1**20*1', 'NM1*PR*2*PAYER*****PI*PAYER1', 'HL*2*1*21*1', 'NM1*1P*2*CLINIC*****XX*1234567893',
+    'HL*3*2*22*0', 'NM1*IL*1*DOE*JANE****MI*MEMBER-1',
+    'EB*1**30', 'EB*F*IND*30***32*1000000', 'EB*F*IND*30***33*950000', 'EB*C*IND*30***29*200*****Y',
+  ]));
+  const [, life, lifeLeft, left] = result.people[0].benefits;
+  assert.equal(life.timePeriodLabel, 'lifetime');
+  assert.equal(lifeLeft.timePeriodLabel, 'lifetime remaining');
+  assert.equal(left.timePeriodLabel, 'remaining');
+  const s = result.people[0].summary;
+  assert.ok(s.some((l) => /\$1,000,000\.00 for the lifetime\.$/.test(l)), s.join(' | '));
+  assert.ok(s.some((l) => /\$950,000\.00 remaining for the lifetime\.$/.test(l)), s.join(' | '));
+  assert.ok(s.some((l) => /\$200\.00 remaining\.$/.test(l)), s.join(' | '));
+});
