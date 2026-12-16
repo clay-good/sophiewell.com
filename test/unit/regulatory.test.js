@@ -143,3 +143,14 @@ test('right of access: 30 days until the amended 164.524(b)(2) must be complied 
   assert.match(r.ask, /as soon as practicable, and no later than 15 calendar days after you receive it \(45 CFR 164\.524\(b\)\(2\)\)/);
   assert.match(r.ask, /one extension of no more than 30 calendar days/);
 });
+
+// spec-v2035: 42 CFR 405.944(b)(3) needs the service and its date(s); (b)(4) is the name of the party or its
+// representative, not the reason for disagreeing.
+test('appeal-letter checklist is the four 405.944(b) elements, with service and date checked apart', () => {
+  const spec = GENERATOR_ELEMENTS['appeal-letter'];
+  for (const e of spec.elements) assert.match(e.anchor, /^42 CFR 405\.944\(b\)\([1-4]\)$/);
+  assert.ok(spec.elements.some((e) => e.key === 'party' && /405\.944\(b\)\(4\)/.test(e.anchor) && /party/.test(e.label)));
+  const noDate = lintGenerator('appeal-letter', { name: true, memberId: true, service: true, party: true });
+  assert.equal(noDate.complete, false);
+  assert.deepEqual(noDate.missing.map((m) => m.key), ['dates']);
+});
