@@ -26,7 +26,7 @@ checked against the primary source or a verified reprint where one was reachable
 | `tpe-qt-ratio`, `atherogenic-index-of-plasma`, `corrected-timi-frame-count` | 101/400 = 0.2525 printed "0.25", not increased; AIP 0.2148 printed "0.21", intermediate; cTFC 27.003 normal. | Each tool's own line. | Same. | `cardiometab-v251.test.js` |
 | `sleep-efficiency` | 84.96% printed "85%" and read normal. | The tool's own 85% line. | Same. | `entsleep-v243.test.js` |
 | `ascvd`, `prevent` (view) | `toFixed(1)` printed 4.96% as "5.0%" beside "Low (<5%)". | Band from raw. | Printed with `dpSafe` against 5 / 7.5 / 20. | (view only; `dpSafe` has its own tests) |
-| `rapid-pleural` | Urea band only in mmol/L and albumin only in g/L; a US reader typing albumin 3.5 g/dL always scored the < 27 g/L point. | Urea mmol/L x 2.8 = BUN mg/dL (5 = 14, 8 = 22.4). | Option text gives BUN equivalents; label "g/L; g/dL x 10". | copy only |
+| `rapid-pleural` | Urea bands only in mmol/L, which US labs report as BUN in mg/dL. | Urea mmol/L x 2.8 = BUN mg/dL (5 = 14, 8 = 22.4). | Option text gives BUN equivalents. | copy only |
 
 ## Unverified
 
@@ -38,7 +38,9 @@ checked against the primary source or a verified reprint where one was reachable
 - `hcm-risk-scd`: the lib's own text says the model domain is wall thickness < 35 mm, but 35 is accepted.
   O'Mahony 2014 full text was not reachable.
 - `gap-ipf`: stage II 2-year mortality printed 29.3%; recalled as 29.9%. Ley 2012 abstract gives 1-year figures only.
-- `rapid-pleural`: the 1.5 / 17 / 47% tier mortalities are not in the Rahman 2014 abstract. The urea select
+- `rapid-pleural`: albumin is taken in g/L, so a US reader typing 3.5 (g/dL) always scores the < 27 g/L point. A label
+  hint ("g/dL x 10") confused the unit finders (they read the unit from the label), so it was left out; a view-level
+  hint or a unit select is the fix. The 1.5 / 17 / 47% tier mortalities are not in the Rahman 2014 abstract. The urea select
   opens on the most favorable row (< 5 mmol/L).
 - `framingham-hf-criteria`: omits McKee 1971's venous pressure > 16 cm H2O, circulation time and vital-capacity
   criteria; "heart rate over 120" vs "≥ 120" not checked against the NEJM text.

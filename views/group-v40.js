@@ -207,7 +207,7 @@ export const renderers = {
       { value: 'high', text: '> 8 mmol/L, BUN > 22.4 mg/dL (+2)' },
     ]));
     root.appendChild(field('Age (years)', 'rp-age', { max: 130, min: 0, placeholder: 'e.g. 74' }));
-    root.appendChild(field('Serum albumin (g/L; g/dL x 10)', 'rp-alb', { step: '0.1', min: 0, placeholder: 'e.g. 24' }));
+    root.appendChild(field('Serum albumin (g/L)', 'rp-alb', { step: '0.1', min: 0, placeholder: 'e.g. 24' }));
     root.appendChild(checkField('Non-purulent pleural fluid -- +1', 'rp-nonpur'));
     root.appendChild(checkField('Hospital-acquired infection -- +1', 'rp-hosp'));
     const o = out(); root.appendChild(o);
