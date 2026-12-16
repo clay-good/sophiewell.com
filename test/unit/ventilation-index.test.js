@@ -28,3 +28,10 @@ test('spec-v1753: a respiratory rate past the 80/min envelope is refused', () =>
   assert.equal(ventilationIndex({ ...ex, rr: 80 }).valid, true);
   assert.equal(ventilationIndex(ex).value, 45);
 });
+
+// spec-v2040: the > 40 flag read the index after rounding to one decimal; 22 x 28 x 65 / 1000 = 40.04 read 40.
+test('ventilation index flags above 40 on the unrounded index', () => {
+  const r = ventilationIndex({ rr: 22, pip: 28, paco2: 65 });
+  assert.equal(r.abnormal, true);
+  assert.ok(r.value > 40);
+});

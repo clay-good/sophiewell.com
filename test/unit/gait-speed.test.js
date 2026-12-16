@@ -38,3 +38,10 @@ test('spec-v1746 a distance of -999999 m is told its range; a blank is still ask
   assert.equal(gaitSpeed({ distanceM: '', timeS: 5 }).message, 'Enter the walked distance (m) and the time taken (s).');
   assert.equal(gaitSpeed({ distanceM: 4, timeS: 5 }).valid, true);
 });
+
+// spec-v2040: the bands read the speed after rounding to two decimals; 4 m in 6.69 s (0.598 m/s) read 0.6.
+test('gait speed grades the 0.6 m/s band on the unrounded speed', () => {
+  const r = gaitSpeed({ distanceM: 4, timeS: 6.69 });
+  assert.match(r.band, /high risk of adverse outcomes/);
+  assert.ok(r.speed < 0.6);
+});
