@@ -51,3 +51,16 @@ test('lace: a negative length of stay is refused, not read as low risk (spec-v17
   assert.equal(lace({ ...ex, losDays: 0 }).score, 0);
   assert.equal(lace({ ...ex, losDays: 3 }).score, 3);
 });
+
+// spec-v2035: the counts are whole numbers. A 1.5-day stay fell through the equality tests to the 4-6 day
+// band (4 points), a Charlson of 1.5 scored 5, and 1.5 ED visits added 1.5 points; a negative count read as 0.
+test('lace refuses a fractional or negative count instead of banding it', () => {
+  const base = { losDays: 2, acuteAdmission: false, charlsonScore: 0, edVisits6mo: 0 };
+  for (const [k, v] of [['losDays', 1.5], ['charlsonScore', 1.5], ['edVisits6mo', 1.5], ['charlsonScore', -1], ['edVisits6mo', -2]]) {
+    const r = lace({ ...base, [k]: v });
+    assert.equal(r.valid, false, `${k} ${v}`);
+    assert.equal(r.score, null);
+    assert.match(r.band, /must be/);
+  }
+  assert.equal(lace(base).score, 2);
+});
