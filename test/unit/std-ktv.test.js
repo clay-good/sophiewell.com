@@ -53,3 +53,12 @@ test('spec-v1746: std-ktv names the range of an impossible entry and still asks 
     assert.match(stdKtv({ ...ex, [k]: '' }).message, /^Enter the single-pool Kt\/V/);
   }
 });
+
+// spec-v2037: a standard Kt/V of 2.0996 rounded to 2.10 and read as meeting the 2.1/week minimum.
+test('v2037: a dose just under 2.1 is below the minimum and prints below 2.1', async () => {
+  const { stdKtv } = await import('../../lib/renal-v128.js');
+  const r = stdKtv({ spKtv: 1.3045, minutes: 240, sessions: 3 });
+  assert.equal(r.abnormal, true);
+  assert.ok(r.std < 2.1, `printed ${r.std}`);
+  assert.match(r.band, /below the 2\.1\/week minimum/);
+});
