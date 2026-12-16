@@ -45,9 +45,10 @@ function wire(ids, run) {
 
 export const renderers = {
   'mis-c'(root) {
-    note(root, '2023 surveillance case definition: every criterion is required, including new-onset involvement in at least two of the five categories below and laboratory evidence of SARS-CoV-2 within 60 days.');
+    note(root, '2023 surveillance case definition: every criterion is required, including hospitalization, new-onset involvement in at least two of the five categories below, and laboratory evidence of SARS-CoV-2 within 60 days (or, for a probable case, close contact with a COVID-19 case).');
     root.appendChild(numberField('Age (years)', 'misc-age', { min: 0, max: 120, placeholder: 'e.g. 8' }));
     root.appendChild(checkField('Fever of 38.0 degrees Celsius or above, documented or reported', 'misc-fever'));
+    root.appendChild(checkField('Illness severe enough to need hospitalization, or resulting in death', 'misc-hosp'));
     root.appendChild(numberField('C-reactive protein (mg/dL)', 'misc-crp', { min: 0, max: 100, step: '0.1', placeholder: 'e.g. 12' }));
     root.appendChild(el('h2', { text: 'New-onset involvement (at least two required)' }));
     root.appendChild(checkField('Cardiac', 'misc-cardiac'));
@@ -57,14 +58,16 @@ export const renderers = {
     root.appendChild(checkField('Hematologic', 'misc-heme'));
     root.appendChild(el('h2', { text: 'Laboratory evidence' }));
     root.appendChild(checkField('SARS-CoV-2 detected by RNA, antigen or antibody within 60 days before or during admission', 'misc-sars'));
+    root.appendChild(checkField('No test evidence, but close contact with a COVID-19 case in the 60 days before admission (a probable case)', 'misc-epi'));
     root.appendChild(el('h2', { text: 'Alternative diagnosis' }));
     root.appendChild(checkField('The treating team has made a final diagnosis of Kawasaki disease', 'misc-kawasaki'));
-    const ids = ['misc-age', 'misc-fever', 'misc-crp', 'misc-cardiac', 'misc-mucocutaneous', 'misc-shock', 'misc-gi', 'misc-heme', 'misc-sars', 'misc-kawasaki'];
+    const ids = ['misc-age', 'misc-fever', 'misc-hosp', 'misc-crp', 'misc-cardiac', 'misc-mucocutaneous', 'misc-shock', 'misc-gi', 'misc-heme', 'misc-sars', 'misc-epi', 'misc-kawasaki'];
     const o = out(); root.appendChild(o);
     wire(ids, () => safe(o, () => {
       const r = M.misC({
         ageYears: val('misc-age'),
         fever: checked('misc-fever'),
+        hospitalized: checked('misc-hosp'),
         crp: val('misc-crp'),
         cardiac: checked('misc-cardiac'),
         mucocutaneous: checked('misc-mucocutaneous'),
@@ -72,6 +75,7 @@ export const renderers = {
         gastrointestinal: checked('misc-gi'),
         hematologic: checked('misc-heme'),
         sarsCov2Evidence: checked('misc-sars'),
+        epiLink: checked('misc-epi'),
         kawasakiFinalDiagnosis: checked('misc-kawasaki'),
       });
       if (!r.valid) { note(o, r.message); return; }
