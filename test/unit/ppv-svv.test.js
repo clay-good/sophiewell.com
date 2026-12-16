@@ -39,3 +39,13 @@ test('partial input returns a complete-the-fields fallback', () => {
   assert.equal(ppvSvv({ mode: 'ppv', max: 50 }).valid, false);
   assert.equal(ppvSvv({}).valid, false);
 });
+
+// spec-v2034: the variation is graded "responsive" at or above the cut (>=), and the text said "> ~13%" /
+// "<= ~13%", so a variation of exactly 13% was called responsive under a sentence that said it was not above 13.
+test('the band text uses the same inequality the grade does', () => {
+  const r = ppvSvv({ mode: 'ppv', max: 213, min: 187 }); // 26 / 200 = 13%
+  assert.equal(r.responsive, true);
+  assert.match(r.band, />= ~13%/);
+  const below = ppvSvv({ mode: 'ppv', max: 53, min: 47 });
+  assert.match(below.band, /< ~13%/);
+});
