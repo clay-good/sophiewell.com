@@ -193,3 +193,14 @@ test('a half-step vasoactive count is refused', () => {
   assert.equal(r.valid, false);
   assert.match(String(r.message || r.band), /whole number/);
 });
+
+// spec-v2040: the Phoenix criteria are for children younger than 18 years (Schlapbach LJ, et al. JAMA
+// 2024;331(8):665-674, abstract). An age of 240 months was scored on the 12-17-year MAP row.
+test('phoenix refuses an age of 18 years (216 months) or more', () => {
+  const base = { ratioType: 'pf', ratio: 150, support: 'imv', vasoactives: 1, lactate: 6, map: 30, platelets: 80, gcs: 10 };
+  const adult = phoenixSepsis({ ...base, ageMonths: 240 });
+  assert.equal(adult.valid, false);
+  assert.match(adult.message, /^Enter an age less than 216 months/);
+  assert.equal(phoenixSepsis({ ...base, ageMonths: 216 }).valid, false);
+  assert.equal(phoenixSepsis({ ...base, ageMonths: 215 }).valid, true);
+});

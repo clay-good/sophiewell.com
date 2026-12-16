@@ -12,7 +12,7 @@ export default [
     summary: 'Phoenix Sepsis Score (2024 SCCM/JAMA international consensus) — an organ-dysfunction score across four systems: respiratory (0-3), cardiovascular (0-6), coagulation (0-2), neurologic (0-2), total 0-13. In a child with suspected/confirmed infection, total >= 2 meets the consensus definition of sepsis and a cardiovascular sub-score >= 1 meets septic shock. Reports a score and the consensus threshold, not a diagnosis or a treatment order.',
     compute: F.phoenixSepsis,
     fields: [
-      { dom: 'phx-age', arg: 'ageMonths', kind: 'number', required: true, label: 'Age', unit: 'months', max: 300 },
+      { dom: 'phx-age', arg: 'ageMonths', kind: 'number', required: true, label: 'Age', unit: 'months', max: 216, exclusiveMax: true },
       { dom: 'phx-ratiotype', arg: 'ratioType', kind: 'enum', values: ['pf', 'sf'], label: 'Oxygenation ratio type (PaO2/FiO2 or SpO2/FiO2)' },
       { dom: 'phx-ratio', arg: 'ratio', kind: 'number', label: 'Oxygenation ratio value', min: 0 },
       { dom: 'phx-support', arg: 'support', kind: 'enum', values: ['none', 'support', 'imv'], label: 'Respiratory support (none / any support / invasive mechanical ventilation)' },
