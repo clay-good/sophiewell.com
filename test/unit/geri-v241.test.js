@@ -52,3 +52,16 @@ test('spec-v1755: sppb refuses a half-step sub-score; whole sub-scores and the w
   assert.match(half.message, /whole number/);
   assert.equal(sppb({ ...ex, chair: '3' }).score, 9);
 });
+
+// spec-v2038: the fall-risk cutoffs are judged on the time entered, not on its one-decimal print.
+test('five-times sit-to-stand: 11.96 s is below the 12 s cutoff', () => {
+  const r = fiveTimesSitToStand({ time: 11.96 });
+  assert.equal(r.abnormal, false);
+  assert.match(r.band, /below the 12 s/);
+  assert.notEqual(r.score, 12);
+});
+test('five-times sit-to-stand: 14.96 s is not yet the 15 s recurrent-faller band', () => {
+  const r = fiveTimesSitToStand({ time: 14.96 });
+  assert.match(r.band, /increased fall risk/);
+  assert.doesNotMatch(r.band, /recurrent/);
+});

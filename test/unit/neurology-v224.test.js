@@ -116,3 +116,16 @@ test('end-it: the agent summary and note name convulsive SE and the three-month 
   assert.match(a.summary, /convulsive status epilepticus/);
   assert.match(endIt({}).note, /three months after discharge/);
 });
+
+// spec-v2038: Leitinger 2015 names two routes to "possible NCSE"; fluctuation without evolution was missing,
+// so a fluctuating slow pattern read "not fulfilled".
+test('salzburg: a slow pattern with fluctuation but no evolution is possible NCSE', () => {
+  const r = salzburg({ pattern: 1, fluctuation: true });
+  assert.equal(r.bandLabel, 'Possible NCSE');
+  assert.match(r.verdict, /fluctuation without definite evolution/);
+  assert.equal(r.abnormal, true);
+});
+test('salzburg: fluctuation does not upgrade a pattern that meets neither EEG criterion', () => {
+  assert.equal(salzburg({ pattern: 0, fluctuation: true }).bandLabel, 'Not fulfilled');
+  assert.equal(salzburg({ pattern: 1, fluctuation: true, evolution: true }).bandLabel, 'Definite NCSE');
+});

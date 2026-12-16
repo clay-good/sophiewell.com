@@ -112,15 +112,16 @@ export const renderers = {
     postureNote(root);
   },
   'salzburg-ncse-criteria'(root) {
-    note(root, 'Salzburg consensus criteria for NCSE (Leitinger 2015): discharges > 2.5/s = definite; slower pattern needs a secondary criterion; EEG-only improvement = possible.');
+    note(root, 'Salzburg consensus criteria for NCSE (Leitinger 2015): discharges > 2.5/s = definite; slower pattern needs a secondary criterion; fluctuation without evolution, or EEG-only improvement, = possible.');
     root.appendChild(select('EEG pattern (worst 10-second epoch)', 'salz-pat', [['0', 'Neither of the below'], ['1', 'Epileptiform discharges <= 2.5/s OR rhythmic delta/theta > 0.5/s'], ['2', 'Epileptiform discharges > 2.5/s']]));
     root.appendChild(check('Typical spatiotemporal evolution', 'salz-evo'));
     root.appendChild(check('Subtle clinical ictal phenomena time-locked to the pattern', 'salz-ictal'));
     root.appendChild(check('Clinical AND EEG improvement after IV antiepileptic', 'salz-both'));
     root.appendChild(check('EEG-only improvement after IV antiepileptic', 'salz-eeg'));
+    root.appendChild(check('Fluctuation without definite evolution', 'salz-fluct'));
     const o = out(); root.appendChild(o);
-    wire(['salz-pat', 'salz-evo', 'salz-ictal', 'salz-both', 'salz-eeg'], () => safe(o, () => {
-      const r = M.salzburg({ pattern: val('salz-pat'), evolution: chk('salz-evo'), subtleIctal: chk('salz-ictal'), clinicalEegImprovement: chk('salz-both'), eegOnlyImprovement: chk('salz-eeg') });
+    wire(['salz-pat', 'salz-evo', 'salz-ictal', 'salz-both', 'salz-eeg', 'salz-fluct'], () => safe(o, () => {
+      const r = M.salzburg({ pattern: val('salz-pat'), evolution: chk('salz-evo'), subtleIctal: chk('salz-ictal'), clinicalEegImprovement: chk('salz-both'), eegOnlyImprovement: chk('salz-eeg'), fluctuation: chk('salz-fluct') });
       render(o, r, 'Verdict', r.bandLabel);
     }));
     postureNote(root);

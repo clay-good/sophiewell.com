@@ -38,3 +38,15 @@ test('blanks coerce to 0; an off-scale day count or intensity is refused (spec-v
   assert.equal(intensity.valid, false);
   assert.match(intensity.band, /intensity .* must be between 0 and 10/);
 });
+
+// spec-v2038: every MIDAS answer is a count of days; a fraction is refused, not summed into "MIDAS 9.2".
+test('midas: a fractional day count is refused by name', () => {
+  const r = midas({ q1: 2.5, q2: 3.7, q3: 1, q4: 1, q5: 1 });
+  assert.equal(r.valid, false);
+  assert.match(r.message, /missed work or school days \(Q1\) must be a whole number/);
+});
+test('midas: whole day counts still score', () => {
+  const r = midas({ q1: 2, q2: 4, q3: 1, q4: 3, q5: 1 });
+  assert.equal(r.total, 11);
+  assert.equal(r.grade, 'III');
+});

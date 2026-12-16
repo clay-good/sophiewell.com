@@ -18,7 +18,7 @@ test('ewgsop2: strength is the entry criterion and nothing substitutes for it', 
   assert.match(massOnly.band, /Muscle strength is the entry criterion/);
   const performanceOnly = e({ sex: 'male', gripStrength: 35, gaitSpeed: 0.5 });
   assert.equal(performanceOnly.stage, 'not-met');
-  for (const input of [{ sex: 'male' }, { sex: 'male', gripStrength: 24 }]) {
+  for (const input of [{ sex: 'male', gripStrength: 35 }, { sex: 'male', gripStrength: 24 }]) {
     assert.match(e(input).strengthFirstNote, /Strength comes first, not mass/);
   }
 });
@@ -39,10 +39,10 @@ test('ewgsop2: every cutoff is sex-specific', () => {
   // And the mass cutoffs move too.
   assert.equal(e({ sex: 'male', gripStrength: 24, asm: 18 }).stage, 'confirmed');
   assert.equal(e({ sex: 'female', gripStrength: 14, asm: 18 }).stage, 'probable');
-  assert.match(e({ sex: 'female' }).sexNote, /below 16 kg/);
-  assert.match(e({ sex: 'male' }).sexNote, /below 27 kg/);
+  assert.match(e({ sex: 'female', gripStrength: 20 }).sexNote, /below 16 kg/);
+  assert.match(e({ sex: 'male', gripStrength: 30 }).sexNote, /below 27 kg/);
   // Anything that is not 'female' reads as male.
-  assert.equal(e({ sex: 'male' }).sex, 'male');
+  assert.equal(e({ sex: 'male', gripStrength: 30 }).sex, 'male');
 });
 
 test('ewgsop2: quantity confirms, performance grades', () => {
@@ -59,7 +59,7 @@ test('ewgsop2: quantity confirms, performance grades', () => {
 });
 
 test('ewgsop2: performance grades severity, it does not diagnose', () => {
-  for (const input of [{ sex: 'male' }, { sex: 'male', gripStrength: 24 }]) {
+  for (const input of [{ sex: 'male', gripStrength: 35 }, { sex: 'male', gripStrength: 24 }]) {
     assert.match(e(input).performanceNote, /grades severity; it does not diagnose/);
     assert.match(e(input).findNote, /prompt to measure, not part of the diagnosis/);
   }
@@ -70,7 +70,7 @@ test('ewgsop2: out-of-range measurements are rejected', () => {
   assert.equal(e({ sex: 'male', sppb: 13 }).valid, false);
   assert.equal(e({ sex: 'male', gaitSpeed: 6 }).valid, false);
   assert.equal(e({ sex: 'male', asmi: 31 }).valid, false);
-  assert.equal(e({ sex: 'male', gripStrength: 'abc' }).lowStrength, false);
+  assert.equal(e({ sex: 'male', gripStrength: 'abc', chairRiseSeconds: 10 }).lowStrength, false);
 });
 
 test('ewgsop2: the documented example', () => {
@@ -87,4 +87,17 @@ test('ewgsop2: a blank sex is asked, never read as male', () => {
   assert.equal(e({ sex: 'female', gripStrength: 20 }).stage, 'not-met');
   assert.equal(e({ gripStrength: 999 }).valid, false);
   assert.doesNotMatch(e({ gripStrength: 999 }).message, /Choose the sex/);
+});
+
+// spec-v2038: strength is the entry criterion; with neither strength test entered there is no answer.
+test('ewgsop2: no grip and no chair-rise time asks for one instead of answering "not met"', () => {
+  for (const extra of [{}, { asm: 12 }, { gaitSpeed: 0.5 }]) {
+    const r = e({ sex: 'female', ...extra });
+    assert.equal(r.valid, false);
+    assert.match(r.message, /^Enter the grip strength or the time for five chair rises/);
+  }
+});
+test('ewgsop2: either strength test alone is enough to answer', () => {
+  assert.equal(e({ sex: 'male', chairRiseSeconds: 17 }).stage, 'probable');
+  assert.equal(e({ sex: 'male', gripStrength: 30 }).stage, 'not-met');
 });

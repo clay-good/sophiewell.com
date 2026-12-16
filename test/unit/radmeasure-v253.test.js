@@ -65,3 +65,22 @@ test('helsinki: a mass type or cistern value the score does not have is refused,
     assert.equal(helsinkiCtScore({ massType: m, cisterns: c }).valid, true, `${m} / ${c}`);
   }
 });
+
+// spec-v2038: graded on the raw value, the severe tier named as NASCET's 70-99% stratum, and an
+// occlusion not called severe stenosis at the surgical threshold.
+test('nascet: 69.96% is moderate, not rounded up into severe', () => {
+  const r = nascetCarotidStenosis({ narrowest: 2.5012, distal: 8.33 }); // 69.973%
+  assert.match(r.band, /moderate/);
+  assert.doesNotMatch(r.band, /70\.0%/);
+});
+test('nascet: severe tier reads 70-99%, never 50-99%', () => {
+  const r = nascetCarotidStenosis({ narrowest: 2, distal: 8 });
+  assert.match(r.band, /severe \(70-99%/);
+  assert.doesNotMatch(r.band, /50-99/);
+});
+test('nascet: no residual lumen is an occlusion, not the 70-99% surgical band', () => {
+  const r = nascetCarotidStenosis({ narrowest: 0, distal: 8 });
+  assert.equal(r.score, 100);
+  assert.match(r.band, /occluded/);
+  assert.doesNotMatch(r.band, /surgical threshold/);
+});

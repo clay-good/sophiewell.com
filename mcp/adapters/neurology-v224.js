@@ -69,6 +69,7 @@ export default [
       { dom: 'salz-ictal', arg: 'subtleIctal', kind: 'bool', required: false, label: 'Subtle clinical ictal phenomena' },
       { dom: 'salz-both', arg: 'clinicalEegImprovement', kind: 'bool', required: false, label: 'Clinical and EEG improvement after IV antiseizure medication' },
       { dom: 'salz-eeg', arg: 'eegOnlyImprovement', kind: 'bool', required: false, label: 'EEG-only improvement after IV antiseizure medication' },
+      { dom: 'salz-fluct', arg: 'fluctuation', kind: 'bool', required: false, label: 'Fluctuation without definite evolution' },
     ],
   },
   {
