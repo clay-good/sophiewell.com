@@ -17,3 +17,11 @@ test('weight 0 -> percent omitted (null)', () => {
 test('impossible (negative intake) throws RangeError', () => {
   assert.throws(() => fluidBalance({ intakeMl: -1, outputMl: 0, weightKg: 80 }), RangeError);
 });
+
+// spec-v2040: the 10% flag read the percentage after rounding to one decimal, so 9.96% flagged as 10%.
+test('fluid balance grades the 10% flag on the unrounded percentage', () => {
+  const under = fluidBalance({ intakeMl: 7970, outputMl: 0, weightKg: 80 });
+  assert.doesNotMatch(under.band, /fluid-overload/);
+  assert.match(under.band, /\+9\.96% of body weight/);
+  assert.match(fluidBalance({ intakeMl: 8000, outputMl: 0, weightKg: 80 }).band, /fluid-overload/);
+});
