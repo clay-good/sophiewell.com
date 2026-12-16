@@ -69,7 +69,7 @@ export default [
     fields: [
       { dom: 'rp-urea', arg: 'urea', kind: 'enum', values: ['low', 'mid', 'high'], required: true, label: 'Serum urea band' },
       { dom: 'rp-age', arg: 'age', kind: 'number', required: true, label: 'Age (years)', bound: 'ageYears' },
-      { dom: 'rp-alb', arg: 'albumin', kind: 'number', required: true, label: 'Serum albumin (g/L)' },
+      { dom: 'rp-alb', arg: 'albumin', kind: 'number', required: true, label: 'Serum albumin (g/L; g/dL x 10)' },
       { dom: 'rp-nonpur', arg: 'nonPurulent', kind: 'bool', label: 'Non-purulent pleural fluid' },
       { dom: 'rp-hosp', arg: 'hospitalAcquired', kind: 'bool', label: 'Hospital-acquired infection' },
     ],

@@ -52,3 +52,11 @@ test('incomplete inputs -> complete-the-fields', () => {
   const r = chargeAf({ age: 65, height: 170 });
   assert.equal(r.valid, false);
 });
+
+// spec-v2036: the 5% screening line is read from the unrounded risk. Weight 104.65 kg gives a raw
+// 4.997%, which printed "5%" and read elevated when the line read the two-decimal print.
+test('the 5% line is read from the unrounded risk (spec-v2036)', () => {
+  const r = chargeAf({ age: 70, height: 170, weight: 104.65, sbp: 140, dbp: 80, white: true });
+  assert.equal(r.abnormal, false);
+  assert.ok(r.score < 5, `printed ${r.score} must stay under the 5% line`);
+});
