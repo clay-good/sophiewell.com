@@ -6,7 +6,7 @@
   "agency": "CMS",
   "status": "public-domain",
   "cadence": "weekly",
-  "recordCount": 1089,
+  "recordCount": 1088,
   "shardLayout": "shards",
   "shards": [
     {
@@ -2086,12 +2086,6 @@
       "bytes": 9166
     },
     {
-      "name": "56724.json",
-      "sha256": "a6ef2edb37f7ea482ae678b0e4e631c7d89d1bbf396bb2c9d83f916375d4b9ee",
-      "records": 1,
-      "bytes": 439
-    },
-    {
       "name": "56726.json",
       "sha256": "cf91b1e449cbbc5dc8c4c57b1e5725d79c0d813a078ae909d5a3b6c2d1c5e2b9",
       "records": 1,
@@ -3185,9 +3179,9 @@
     },
     {
       "name": "57204.json",
-      "sha256": "a23eafec1997536fee5c1dbac54e26175fef1172624a15993114c4807de35802",
+      "sha256": "9f219165d6fbba922c682ec1a2c63ab4279ce0b4ec4cfe71f2c31b8ff1a90d2b",
       "records": 1,
-      "bytes": 68855
+      "bytes": 68888
     },
     {
       "name": "57205.json",
@@ -5722,12 +5716,6 @@
       "bytes": 861
     },
     {
-      "name": "59960.json",
-      "sha256": "337a43861b854c3ae8f51c7eb9bde48ff5cf571dd556c8465a7311156cb5b202",
-      "records": 1,
-      "bytes": 1890
-    },
-    {
       "name": "59971.json",
       "sha256": "ff1922605cc1039a080dda3481e772461bee72fb3e900252d60b159f4e23f78e",
       "records": 1,
@@ -6245,9 +6233,9 @@
     },
     {
       "name": "60381.json",
-      "sha256": "df003034bb0efed64c1fe25c651eb86383df79bcd52986c162b3f8e39e185c5d",
+      "sha256": "8485d91b9adbdfb74cbb23c5e70260992377941e8bd1d69ee25b4ff56b20bec7",
       "records": 1,
-      "bytes": 17458
+      "bytes": 17460
     },
     {
       "name": "60390.json",
@@ -6542,6 +6530,12 @@
       "sha256": "aec040ccae92762e1008622f648f987ad2eb96740431c5d1ba4df7e4ae8cd893",
       "records": 1,
       "bytes": 651
+    },
+    {
+      "name": "60572.json",
+      "sha256": "ab2be6f030d8e8ed127633aeaee3fd048b8a6b67f63de37bc47e38fe5425a465",
+      "records": 1,
+      "bytes": 6452
     }
   ],
   "ancillary": [
@@ -6549,14 +6543,14 @@
   ],
   "notes": "One record per current article that lists HCPCS/CPT codes: code groups, covered and non-covered ICD-10-CM groups (ranges already listed code by code in the export), group paragraphs as plain text, asterisked codes, and the states its contractors serve. index.json maps each code to [article id, group]. Descriptions dropped.",
   "coverage": "full",
-  "sourceEdition": "2026-12-07 weekly",
-  "effectiveFrom": "2026-12-07",
-  "fetchedAt": "2026-12-12",
-  "contentChangedAt": "2026-12-12",
-  "expiresOn": "2026-12-21",
-  "nextExpected": "2026-12-14",
-  "sourceSha256": "1983fc5740efbf3dd092f937462487d85e996466cb5238cbb335d9b96ff15406",
-  "recordsSha256": "df4b822bc062343b2f4179a2e3f637ef057654eaa374fe44011d73831f6ed1ae",
+  "sourceEdition": "2026-12-14 weekly",
+  "effectiveFrom": "2026-12-14",
+  "fetchedAt": "2026-12-20",
+  "contentChangedAt": "2026-12-20",
+  "expiresOn": "2026-12-28",
+  "nextExpected": "2026-12-21",
+  "sourceSha256": "30d9c1e99bae05ed686cacf34902dc830db6e40cb4648b5dd5e5056fc3cb89bf",
+  "recordsSha256": "9973396020f35123688fdcf6fddef54103751b7bfcdb78cca6ec6e309a8cffce",
   "recordBounds": {
     "min": 400,
     "max": 3000

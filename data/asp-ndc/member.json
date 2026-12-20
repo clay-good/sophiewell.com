@@ -1,10 +1,5 @@
 {
-  "member": "section 508 version of October 2026 ASP NDC-HCPCS Crosswalk 091126.csv",
-  "quarter": "2026 Q4",
-  "skipped": [
-    {
-      "code": "J7331",
-      "id": "888867413689"
-    }
-  ]
+  "member": "section 508 version of January 2027 Medicare Part B NDC-HCPCS Crosswalk 121626.csv",
+  "quarter": "2027 Q1",
+  "skipped": []
 }

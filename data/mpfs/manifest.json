@@ -990,12 +990,12 @@
   "coverage": "full",
   "sourceEdition": "RVU27A",
   "effectiveFrom": "2027-01-01",
-  "fetchedAt": "2026-12-12",
-  "contentChangedAt": "2026-12-12",
+  "fetchedAt": "2026-12-20",
+  "contentChangedAt": "2026-12-20",
   "expiresOn": "2027-07-01",
   "nextExpected": "2027-02-25",
-  "sourceSha256": "52e4d65aedac384ad69d95aff57ae24a86511fc41d60a1a779b10f03ef28bab6",
-  "recordsSha256": "de54dc367a11b0565caf8b357200a31e20ece90c89ef49bbf33c82b47c8a0409",
+  "sourceSha256": "7e6f24001f3c96e71db07073796121f74be303a4b8abad227313d7f8a70c87bb",
+  "recordsSha256": "fe4163dd03ada883509feea69427088b626cefeee23c9f76b9edc94cb460aad5",
   "recordBounds": {
     "min": 15000,
     "max": 25000
