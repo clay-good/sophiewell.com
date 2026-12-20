@@ -50,14 +50,14 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (full) | aca-ful | 2026-11 monthly | 2027-01-15 |
 | dataset (subset) | aha-reference | 2020 guidelines | 2028-05-29 |
 | dataset (sample) | apc | unversioned | 2028-05-29 |
-| dataset (full) | asp | 2026 Q4 | 2027-04-01 |
-| dataset (full) | asp-ndc | 2026 Q4 | 2027-04-01 |
+| dataset (full) | asp | 2027 Q1 | 2027-07-01 |
+| dataset (full) | asp-ndc | 2027 Q1 | 2027-07-01 |
 | dataset (subset) | bbp-exposure | unversioned | 2028-05-05 |
 | dataset (subset) | benzo-equiv | unversioned | 2028-05-05 |
 | dataset (subset) | clinical | unversioned | 2028-05-29 |
 | dataset (subset) | cms-1500-fields | unversioned | 2028-05-29 |
 | dataset (subset) | concepts | unversioned | 2028-09-29 |
-| dataset (full) | cpic | 2026-12-09 | 2026-12-26 |
+| dataset (full) | cpic | 2026-12-09 | 2027-01-03 |
 | dataset (subset) | cpr-aha-numeric | 2020 guidelines | 2028-05-29 |
 | dataset (subset) | cpt-summaries | unversioned | 2028-05-29 |
 | dataset (sample) | crosswalks | unversioned | 2028-05-29 |
@@ -65,7 +65,7 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (full) | drg | FY2027 | 2028-10-01 |
 | dataset (subset) | environmental | unversioned | 2028-05-29 |
 | dataset (subset) | eob-glossary | unversioned | 2028-05-29 |
-| dataset (full) | fda-ddi-examples | 2026-05-29 | 2026-12-26 |
+| dataset (full) | fda-ddi-examples | 2026-05-29 | 2027-01-03 |
 | dataset (subset) | field-triage | 2021 guideline (J Trauma Acute Care Surg 2022) | 2028-12-15 |
 | dataset (sample) | hcpcs | unversioned | 2028-05-29 |
 | dataset (sample) | hcpcs-modifiers | unversioned | 2028-05-29 |
@@ -74,13 +74,13 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (subset) | iv-to-po | unversioned | 2028-05-29 |
 | dataset (subset) | lab-ranges-adult | unversioned | 2028-05-29 |
 | dataset (subset) | lab-ranges-peds | unversioned | 2028-05-29 |
-| dataset (full) | mcd-articles | 2026-12-07 weekly | 2026-12-21 |
+| dataset (full) | mcd-articles | 2026-12-14 weekly | 2026-12-28 |
 | dataset (subset) | mci-triage | unversioned | 2028-05-04 |
 | dataset (full) | mfp-negotiated-prices | 2026-11-25 | 2028-12-31 |
 | dataset (subset) | mme-factors | 2022 guideline | 2028-05-05 |
 | dataset (full) | mpfs | RVU27A | 2027-07-01 |
 | dataset (full) | mue | 2027 Q1 | 2027-07-01 |
-| dataset (full) | nadac | 2026-12-09 weekly | 2026-12-23 |
+| dataset (full) | nadac | 2026-12-16 weekly | 2026-12-30 |
 | dataset (sample) | ndc | unversioned | 2028-05-29 |
 | dataset (subset) | niosh-pg | unversioned | 2028-05-29 |
 | dataset (sample) | no-surprises | unversioned | 2028-05-29 |
@@ -106,5 +106,5 @@ Every dated value and dataset the site answers from, with the edition it carries
 | dataset (subset) | toxidromes | unversioned | 2028-05-29 |
 | dataset (subset) | tpn-rules | FDA labels read 2026-10-10; each row carries its label set id and version | 2028-10-11 |
 | dataset (subset) | ub04-fields | unversioned | 2028-05-29 |
-| dataset (full) | uspstf | A and B list read 2026-12-12 (latest release 2025-06) | 2027-02-10 |
+| dataset (full) | uspstf | A and B list read 2026-12-20 (latest release 2025-06) | 2027-02-18 |
 | dataset (subset) | vasopressor-doses | unversioned | 2028-10-10 |
