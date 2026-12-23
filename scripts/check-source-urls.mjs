@@ -58,7 +58,12 @@ async function main() {
     if (!dir.isDirectory()) continue;
     try {
       manifests[dir.name] = JSON.parse(await readFile(join(ROOT, 'data', dir.name, 'manifest.json'), 'utf8'));
-    } catch { /* a folder with no manifest is not this check's business */ }
+    } catch (err) {
+      // A folder without a manifest is allowed; a broken manifest must not
+      // disappear from the check and leave a misleading "clean" result.
+      if (err.code === 'ENOENT') continue;
+      throw new Error(`${dir.name}/manifest.json: ${err.message}`, { cause: err });
+    }
   }
   const bad = findBadSourceUrls(manifests);
   if (bad.length) {
