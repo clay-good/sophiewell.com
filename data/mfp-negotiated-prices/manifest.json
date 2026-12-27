@@ -11,9 +11,9 @@
   "shards": [
     {
       "name": "prices.json",
-      "sha256": "0a316b5502bfebb97521782caf596c8b0bbf0a1d1cc5f27fbae75f52d725f053",
+      "sha256": "17321d5071d28ca0dbfdc3724d38576b454c696183ad669f3098e56cb4d82741",
       "records": 736,
-      "bytes": 204997
+      "bytes": 205016
     }
   ],
   "ancillary": [
@@ -21,13 +21,13 @@
   ],
   "notes": "One record per NDC-11 and price period, every row of the file kept (it is a dated history): drug, NDC-9 and NDC-11, HCPCS code, effective and end dates, the single price per 30-day equivalent supply, the NDC-9 per-unit price, and the type of update. drugs.js carries the per-drug periods for partd-mfp-price-check.",
   "coverage": "full",
-  "sourceEdition": "2026-11-25",
-  "effectiveFrom": "2026-11-25",
-  "fetchedAt": "2026-11-30",
-  "contentChangedAt": "2026-11-30",
+  "sourceEdition": "2026-12-21",
+  "effectiveFrom": "2026-12-21",
+  "fetchedAt": "2026-12-27",
+  "contentChangedAt": "2026-12-27",
   "expiresOn": "2028-12-31",
-  "sourceSha256": "70b90c5daa3e733dc7a906f303dc2e6d7e1cd15ca2b58fafe22d494caa62fced",
-  "recordsSha256": "6a709d2f106f6695b9213fed3bf5f24508a944134fd956b82c74835bf2acc620",
+  "sourceSha256": "dbc09a1604ed260d2b322afc3dc028edddec5c4303229c60046e2b9f37b3d38f",
+  "recordsSha256": "f412c85b8bad104a0433802c31bc5b034851b21698eb7992ca7977cc039702d2",
   "recordBounds": {
     "min": 300,
     "max": 5000

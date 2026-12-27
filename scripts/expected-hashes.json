@@ -1,11 +1,11 @@
 {
   "mpfs": {
-    "url": "https://www.cms.gov/files/zip/rvu27a-updated-12-08-2026.zip",
+    "url": "https://www.cms.gov/files/zip/rvu27a-updated-12-17-2026.zip",
     "edition": "RVU27A",
-    "sha256": "52e4d65aedac384ad69d95aff57ae24a86511fc41d60a1a779b10f03ef28bab6",
+    "sha256": "7e6f24001f3c96e71db07073796121f74be303a4b8abad227313d7f8a70c87bb",
     "etag": null,
-    "lastModified": "Tue, 08 Dec 2026 20:59:05 GMT",
-    "fetchedAt": "2026-12-12"
+    "lastModified": "Thu, 17 Dec 2026 12:34:36 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "drg": {
     "url": "https://www.cms.gov/files/zip/fy2027-ipps-fr-table-5.zip",
@@ -24,36 +24,36 @@
     "fetchedAt": "2026-12-12"
   },
   "nadac": {
-    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&offset=0&count=true&results=true&schema=false&keys=true&conditions[0][property]=as_of_date&conditions[0][value]=2026-12-09&conditions[0][operator]=%3D&sorts[0][property]=ndc&sorts[0][order]=asc",
-    "edition": "2026-12-09 weekly",
-    "sha256": "dbf81abaeecae5a4d1cef27866b8098cf42b95f51fb31e24bdf3828ab1130b4e",
-    "etag": "\"1797081805-gzip\"",
-    "lastModified": "Sat, 12 Dec 2026 13:23:25 GMT",
-    "fetchedAt": "2026-12-12"
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&offset=0&count=true&results=true&schema=false&keys=true&conditions[0][property]=as_of_date&conditions[0][value]=2026-12-23&conditions[0][operator]=%3D&sorts[0][property]=ndc&sorts[0][order]=asc",
+    "edition": "2026-12-23 weekly",
+    "sha256": "22d501a34831d8800fea542a6d7f4d743f9152346dcec0e0aee79d282241c9ce",
+    "etag": "\"1798375484-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 12:44:44 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "asp": {
-    "url": "https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip",
-    "edition": "2026 Q4",
-    "sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+    "url": "https://www.cms.gov/files/zip/january-2027-medicare-part-b-payment-limit-files-12-22-2026-final-file.zip",
+    "edition": "2027 Q1",
+    "sha256": "ddd06162c2743e070c597d93133355d3664163390b560867dc33457a29eadc7f",
     "etag": null,
-    "lastModified": "Thu, 17 Sep 2026 14:51:57 GMT",
-    "fetchedAt": "2026-10-01"
+    "lastModified": "Tue, 22 Dec 2026 15:01:58 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "asp-ndc": {
-    "url": "https://www.cms.gov/files/zip/october-2026-ndc-hcpcs-crosswalk-final.zip",
-    "edition": "2026 Q4",
-    "sha256": "e6bbf7c61e6d8bbbe83cac1272772ef7e5ff2ff2dc7029a75eede77201ef5ab1",
+    "url": "https://www.cms.gov/files/zip/january-2027-ndc-hcpcs-crosswalk-12-22-2026-final-file.zip",
+    "edition": "2027 Q1",
+    "sha256": "caf4312a24741e0470602eab1140f91eb80e03044e255781d35e87705b0406d0",
     "etag": null,
-    "lastModified": "Thu, 17 Sep 2026 14:53:41 GMT",
-    "fetchedAt": "2026-10-01"
+    "lastModified": "Tue, 22 Dec 2026 15:03:02 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "mcd-articles": {
     "url": "https://downloads.cms.gov/medicare-coverage-database/downloads/exports/current_article.zip",
-    "edition": "2026-12-07 weekly",
-    "sha256": "1983fc5740efbf3dd092f937462487d85e996466cb5238cbb335d9b96ff15406",
-    "etag": "\"0c2a2c886338ea657e665f0aebdd45a0:1796886010.45065\"",
-    "lastModified": "Thu, 10 Dec 2026 07:00:10 GMT",
-    "fetchedAt": "2026-12-12"
+    "edition": "2026-12-21 weekly",
+    "sha256": "5a5cc176da1c83f469a6414673625a7ece7cb88e809b9ba6134049eb0e6931b9",
+    "etag": "\"75ff44199c8fa65a29259658446fa8b3:1798095610.939589\"",
+    "lastModified": "Thu, 24 Dec 2026 07:00:11 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "purple-book": {
     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/PurpleBook/2026/purplebook-search-October-data-download.csv",
@@ -81,11 +81,11 @@
   },
   "uspstf": {
     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation-topics/uspstf-a-and-b-recommendations",
-    "edition": "A and B list read 2026-12-12 (latest release 2025-06)",
-    "sha256": "6458db42aab85cc70ac6eca996dd42efac75f54c192ab7f8d1d4124056e912d7",
+    "edition": "A and B list read 2026-12-27 (latest release 2025-06)",
+    "sha256": "2f4366caec0479df8f44128436b23a84a2c45cbf0f34a17f7c3829e0c7baa1d1",
     "etag": null,
     "lastModified": null,
-    "fetchedAt": "2026-12-12"
+    "fetchedAt": "2026-12-27"
   },
   "poverty-guidelines": {
     "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/2025/us/1",
@@ -96,20 +96,20 @@
     "fetchedAt": "2026-10-03"
   },
   "mfp-negotiated-prices": {
-    "url": "https://www.cms.gov/files/zip/selected-drug-list-mfp-data-file.zip",
-    "edition": "2026-11-25",
-    "sha256": "70b90c5daa3e733dc7a906f303dc2e6d7e1cd15ca2b58fafe22d494caa62fced",
+    "url": "https://www.cms.gov/files/zip/cms-negotiation-program-selected-drug-list-maximum-fair-price-data-file-20261221.zip",
+    "edition": "2026-12-21",
+    "sha256": "dbc09a1604ed260d2b322afc3dc028edddec5c4303229c60046e2b9f37b3d38f",
     "etag": null,
-    "lastModified": "Wed, 25 Nov 2026 19:42:47 GMT",
-    "fetchedAt": "2026-11-30"
+    "lastModified": "Mon, 21 Dec 2026 18:03:02 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "aca-ful": {
-    "url": "https://data.medicaid.gov/api/1/datastore/query/ce4cf49b-a21b-5a53-bbc3-509414940847/0?limit=5000&offset=0&count=true&results=true&schema=false&keys=true&conditions[0][property]=year&conditions[0][value]=2026&conditions[0][operator]=%3D&conditions[1][property]=month&conditions[1][value]=11&conditions[1][operator]=%3D&sorts[0][property]=ndc&sorts[0][order]=asc",
-    "edition": "2026-11 monthly",
-    "sha256": "2d2e0b127465e9b917ab712d98b3ed029e2923b73c533ea37c7623394e34e75e",
-    "etag": "\"1796570347-gzip\"",
-    "lastModified": "Sun, 06 Dec 2026 15:19:07 GMT",
-    "fetchedAt": "2026-12-07"
+    "url": "https://data.medicaid.gov/api/1/datastore/query/ce4cf49b-a21b-5a53-bbc3-509414940847/0?limit=5000&offset=0&count=true&results=true&schema=false&keys=true&conditions[0][property]=year&conditions[0][value]=2026&conditions[0][operator]=%3D&conditions[1][property]=month&conditions[1][value]=12&conditions[1][operator]=%3D&sorts[0][property]=ndc&sorts[0][order]=asc",
+    "edition": "2026-12 monthly",
+    "sha256": "c3a5811122ff04bf51a82e87d0e3767d24208563a3e01a2b1b1d54c2003cb0fb",
+    "etag": "\"1798375539-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 12:45:39 GMT",
+    "fetchedAt": "2026-12-27"
   },
   "cpic": {
     "url": "https://api.cpicpgx.org/v1/allele?select=genesymbol,name,clinicalfunctionalstatus,activityvalue&order=genesymbol,name",
@@ -117,14 +117,14 @@
     "sha256": "dd6f7ffc9659c1da134c0ddee003eaf64906862e9328bda706cae67037b9401b",
     "etag": null,
     "lastModified": null,
-    "fetchedAt": "2026-12-12"
+    "fetchedAt": "2026-12-27"
   },
   "fda-ddi-examples": {
     "url": "https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems",
     "edition": "2026-05-29",
-    "sha256": "08559f25abc32615fdba496df4cac18eca237cb99e32bc34c34855587942f27e",
-    "etag": "\"1797017865\"",
-    "lastModified": "Fri, 11 Dec 2026 19:37:45 GMT",
-    "fetchedAt": "2026-12-12"
+    "sha256": "046722313e1cf1d14b2f7f43fe7a8b753d2d75d386a39f0be88fda12fb9c60ce",
+    "etag": "\"1798308221\"",
+    "lastModified": "Sat, 26 Dec 2026 18:03:41 GMT",
+    "fetchedAt": "2026-12-27"
   }
 }

@@ -5,8 +5,8 @@
     "locality": "00",
     "name": "ALABAMA",
     "workGpci": 0.975,
-    "peGpci": 0.88,
-    "mpGpci": 0.557
+    "peGpci": 1,
+    "mpGpci": 0.88
   },
   {
     "mac": "02102",
@@ -14,8 +14,8 @@
     "locality": "01",
     "name": "ALASKA",
     "workGpci": 1.5,
-    "peGpci": 1.049,
-    "mpGpci": 0.511
+    "peGpci": 1.5,
+    "mpGpci": 1.049
   },
   {
     "mac": "03102",
@@ -23,8 +23,8 @@
     "locality": "00",
     "name": "ARIZONA",
     "workGpci": 0.982,
-    "peGpci": 0.963,
-    "mpGpci": 0.859
+    "peGpci": 1,
+    "mpGpci": 0.963
   },
   {
     "mac": "07102",
@@ -32,8 +32,8 @@
     "locality": "13",
     "name": "ARKANSAS",
     "workGpci": 0.948,
-    "peGpci": 0.858,
-    "mpGpci": 0.512
+    "peGpci": 1,
+    "mpGpci": 0.858
   },
   {
     "mac": "01112",
@@ -41,8 +41,8 @@
     "locality": "54",
     "name": "BAKERSFIELD",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.555
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -50,8 +50,8 @@
     "locality": "55",
     "name": "CHICO",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01182",
@@ -59,8 +59,8 @@
     "locality": "71",
     "name": "EL CENTRO",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -68,8 +68,8 @@
     "locality": "56",
     "name": "FRESNO",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -77,8 +77,8 @@
     "locality": "57",
     "name": "HANFORD-CORCORAN",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01182",
@@ -86,8 +86,8 @@
     "locality": "18",
     "name": "LOS ANGELES-LONG BEACH-ANAHEIM (LOS ANGELES/ORANGE CNTY)",
     "workGpci": 1.04,
-    "peGpci": 1.171,
-    "mpGpci": 0.637
+    "peGpci": 1.04,
+    "mpGpci": 1.171
   },
   {
     "mac": "01112",
@@ -95,8 +95,8 @@
     "locality": "58",
     "name": "MADERA",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -104,8 +104,8 @@
     "locality": "59",
     "name": "MERCED",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -113,8 +113,8 @@
     "locality": "60",
     "name": "MODESTO",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -122,8 +122,8 @@
     "locality": "51",
     "name": "NAPA",
     "workGpci": 1.068,
-    "peGpci": 1.325,
-    "mpGpci": 0.495
+    "peGpci": 1.068,
+    "mpGpci": 1.325
   },
   {
     "mac": "01182",
@@ -131,8 +131,8 @@
     "locality": "17",
     "name": "OXNARD-THOUSAND OAKS-VENTURA",
     "workGpci": 1.03,
-    "peGpci": 1.181,
-    "mpGpci": 0.596
+    "peGpci": 1.03,
+    "mpGpci": 1.181
   },
   {
     "mac": "01112",
@@ -140,8 +140,8 @@
     "locality": "61",
     "name": "REDDING",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -149,8 +149,8 @@
     "locality": "62",
     "name": "RIVERSIDE-SAN BERNARDINO-ONTARIO",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.814
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -158,8 +158,8 @@
     "locality": "63",
     "name": "SACRAMENTO-ROSEVILLE-FOLSOM",
     "workGpci": 1.037,
-    "peGpci": 1.171,
-    "mpGpci": 0.512
+    "peGpci": 1.037,
+    "mpGpci": 1.171
   },
   {
     "mac": "01112",
@@ -167,8 +167,8 @@
     "locality": "64",
     "name": "SALINAS",
     "workGpci": 1.027,
-    "peGpci": 1.152,
-    "mpGpci": 0.512
+    "peGpci": 1.027,
+    "mpGpci": 1.152
   },
   {
     "mac": "01182",
@@ -176,8 +176,8 @@
     "locality": "72",
     "name": "SAN DIEGO-CHULA VISTA-CARLSBAD",
     "workGpci": 1.033,
-    "peGpci": 1.2,
-    "mpGpci": 0.512
+    "peGpci": 1.033,
+    "mpGpci": 1.2
   },
   {
     "mac": "01112",
@@ -185,8 +185,8 @@
     "locality": "05",
     "name": "SAN FRANCISCO-OAKLAND-BERKELEY (SAN FRANCISCO/SAN MATEO/ALAMEDA/CONTRA COSTA CNTY)",
     "workGpci": 1.101,
-    "peGpci": 1.401,
-    "mpGpci": 0.405
+    "peGpci": 1.101,
+    "mpGpci": 1.401
   },
   {
     "mac": "01112",
@@ -194,8 +194,8 @@
     "locality": "52",
     "name": "SAN FRANCISCO-OAKLAND-BERKELEY (MARIN CNTY)",
     "workGpci": 1.101,
-    "peGpci": 1.401,
-    "mpGpci": 0.448
+    "peGpci": 1.101,
+    "mpGpci": 1.401
   },
   {
     "mac": "01112",
@@ -203,8 +203,8 @@
     "locality": "65",
     "name": "SAN JOSE-SUNNYVALE-SANTA CLARA (SAN BENITO CNTY)",
     "workGpci": 1.12,
-    "peGpci": 1.448,
-    "mpGpci": 0.512
+    "peGpci": 1.12,
+    "mpGpci": 1.448
   },
   {
     "mac": "01182",
@@ -212,8 +212,8 @@
     "locality": "73",
     "name": "SAN LUIS OBISPO-PASO ROBLES",
     "workGpci": 1.021,
-    "peGpci": 1.147,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.147
   },
   {
     "mac": "01112",
@@ -221,8 +221,8 @@
     "locality": "09",
     "name": "SAN JOSE-SUNNYVALE-SANTA CLARA (SANTA CLARA CNTY)",
     "workGpci": 1.12,
-    "peGpci": 1.448,
-    "mpGpci": 0.374
+    "peGpci": 1.12,
+    "mpGpci": 1.448
   },
   {
     "mac": "01112",
@@ -230,8 +230,8 @@
     "locality": "66",
     "name": "SANTA CRUZ-WATSONVILLE",
     "workGpci": 1.026,
-    "peGpci": 1.222,
-    "mpGpci": 0.512
+    "peGpci": 1.026,
+    "mpGpci": 1.222
   },
   {
     "mac": "01182",
@@ -239,8 +239,8 @@
     "locality": "74",
     "name": "SANTA MARIA-SANTA BARBARA",
     "workGpci": 1.033,
-    "peGpci": 1.157,
-    "mpGpci": 0.512
+    "peGpci": 1.033,
+    "mpGpci": 1.157
   },
   {
     "mac": "01112",
@@ -248,8 +248,8 @@
     "locality": "67",
     "name": "SANTA ROSA-PETALUMA",
     "workGpci": 1.033,
-    "peGpci": 1.225,
-    "mpGpci": 0.512
+    "peGpci": 1.033,
+    "mpGpci": 1.225
   },
   {
     "mac": "01112",
@@ -257,8 +257,8 @@
     "locality": "68",
     "name": "STOCKTON",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -266,8 +266,8 @@
     "locality": "53",
     "name": "VALLEJO",
     "workGpci": 1.068,
-    "peGpci": 1.325,
-    "mpGpci": 0.448
+    "peGpci": 1.068,
+    "mpGpci": 1.325
   },
   {
     "mac": "01112",
@@ -275,8 +275,8 @@
     "locality": "69",
     "name": "VISALIA",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -284,8 +284,8 @@
     "locality": "70",
     "name": "YUBA CITY",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "01112",
@@ -293,8 +293,8 @@
     "locality": "75",
     "name": "REST OF CALIFORNIA",
     "workGpci": 1.021,
-    "peGpci": 1.099,
-    "mpGpci": 0.512
+    "peGpci": 1.021,
+    "mpGpci": 1.099
   },
   {
     "mac": "04112",
@@ -302,8 +302,8 @@
     "locality": "01",
     "name": "COLORADO",
     "workGpci": 1.015,
-    "peGpci": 1.076,
-    "mpGpci": 0.735
+    "peGpci": 1.015,
+    "mpGpci": 1.076
   },
   {
     "mac": "13102",
@@ -311,8 +311,8 @@
     "locality": "00",
     "name": "CONNECTICUT",
     "workGpci": 1.017,
-    "peGpci": 1.062,
-    "mpGpci": 1.214
+    "peGpci": 1.017,
+    "mpGpci": 1.062
   },
   {
     "mac": "12202",
@@ -320,8 +320,8 @@
     "locality": "01",
     "name": "DC + MD/VA SUBURBS",
     "workGpci": 1.05,
-    "peGpci": 1.164,
-    "mpGpci": 1.057
+    "peGpci": 1.05,
+    "mpGpci": 1.164
   },
   {
     "mac": "12102",
@@ -329,8 +329,8 @@
     "locality": "01",
     "name": "DELAWARE",
     "workGpci": 1,
-    "peGpci": 0.983,
-    "mpGpci": 0.85
+    "peGpci": 1,
+    "mpGpci": 0.983
   },
   {
     "mac": "09102",
@@ -338,8 +338,8 @@
     "locality": "03",
     "name": "FORT LAUDERDALE",
     "workGpci": 0.985,
-    "peGpci": 1.028,
-    "mpGpci": 1.847
+    "peGpci": 1,
+    "mpGpci": 1.028
   },
   {
     "mac": "09102",
@@ -347,8 +347,8 @@
     "locality": "04",
     "name": "MIAMI",
     "workGpci": 0.988,
-    "peGpci": 1.056,
-    "mpGpci": 2.559
+    "peGpci": 1,
+    "mpGpci": 1.056
   },
   {
     "mac": "09102",
@@ -356,8 +356,8 @@
     "locality": "99",
     "name": "REST OF FLORIDA",
     "workGpci": 0.977,
-    "peGpci": 0.971,
-    "mpGpci": 1.54
+    "peGpci": 1,
+    "mpGpci": 0.971
   },
   {
     "mac": "10212",
@@ -365,8 +365,8 @@
     "locality": "01",
     "name": "ATLANTA",
     "workGpci": 1.007,
-    "peGpci": 1.034,
-    "mpGpci": 1.273
+    "peGpci": 1.007,
+    "mpGpci": 1.034
   },
   {
     "mac": "10212",
@@ -374,8 +374,8 @@
     "locality": "99",
     "name": "REST OF GEORGIA",
     "workGpci": 0.972,
-    "peGpci": 0.901,
-    "mpGpci": 1.258
+    "peGpci": 1,
+    "mpGpci": 0.901
   },
   {
     "mac": "01212",
@@ -383,8 +383,8 @@
     "locality": "01",
     "name": "HAWAII, GUAM",
     "workGpci": 0.996,
-    "peGpci": 1.125,
-    "mpGpci": 0.597
+    "peGpci": 1,
+    "mpGpci": 1.125
   },
   {
     "mac": "02202",
@@ -392,8 +392,8 @@
     "locality": "00",
     "name": "IDAHO",
     "workGpci": 0.96,
-    "peGpci": 0.932,
-    "mpGpci": 0.484
+    "peGpci": 1,
+    "mpGpci": 0.932
   },
   {
     "mac": "06102",
@@ -401,8 +401,8 @@
     "locality": "16",
     "name": "CHICAGO",
     "workGpci": 1.007,
-    "peGpci": 0.987,
-    "mpGpci": 2.571
+    "peGpci": 1.007,
+    "mpGpci": 0.987
   },
   {
     "mac": "06102",
@@ -410,8 +410,8 @@
     "locality": "12",
     "name": "EAST ST. LOUIS",
     "workGpci": 0.976,
-    "peGpci": 0.922,
-    "mpGpci": 2.243
+    "peGpci": 1,
+    "mpGpci": 0.922
   },
   {
     "mac": "06102",
@@ -419,8 +419,8 @@
     "locality": "15",
     "name": "SUBURBAN CHICAGO",
     "workGpci": 1.007,
-    "peGpci": 1.006,
-    "mpGpci": 1.987
+    "peGpci": 1.007,
+    "mpGpci": 1.006
   },
   {
     "mac": "06102",
@@ -428,8 +428,8 @@
     "locality": "99",
     "name": "REST OF ILLINOIS",
     "workGpci": 0.977,
-    "peGpci": 0.914,
-    "mpGpci": 1.744
+    "peGpci": 1,
+    "mpGpci": 0.914
   },
   {
     "mac": "08102",
@@ -437,8 +437,8 @@
     "locality": "00",
     "name": "INDIANA",
     "workGpci": 0.975,
-    "peGpci": 0.931,
-    "mpGpci": 0.487
+    "peGpci": 1,
+    "mpGpci": 0.931
   },
   {
     "mac": "05102",
@@ -446,8 +446,8 @@
     "locality": "00",
     "name": "IOWA",
     "workGpci": 0.967,
-    "peGpci": 0.916,
-    "mpGpci": 0.338
+    "peGpci": 1,
+    "mpGpci": 0.916
   },
   {
     "mac": "05202",
@@ -455,8 +455,8 @@
     "locality": "00",
     "name": "KANSAS",
     "workGpci": 0.967,
-    "peGpci": 0.901,
-    "mpGpci": 0.468
+    "peGpci": 1,
+    "mpGpci": 0.901
   },
   {
     "mac": "15102",
@@ -464,8 +464,8 @@
     "locality": "00",
     "name": "KENTUCKY",
     "workGpci": 0.963,
-    "peGpci": 0.9,
-    "mpGpci": 0.917
+    "peGpci": 1,
+    "mpGpci": 0.9
   },
   {
     "mac": "07202",
@@ -473,8 +473,8 @@
     "locality": "01",
     "name": "NEW ORLEANS",
     "workGpci": 0.978,
-    "peGpci": 0.948,
-    "mpGpci": 1.115
+    "peGpci": 1,
+    "mpGpci": 0.948
   },
   {
     "mac": "07202",
@@ -482,8 +482,8 @@
     "locality": "99",
     "name": "REST OF LOUISIANA",
     "workGpci": 0.97,
-    "peGpci": 0.89,
-    "mpGpci": 0.935
+    "peGpci": 1,
+    "mpGpci": 0.89
   },
   {
     "mac": "14112",
@@ -491,8 +491,8 @@
     "locality": "03",
     "name": "SOUTHERN MAINE",
     "workGpci": 0.98,
-    "peGpci": 0.97,
-    "mpGpci": 0.606
+    "peGpci": 1,
+    "mpGpci": 0.97
   },
   {
     "mac": "14112",
@@ -500,8 +500,8 @@
     "locality": "99",
     "name": "REST OF MAINE",
     "workGpci": 0.967,
-    "peGpci": 0.927,
-    "mpGpci": 0.593
+    "peGpci": 1,
+    "mpGpci": 0.927
   },
   {
     "mac": "12302",
@@ -509,8 +509,8 @@
     "locality": "01",
     "name": "BALTIMORE/SURR. CNTYS",
     "workGpci": 1.012,
-    "peGpci": 1.069,
-    "mpGpci": 1.164
+    "peGpci": 1.012,
+    "mpGpci": 1.069
   },
   {
     "mac": "12302",
@@ -518,8 +518,8 @@
     "locality": "99",
     "name": "REST OF MARYLAND",
     "workGpci": 1.008,
-    "peGpci": 1.009,
-    "mpGpci": 0.864
+    "peGpci": 1.008,
+    "mpGpci": 1.009
   },
   {
     "mac": "14212",
@@ -527,8 +527,8 @@
     "locality": "01",
     "name": "METROPOLITAN BOSTON",
     "workGpci": 1.041,
-    "peGpci": 1.19,
-    "mpGpci": 0.886
+    "peGpci": 1.041,
+    "mpGpci": 1.19
   },
   {
     "mac": "14212",
@@ -536,8 +536,8 @@
     "locality": "99",
     "name": "REST OF MASSACHUSETTS",
     "workGpci": 1.014,
-    "peGpci": 1.046,
-    "mpGpci": 0.798
+    "peGpci": 1.014,
+    "mpGpci": 1.046
   },
   {
     "mac": "08202",
@@ -545,8 +545,8 @@
     "locality": "01",
     "name": "DETROIT",
     "workGpci": 0.992,
-    "peGpci": 0.944,
-    "mpGpci": 1.653
+    "peGpci": 1,
+    "mpGpci": 0.944
   },
   {
     "mac": "08202",
@@ -554,8 +554,8 @@
     "locality": "99",
     "name": "REST OF MICHIGAN",
     "workGpci": 0.973,
-    "peGpci": 0.914,
-    "mpGpci": 1.085
+    "peGpci": 1,
+    "mpGpci": 0.914
   },
   {
     "mac": "06202",
@@ -563,8 +563,8 @@
     "locality": "00",
     "name": "MINNESOTA",
     "workGpci": 0.999,
-    "peGpci": 1.033,
-    "mpGpci": 0.293
+    "peGpci": 1,
+    "mpGpci": 1.033
   },
   {
     "mac": "07302",
@@ -572,8 +572,8 @@
     "locality": "00",
     "name": "MISSISSIPPI",
     "workGpci": 0.948,
-    "peGpci": 0.869,
-    "mpGpci": 0.71
+    "peGpci": 1,
+    "mpGpci": 0.869
   },
   {
     "mac": "05302",
@@ -581,8 +581,8 @@
     "locality": "02",
     "name": "METROPOLITAN KANSAS CITY",
     "workGpci": 0.979,
-    "peGpci": 0.93,
-    "mpGpci": 0.963
+    "peGpci": 1,
+    "mpGpci": 0.93
   },
   {
     "mac": "05302",
@@ -590,8 +590,8 @@
     "locality": "01",
     "name": "METROPOLITAN ST. LOUIS",
     "workGpci": 0.977,
-    "peGpci": 0.952,
-    "mpGpci": 1.011
+    "peGpci": 1,
+    "mpGpci": 0.952
   },
   {
     "mac": "05302",
@@ -599,8 +599,8 @@
     "locality": "99",
     "name": "REST OF MISSOURI",
     "workGpci": 0.951,
-    "peGpci": 0.866,
-    "mpGpci": 0.974
+    "peGpci": 1,
+    "mpGpci": 0.866
   },
   {
     "mac": "03202",
@@ -609,7 +609,7 @@
     "name": "MONTANA",
     "workGpci": 0.968,
     "peGpci": 1,
-    "mpGpci": 1.018
+    "mpGpci": 1
   },
   {
     "mac": "05402",
@@ -617,8 +617,8 @@
     "locality": "00",
     "name": "NEBRASKA",
     "workGpci": 0.966,
-    "peGpci": 0.929,
-    "mpGpci": 0.451
+    "peGpci": 1,
+    "mpGpci": 0.929
   },
   {
     "mac": "01312",
@@ -626,8 +626,8 @@
     "locality": "00",
     "name": "NEVADA",
     "workGpci": 0.978,
-    "peGpci": 1.002,
-    "mpGpci": 0.823
+    "peGpci": 1,
+    "mpGpci": 1.002
   },
   {
     "mac": "14312",
@@ -635,8 +635,8 @@
     "locality": "40",
     "name": "NEW HAMPSHIRE",
     "workGpci": 0.995,
-    "peGpci": 1.048,
-    "mpGpci": 0.852
+    "peGpci": 1,
+    "mpGpci": 1.048
   },
   {
     "mac": "12402",
@@ -644,8 +644,8 @@
     "locality": "01",
     "name": "NORTHERN NJ",
     "workGpci": 1.062,
-    "peGpci": 1.147,
-    "mpGpci": 1.104
+    "peGpci": 1.062,
+    "mpGpci": 1.147
   },
   {
     "mac": "12402",
@@ -653,8 +653,8 @@
     "locality": "99",
     "name": "REST OF NEW JERSEY",
     "workGpci": 1.038,
-    "peGpci": 1.078,
-    "mpGpci": 1.126
+    "peGpci": 1.038,
+    "mpGpci": 1.078
   },
   {
     "mac": "04212",
@@ -662,8 +662,8 @@
     "locality": "05",
     "name": "NEW MEXICO",
     "workGpci": 0.981,
-    "peGpci": 0.926,
-    "mpGpci": 1.229
+    "peGpci": 1,
+    "mpGpci": 0.926
   },
   {
     "mac": "13202",
@@ -671,8 +671,8 @@
     "locality": "01",
     "name": "MANHATTAN",
     "workGpci": 1.064,
-    "peGpci": 1.158,
-    "mpGpci": 1.517
+    "peGpci": 1.064,
+    "mpGpci": 1.158
   },
   {
     "mac": "13202",
@@ -680,8 +680,8 @@
     "locality": "02",
     "name": "NYC SUBURBS/LONG ISLAND",
     "workGpci": 1.064,
-    "peGpci": 1.178,
-    "mpGpci": 1.803
+    "peGpci": 1.064,
+    "mpGpci": 1.178
   },
   {
     "mac": "13202",
@@ -689,8 +689,8 @@
     "locality": "03",
     "name": "POUGHKPSIE/N NYC SUBURBS",
     "workGpci": 1.044,
-    "peGpci": 1.085,
-    "mpGpci": 1.151
+    "peGpci": 1.044,
+    "mpGpci": 1.085
   },
   {
     "mac": "13292",
@@ -698,8 +698,8 @@
     "locality": "04",
     "name": "QUEENS",
     "workGpci": 1.064,
-    "peGpci": 1.169,
-    "mpGpci": 1.422
+    "peGpci": 1.064,
+    "mpGpci": 1.169
   },
   {
     "mac": "13282",
@@ -707,8 +707,8 @@
     "locality": "99",
     "name": "REST OF NEW YORK",
     "workGpci": 0.991,
-    "peGpci": 0.95,
-    "mpGpci": 0.674
+    "peGpci": 1,
+    "mpGpci": 0.95
   },
   {
     "mac": "11502",
@@ -716,8 +716,8 @@
     "locality": "00",
     "name": "NORTH CAROLINA",
     "workGpci": 0.982,
-    "peGpci": 0.94,
-    "mpGpci": 0.613
+    "peGpci": 1,
+    "mpGpci": 0.94
   },
   {
     "mac": "03302",
@@ -726,7 +726,7 @@
     "name": "NORTH DAKOTA",
     "workGpci": 0.975,
     "peGpci": 1,
-    "mpGpci": 0.295
+    "mpGpci": 1
   },
   {
     "mac": "15202",
@@ -734,8 +734,8 @@
     "locality": "00",
     "name": "OHIO",
     "workGpci": 0.98,
-    "peGpci": 0.916,
-    "mpGpci": 0.983
+    "peGpci": 1,
+    "mpGpci": 0.916
   },
   {
     "mac": "04312",
@@ -743,8 +743,8 @@
     "locality": "00",
     "name": "OKLAHOMA",
     "workGpci": 0.965,
-    "peGpci": 0.896,
-    "mpGpci": 0.74
+    "peGpci": 1,
+    "mpGpci": 0.896
   },
   {
     "mac": "02302",
@@ -752,8 +752,8 @@
     "locality": "01",
     "name": "PORTLAND",
     "workGpci": 1.018,
-    "peGpci": 1.119,
-    "mpGpci": 0.799
+    "peGpci": 1.018,
+    "mpGpci": 1.119
   },
   {
     "mac": "02302",
@@ -761,8 +761,8 @@
     "locality": "99",
     "name": "REST OF OREGON",
     "workGpci": 0.982,
-    "peGpci": 1.006,
-    "mpGpci": 0.762
+    "peGpci": 1,
+    "mpGpci": 1.006
   },
   {
     "mac": "12502",
@@ -770,8 +770,8 @@
     "locality": "01",
     "name": "METROPOLITAN PHILADELPHIA",
     "workGpci": 1.012,
-    "peGpci": 1.029,
-    "mpGpci": 1.208
+    "peGpci": 1.012,
+    "mpGpci": 1.029
   },
   {
     "mac": "12502",
@@ -779,8 +779,8 @@
     "locality": "99",
     "name": "REST OF PENNSYLVANIA",
     "workGpci": 0.98,
-    "peGpci": 0.909,
-    "mpGpci": 0.966
+    "peGpci": 1,
+    "mpGpci": 0.909
   },
   {
     "mac": "09202",
@@ -788,8 +788,8 @@
     "locality": "20",
     "name": "PUERTO RICO",
     "workGpci": 1,
-    "peGpci": 1.015,
-    "mpGpci": 0.987
+    "peGpci": 1,
+    "mpGpci": 1.015
   },
   {
     "mac": "14412",
@@ -797,8 +797,8 @@
     "locality": "01",
     "name": "RHODE ISLAND",
     "workGpci": 1.013,
-    "peGpci": 1.027,
-    "mpGpci": 0.936
+    "peGpci": 1.013,
+    "mpGpci": 1.027
   },
   {
     "mac": "11202",
@@ -806,8 +806,8 @@
     "locality": "01",
     "name": "SOUTH CAROLINA",
     "workGpci": 0.973,
-    "peGpci": 0.934,
-    "mpGpci": 0.882
+    "peGpci": 1,
+    "mpGpci": 0.934
   },
   {
     "mac": "03402",
@@ -816,7 +816,7 @@
     "name": "SOUTH DAKOTA",
     "workGpci": 0.979,
     "peGpci": 1,
-    "mpGpci": 0.29
+    "mpGpci": 1
   },
   {
     "mac": "10312",
@@ -824,8 +824,8 @@
     "locality": "35",
     "name": "TENNESSEE",
     "workGpci": 0.967,
-    "peGpci": 0.922,
-    "mpGpci": 0.529
+    "peGpci": 1,
+    "mpGpci": 0.922
   },
   {
     "mac": "04412",
@@ -833,8 +833,8 @@
     "locality": "31",
     "name": "AUSTIN",
     "workGpci": 1.005,
-    "peGpci": 1.07,
-    "mpGpci": 0.857
+    "peGpci": 1.005,
+    "mpGpci": 1.07
   },
   {
     "mac": "04412",
@@ -842,8 +842,8 @@
     "locality": "20",
     "name": "BEAUMONT",
     "workGpci": 0.978,
-    "peGpci": 0.916,
-    "mpGpci": 0.91
+    "peGpci": 1,
+    "mpGpci": 0.916
   },
   {
     "mac": "04412",
@@ -851,8 +851,8 @@
     "locality": "09",
     "name": "BRAZORIA",
     "workGpci": 1.002,
-    "peGpci": 0.976,
-    "mpGpci": 0.766
+    "peGpci": 1.002,
+    "mpGpci": 0.976
   },
   {
     "mac": "04412",
@@ -860,8 +860,8 @@
     "locality": "11",
     "name": "DALLAS",
     "workGpci": 1.007,
-    "peGpci": 0.984,
-    "mpGpci": 0.838
+    "peGpci": 1.007,
+    "mpGpci": 0.984
   },
   {
     "mac": "04412",
@@ -869,8 +869,8 @@
     "locality": "28",
     "name": "FORT WORTH",
     "workGpci": 1.007,
-    "peGpci": 0.974,
-    "mpGpci": 0.841
+    "peGpci": 1.007,
+    "mpGpci": 0.974
   },
   {
     "mac": "04412",
@@ -878,8 +878,8 @@
     "locality": "15",
     "name": "GALVESTON",
     "workGpci": 1.002,
-    "peGpci": 0.985,
-    "mpGpci": 0.8
+    "peGpci": 1.002,
+    "mpGpci": 0.985
   },
   {
     "mac": "04412",
@@ -887,8 +887,8 @@
     "locality": "18",
     "name": "HOUSTON",
     "workGpci": 1.002,
-    "peGpci": 0.983,
-    "mpGpci": 1.344
+    "peGpci": 1.002,
+    "mpGpci": 0.983
   },
   {
     "mac": "04412",
@@ -896,8 +896,8 @@
     "locality": "99",
     "name": "REST OF TEXAS",
     "workGpci": 0.982,
-    "peGpci": 0.952,
-    "mpGpci": 0.873
+    "peGpci": 1,
+    "mpGpci": 0.952
   },
   {
     "mac": "03502",
@@ -905,8 +905,8 @@
     "locality": "09",
     "name": "UTAH",
     "workGpci": 0.971,
-    "peGpci": 0.948,
-    "mpGpci": 0.866
+    "peGpci": 1,
+    "mpGpci": 0.948
   },
   {
     "mac": "14512",
@@ -914,8 +914,8 @@
     "locality": "50",
     "name": "VERMONT",
     "workGpci": 0.977,
-    "peGpci": 0.988,
-    "mpGpci": 0.494
+    "peGpci": 1,
+    "mpGpci": 0.988
   },
   {
     "mac": "11302",
@@ -923,8 +923,8 @@
     "locality": "00",
     "name": "VIRGINIA",
     "workGpci": 0.997,
-    "peGpci": 0.982,
-    "mpGpci": 0.657
+    "peGpci": 1,
+    "mpGpci": 0.982
   },
   {
     "mac": "09202",
@@ -932,8 +932,8 @@
     "locality": "50",
     "name": "VIRGIN ISLANDS",
     "workGpci": 1,
-    "peGpci": 1.015,
-    "mpGpci": 0.987
+    "peGpci": 1,
+    "mpGpci": 1.015
   },
   {
     "mac": "02402",
@@ -941,8 +941,8 @@
     "locality": "02",
     "name": "SEATTLE (KING CNTY)",
     "workGpci": 1.057,
-    "peGpci": 1.235,
-    "mpGpci": 0.78
+    "peGpci": 1.057,
+    "mpGpci": 1.235
   },
   {
     "mac": "02402",
@@ -950,8 +950,8 @@
     "locality": "99",
     "name": "REST OF WASHINGTON",
     "workGpci": 1.018,
-    "peGpci": 1.065,
-    "mpGpci": 0.719
+    "peGpci": 1.018,
+    "mpGpci": 1.065
   },
   {
     "mac": "11402",
@@ -959,8 +959,8 @@
     "locality": "16",
     "name": "WEST VIRGINIA",
     "workGpci": 0.961,
-    "peGpci": 0.876,
-    "mpGpci": 1.529
+    "peGpci": 1,
+    "mpGpci": 0.876
   },
   {
     "mac": "06302",
@@ -968,8 +968,8 @@
     "locality": "00",
     "name": "WISCONSIN",
     "workGpci": 0.986,
-    "peGpci": 0.958,
-    "mpGpci": 0.285
+    "peGpci": 1,
+    "mpGpci": 0.958
   },
   {
     "mac": "03602",
@@ -978,6 +978,6 @@
     "name": "WYOMING",
     "workGpci": 0.983,
     "peGpci": 1,
-    "mpGpci": 0.74
+    "mpGpci": 1
   }
 ]
