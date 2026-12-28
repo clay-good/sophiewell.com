@@ -31,7 +31,8 @@ function parseDate(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
   if (!m) return null;
   const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return Number.isNaN(d.getTime()) ? null : d;
+  // Date.UTC rolls February 31 over to March 3, so a typo would read as a real date.
+  return d.toISOString().slice(0, 10) === m[0] ? d : null;
 }
 
 // Whole months between two UTC dates (calendar months, partial month rounds
@@ -48,14 +49,16 @@ function monthsBetween(from, to) {
 // on-publication / next-update cadence, or null when no cadence is declared.
 export function cadenceMonths(justification) {
   const j = String(justification || '').toLowerCase();
-  if (/on[-\s]publication|on the next|next .* (update|statement|guideline|edition)/.test(j)) {
-    return 'event';
-  }
+  // The calendar cadences come first: "the next annual update" names an interval, and reading it as an
+  // event meant the row could never come due.
   const everyN = /every\s+(\d+)\s+months?/.exec(j);
   if (everyN) return Number(everyN[1]);
   if (/\bannual|\byearly|every\s+year/.test(j)) return 12;
   if (/\bbiannual|\bsemiannual|every\s+6\s+months/.test(j)) return 6;
   if (/\bquarterly/.test(j)) return 3;
+  if (/on[-\s]publication|on the next|next .* (update|statement|guideline|edition)/.test(j)) {
+    return 'event';
+  }
   return null;
 }
 
@@ -122,8 +125,14 @@ async function main() {
     asOf = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   }
 
-  const md = await readFile(join(ROOT, LEDGER), 'utf8').catch(() => '');
+  // A ledger that is missing or no longer parses used to print "clean (0 ledger rows)", which is the one
+  // answer this job must never give when it has checked nothing.
+  const md = await readFile(join(ROOT, LEDGER), 'utf8').catch(() => null);
   const rows = parseLedgerRows(md);
+  if (rows.length === 0) {
+    console.log(`check-citation-cadence: NOT CHECKED. ${md === null ? `${LEDGER} could not be read` : `no rows were found in ${LEDGER}`}.`);
+    process.exit(0);
+  }
   const overdue = findOverdue(rows, asOf);
 
   const calendarTracked = rows.filter((r) => typeof cadenceMonths(r.justification) === 'number').length;
