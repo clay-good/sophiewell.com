@@ -98,6 +98,14 @@ const server = createServer(async (req, res) => {
         if (!is.isFile()) throw new Error('no index');
         filePath = indexPath;
       } catch { res.writeHead(403, HEADERS); return res.end('Forbidden'); }
+      // Browsers resolve relative links against the requested URL. Without
+      // the slash, a directory's assets resolve against its parent instead.
+      const rawPath = (req.url || '/').split('?')[0];
+      if (!rawPath.endsWith('/')) {
+        const location = `/${rawPath.replace(/^\/+/, '')}/${(req.url || '').slice(rawPath.length)}`;
+        res.writeHead(308, { ...HEADERS, Location: location });
+        return res.end();
+      }
     }
     const body = await readFile(filePath);
     const headers = { ...HEADERS, 'Content-Type': MIME[extname(filePath)] || 'application/octet-stream', 'Content-Length': String(body.length) };
@@ -110,5 +118,5 @@ const server = createServer(async (req, res) => {
 
 buildCsp().then((csp) => {
   HEADERS['Content-Security-Policy'] = csp;
-  server.listen(PORT, () => console.log(`sophiewell dev server: http://localhost:${PORT}`));
+  server.listen(PORT, () => console.log(`sophiewell dev server: http://localhost:${server.address().port}`));
 });
