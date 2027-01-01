@@ -1,7 +1,7 @@
 # Sophie Well SBOM
 
 Build ID: `c8e46b8771bc424a`
-Generated: 2026-12-27T12:48:32.758Z
+Generated: 2027-01-01T14:08:17.655Z
 Component: sophiewell.com 1.0.0
 License: MIT
 Engines: node >=22.23.2 <23, npm >=10.0.0
